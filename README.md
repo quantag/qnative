@@ -1,0 +1,54 @@
+# QNative — QISA, the open quantum instruction set
+
+**QISA** puts quantum work into ordinary AArch64 and x86-64 programs. A program is compiled once, with clang or gcc:
+
+- on any CPU, every quantum instruction is skipped and the program computes the answer classically;
+- under a **QISA runtime**, the same instructions run on a quantum computer or a simulator.
+
+The program's own C functions and tables are the instructions' operands. There is no circuit language in the program.
+
+This repository holds the open part of [QNative](https://qnative.site/): the specification and what a program or a
+runtime needs to implement it.
+
+| | |
+|---|---|
+| [`docs/qarm_isa.md`](docs/qarm_isa.md) | **The specification** (QISA 1.5): the instructions, their encoding, operands, results and refusals, and the profiles |
+| [`include/qarm_isa.h`](include/qarm_isa.h) | The constants and layouts of the specification, normative and self-contained (C99) |
+| [`include/qarm.h`](include/qarm.h) | The C interface for programs: one function per instruction, with the classical fallbacks a CPU runs |
+| `include/qarm_rt.h`, `qarm_lib.h`, `qarm_sv.h`, `qarm.inc` | The runtime interface, the library interface, the fallbacks' state vector, the assembly macros |
+| [`tests/conformance`](tests/conformance) | **The conformance program**: issues every instruction's raw packets and checks what a runtime does |
+| [`docs/qarm_runtime_guide.md`](docs/qarm_runtime_guide.md) | How to write a runtime |
+| [`runtime/minimal`](runtime/minimal) | A conforming runtime of about 200 lines (Core and Circuit profiles), as a QEMU plugin |
+| [`examples/qarm`](examples/qarm) | Programs to start from: GHZ and Toffoli, Grover's search, VQE for H2 |
+
+## Try it
+
+On any machine, the classical path:
+
+```bash
+gcc -O1 -Iinclude examples/qarm/ghz.c -o ghz -lm && ./ghz
+gcc -O1 -Iinclude tests/conformance/qarm_conformance.c -o conformance -lm && ./conformance   # every test skipped: no runtime
+```
+
+With the QNative runtime, the same binaries run their quantum instructions on a simulator, IBM Quantum, any QDMI
+device or NVIDIA CUDA-Q:
+
+```bash
+qarm-run ./ghz
+qarm-run ./conformance
+```
+
+`qarm-run`, `qarm-cc`, libqarm and the integrations for Excel, PostgreSQL, JavaScript, Android, iOS and AI agents
+are in the [releases](https://github.com/quantag/qnative-releases/releases/latest).
+
+- **Documentation:** [docs.qnative.site](https://docs.qnative.site/) — the QISA reference is at
+  [docs.qnative.site/reference/isa.html](https://docs.qnative.site/reference/isa.html)
+- **Website:** [qnative.site](https://qnative.site/)
+- **Contact:** info@quantag-it.com
+
+Some sections of the specification and the runtime guide mention parts of QNative that are not in this repository
+(the QEMU plugin, libqarm, the oracle tools). They are distributed as binaries in the releases.
+
+## License
+
+Copyright 2026 Quantag IT Solutions GmbH. Licensed under the Apache License, Version 2.0 (`LICENSE`).
