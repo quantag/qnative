@@ -319,10 +319,8 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   justify-content: center;
   gap: 150px;
 }
-.partners span { font-size: 14px; line-height: 24px; }
+.partners span { text-align: center; font-size: 14px; line-height: 24px; }
 .partners span a { text-decoration: underline; }
-.partners__logos { width: 40%; display: flex; justify-content: center; align-items: center; gap: 100px; }
-.partners__logos img { height: 50px; object-fit: contain; filter: var(--logo-filter); }
 
 /* ---------- description ---------- */
 .description {
@@ -559,7 +557,6 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
 
   .slider--hero h1, .slider--hero h2 { font-size: 40px; }
   .partners { padding: 60px 40px; gap: 50px; }
-  .partners__logos { gap: 40px; }
   .features { padding: 20px 40px 60px; }
   .banner-lab { margin: 0 40px 40px; padding: 40px; }
   .contact-us { padding: 60px 40px; gap: 40px; }
@@ -581,8 +578,6 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   .code-window pre { font-size: 12px; padding: 20px 20px 100px; }
 
   .partners { flex-direction: column; gap: 30px; padding: 40px 20px; text-align: center; }
-  .partners__logos { width: 100%; gap: 30px; }
-  .partners__logos img { height: 40px; }
 
   .description { padding: 40px 20px; gap: 24px; }
   .description__content__title, .samples__header__title, .features__title, .contact-us__content__title { font-size: 32px; line-height: 40px; }
