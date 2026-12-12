@@ -5,7 +5,7 @@
   /* Where the documentation and the code live. Change these two lines when the docs
      move (for example to https://qnative.site/docs/) or development moves to quantag/qnative. */
   var DOCS_URL = 'https://docs.qnative.site/';
-  var GITHUB_URL = 'https://github.com/quantag/cpu-qpu';
+  var GITHUB_URL = 'https://github.com/quantag/qnative-releases';   // the public downloads
 
   var FORM_ENDPOINT = 'https://formspree.io/f/mdkzgzwv';
   var HERO_INTERVAL = 7000;

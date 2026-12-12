@@ -19,7 +19,7 @@ website/
 
 ```js
 var DOCS_URL = 'https://docs.qnative.site/';
-var GITHUB_URL = 'https://github.com/quantag/cpu-qpu';
+var GITHUB_URL = 'https://github.com/quantag/qnative-releases';
 ```
 
 Every link marked `data-docs="page.html"` or `data-github="path"` in `index.html` is built from them, so moving the
