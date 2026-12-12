@@ -607,6 +607,24 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   .footer__links { flex-direction: column; align-items: center; }
 }
 
+/* ---------- cookie consent ---------- */
+.consent {
+  position: fixed; left: 24px; right: 24px; bottom: 24px; z-index: 1000;
+  max-width: 760px; margin: 0 auto; padding: 20px 24px;
+  display: flex; align-items: center; gap: 24px;
+  background: var(--primary-800); color: var(--white);
+  border: 1px solid rgba(255, 255, 255, .15); border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .35);
+}
+.consent[hidden] { display: none; }
+.consent__text { font-size: 13px; line-height: 20px; }
+.consent__text a { text-decoration: underline; }
+.consent__buttons { display: flex; gap: 12px; flex-shrink: 0; }
+@media (max-width: 600px) {
+  .consent { flex-direction: column; align-items: stretch; left: 12px; right: 12px; bottom: 12px; gap: 16px; }
+  .consent__buttons .btn { flex: 1; justify-content: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .slider__item { transition: opacity .2s ease; }
