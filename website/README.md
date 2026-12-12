@@ -18,7 +18,7 @@ website/
 `assets/js/main.js` starts with two constants:
 
 ```js
-var DOCS_URL = 'https://quantag.github.io/cpu-qpu/';
+var DOCS_URL = 'https://docs.qnative.site/';
 var GITHUB_URL = 'https://github.com/quantag/cpu-qpu';
 ```
 
