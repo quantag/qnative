@@ -47,7 +47,7 @@
     banner.innerHTML =
       '<p class="consent__text">We would like to use Google Analytics to understand how visitors use this site. ' +
       'It sets cookies and is loaded only if you agree. ' +
-      '<a href="https://quantum.quantag-it.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></p>' +
+      '<a href="privacy.html">Privacy Policy</a></p>' +
       '<div class="consent__buttons">' +
       '<button type="button" class="btn btn--stroked" data-consent="denied">Decline</button>' +
       '<button type="button" class="btn btn--stroked" data-consent="granted">Accept</button>' +
