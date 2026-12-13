@@ -23,7 +23,7 @@ var GITHUB_URL = 'https://github.com/quantag/qnative-releases';
 ```
 
 Every link marked `data-docs="page.html"` or `data-github="path"` in `index.html` is built from them, so moving the
-documentation (for example to `https://qnative.site/docs/`) or the code (to `quantag/qnative`) is a change of one
+documentation (it is now `https://docs.qnative.site/`) or the code (to `quantag/qnative`) is a change of one
 line. The `href` values in `index.html` are the same URLs, so the page also works without JavaScript.
 
 ## Preview
