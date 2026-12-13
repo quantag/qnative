@@ -42,8 +42,9 @@ qarm-run ./conformance
 NVIDIA CUDA-Q is a backend of `qarm_exec.py` (`--backend cudaq`). See
 [Backends](https://docs.qnative.site/runtimes/backends.html).
 
-`qarm-run`, `qarm-cc`, libqarm and the integrations for Excel, PostgreSQL, JavaScript, Android, iOS and AI agents
-are in the [releases](https://github.com/quantag/qnative-releases/releases/latest).
+`qarm-run`, `qarm-cc`, libqarm and the integrations for Excel, PostgreSQL, Android, iOS and AI agents are in the
+[releases](https://github.com/quantag/qnative-releases/releases/latest). The JavaScript module (WebAssembly) is at
+[docs.qnative.site/assets/qarm/](https://docs.qnative.site/runtimes/webassembly.html).
 
 - **Documentation:** [docs.qnative.site](https://docs.qnative.site/) — the QISA reference is at
   [docs.qnative.site/reference/isa.html](https://docs.qnative.site/reference/isa.html)
