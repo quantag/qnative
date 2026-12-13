@@ -89,7 +89,7 @@ QARM_API uint32_t qarm_lib_isa(void);          /* the QISA version it implements
  * 0, or -1 (the reason as a message). */
 QARM_API int qarm_lib_set(const char *name, const char *value);
 QARM_API const char *qarm_lib_get(const char *name);       /* the value in effect, or NULL */
-QARM_API const char *qarm_lib_backend(void);   /* "exact", "simulator", "ibm" or "qdmi": the backend of the settings */
+QARM_API const char *qarm_lib_backend(void);   /* "exact", "simulator", "ibm", "qdmi" or "qrmi": the backend of the settings */
 /* Reports ("QCIRC: 5 qubits, ...", refusals with their reasons) go to stderr as "[qarm: ...]"; with a function, to
  * it instead (without the brackets), QARM_QUIET aside; NULL: stderr again. The library is not thread-safe: call it
  * from one thread at a time. */
