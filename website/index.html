@@ -178,7 +178,8 @@
 searching classically on this CPU
 the secret code: BYRG
 <span class="c-pr">$</span> qarm-run ./game            <span class="c-cm"># a quantum runtime: Grover's search</span>
-<span class="c-dim">[qarm: QSEARCH consistent, 8 bits: a 1066-qubit, 4349-gate oracle from the machine code ...]</span>
+searching with Grover's search on the quantum coprocessor (Q-ARM)
+<span class="c-dim">[qarm: QSEARCH consistent, 8 bits: oracle of 1066 qubits and 4349 gates from the machine code; Grover ...]</span>
 the secret code: BYRG
 <span class="c-pr">$</span> qarm-run -b ibm -c config.json ./game   <span class="c-cm"># the same binary, sent to IBM Quantum</span></code></pre>
         </div>
@@ -225,7 +226,7 @@ the secret code: BYRG
       <div class="slider__item">
         <div class="code-window">
           <div class="code-window__bar"><i></i><i></i><i></i><span>app.js</span></div>
-<pre><code><span class="c-kw">import</span> { Library } <span class="c-kw">from</span> <span class="c-str">"libqarm"</span>;
+<pre><code><span class="c-kw">import</span> { Library } <span class="c-kw">from</span> <span class="c-str">"./libqarm.js"</span>;
 
 <span class="c-kw">const</span> q = <span class="c-kw">await</span> Library.<span class="c-fn">load</span>();
 <span class="c-kw">const</span> [[bits, cost, share]] = q.<span class="c-fn">QAOA</span>(<span class="c-str">"0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 2 2;  0 -3; 1 -2; 2 -3; 3 -2"</span>);
