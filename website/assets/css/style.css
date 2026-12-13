@@ -644,3 +644,5 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   html { scroll-behavior: auto; }
   .slider__item { transition: opacity .2s ease; }
 }
+.footer__copyright a { color: inherit; }
+.footer__copyright + .footer__copyright { margin-top: 4px; }
