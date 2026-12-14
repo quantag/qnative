@@ -20,9 +20,13 @@ SRC, OUT = HERE / "src", HERE / "site"
 
 # (section, [pages]) in reading order
 NAV = [
-    ("Start", ["index"]),
-    ("The basics", ["qubit", "bloch-sphere", "gates", "measurement", "entanglement"]),
-    ("What did I just run?", ["bell", "grover", "vqe"]),
+    ("Course", ["index", "ran"]),
+    ("1. Linear algebra", ["complex-numbers", "vectors", "matrices", "eigenvalues", "tensor-product"]),
+    ("2. Quantum physics", ["experiments", "superposition", "measurement", "evolution", "no-cloning"]),
+    ("3. The quantum computer", ["qubit", "bloch-sphere"]),
+    ("4. Circuits and gates", ["gates", "entanglement"]),
+    ("5. Example circuits", ["bell"]),
+    ("6. Algorithms", ["grover", "vqe"]),
 ]
 
 

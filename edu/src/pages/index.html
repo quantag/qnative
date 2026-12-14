@@ -1,29 +1,82 @@
-title: Learn quantum computing from what you just ran
-lead: You ran a circuit on a Flipper Zero, in Excel or on an IBM quantum computer, and now you want to know what it did. Start from that circuit. Each lesson goes as deep as you want: one minute, the mathematics, the professional level.
+title: Quantum computing, from the first vector to the first algorithm
+lead: A course for first-year students. It starts with the linear algebra you need, goes through the physics and the machines, and ends with algorithms you run yourself. School mathematics is enough to begin.
 
-<h2>What did I just run?</h2>
-<p>Pick the thing you ran. The lesson explains it, lets you change it in the page, and shows how to run it again with QNative.</p>
-<div class="cards">
-  <a href="bell.html"><b>A Bell pair</b><span>Two gates, two qubits that always agree. The smallest circuit that a classical coin cannot copy.</span></a>
-  <a href="grover.html"><b>Grover's search</b><span>Finding a marked item in fewer looks than there are items.</span></a>
-  <a href="vqe.html"><b>VQE</b><span>The lowest energy of a molecule or a model, found by a loop between a quantum circuit and an ordinary optimizer.</span></a>
-</div>
+<p>Every lesson has worked examples, short exercises with answers, and circuits you can change and run in the page. The same circuits run with <a href="https://qnative.site/">QNative</a> in Excel, on a microcontroller or on a quantum computer.
+If you came here from a circuit you have just run, start at <a href="ran.html">What did I just run?</a></p>
 
-<h2>The basics</h2>
-<p>Five short lessons, in order. They are all you need for the pages above.</p>
-<div class="cards">
-  <a href="qubit.html"><b>1. The qubit</b><span>Two numbers instead of one bit, and what they mean.</span></a>
-  <a href="bloch-sphere.html"><b>2. The Bloch sphere</b><span>A qubit as an arrow you can turn with your hands.</span></a>
-  <a href="gates.html"><b>3. Gates and matrices</b><span>Every gate is a small matrix. Multiply and you know the result.</span></a>
-  <a href="measurement.html"><b>4. Measurement</b><span>Why you get counts, and why you need shots.</span></a>
-  <a href="entanglement.html"><b>5. Two qubits and entanglement</b><span>What two qubits can do that two arrows cannot.</span></a>
-</div>
+<h2>1. Linear algebra</h2>
+<p>The language of the whole subject: a quantum state is a vector, and everything done to it is a matrix.</p>
+<ul class="toc">
+  <li><span>1.1</span><a href="complex-numbers.html">Complex numbers</a></li>
+  <li><span>1.2</span><a href="vectors.html">Vectors and Dirac notation</a></li>
+  <li><span>1.3</span><a href="matrices.html">Matrices as transformations</a></li>
+  <li><span>1.4</span><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+  <li><span>1.5</span><a href="tensor-product.html">The tensor product</a></li>
+</ul>
 
-<h2>How a lesson is built</h2>
-<table class="data">
-  <tr><td><span class="level level--1">1 minute</span></td><td>The idea in plain words, with something to click.</td></tr>
-  <tr><td><span class="level level--2">The math</span></td><td>Vectors and matrices, written out. School algebra and complex numbers are enough.</td></tr>
-  <tr><td><span class="level level--3">Pro</span></td><td>What matters on real hardware: noise, cost in shots and jobs, where the method stops working.</td></tr>
-</table>
-<p>The circuits in the lessons are written the way QNative reads them, such as <code>h 0; cx 0 1</code>. The same line runs in Excel,
-in SQL, in a browser, on a microcontroller and on a quantum computer. The boxes marked "Run it here" compute in your browser with a small simulator: nothing is sent to a server, and no quantum hardware is involved.</p>
+<h2>2. Quantum physics</h2>
+<p>What nature does that made this mathematics necessary.</p>
+<ul class="toc">
+  <li><span>2.1</span><a href="experiments.html">Three experiments: two slits, Stern-Gerlach, polarizers</a></li>
+  <li><span>2.2</span><a href="superposition.html">States and superposition</a></li>
+  <li><span>2.3</span><a href="measurement.html">Measurement</a></li>
+  <li><span>2.4</span><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+  <li><span>2.5</span><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+
+<h2>3. The quantum computer</h2>
+<p>What the machine is made of, and which kinds exist.</p>
+<ul class="toc">
+  <li><span>3.1</span><a href="qubit.html">The qubit</a></li>
+  <li><span>3.2</span><a href="bloch-sphere.html">The Bloch sphere</a></li>
+  <li class="soon"><span>3.3</span>What makes a quantum computer</li>
+  <li class="soon"><span>3.4</span>Types of hardware: superconducting circuits, trapped ions, neutral atoms, photons, spins, annealers</li>
+  <li class="soon"><span>3.5</span>Noise and error correction</li>
+</ul>
+
+<h2>4. Circuits and gates</h2>
+<ul class="toc">
+  <li><span>4.1</span><a href="gates.html">Gates and matrices</a></li>
+  <li><span>4.2</span><a href="entanglement.html">Two qubits and entanglement</a></li>
+  <li class="soon"><span>4.3</span>Gates on many qubits and universal sets</li>
+  <li class="soon"><span>4.4</span>From a circuit to a device</li>
+</ul>
+
+<h2>5. Example circuits</h2>
+<ul class="toc">
+  <li><span>5.1</span><a href="bell.html">A Bell pair</a></li>
+  <li class="soon"><span>5.2</span>GHZ states</li>
+  <li class="soon"><span>5.3</span>Teleportation</li>
+  <li class="soon"><span>5.4</span>Superdense coding</li>
+  <li class="soon"><span>5.5</span>Random numbers</li>
+</ul>
+
+<h2>6. Algorithms</h2>
+<ul class="toc">
+  <li class="soon"><span>6.1</span>Deutsch-Jozsa</li>
+  <li class="soon"><span>6.2</span>Bernstein-Vazirani</li>
+  <li><span>6.3</span><a href="grover.html">Grover's search</a></li>
+  <li class="soon"><span>6.4</span>The Fourier transform and phase estimation</li>
+  <li class="soon"><span>6.5</span>Shor's algorithm</li>
+  <li><span>6.6</span><a href="vqe.html">VQE: the lowest energy</a></li>
+  <li class="soon"><span>6.7</span>QAOA</li>
+</ul>
+<h2>7. Quantum chemistry</h2>
+<p>The application the first useful quantum computers are expected to serve: the energies of molecules.</p>
+<ul class="toc">
+  <li class="soon"><span>7.1</span>The molecular Hamiltonian</li>
+  <li class="soon"><span>7.2</span>Orbitals and Hartree-Fock</li>
+  <li class="soon"><span>7.3</span>From electrons to qubits: Jordan-Wigner and other mappings</li>
+  <li class="soon"><span>7.4</span>The UCCSD ansatz</li>
+  <li class="soon"><span>7.5</span>Active spaces</li>
+  <li class="soon"><span>7.6</span>H₂, LiH and H₂O step by step</li>
+</ul>
+<h2>8. Measurement-based and topological quantum computing</h2>
+<p>Other ways to compute than a sequence of gates, and the route to qubits protected from noise.</p>
+<ul class="toc">
+  <li class="soon"><span>8.1</span>Stabilizers</li>
+  <li class="soon"><span>8.2</span>Cluster states and measurement-based computing (MBQC)</li>
+  <li class="soon"><span>8.3</span>The surface code</li>
+  <li class="soon"><span>8.4</span>Anyons and topological qubits</li>
+</ul>
+<p class="note">Lessons without a link are being written.</p>
