@@ -29,6 +29,7 @@ NAV = [
     ("5. Example circuits", ["bell", "ghz", "teleportation", "superdense-coding", "random-numbers"]),
     ("6. Algorithms", ["deutsch-jozsa", "bernstein-vazirani", "grover", "fourier", "shor", "vqe", "qaoa"]),
     ("7. Quantum chemistry", ["molecular-hamiltonian", "hartree-fock", "fermion-mappings", "uccsd", "active-space", "molecules"]),
+    ("8. Measurement-based and topological", ["stabilizers", "mbqc", "surface-code", "topological-qubits"]),
 ]
 
 
