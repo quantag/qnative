@@ -4,14 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>QNative — ordinary software on quantum computers</title>
-  <meta name="description" content="QNative puts quantum operations inside ordinary C and C++ programs. Compile once with clang or gcc; under a QNative runtime the quantum operations run on a simulator or a quantum computer, on any other CPU the same binary computes the answer classically. Quantum functions in Excel, PostgreSQL, JavaScript, Android and iOS.">
-  <meta name="keywords" content="QNative, QISA, quantum computing, quantum instruction set, hybrid quantum classical, C, C++, AArch64, x86-64, Grover, Shor, VQE, QAOA, quantum in Excel, quantum in SQL, PostgreSQL, WebAssembly, IBM Quantum, QDMI, CUDA-Q, quantum CPU, Quantag">
+  <meta name="description" content="QNative puts quantum operations in ordinary C and C++ programs: one binary runs on simulators and quantum hardware, and classically on any other CPU.">
   <link rel="canonical" href="https://qnative.site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="QNative — ordinary software on quantum computers">
   <meta property="og:description" content="One binary for every machine: quantum where a QPU exists, classical everywhere else.">
   <meta property="og:url" content="https://qnative.site/">
-  <meta property="og:image" content="https://qnative.site/assets/images/hero-1.webp">
+  <meta property="og:image" content="https://qnative.site/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="QNative">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="QNative — ordinary software on quantum computers">
+  <meta name="twitter:description" content="One binary for every machine: quantum where a QPU exists, classical everywhere else.">
+  <meta name="twitter:image" content="https://qnative.site/assets/images/og.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QNative",
+    "url": "https://qnative.site/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, Windows",
+    "description": "QNative puts quantum operations in ordinary C and C++ programs: one binary runs on simulators and quantum hardware, and classically on any other CPU.",
+    "softwareHelp": "https://docs.qnative.site/",
+    "downloadUrl": "https://github.com/quantag/qnative-releases/releases/latest",
+    "publisher": { "@type": "Organization", "name": "Quantag IT Solutions GmbH", "url": "https://quantag-it.com/" }
+  }
+  </script>
   <meta name="theme-color" content="#161D50">
   <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -140,7 +160,8 @@
   <section class="samples">
     <div class="samples__header">
       <h2 class="samples__header__title">Quantum where you already work</h2>
-      <p class="samples__header__text">The same quantum functions in C, Excel, SQL and JavaScript: one core, the same names, the same results.</p>
+      <p class="samples__header__text">The same quantum functions in C, Excel, SQL and JavaScript: one core, the same names, the same results.
+        <a data-docs="reference/examples.html" href="https://docs.qnative.site/reference/examples.html" target="_blank" rel="noopener">Full examples</a></p>
     </div>
 
     <div class="samples__highlight-area"></div>
@@ -178,9 +199,9 @@
 searching classically on this CPU
 the secret code: BYRG
 <span class="c-pr">$</span> qarm-run ./game            <span class="c-cm"># a quantum runtime: Grover's search</span>
-<span class="c-dim">[qarm: QSEARCH consistent, 8 bits: a 1066-qubit, 4349-gate oracle from the machine code ...]</span>
+<span class="c-dim">[qarm: QSEARCH consistent, 8 bits: a 1066-qubit, 4349-gate oracle, simulated ...]</span>
 the secret code: BYRG
-<span class="c-pr">$</span> qarm-run -b ibm -c config.json ./game   <span class="c-cm"># the same binary, sent to IBM Quantum</span></code></pre>
+<span class="c-pr">$</span> qarm-run -b ibm -c config.json ./h2_vqe <span class="c-cm"># a VQE binary, on IBM Quantum</span></code></pre>
         </div>
         <div class="slider__content"><h3>Build once, <br> run anywhere</h3></div>
       </div>
@@ -349,6 +370,7 @@ turn 1&gt;   RRGG  black 2  white 0    <span class="c-dim">[qcpu: 245 cycles, 35
     <ul class="footer__links">
       <li><a data-docs="" href="https://docs.qnative.site/" target="_blank" rel="noopener">Docs</a></li>
       <li><a data-github="releases/latest" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a></li>
+      <li><a data-docs="reference/status.html" href="https://docs.qnative.site/reference/status.html" target="_blank" rel="noopener">Status and limits</a></li>
       <li><a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">QISA on GitHub</a></li>
       <li><a href="privacy.html">Privacy Policy</a></li>
       <li><a href="legal-notice.html">Legal Notice</a></li>
@@ -356,7 +378,7 @@ turn 1&gt;   RRGG  black 2  white 0    <span class="c-dim">[qcpu: 245 cycles, 35
       <li><a href="#" data-cookie-settings>Cookie settings</a></li>
     </ul>
   </div>
-  <span class="footer__copyright">Copyright © 2000-<span class="year">2026</span> Quantag IT Solutions GmbH</span>
+  <span class="footer__copyright">Copyright © <span class="year">2026</span> Quantag IT Solutions GmbH</span>
 </footer>
 
 <script src="assets/js/main.js"></script>

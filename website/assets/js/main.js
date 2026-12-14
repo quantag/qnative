@@ -84,10 +84,29 @@
       if (opts.onChange) opts.onChange(current);
       if (user) restart();
     }
+    var paused = false, hovered = false;
     function restart() {
-      if (!opts.interval) return;
       clearInterval(timer);
+      if (!opts.interval || paused || hovered) return;
       timer = setInterval(function () { go(current + 1); }, opts.interval);
+    }
+    if (opts.interval) {
+      var pauseBtn = document.createElement('button');
+      pauseBtn.type = 'button';
+      pauseBtn.className = 'slider__pause';
+      var paintPause = function () {
+        pauseBtn.innerHTML = paused ? '&#9654;' : '&#10073;&#10073;';
+        pauseBtn.setAttribute('aria-label', paused ? 'Play slides' : 'Pause slides');
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      };
+      paintPause();
+      pauseBtn.addEventListener('click', function () { paused = !paused; paintPause(); restart(); });
+      bar.appendChild(pauseBtn);
+      // hold still while the pointer or keyboard focus is on the slider
+      el.addEventListener('mouseenter', function () { hovered = true; restart(); });
+      el.addEventListener('mouseleave', function () { hovered = false; restart(); });
+      el.addEventListener('focusin', function () { hovered = true; restart(); });
+      el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) { hovered = false; restart(); } });
     }
 
     var prev = el.querySelector('.slider__arrow--left');
@@ -114,9 +133,10 @@
     }
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduced) restart();
+    if (reduced && opts.interval) { paused = true; paintPause(); }
+    restart();
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) clearInterval(timer); else if (!reduced) restart();
+      if (document.hidden) clearInterval(timer); else restart();
     });
   }
 

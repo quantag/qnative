@@ -203,6 +203,19 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
 }
 .slider__indicator:hover { background-color: rgba(255, 255, 255, 0.8); }
 .slider__indicator.active { background-color: var(--white); transform: scale(1.2); }
+.slider__pause {
+  width: 12px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: -1px;
+  cursor: pointer;
+}
+.slider__pause:hover, .slider__pause:focus-visible { color: var(--white); }
 
 .slider__arrow {
   position: absolute;
