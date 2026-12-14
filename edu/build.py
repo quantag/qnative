@@ -23,7 +23,7 @@ NAV = [
     ("Course", ["index", "ran"]),
     ("1. Linear algebra", ["complex-numbers", "vectors", "matrices", "eigenvalues", "tensor-product"]),
     ("2. Quantum physics", ["experiments", "superposition", "measurement", "evolution", "no-cloning"]),
-    ("3. The quantum computer", ["qubit", "bloch-sphere"]),
+    ("3. The quantum computer", ["qubit", "bloch-sphere", "quantum-computer", "hardware", "noise"]),
     ("4. Circuits and gates", ["gates", "entanglement"]),
     ("5. Example circuits", ["bell"]),
     ("6. Algorithms", ["grover", "vqe"]),
