@@ -36,9 +36,9 @@ The widgets compute in the reader's browser. Numbers about QNative come from its
 
 ## Deploy
 
-`.github/workflows/deploy-edu.yml` builds the portal on every push to `main` that touches `edu/` and uploads
-`edu/site` to the folder named by the repository secret `EDU_DEPLOY_PATH`, on the server of qnative.site (the same
-SSH secrets as the website). Without that secret the workflow only builds. All links are relative, so the folder can
-be served at `edu.qnative.site` or below any other address.
+`.github/workflows/deploy-edu.yml` builds the portal on every push to `main` that touches `edu/` and publishes
+`edu/site` with GitHub Pages at `edu.qnative.site`. It needs, once: in the repository settings, Pages with the source
+"GitHub Actions" and the custom domain `edu.qnative.site`, and the DNS record `edu CNAME quantag.github.io`. All
+links are relative, so the site also works below any other address.
 
 The fonts and the logo in `src/assets` are copies of those of the website (branch `website`).

@@ -1,5 +1,8 @@
 name: Deploy learning portal (edu.qnative.site)
 
+# Builds edu/ and publishes it with GitHub Pages. In the repository settings, Pages has the source "GitHub Actions"
+# and the custom domain edu.qnative.site; the DNS record is edu CNAME quantag.github.io.
+
 on:
   push:
     branches: [main]
@@ -10,16 +13,19 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy-edu
+  group: pages
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      EDU_DEPLOY_PATH: ${{ secrets.EDU_DEPLOY_PATH }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # actions/checkout can't fetch SHA-256 repositories, so clone directly
       - name: Checkout
@@ -30,18 +36,11 @@ jobs:
       - name: Build
         run: python3 edu/build.py
 
-      - name: Upload
-        if: env.EDU_DEPLOY_PATH != ''
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
-          rsync -avz --delete --no-owner --no-group \
-            --chmod=D2775,F664 \
-            -e "ssh -p ${{ secrets.SSH_PORT }}" \
-            ./edu/site/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"${EDU_DEPLOY_PATH}"/
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: edu/site
 
-      - name: Not uploaded
-        if: env.EDU_DEPLOY_PATH == ''
-        run: echo "The secret EDU_DEPLOY_PATH is not set, so the portal was built and not uploaded."
+      - name: Publish with GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
