@@ -1,0 +1,41 @@
+title: Gates on many qubits and universal sets
+lead: A handful of gates is enough to build every quantum computation. This lesson adds the gates with more than one control, shows how gates are built from each other, and says which sets are complete.
+
+<h2>Controlled gates</h2>
+<p>A <b>controlled</b> gate applies a one-qubit gate U to the target only in the part of the state where the control is 1. CX is the controlled X, CZ the controlled Z. As a matrix, with the control as the first qubit:</p>
+<div class="eq">controlled-U = [[I 0; 0 U]]</div>
+<p>The control is not measured. If it is in a superposition, both things happen in superposition, and the two qubits become <a href="entanglement.html">entangled</a>.</p>
+<p>CZ has a pleasant property: it only changes the sign of |11⟩, so it does not matter which qubit is called the control.</p>
+
+<h2>Building gates from gates</h2>
+<p>Because <span class="math">HZH = X</span>, a CZ between two H gates on the target is a CX. Devices whose native two-qubit gate is CZ make every CX this way:</p>
+<div class="qsim" data-circuit="x 0; h 1; cz 0 1; h 1" data-title="Run it here: H, CZ, H acts as cx 0 1"></div>
+<p>Three CX gates in alternating directions exchange the states of two qubits. This is the SWAP gate, and it is what a compiler inserts when two qubits are not neighbours:</p>
+<div class="qsim" data-circuit="x 0; cx 0 1; cx 1 0; cx 0 1" data-title="Run it here: the 1 moves from qubit 0 to qubit 1"></div>
+
+<h2>The Toffoli gate</h2>
+<p><code>ccx</code>, the Toffoli gate, flips the target only if both controls are 1. On basis states it computes the AND of two bits into a third. With it, and X for NOT, any classical logic circuit can be run on a quantum computer, reversibly. This is how the arithmetic inside Shor's algorithm and the oracles of Grover's algorithm are built.</p>
+<div class="qsim" data-circuit="x 0; x 1; ccx 0 1 2" data-title="Run it here: remove one of the X gates and the target stays 0"></div>
+<p>No device has a native Toffoli. It is compiled into one- and two-qubit gates: the standard form uses 6 CX gates and 7 T gates. Gates with more controls cost more still, which is why the count of controls matters in every estimate.</p>
+
+<h2>Universal sets</h2>
+<p>A set of gates is <b>universal</b> if every unitary on any number of qubits can be built from it, to any accuracy you ask for.</p>
+<ul>
+  <li><b>All one-qubit rotations plus CX</b> is universal, exactly. This is the set in which circuits are usually written.</li>
+  <li><b>H, T and CX</b> is universal too, although it is finite. Rotations by arbitrary angles are approximated by long words of H and T, and the length grows only slowly with the accuracy (the Solovay-Kitaev theorem).</li>
+</ul>
+<p>Entangling gates are indispensable: without them n qubits are n separate arrows, which is easy to simulate.</p>
+
+<h2>Clifford gates, and why T is special</h2>
+<p>The gates H, S and CX generate the <b>Clifford group</b>. Circuits made only of them can produce large entangled states, yet they can be simulated efficiently on a classical computer (the Gottesman-Knill theorem). All the quantum power comes from adding one gate outside the group, such as T.</p>
+<p>This matters in practice. In error-corrected machines Clifford gates are cheap and T gates are expensive, so the cost of a large algorithm is quoted as its <b>T count</b>.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>What does <code>cz 0 1</code> do to the state |+⟩|+⟩? Is the result entangled?
+    <details class="answer"><summary>Answer</summary>It gives (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2. The product test of lesson 1.5 fails: ¼ · (−¼) ≠ ¼ · ¼. It is entangled.</details></li>
+  <li>How many CX gates does a SWAP cost, and a SWAP on a device whose native gate is CZ?
+    <details class="answer"><summary>Answer</summary>Three CX. With CZ: three CZ and H gates around them.</details></li>
+  <li>Is the set {H, S, CX} universal?
+    <details class="answer"><summary>Answer</summary>No. It generates only Clifford circuits. Adding T makes it universal.</details></li>
+</ol>

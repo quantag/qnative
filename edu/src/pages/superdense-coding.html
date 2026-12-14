@@ -1,0 +1,37 @@
+title: Superdense coding
+lead: The mirror image of teleportation: with a shared Bell pair, one qubit carries two classical bits.
+
+<h2>The task</h2>
+<p>Measuring one qubit gives one bit, so it seems one qubit can carry one bit and no more. That is true for a qubit on its own. If Alice and Bob share a <a href="bell.html">Bell pair</a> beforehand, Alice can send Bob two bits by sending him a single qubit.</p>
+
+<h2>The protocol</h2>
+<ol>
+  <li><b>Share.</b> <code>h 0; cx 0 1</code>. Alice keeps qubit 0, Bob qubit 1.</li>
+  <li><b>Encode.</b> Alice applies one of four operations to her qubit, depending on the two bits she wants to send:
+    <table class="data">
+      <tr><th>message</th><td>00</td><td>01</td><td>10</td><td>11</td></tr>
+      <tr><th>Alice applies</th><td>nothing</td><td><code>z 0</code></td><td><code>x 0</code></td><td><code>x 0; z 0</code></td></tr>
+    </table></li>
+  <li><b>Send.</b> She sends her qubit to Bob. He now holds both.</li>
+  <li><b>Decode.</b> Bob undoes the Bell circuit, <code>cx 0 1; h 0</code>, and measures. The outcome is the message.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 0; cx 0 1; h 0" data-title="Run it here: Alice sends 10. Replace 'x 0' by 'z 0', by both, or delete it"></div>
+
+<h2>Why it works</h2>
+<p>Alice's four operations turn the shared pair into the four <b>Bell states</b>:</p>
+<div class="eq">(|00⟩ + |11⟩)/√2,  (|00⟩ − |11⟩)/√2,  (|01⟩ + |10⟩)/√2,  (|01⟩ − |10⟩)/√2</div>
+<p>These four are orthogonal to each other, so a measurement can tell them apart with certainty. But it has to be a measurement on both qubits together. That is what Bob's two gates do: they map the four Bell states onto 00, 01, 10 and 11.</p>
+<p>The remarkable part is that Alice touched only her own qubit and still moved the pair between four fully distinguishable states. Someone who intercepts her qubit alone learns nothing: on its own it is a random bit in all four cases.</p>
+
+<h2>What it shows</h2>
+<p>Entanglement is a resource that can be stored and spent. One shared pair plus one sent qubit buys two bits. In <a href="teleportation.html">teleportation</a> one shared pair plus two sent bits buys one qubit. Neither sends information faster than light, because something always has to travel.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Without a shared pair, how many bits can Alice send with one qubit?
+    <details class="answer"><summary>Answer</summary>One. This limit is known as Holevo's bound.</details></li>
+  <li>An eavesdropper measures Alice's qubit on its way. What does she see?
+    <details class="answer"><summary>Answer</summary>0 or 1 with equal probability for every message. The message is in the correlations between the two qubits.</details></li>
+  <li>Which Bell state does <code>h 0; cx 0 1; z 0</code> prepare?
+    <details class="answer"><summary>Answer</summary>(|00⟩ − |11⟩)/√2: Z changes the sign of the part where qubit 0 is 1.</details></li>
+</ol>
