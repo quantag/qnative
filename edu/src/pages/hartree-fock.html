@@ -1,0 +1,54 @@
+title: Orbitals and Hartree-Fock
+lead: Before any quantum computer is involved, a classical calculation chooses the orbitals and finds the best simple state of the electrons. It is the starting point of every method in this module.
+
+<h2>Basis sets</h2>
+<p>The orbital of an electron is a function in space. A computer cannot store a function, so orbitals are built as combinations of a fixed set of simple functions centred on the atoms: the <b>basis set</b>.</p>
+<table class="data">
+  <tr><th>basis</th><th>what it has</th><th>functions for water</th></tr>
+  <tr><td>STO-3G</td><td>one function for each orbital of the free atom: the minimum</td><td>7</td></tr>
+  <tr><td>6-31G</td><td>two functions for each valence orbital</td><td>13</td></tr>
+  <tr><td>cc-pVDZ, cc-pVTZ, …</td><td>more functions, with higher angular shapes</td><td>24, 58, …</td></tr>
+</table>
+<p>A larger basis gets closer to the true answer and costs more: each basis function becomes two qubits. Results in a small basis such as STO-3G are exercises, not predictions. The gap to the limit of an infinite basis is usually far larger than chemical accuracy.</p>
+
+<h2>Spin orbitals and the Pauli principle</h2>
+<p>An electron also has a spin, up or down. A <b>spin orbital</b> is a spatial orbital together with a spin, so M spatial orbitals give 2M spin orbitals.</p>
+<p>Electrons are <b>fermions</b>: the state changes sign when two of them are exchanged. One consequence is the Pauli exclusion principle: a spin orbital holds one electron or none. That yes-or-no is what will become a qubit.</p>
+
+<h2>The Hartree-Fock idea</h2>
+<p>Hartree-Fock assumes the simplest state that respects the sign rule: each electron sits in its own spin orbital, and the N lowest ones are filled. Such a state is called a <b>Slater determinant</b>. Each electron feels the nuclei and the <i>average</i> cloud of the others, not their positions at each moment.</p>
+<p>The orbitals depend on the average cloud, and the cloud depends on the orbitals. So the equations are solved in a loop until nothing changes: the <b>self-consistent field</b> method.</p>
+<ol>
+  <li>Compute the integrals of the Hamiltonian over the basis functions.</li>
+  <li>Guess orbitals. Build the average field of the electrons.</li>
+  <li>Solve for the orbitals in that field. Repeat from step 2 until the energy is stable.</li>
+</ol>
+<p>The result is a set of <b>molecular orbitals</b> ordered by energy, some occupied and some empty, and the Hartree-Fock energy. By the variational principle of <a href="vqe.html">lesson 6.6</a> it lies above the true energy.</p>
+
+<h2>What is missing: correlation</h2>
+<p>Electrons avoid each other at every instant, which the average field cannot describe. The difference</p>
+<div class="eq">E<sub>correlation</sub> = E<sub>exact</sub> − E<sub>Hartree-Fock</sub></div>
+<p>is called the <b>correlation energy</b>. It is about one percent of the total energy, and it is the part that decides chemistry. For H₂ at its bond length in STO-3G:</p>
+<table class="data">
+  <tr><td>Hartree-Fock</td><td class="math">−1.116999 Ha</td></tr>
+  <tr><td>exact in this basis</td><td class="math">−1.137306 Ha</td></tr>
+  <tr><td>correlation energy</td><td class="math">−0.020307 Ha = 12.7 kcal/mol</td></tr>
+</table>
+<p>Twelve times chemical accuracy, in the simplest molecule there is. When a bond is stretched it gets worse: Hartree-Fock keeps both electrons in one shared orbital even when the atoms are far apart, and the error grows to hundreds of mHa.</p>
+<p>The exact state is a superposition of many Slater determinants. In the language of this course: Hartree-Fock is a single basis state of the qubits, a <a href="tensor-product.html">product state</a>, and correlation is entanglement between the orbitals.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> does this whole lesson from the atoms: the integrals, Hartree-Fock and the orbitals. With the option <code>info</code> it returns the facts, the Hartree-Fock energy among them:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "6-31g info")</code></pre>
+<p>The basis sets are STO-3G and 6-31G, for the elements H to Ar. A molecule computed elsewhere in another basis comes in as an FCIDUMP file.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Water has 10 electrons and 7 spatial orbitals in STO-3G. How many are occupied in Hartree-Fock, and how many spin orbitals are there?
+    <details class="answer"><summary>Answer</summary>5 spatial orbitals are doubly occupied. There are 14 spin orbitals.</details></li>
+  <li>Why is the Hartree-Fock energy never below the exact energy in the same basis?
+    <details class="answer"><summary>Answer</summary>It is the energy of one particular state, and no state has an energy below the lowest eigenvalue.</details></li>
+  <li>Going from STO-3G to 6-31G for water, how does the number of qubits change?
+    <details class="answer"><summary>Answer</summary>From 14 to 26: two for each of the 7, then 13, basis functions.</details></li>
+</ol>

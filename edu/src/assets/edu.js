@@ -15,6 +15,8 @@
     try { localStorage.setItem('qnative-theme', light ? 'light' : 'dark'); } catch (e) {}
     document.dispatchEvent(new Event('edu-theme'));
   });
+  var current = document.querySelector('.side a.current'), side = document.querySelector('.side');
+  if (current && side && side.scrollHeight > side.clientHeight) side.scrollTop = current.offsetTop - side.offsetTop - side.clientHeight / 2;
   function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
 
   /* ---------- simulator ---------- */

@@ -1,0 +1,69 @@
+title: H₂, LiH and H₂O step by step
+lead: Three molecules from their atoms to their energy, with every intermediate result. They are the standard first three of quantum chemistry on quantum computers, and each one teaches something different.
+
+<p>All three use the same path: atoms, <a href="hartree-fock.html">Hartree-Fock</a>, an <a href="active-space.html">active space</a>, a <a href="fermion-mappings.html">Hamiltonian on qubits</a>, the <a href="uccsd.html">UCCSD ansatz</a>, and <a href="vqe.html">VQE</a>. The basis is STO-3G throughout, so the numbers are exercises and not predictions. The formulas are for Excel with the QNative add-in. The results quoted are from exact simulation.</p>
+
+<h2>Hydrogen, H₂</h2>
+<p>Two electrons, two orbitals, a bond length of 0.735 Å.</p>
+<table class="data">
+  <tr><td>qubits (Jordan-Wigner)</td><td>4</td></tr>
+  <tr><td>Pauli terms</td><td>14 and a constant</td></tr>
+  <tr><td>UCCSD parameters</td><td>3</td></tr>
+  <tr><td>Hartree-Fock energy</td><td class="math">−1.116999 Ha</td></tr>
+  <tr><td>VQE with UCCSD = exact</td><td class="math">−1.137306 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735"), QUCCSD(2, 2))</code></pre>
+<p><b>What it teaches.</b> With two electrons, singles and doubles are all the excitations there are, so UCCSD is exact. The whole correlation, 20 mHa, comes from mixing in one other configuration: both electrons in the upper orbital. With <a href="fermion-mappings.html">tapering</a> the problem is a single qubit, small enough to run on real hardware.</p>
+<pre><code>=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735", "taper"), QMOLECULE("H 0 0 0; H 0 0 0.735", "taper uccsd"))</code></pre>
+
+<h2>Lithium hydride, LiH</h2>
+<p>Four electrons, six orbitals, a bond length of 1.5949 Å.</p>
+<table class="data">
+  <tr><td>qubits (Jordan-Wigner)</td><td>12</td></tr>
+  <tr><td>UCCSD parameters</td><td>92</td></tr>
+  <tr><td>with tapering</td><td>8 qubits, 34 parameters</td></tr>
+  <tr><td>frozen core: 2 electrons in 5 orbitals</td><td>10 qubits</td></tr>
+  <tr><td>VQE with UCCSD, frozen core</td><td class="math">−7.882176 Ha</td></tr>
+</table>
+<pre><code>=QVQE(QMOLECULE("Li 0 0 0; H 0 0 1.5949", "frozen-core"), QUCCSD(2, 5))</code></pre>
+<p><b>What it teaches.</b> How to make a problem smaller. The two electrons in the 1s orbital of lithium take no part in the bond, and freezing them removes two qubits and most of the parameters at almost no cost in accuracy. LiH is also the usual molecule for drawing an energy curve: repeat the calculation at ten distances and plot Hartree-Fock against VQE. Near the minimum the two run in parallel. As the bond stretches, Hartree-Fock climbs away.</p>
+
+<h2>Water, H₂O</h2>
+<p>Ten electrons, seven orbitals. The atoms, in ångström, go into the cells A1:D4:</p>
+<table class="data">
+  <tr><th>Atom</th><th>X</th><th>Y</th><th>Z</th></tr>
+  <tr><td>O</td><td>0</td><td>0</td><td>0.1173</td></tr>
+  <tr><td>H</td><td>0</td><td>0.7572</td><td>−0.4692</td></tr>
+  <tr><td>H</td><td>0</td><td>−0.7572</td><td>−0.4692</td></tr>
+</table>
+<table class="data">
+  <tr><td>qubits, whole molecule</td><td>14, or 10 with tapering</td></tr>
+  <tr><td>active space 4 electrons in 4 orbitals</td><td>8 qubits, 105 Pauli terms, 26 parameters</td></tr>
+  <tr><td>VQE with UCCSD in that active space</td><td class="math">−74.970454 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE(A1:D4, "info", , , 4, 4)
+=QVQE(QMOLECULE(A1:D4, , , , 4, 4), QUCCSD(4, 4))</code></pre>
+<p><b>What it teaches.</b> The first molecule with a shape. It has lone pairs, two bonds and an angle, and an active space has to be chosen, not just frozen. It also has a property worth computing besides the energy: the dipole moment, which is the average of another observable in the same state.</p>
+<pre><code>=QENERGY(QMOLECULE(A1:D4, "dipole-z", , , 4, 4), QUCCSD(4, 4), G2:AF2)</code></pre>
+<p>Here G2:AF2 holds the 26 parameters that QVQE returned after the energy.</p>
+
+<h2>From here</h2>
+<ul>
+  <li><b>On hardware.</b> These circuits, run exactly on a simulator, reach their energies. On a device the UCCSD circuit of LiH or water is far too deep today. H₂ on one or two qubits is what runs, and each step of the optimizer is a job.</li>
+  <li><b>Bigger basis.</b> 6-31G roughly doubles the qubits. Other basis sets come in as integrals from a chemistry program.</li>
+  <li><b>Other properties.</b> The number of electrons, the spin, the dipole moment: each is an observable measured in the state VQE found.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The workbook <a href="https://docs.qnative.site/examples/excel/QNative-chemistry.xlsx">QNative-chemistry.xlsx</a> has these calculations ready: type atoms into the sheet Molecule, and the sheet Curve stretches lithium hydride. The page <a href="https://docs.qnative.site/chemistry.html">Chemistry</a> describes the whole path and its limits.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Why is UCCSD exact for H₂ and not for water?
+    <details class="answer"><summary>Answer</summary>With two electrons there are no triple or higher excitations. Water has them, and UCCSD leaves them out.</details></li>
+  <li>The Hartree-Fock energy of H₂ is −1.116999 Ha and VQE gives −1.137306 Ha. What is the correlation energy in kcal/mol?
+    <details class="answer"><summary>Answer</summary>0.020307 × 627.5 ≈ 12.7 kcal/mol.</details></li>
+  <li>For LiH, what do you gain by <code>frozen-core</code>, and what do you lose?
+    <details class="answer"><summary>Answer</summary>Two qubits fewer and far fewer parameters. Lost is the correlation of the 1s electrons of lithium, which hardly changes with the bond length.</details></li>
+</ol>
