@@ -1,0 +1,47 @@
+title: Complex numbers
+lead: Quantum amplitudes are complex numbers. You need four things about them: how to add and multiply, the conjugate, the size, and the form with an angle.
+
+<h2>Why they are needed</h2>
+<p>A probability is a number between 0 and 1, and probabilities can only add up. Quantum mechanics works with <b>amplitudes</b>, which can also cancel each other.
+For that an amplitude needs a direction as well as a size. A number with a size and a direction in a plane is a complex number.</p>
+
+<h2>The algebra</h2>
+<p>A complex number is <span class="math">z = a + bi</span>, where a and b are real and <span class="math">i² = −1</span>. The number a is the real part and b the imaginary part.</p>
+<div class="eq">(a + bi) + (c + di) = (a + c) + (b + d)i</div>
+<div class="eq">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</div>
+<p>Example: <span class="math">(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i</span>.</p>
+<p>The <b>conjugate</b> changes the sign of the imaginary part: <span class="math">z* = a − bi</span>.
+The <b>size</b> (modulus) is <span class="math">|z| = √(a² + b²)</span>, and the two are tied together:</p>
+<div class="eq">z z* = a² + b² = |z|²</div>
+<p>This is the formula quantum mechanics uses all the time: the probability of an outcome is <span class="math">|amplitude|²</span>, a real number that is never negative.</p>
+
+<h2>The plane and the angle</h2>
+<p>Draw z as the point (a, b) in a plane. Its distance from the origin is r = |z|, and its angle from the real axis is φ, the <b>phase</b>. Euler's formula connects the two pictures:</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sin φ,     z = r e<sup>iφ</sup></div>
+<p>In this form multiplication is simple: sizes multiply and angles add.</p>
+<div class="eq">(r₁ e<sup>iφ₁</sup>)(r₂ e<sup>iφ₂</sup>) = r₁r₂ e<sup>i(φ₁ + φ₂)</sup></div>
+<p>So multiplying by <span class="math">e<sup>iφ</sup></span> is a rotation by φ that keeps the size. Useful values:</p>
+<table class="data">
+  <tr><th>φ</th><td>0</td><td>π/4</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+  <tr><th>e<sup>iφ</sup></th><td>1</td><td>(1 + i)/√2</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+<p>The value at π is the reason amplitudes can cancel: <span class="math">1 + e<sup>iπ</sup> = 0</span>.</p>
+
+<h2>Where you will meet this</h2>
+<ul>
+  <li>The gates <code>s</code> and <code>t</code> multiply the amplitude of |1⟩ by <span class="math">i = e<sup>iπ/2</sup></span> and by <span class="math">e<sup>iπ/4</sup></span>.</li>
+  <li>The gate <code>z</code> multiplies it by −1. That changes no probability, yet it changes what the next gate does (<a href="qubit.html">the qubit</a>).</li>
+  <li>The Fourier transform of module 6 is built entirely from the numbers <span class="math">e<sup>2πik/N</sup></span>.</li>
+</ul>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Compute <span class="math">(2 + i)(2 − i)</span>.
+    <details class="answer"><summary>Answer</summary>4 − 2i + 2i − i² = 5. A number times its conjugate is |z|², here 2² + 1² = 5.</details></li>
+  <li>What are the size and the phase of <span class="math">1 + i</span>?
+    <details class="answer"><summary>Answer</summary>Size √2, phase π/4 (45°). So 1 + i = √2 e<sup>iπ/4</sup>.</details></li>
+  <li>An amplitude is <span class="math">(1 + i)/2</span>. What is the probability of that outcome?
+    <details class="answer"><summary>Answer</summary>|z|² = (1² + 1²)/4 = 1/2.</details></li>
+  <li>Compute <span class="math">i⁴</span> and <span class="math">(e<sup>iπ/4</sup>)²</span>.
+    <details class="answer"><summary>Answer</summary>i⁴ = 1: four quarter turns. (e<sup>iπ/4</sup>)² = e<sup>iπ/2</sup> = i: this is why two T gates make an S gate.</details></li>
+</ol>
