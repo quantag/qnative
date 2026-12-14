@@ -44,4 +44,4 @@ jobs:
 
       - name: Not uploaded
         if: env.EDU_DEPLOY_PATH == ''
-        run: echo "The secret EDU_DEPLOY_PATH is not set: the portal was built and not uploaded."
+        run: echo "The secret EDU_DEPLOY_PATH is not set, so the portal was built and not uploaded."
