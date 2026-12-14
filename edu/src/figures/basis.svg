@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" aria-label="A state as a vector with components along the basis states">
+<line x1="40" y1="200" x2="330" y2="200" class="ax"/><polygon points="330.0,200.0 323.6,202.7 323.6,197.3" class="fmut"/>
+<line x1="150" y1="250" x2="150" y2="25" class="ax"/><polygon points="150.0,25.0 152.7,31.4 147.3,31.4" class="fmut"/>
+<text x="322.0" y="218.0" text-anchor="middle">|0⟩</text>
+<text x="130.0" y="34.0" text-anchor="middle">|1⟩</text>
+<line x1="150.0" y1="200.0" x2="251.0" y2="99.0" class="pri"/><polygon points="256.1,93.9 252.5,102.2 247.8,97.5" class="fpri"/>
+<text x="278.1" y="90.0" text-anchor="middle">|+⟩</text>
+<line x1="150.0" y1="200.0" x2="192.6" y2="242.6" class="pri"/><polygon points="197.7,247.7 189.5,244.2 194.2,239.5" class="fpri"/>
+<text x="222.0" y="256.0" text-anchor="middle">|−⟩</text>
+<line x1="272.9" y1="114.0" x2="272.9" y2="200" class="dash"/><line x1="272.9" y1="114.0" x2="150" y2="114.0" class="dash"/>
+<line x1="150.0" y1="200.0" x2="267.0" y2="118.1" class="acc"/><polygon points="272.9,114.0 267.9,121.5 264.1,116.0" class="facc"/>
+<text x="292.9" y="116.0" text-anchor="middle">|ψ⟩</text>
+<text x="272.9" y="218.0" text-anchor="middle">α</text>
+<text x="138.0" y="118.0" text-anchor="middle">β</text>
+<path d="M300 200 A150 150 0 0 0 150 50" class="dash"/>
+</svg>

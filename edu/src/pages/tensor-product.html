@@ -4,6 +4,7 @@ lead: One qubit is a vector with 2 entries. The tensor product is the rule that 
 <h2>Combining two vectors</h2>
 <p>The tensor product of two vectors multiplies every entry of the first by the whole second vector:</p>
 <div class="eq">(( a; b )) ⊗ (( c; d )) = (( ac; ad; bc; bd ))</div>
+{{fig:tensor|Each entry of the first vector multiplies the whole second vector. The four results belong to the outcomes 00, 01, 10 and 11.}}
 <p>Two vectors with 2 entries give one with 4. The four entries belong to the four joint outcomes 00, 01, 10 and 11. In kets the sign ⊗ is usually dropped:</p>
 <div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (( 0; 1; 0; 0 ))</div>
 <p>With n qubits the vector has 2<sup>n</sup> entries: 8 for three qubits, about a thousand for ten, about 10<sup>15</sup> for fifty. A classical simulator has to store them all. A quantum computer does not store them: it is the state.</p>

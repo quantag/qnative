@@ -63,13 +63,13 @@
       var g = w[0] === 'cnot' ? 'cx' : w[0] === 'toffoli' ? 'ccx' : w[0];
       function need(k) { if (w.length !== k + 1) throw new Error('"' + st.trim() + '": ' + g + ' takes ' + k + ' operand' + (k > 1 ? 's' : '')); }
       var touched = [];
-      if (FIXED[g]) { need(1); qubits(w[1]).forEach(function (q) { ops.push({ m: FIXED[g], t: q, c: [] }); touched.push(q); }); }
+      if (FIXED[g]) { need(1); qubits(w[1]).forEach(function (q) { ops.push({ m: FIXED[g], t: q, c: [], g: g }); touched.push(q); }); }
       else if (g === 'rx' || g === 'ry' || g === 'rz') {
         need(2); var m = rot(g, number(w[2], params));
-        qubits(w[1]).forEach(function (q) { ops.push({ m: m, t: q, c: [] }); touched.push(q); });
+        qubits(w[1]).forEach(function (q) { ops.push({ m: m, t: q, c: [], g: g }); touched.push(q); });
       }
-      else if (g === 'cx' || g === 'cz') { need(2); touched = [one(w[1]), one(w[2])]; ops.push({ m: FIXED[g[1]], t: touched[1], c: [touched[0]] }); }
-      else if (g === 'ccx') { need(3); touched = [one(w[1]), one(w[2]), one(w[3])]; ops.push({ m: FIXED.x, t: touched[2], c: [touched[0], touched[1]] }); }
+      else if (g === 'cx' || g === 'cz') { need(2); touched = [one(w[1]), one(w[2])]; ops.push({ m: FIXED[g[1]], t: touched[1], c: [touched[0]], g: g[1] }); }
+      else if (g === 'ccx') { need(3); touched = [one(w[1]), one(w[2]), one(w[3])]; ops.push({ m: FIXED.x, t: touched[2], c: [touched[0], touched[1]], g: 'x' }); }
       else if (g === 'swap') { need(2); touched = [one(w[1]), one(w[2])]; ops.push({ swap: touched }); }
       else throw new Error('"' + w[0] + '" is not a gate this page knows');
       touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + '": the same qubit twice'); n = Math.max(n, q + 1); });
@@ -135,6 +135,49 @@
     var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g;
   }
 
+  /* ---------- a circuit as a picture ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function diagram(circuit) {
+    var n = circuit.n, last = new Array(n).fill(-1), placed = [], cols = 0;
+    circuit.ops.forEach(function (op) {
+      var qs = op.swap ? op.swap.slice() : [op.t].concat(op.c), lo = Math.min.apply(null, qs), hi = Math.max.apply(null, qs), col = 0, q;
+      for (q = lo; q <= hi; q++) col = Math.max(col, last[q] + 1);
+      for (q = lo; q <= hi; q++) last[q] = col;
+      placed.push({ op: op, col: col, lo: lo, hi: hi }); cols = Math.max(cols, col + 1);
+    });
+    var X0 = 44, DX = 38, Y0 = 22, DY = 36, W = X0 + cols * DX + 44, H = Y0 * 2 + (n - 1) * DY;
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'class': 'circ', role: 'img', 'aria-label': 'Circuit diagram' });
+    function y(q) { return Y0 + q * DY; }
+    for (var q = 0; q < n; q++) {
+      svg.appendChild(sv('text', { x: 4, y: y(q) + 4, 'class': 'circ__q' }, 'q' + q));
+      svg.appendChild(sv('line', { x1: 30, y1: y(q), x2: W - 34, y2: y(q), 'class': 'circ__w' }));
+      svg.appendChild(sv('rect', { x: W - 34, y: y(q) - 11, width: 24, height: 22, rx: 3, 'class': 'circ__m' }));
+      svg.appendChild(sv('path', { d: 'M' + (W - 29) + ' ' + (y(q) + 6) + ' a7 7 0 0 1 14 0 M' + (W - 22) + ' ' + (y(q) + 6) + ' l5 -11', 'class': 'circ__mi' }));
+    }
+    placed.forEach(function (pl) {
+      var op = pl.op, x = X0 + pl.col * DX + DX / 2;
+      if (pl.hi > pl.lo) svg.appendChild(sv('line', { x1: x, y1: y(pl.lo), x2: x, y2: y(pl.hi), 'class': 'circ__c' }));
+      if (op.swap) { op.swap.forEach(function (q) { svg.appendChild(sv('path', { d: 'M' + (x - 6) + ' ' + (y(q) - 6) + ' l12 12 m-12 0 l12 -12', 'class': 'circ__c' })); }); return; }
+      op.c.forEach(function (q) { svg.appendChild(sv('circle', { cx: x, cy: y(q), r: 4.5, 'class': 'circ__dot' })); });
+      if (op.c.length && op.g === 'z') svg.appendChild(sv('circle', { cx: x, cy: y(op.t), r: 4.5, 'class': 'circ__dot' }));
+      else if (op.c.length && op.g === 'x') {
+        svg.appendChild(sv('circle', { cx: x, cy: y(op.t), r: 10, 'class': 'circ__plus' }));
+        svg.appendChild(sv('path', { d: 'M' + (x - 10) + ' ' + y(op.t) + ' h20 M' + x + ' ' + (y(op.t) - 10) + ' v20', 'class': 'circ__c' }));
+      } else {
+        var name = op.g === 'sdg' ? 'S†' : op.g === 'tdg' ? 'T†' : op.g === 'sx' ? '√X' : op.g.charAt(0).toUpperCase() + op.g.slice(1);
+        svg.appendChild(sv('rect', { x: x - 14, y: y(op.t) - 14, width: 28, height: 28, rx: 4, 'class': 'circ__g' }));
+        svg.appendChild(sv('text', { x: x, y: y(op.t) + 4.5, 'class': 'circ__t' }, name));
+      }
+    });
+    return svg;
+  }
+
   /* ---------- widget: run a circuit ---------- */
   document.querySelectorAll('.qsim').forEach(function (box) {
     var shotsDefault = +(box.dataset.shots || 1000);
@@ -144,13 +187,14 @@
     ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', 'Circuit');
     var row = el('div', 'row'), run = el('button', 'primary', 'Run'), lab = el('label', '', 'Shots '), shots = el('input');
     shots.type = 'number'; shots.min = 1; shots.max = 100000; shots.value = shotsDefault; lab.appendChild(shots);
-    var note = el('span', 'note'), out = el('div', 'bars'), err = el('div', 'err');
+    var note = el('span', 'note'), out = el('div', 'bars'), err = el('div', 'err'), pic = el('div', 'circ-wrap');
     row.appendChild(run); row.appendChild(lab); row.appendChild(note);
-    box.appendChild(ta); box.appendChild(row); box.appendChild(err); box.appendChild(out);
+    box.appendChild(ta); box.appendChild(pic); box.appendChild(row); box.appendChild(err); box.appendChild(out);
     function go() {
       err.textContent = ''; out.textContent = '';
       try {
-        var st = state(parse(ta.value)), n = Math.max(1, Math.min(100000, +shots.value || shotsDefault));
+        var circuit = parse(ta.value), st = state(circuit), n = Math.max(1, Math.min(100000, +shots.value || shotsDefault));
+        pic.textContent = ''; pic.appendChild(diagram(circuit));
         var probs = Array.from(st.re, function (r, i) { return r * r + st.im[i] * st.im[i]; });
         var counts = sample(probs, n), shown = 0;
         probs.forEach(function (p, i) {

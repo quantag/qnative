@@ -3,6 +3,7 @@ lead: Quantum mechanics was not invented on paper. Three simple experiments show
 
 <h2>1. Two slits</h2>
 <p>Send light, or electrons, at a wall with two narrow slits and record where they land on a screen behind it. With one slit open you get a smooth patch. With both open you get bright and dark stripes: an interference pattern, as with water waves.</p>
+{{fig:two-slits|Waves from the two slits meet at the screen. Where they arrive in step, many particles land. Where they arrive out of step, none do.}}
 <p>Now make the source so weak that one particle is in flight at a time. Each particle lands as a single dot, at a place nobody can predict. Yet after thousands of dots the stripes are there again. And there are places where particles arrive with either slit open alone, and do <b>not</b> arrive with both open.</p>
 <p>Opening a second door made some destinations impossible. Probabilities cannot do that, they only add. Something that can be negative is being added instead: the <a href="complex-numbers.html">amplitudes</a> of the two paths. If you add a detector that tells which slit each particle took, the stripes vanish.</p>
 <div class="card"><b>What it teaches.</b> Each path has an amplitude. Amplitudes of paths you cannot tell apart are added, and the probability is the square of the size of the sum.</div>
@@ -11,6 +12,7 @@ lead: Quantum mechanics was not invented on paper. Three simple experiments show
 <p>In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through a magnet whose field was stronger at one pole. Each atom is a tiny magnet, and such a field pushes it up or down depending on how it is oriented. Randomly oriented magnets should have spread into a smear. The beam split into exactly <b>two</b> spots.</p>
 <p>The property that was measured, the spin of the atom's outer electron along the vertical axis, has only two possible values. Call them up and down, or 0 and 1.</p>
 <p>The experiment becomes stranger in sequence. Take only the "up" atoms and send them through a second, identical magnet: all go up. Turn the second magnet on its side instead: half go left and half right. Take the "left" ones and measure vertically again: half up, half down. The first result has been forgotten.</p>
+{{fig:stern-gerlach|Atoms that came out "up" are measured sideways, then vertically again. The last magnet gives up and down half of the time each.}}
 <div class="card"><b>What it teaches.</b> A measurement has a discrete set of outcomes. Measuring along one axis destroys what was known along another.</div>
 <p>In the language of this course: the vertical magnet measures Z, the one on its side measures X, and "up" is |0⟩. Here is the sequence, where the gate H before a measurement turns it into a measurement along x:</p>
 <div class="qsim" data-circuit="h 0" data-title="Run it here: an 'up' atom measured sideways"></div>
@@ -18,6 +20,7 @@ lead: Quantum mechanics was not invented on paper. Three simple experiments show
 <h2>3. Three polarizers</h2>
 <p>This one you can do at home with three pairs of polarized sunglasses, or with films from an old display. A polarizer lets through light that vibrates along its axis. Put two of them in a row with their axes crossed at 90°: no light passes.</p>
 <p>Now slide a third polarizer <b>between</b> them, at 45°. Light comes through again. Adding an obstacle made the pair more transparent.</p>
+{{fig:polarizers|Unpolarized light through three ideal polarizers. Each one after the first passes half of what reaches it.}}
 <p>The middle filter does not merely remove light. A photon that passes it is now polarized at 45°, which is an equal superposition of horizontal and vertical, and so it has a one-half chance at the last filter. For ideal filters and unpolarized light the fractions are ½ after the first, ¼ after the second, ⅛ after the third, against zero without the middle one.</p>
 <div class="card"><b>What it teaches.</b> A state that is definite in one basis is a superposition in another. A measurement leaves the system in the state it found.</div>
 
