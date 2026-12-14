@@ -32,7 +32,7 @@ lead: A qubit can be a superconducting circuit, a single atom, a particle of lig
 <p>The qubit is carried by particles of light: by their path, their polarization or their time of arrival. Gates are optical elements on a chip.</p>
 <ul>
   <li><b>Strengths:</b> light hardly interacts with anything, so the qubits do not decohere, and they travel through ordinary optical fibre. Most of the machine works at room temperature.</li>
-  <li><b>Weaknesses:</b> for the same reason two photons hardly interact with each other, so two-qubit gates only succeed some of the time. Lost photons are the main error. These machines compute by measurement (module 8) and need very large numbers of components.</li>
+  <li><b>Weaknesses:</b> for the same reason two photons hardly interact with each other, so two-qubit gates only succeed some of the time. Lost photons are the main error. These machines compute by measurement (<a href="mbqc.html">lesson 8.2</a>) and need very large numbers of components.</li>
   <li><b>Who builds them:</b> PsiQuantum, Xanadu, Quandela and others.</li>
 </ul>
 
@@ -46,7 +46,7 @@ lead: A qubit can be a superconducting circuit, a single atom, a particle of lig
 
 <h2>Two that are different in kind</h2>
 <p><b>Quantum annealers.</b> Machines such as those of D-Wave have thousands of superconducting qubits but no gates. They let the qubits settle towards a low-energy state of a problem you encode in their couplings. They are built for optimization problems and cannot run the circuits of this course.</p>
-<p><b>Topological qubits.</b> An approach, pursued above all by Microsoft, that would store a qubit in a collective state of matter that local noise cannot disturb. It promises qubits that need far less error correction. A working qubit of this kind has not been convincingly demonstrated yet (module 8).</p>
+<p><b>Topological qubits.</b> An approach, pursued above all by Microsoft, that would store a qubit in a collective state of matter that local noise cannot disturb. It promises qubits that need far less error correction. A working qubit of this kind has not been convincingly demonstrated yet (<a href="topological-qubits.html">lesson 8.4</a>).</p>
 
 <h2>Side by side</h2>
 <table class="data">
@@ -60,7 +60,7 @@ lead: A qubit can be a superconducting circuit, a single atom, a particle of lig
 <p>What counts is not one column but the ratio: how many gates fit into the time the state survives, and how accurate each is. Fast and short-lived can equal slow and long-lived.</p>
 
 <h2>What it means for your program</h2>
-<p>A circuit is written without a machine in mind. A compiler then rewrites it for one device: into that device's own gates, and with extra swaps where two qubits are not connected (lesson 4.4). The same circuit can be shallow on an ion trap, where everything is connected, and deep on a chip, and it will still finish sooner on the chip.</p>
+<p>A circuit is written without a machine in mind. A compiler then rewrites it for one device: into that device's own gates, and with extra swaps where two qubits are not connected (<a href="compiling.html">lesson 4.4</a>). The same circuit can be shallow on an ion trap, where everything is connected, and deep on a chip, and it will still finish sooner on the chip.</p>
 
 <div class="run"><h3>Run it with QNative</h3>
 <p>The backend <code>ibm</code> runs a circuit on IBM's superconducting processors, and <code>qdmi</code> on devices that offer the QDMI interface. The circuit text stays the same: see <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>

@@ -1,0 +1,41 @@
+title: Anyons and topological qubits
+lead: The most ambitious idea for building a quantum computer: store information in a property of matter that no local disturbance can change, and compute by moving particles around each other. It is also the least proven.
+
+<h2>Topology</h2>
+<p>Topology is the part of geometry that does not change under stretching and bending. A knot stays a knot however the rope is pulled. The number of times one loop winds around another is a whole number, and a small push cannot change it.</p>
+<p>The idea of topological quantum computing is to store quantum information in such properties. Noise acts locally and by small amounts. Information that no local action can read or change is protected by physics, before any error correction.</p>
+
+<h2>Anyons</h2>
+<p>In three dimensions every particle is a boson or a fermion: exchanging two identical particles multiplies the state by +1 or by −1. In a flat, two-dimensional system a third kind is possible. The paths of two particles going around each other cannot be untangled in a plane, and the state can remember how they went.</p>
+<ul>
+  <li>For <b>abelian anyons</b> an exchange multiplies the state by a phase e<sup>iφ</sup> that is neither +1 nor −1.</li>
+  <li>For <b>non-abelian anyons</b> a set of particles at fixed positions has several states of the same energy, and an exchange applies a <b>unitary matrix</b> to that space. Different orders of exchanges give different matrices.</li>
+</ul>
+{{fig:braiding|The paths of four anyons in time. Exchanging two of them twists their paths into a braid. The gate depends only on the pattern of the braid, not on the exact paths.}}
+<p>Anyons are not elementary particles. They are collective excitations of many electrons, in systems such as the fractional quantum Hall effect.</p>
+
+<h2>Computing by braiding</h2>
+<ol>
+  <li><b>Qubits</b> are stored in the shared state of several non-abelian anyons. The information is in no single place, so no local measurement reveals it.</li>
+  <li><b>Gates</b> are exchanges. Moving the anyons around each other draws a braid in space and time, and the braid is the gate. Wobbles in the paths do not matter.</li>
+  <li><b>Measurement</b> is done by bringing two anyons together and seeing what they combine into.</li>
+</ol>
+<p>Which gates are possible depends on the kind of anyon. The simplest non-abelian kind, related to <b>Majorana zero modes</b>, gives only Clifford gates by braiding, and has to be completed with <a href="surface-code.html">magic states</a>. A richer kind, the Fibonacci anyons, would be universal by braiding alone.</p>
+
+<h2>The connection to the surface code</h2>
+<p>The surface code is the same idea made from ordinary qubits. Its codewords form a topologically ordered state, first described by Alexei Kitaev as the toric code. The ends of error chains in it behave as abelian anyons, and a logical error is such an anyon travelling across the whole patch. In the surface code the protection is maintained actively, by measuring checks. A topological material would provide it passively, through an energy gap.</p>
+<p>This also allows anyons to be simulated. Processors with superconducting qubits and with trapped ions have prepared states with non-abelian topological order and braided their excitations. These experiments demonstrate the mathematics. They do not provide the passive protection, since the qubits underneath are ordinary noisy ones.</p>
+
+<h2>Where it stands</h2>
+<p>The main hardware effort is on Majorana zero modes at the ends of superconducting nanowires, pursued above all by Microsoft. It has a difficult history: an influential 2018 paper reporting their signature was retracted, and later announcements of a topological qubit, including a processor presented in 2025, have been disputed by other physicists. A qubit with demonstrated topological protection, in the sense of this lesson, does not yet exist.</p>
+<p>If it can be built, the reward is large: qubits with very low error rates from the start, and so far less overhead for error correction. Until then, this approach is a bet with a long horizon, and the machines of the next years will be built from the platforms of <a href="hardware.html">lesson 3.4</a> with codes like the surface code.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Why are anyons possible in two dimensions and not in three?
+    <details class="answer"><summary>Answer</summary>In three dimensions a loop of one particle around another can be lifted over it and shrunk to nothing, so two exchanges must equal doing nothing, which leaves only +1 and −1. In a plane the loop cannot be removed.</details></li>
+  <li>What makes a gate done by braiding robust?
+    <details class="answer"><summary>Answer</summary>It depends only on the topology of the braid, which small errors in the paths do not change.</details></li>
+  <li>Is braiding Majorana zero modes enough for universal quantum computing?
+    <details class="answer"><summary>Answer</summary>No. It gives Clifford gates. A non-Clifford gate has to be added, for example with magic states.</details></li>
+</ol>

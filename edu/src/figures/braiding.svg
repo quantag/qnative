@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 235" width="380" height="235" role="img" aria-label="World lines of anyons: two are exchanged, forming a braid">
+<text x="16" y="205" class="fmut">time ↑</text>
+<circle cx="90" cy="190" r="6" class="ffg"/>
+<circle cx="150" cy="190" r="6" class="ffg"/>
+<circle cx="250" cy="190" r="6" class="ffg"/>
+<circle cx="310" cy="190" r="6" class="ffg"/>
+<path d="M90 190 C90 130 150 130 150 70 L150 30" class="acc"/>
+<path d="M150 190 C150 150 128 138 122 132" class="warm"/><path d="M112 124 C96 110 90 100 90 70 L90 30" class="warm"/>
+<path d="M250 190 L250 30" class="pri"/><path d="M310 190 L310 30" class="pri"/>
+<text x="120" y="222" text-anchor="middle">exchanged</text>
+<text x="280" y="222" text-anchor="middle">left alone</text>
+</svg>
