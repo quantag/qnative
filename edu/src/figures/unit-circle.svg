@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 270" width="300" height="270" role="img" aria-label="The numbers of size 1 on the unit circle">
+<line x1="30" y1="140" x2="275" y2="140" class="ax"/><polygon points="275.0,140.0 268.6,142.7 268.6,137.3" class="fmut"/>
+<line x1="150" y1="255" x2="150" y2="22" class="ax"/><polygon points="150.0,22.0 152.7,28.4 147.3,28.4" class="fmut"/>
+<circle cx="150" cy="140" r="90" class="ln"/>
+<circle cx="240.0" cy="140.0" r="4.5" class="facc"/>
+<text x="254.0" y="156.0" text-anchor="middle">1</text>
+<circle cx="150.0" cy="50.0" r="4.5" class="facc"/>
+<text x="162.0" y="42.0" text-anchor="middle">i</text>
+<circle cx="60.0" cy="140.0" r="4.5" class="facc"/>
+<text x="42.0" y="156.0" text-anchor="middle">−1</text>
+<circle cx="150.0" cy="230.0" r="4.5" class="facc"/>
+<text x="164.0" y="244.0" text-anchor="middle">−i</text>
+<circle cx="213.6" cy="76.4" r="4.5" class="fwarm"/>
+<text x="251.6" y="70.4" text-anchor="middle">e^(iπ/4)</text>
+<line x1="150.0" y1="140.0" x2="208.5" y2="81.5" class="warm"/><polygon points="213.6,76.4 210.1,84.6 205.4,79.9" class="fwarm"/>
+<path d="M184 140 A34 34 0 0 0 174.0 116.0" class="dash"/>
+<text x="198.0" y="126.0" text-anchor="middle">π/4</text>
+</svg>

@@ -79,6 +79,31 @@ ul.toc li { padding: 5px 0; border-bottom: 1px solid var(--card-border); display
 ul.toc li span:first-child { color: var(--fg-muted); min-width: 34px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; }
 ul.toc li.soon { color: var(--fg-muted); }
 
+/* figures and circuit diagrams */
+figure.fig { margin: 22px 0; text-align: center; }
+figure.fig svg { max-width: 100%; height: auto; color: var(--fg); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+figure.fig figcaption { font-size: 14px; color: var(--fg-muted); margin-top: 6px; }
+.fig .ax { stroke: var(--fg-muted); stroke-width: 1; fill: none; }
+.fig .ln { stroke: currentColor; stroke-width: 1.5; fill: none; }
+.fig .dash { stroke: var(--fg-muted); stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+.fig .acc { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.fig .warm { stroke: var(--warm); stroke-width: 2.5; fill: none; }
+.fig .pri { stroke: var(--primary-200); stroke-width: 2.5; fill: none; }
+.fig .facc { fill: var(--accent); } .fig .fwarm { fill: var(--warm); } .fig .fpri { fill: var(--primary-200); } .fig .ffg { fill: currentColor; } .fig .fmut { fill: var(--fg-muted); }
+.fig .box { fill: var(--card-bg); stroke: var(--fg-muted); stroke-width: 1.2; }
+.fig text { fill: currentColor; }
+.circ-wrap { overflow-x: auto; margin: 10px 0 2px; }
+svg.circ { display: block; color: var(--fg); }
+.circ__w { stroke: var(--fg-muted); stroke-width: 1; }
+.circ__c { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+.circ__dot { fill: var(--accent); }
+.circ__plus { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+.circ__g { fill: var(--primary-500); }
+.circ__t { fill: #fff; font: 600 12px 'JetBrains Mono', monospace; text-anchor: middle; }
+.circ__q { fill: var(--fg-muted); font: 12px 'JetBrains Mono', monospace; }
+.circ__m { fill: var(--code-bg); stroke: var(--fg-muted); stroke-width: 1; }
+.circ__mi { fill: none; stroke: var(--fg-muted); stroke-width: 1.2; }
+
 /* widgets */
 .widget__title { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--fg-muted); margin-bottom: 10px; }
 .widget textarea { width: 100%; background: var(--code-bg); color: var(--fg); border: 1px solid var(--card-border); border-radius: 8px;

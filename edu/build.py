@@ -7,7 +7,8 @@
     cd edu/site && python3 -m http.server 8000
 
 A page is edu/src/pages/<name>.html: a first line `title: ...`, a second line `lead: ...`, then HTML.
-In the HTML, [[1 0; 0 1]] is a matrix and (( a; b )) a column vector.
+In the HTML, [[1 0; 0 1]] is a matrix, (( a; b )) a column vector, and {{fig:name|caption}} the picture
+edu/src/figures/name.svg with its caption.
 Every link is relative, so the site works at edu.qnative.site/ and in a folder such as qnative.site/edu/.
 """
 import html
@@ -45,10 +46,16 @@ def vector(m):
     return f'<table class="mx"><tbody>{body}</tbody></table>'
 
 
+def figure(m):
+    svg = (SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
+    return f'<figure class="fig">{svg}<figcaption>{m.group(2).strip()}</figcaption></figure>'
+
+
 def load(name):
     text = (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
     title, lead, body = text.split("\n", 2)
     assert title.startswith("title:") and lead.startswith("lead:"), name
+    body = re.sub(r"\{\{fig:([a-z0-9-]+)\|(.+?)\}\}", figure, body, flags=re.S)
     body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
     body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
     return title[6:].strip(), lead[5:].strip(), body
