@@ -1,0 +1,52 @@
+title: From electrons to qubits
+lead: Electrons obey a sign rule that qubits do not. A mapping translates the electronic Hamiltonian into Pauli strings while keeping that rule. Jordan-Wigner is the simplest, and parity and Bravyi-Kitaev are variations with different costs.
+
+<h2>Occupation numbers</h2>
+<p>With the orbitals fixed, a state of the electrons is described by saying which spin orbitals are occupied. That is one bit for each spin orbital, so one qubit for each: 1 for occupied, 0 for empty.</p>
+{{fig:occupation|The Hartree-Fock state of H₂ in the smallest basis: both electrons in the lowest orbital, one with each spin. In the order QNative uses, spin-up orbitals first, the qubits 0 and 2 are 1.}}
+
+<h2>Creating and removing electrons</h2>
+<p>The Hamiltonian is written with two kinds of operators for each spin orbital p: <span class="math">a<sub>p</sub>†</span> puts an electron into it and <span class="math">a<sub>p</sub></span> takes one out. In this language</p>
+<div class="eq">H = Σ h<sub>pq</sub> a<sub>p</sub>†a<sub>q</sub> + ½ Σ h<sub>pqrs</sub> a<sub>p</sub>†a<sub>q</sub>†a<sub>r</sub>a<sub>s</sub> + constant</div>
+<p>The numbers h are the integrals from the <a href="hartree-fock.html">previous lesson</a>. The first sum moves one electron from orbital q to p, the second moves two at once: that is the repulsion.</p>
+<p>The fermionic sign rule is in how these operators combine: exchanging two of them on different orbitals gives a minus sign, <span class="math">a<sub>p</sub>a<sub>q</sub> = −a<sub>q</sub>a<sub>p</sub></span>. Operators on different qubits simply commute. The mapping has to repair that.</p>
+
+<h2>Jordan-Wigner</h2>
+<p>On one qubit, the matrix that turns |1⟩ into |0⟩ is <span class="math">(X + iY)/2</span>. The Jordan-Wigner mapping uses it and adds a string of Z gates on all the qubits before it:</p>
+<div class="eq">a<sub>p</sub> = Z₀ Z₁ … Z<sub>p−1</sub> · (X<sub>p</sub> + iY<sub>p</sub>)/2</div>
+<p>The Z string counts the electrons in the orbitals before p and gives −1 if their number is odd. That is exactly the sign an electron collects when it is moved past the others.</p>
+<p>Substituting into H turns every term into a sum of <b>Pauli strings</b> with real coefficients. For H₂ in STO-3G the result has 4 qubits and 14 strings besides the constant, for example</p>
+<div class="eq">H = −0.0906 + 0.1722 Z₀ − 0.2258 Z₁ + 0.1209 Z₁Z₀ + … + 0.0452 X₃X₂X₁X₀ + …</div>
+<p><b>The cost.</b> Jordan-Wigner is simple, and the occupation of an orbital is one qubit. But the Z strings can be as long as the whole register, which means long chains of two-qubit gates.</p>
+
+<h2>Parity and Bravyi-Kitaev</h2>
+<ul>
+  <li><b>Parity mapping.</b> Qubit p stores the parity of the number of electrons in the orbitals 0 to p instead of the occupation of p. The Z strings disappear, and updating becomes the long part. Its practical benefit: the number of electrons of each spin is fixed, so two qubits always hold known values and can be removed. H₂ needs 2 qubits instead of 4.</li>
+  <li><b>Bravyi-Kitaev.</b> Stores a mix of occupations and parities in a tree arrangement, so that every operator touches only about log₂ n qubits instead of n.</li>
+</ul>
+<p>All three describe the same physics and give the same energies. They differ in how many gates the circuits need.</p>
+
+<h2>Tapering</h2>
+<p>Molecules have symmetries: the number of electrons, their spin, mirror planes of the geometry. Each symmetry fixes the value of some combination of qubits in the ground state, and each such qubit can be removed. This is <b>tapering</b>. H₂ shrinks to a single qubit:</p>
+<div class="eq">H = −0.3211 + 0.7959 Z + 0.1809 X</div>
+<p>You can now solve the hydrogen molecule with the tools of module 1. The state |1⟩ gives −0.3211 − 0.7959 = −1.1170 Ha, the Hartree-Fock energy. The lowest eigenvalue is</p>
+<div class="eq">−0.3211 − √(0.7959² + 0.1809²) = −1.1373 Ha</div>
+<p>the exact energy. Try to reach it with one rotation:</p>
+<div class="vqe-widget" data-hamiltonian="I -0.32112415; Z 0.79587485; X 0.1809312" data-ansatz="ry 0 p0; rz 0 p1" data-ground="−1.137306"></div>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The mapping is a word in the options of <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a>. Each call returns the Hamiltonian as rows of a Pauli string and its coefficient:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735")                    Jordan-Wigner, 4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "parity")          2 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "bravyi-kitaev")   4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "taper")           1 qubit: the three rows above</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>In Jordan-Wigner, which basis state of 4 qubits is "electrons in the spin orbitals 0 and 2"? Write it with qubit 0 last.
+    <details class="answer"><summary>Answer</summary>0101.</details></li>
+  <li>How long is the Z string of a<sub>p</sub> for p = 9 in Jordan-Wigner?
+    <details class="answer"><summary>Answer</summary>Nine Z gates, on the qubits 0 to 8.</details></li>
+  <li>Using the one-qubit Hamiltonian of H₂, what is the energy of the state |0⟩, and what does it tell you?
+    <details class="answer"><summary>Answer</summary>−0.3211 + 0.7959 = +0.4748 Ha. It is far above the others: this is the state with both electrons in the upper orbital.</details></li>
+</ol>

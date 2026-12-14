@@ -28,6 +28,7 @@ NAV = [
     ("4. Circuits and gates", ["gates", "entanglement", "multi-qubit-gates", "compiling"]),
     ("5. Example circuits", ["bell", "ghz", "teleportation", "superdense-coding", "random-numbers"]),
     ("6. Algorithms", ["deutsch-jozsa", "bernstein-vazirani", "grover", "fourier", "shor", "vqe", "qaoa"]),
+    ("7. Quantum chemistry", ["molecular-hamiltonian", "hartree-fock", "fermion-mappings", "uccsd", "active-space", "molecules"]),
 ]
 
 

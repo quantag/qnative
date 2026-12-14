@@ -1,0 +1,50 @@
+title: The molecular Hamiltonian
+lead: Chemistry is the quantum mechanics of electrons moving around nuclei. This lesson states the problem that quantum computers are expected to help with first: the energy of the electrons of a molecule.
+
+<h2>What chemists want to know</h2>
+<p>Will these two molecules react? How fast? Which shape does this molecule take, what colour is it, how strongly does it bind to that protein? Nearly all such questions reduce to <b>energies</b>: of the molecule in its lowest state, in excited states, and along the path of a reaction. An energy difference of a few thousandths of a hartree decides whether a reaction runs in a second or in a year.</p>
+
+<h2>The Hamiltonian</h2>
+<p>Nuclei are thousands of times heavier than electrons and move slowly. In the <b>Born-Oppenheimer approximation</b> they are held still at chosen positions, and one solves for the electrons alone. Their energy is the observable</p>
+<div class="eq">H = (kinetic energy of the electrons) + (attraction to the nuclei) + (repulsion between electrons) + (repulsion between nuclei)</div>
+<p>The last term is a constant for fixed nuclei. The lowest eigenvalue of H is the <b>ground-state energy</b> of the molecule in that geometry (<a href="eigenvalues.html">lesson 1.4</a>). Repeat it for many geometries and you get the energy surface on which chemistry happens.</p>
+{{fig:energy-curve|The energy of a molecule of two atoms against the distance between them. The minimum is the bond length and its depth the bond energy. The Hartree-Fock approximation of the next lesson is good near the minimum and fails when the bond is stretched.}}
+
+<h2>Why it is hard</h2>
+<p>Without the repulsion between electrons the problem would split into one small problem for each electron. With it, every electron's motion depends on where all the others are. The state of N electrons spread over M orbitals lives in a space whose size grows like the number of ways to place them, which is exponential:</p>
+<table class="data">
+  <tr><th>system</th><th>spin orbitals</th><th>size of the space</th></tr>
+  <tr><td>H₂, smallest basis</td><td>4</td><td>6 states with two electrons</td></tr>
+  <tr><td>water, smallest basis</td><td>14</td><td>about 1,000</td></tr>
+  <tr><td>50 electrons in 100 spin orbitals</td><td>100</td><td>about 10²⁹</td></tr>
+</table>
+<p>Classical chemistry has clever approximations: Hartree-Fock, density functional theory, coupled cluster. They work very well for most molecules. They struggle where many electrons are strongly entangled with each other: stretched bonds, transition metals, the active centres of some enzymes and catalysts. These <b>strongly correlated</b> systems are where a quantum computer is expected to matter.</p>
+
+<h2>Why a quantum computer fits</h2>
+<p>The difficulty is that the state has exponentially many amplitudes. A quantum computer holds such a state naturally: n qubits carry 2<sup>n</sup> amplitudes (<a href="tensor-product.html">lesson 1.5</a>). One qubit for each spin orbital is enough to represent any state of the electrons. This is Feynman's argument from <a href="evolution.html">lesson 2.4</a>, applied to molecules.</p>
+
+<h2>Units and accuracy</h2>
+<ul>
+  <li>Energies are given in <b>hartree</b> (Ha). One hartree is 27.2 electronvolts, or 627.5 kcal/mol.</li>
+  <li><b>Chemical accuracy</b> is 1 kcal/mol, about 1.6 mHa. Reaction rates at room temperature change by a factor of five for each kcal/mol, so results worse than this are of limited use.</li>
+  <li>The total energy of water is about −75 Ha. Chemical accuracy is therefore a relative error of two parts in a hundred thousand.</li>
+</ul>
+
+<h2>The path of this module</h2>
+<ol>
+  <li>Choose orbitals and find the best single-configuration state: <a href="hartree-fock.html">Hartree-Fock</a>.</li>
+  <li>Write H in terms of those orbitals and <a href="fermion-mappings.html">map it to qubits</a>.</li>
+  <li>Prepare a trial state with an <a href="uccsd.html">ansatz</a> and minimize its energy with <a href="vqe.html">VQE</a>.</li>
+  <li>Keep it small with an <a href="active-space.html">active space</a>.</li>
+  <li><a href="molecules.html">Three molecules</a>, step by step.</li>
+</ol>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Convert chemical accuracy, 1.6 mHa, to electronvolts.
+    <details class="answer"><summary>Answer</summary>0.0016 × 27.2 ≈ 0.043 eV.</details></li>
+  <li>What does the Born-Oppenheimer approximation fix, and what does it leave to solve?
+    <details class="answer"><summary>Answer</summary>The positions of the nuclei are fixed. The quantum problem of the electrons remains, once for each geometry.</details></li>
+  <li>How many qubits represent the electrons of a molecule described with 20 spatial orbitals?
+    <details class="answer"><summary>Answer</summary>40: each spatial orbital holds a spin-up and a spin-down electron, so there are 40 spin orbitals.</details></li>
+</ol>
