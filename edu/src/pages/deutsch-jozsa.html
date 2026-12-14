@@ -1,0 +1,44 @@
+title: The Deutsch-Jozsa algorithm
+lead: The first algorithm in which a quantum computer provably needs fewer questions than a classical one. The problem is artificial. The two tricks inside it, asking about all inputs at once and phase kickback, are in every algorithm that follows.
+
+<h2>The problem</h2>
+<p>Someone gives you a function f that takes n bits and returns one bit, as a black box, also called an <b>oracle</b>: you can ask for f(x) and nothing else. You are promised that f is one of two kinds:</p>
+<ul>
+  <li><b>constant</b>: the same answer for every input, or</li>
+  <li><b>balanced</b>: 0 for exactly half of the inputs and 1 for the other half.</li>
+</ul>
+<p>Which kind is it? Classically, to be certain, you may have to ask more than half of all inputs: 2<sup>n−1</sup> + 1 questions in the worst case. The quantum algorithm asks <b>once</b>.</p>
+
+<h2>The phase oracle</h2>
+<p>A quantum oracle has to be a unitary, so it cannot simply output f(x). One convenient form puts the answer into the sign of the amplitude:</p>
+<div class="eq">|x⟩  →  (−1)<sup>f(x)</sup> |x⟩</div>
+<p>On a single basis state this is a global phase and does nothing visible. On a superposition of all inputs it marks every x with its own sign, in one application.</p>
+
+<h2>The algorithm</h2>
+<ol>
+  <li>Apply H to all n qubits: an equal superposition of all 2<sup>n</sup> inputs.</li>
+  <li>Apply the oracle once.</li>
+  <li>Apply H to all qubits again and measure.</li>
+</ol>
+<p>If the result is all zeros, f is constant. Anything else means balanced.</p>
+<p><b>Why.</b> The final H gates bring the amplitude of the outcome 00…0 to the average of all the signs:</p>
+<div class="eq">amplitude of |00…0⟩ = (1/2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup>f(x)</sup></div>
+<p>For a constant f every sign is the same and the sum is ±1: the outcome is certain. For a balanced f the plus and minus signs cancel exactly: the outcome 00…0 never appears. This is interference doing a computation.</p>
+
+<h2>Run it</h2>
+<p>A balanced function on three bits: f(x) = x₀ XOR x₂. Its phase oracle is a Z on qubit 0 and a Z on qubit 2.</p>
+<div class="qsim" data-circuit="h 0-2; z 0; z 2; h 0-2" data-title="Run it here: balanced, so the outcome is not 000"></div>
+<p>A constant function has an oracle that does nothing (f = 0), or flips every sign (f = 1), which is a global phase. Delete the two Z gates and run again: the outcome becomes 000.</p>
+
+<h2>What it is worth</h2>
+<p>The speed-up is from exponentially many questions to one, but only if you demand certainty. A classical computer that asks a few random inputs gets the right answer with high probability. So this algorithm has no practical use. Its value is historical and educational: it was the first proof, in 1992, that the quantum model can beat the classical one, and it led directly to Simon's and then Shor's algorithm.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>For n = 10, how many classical questions guarantee the answer?
+    <details class="answer"><summary>Answer</summary>2⁹ + 1 = 513.</details></li>
+  <li>What is the phase oracle of f(x) = x₁?
+    <details class="answer"><summary>Answer</summary>A Z gate on qubit 1: it flips the sign exactly where that bit is 1.</details></li>
+  <li>The function is neither constant nor balanced. What can the algorithm return?
+    <details class="answer"><summary>Answer</summary>Anything: the amplitude of 00…0 is between 0 and 1. The promise is part of the problem.</details></li>
+</ol>

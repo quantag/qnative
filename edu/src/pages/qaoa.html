@@ -1,0 +1,47 @@
+title: QAOA
+lead: The quantum approximate optimization algorithm looks for good solutions of yes-or-no problems, such as splitting a network into two groups. Like VQE it is a loop between a short quantum circuit and a classical optimizer.
+
+<h2>The kind of problem</h2>
+<p>Many planning problems come down to choosing n bits so that a cost is as small as possible. The standard example is <b>MaxCut</b>: colour each node of a graph black or white so that as many edges as possible join two different colours.</p>
+<p>Take a square: four nodes 0, 1, 2, 3 and the edges 0-1, 1-2, 2-3, 3-0. Colouring the nodes alternately, 0101, cuts all four edges. For four nodes you can see this. For hundreds of nodes with a tangled graph no efficient exact method is known.</p>
+
+<h2>The cost as a Hamiltonian</h2>
+<p>Give each node a qubit. An edge between i and j is cut when the two bits differ, which the operator Z<sub>i</sub>Z<sub>j</sub> detects: it is −1 for different bits and +1 for equal ones. So the cost</p>
+<div class="eq">C = Σ<sub>edges</sub> Z<sub>i</sub>Z<sub>j</sub></div>
+<p>is lowest for the best cut, and the problem has become "find the lowest energy state of C", as in <a href="vqe.html">VQE</a>. The answer is a plain bit string, so measuring gives it directly.</p>
+
+<h2>The circuit</h2>
+<ol>
+  <li>Start in the equal superposition of all bit strings: H on every qubit.</li>
+  <li><b>Cost layer.</b> Apply <span class="math">e<sup>−iγC</sup></span>: every bit string gets a phase proportional to its cost. For one edge this is <code>cx i j; rz j 2γ; cx i j</code>.</li>
+  <li><b>Mixer layer.</b> Apply <code>rx</code> by the angle 2β to every qubit. This lets amplitude flow between bit strings, and the phases from the cost layer decide where it flows.</li>
+  <li>Repeat the two layers p times, each with its own γ and β, then measure.</li>
+</ol>
+<p>A classical optimizer adjusts the 2p angles so that the measured cost is as low as possible. With good angles, interference raises the probability of low-cost strings.</p>
+
+<h3>Run it</h3>
+<p>The square with one layer, at its best angles γ = 7π/8 and β = π/8. A random guess cuts 2 edges on average. This circuit cuts 3 on average, and the two perfect colourings 0101 and 1010 are the most likely outcomes.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 1; rz 1 7*pi/4; cx 0 1; cx 1 2; rz 2 7*pi/4; cx 1 2; cx 2 3; rz 3 7*pi/4; cx 2 3; cx 3 0; rz 0 7*pi/4; cx 3 0; rx 0-3 pi/4" data-title="Run it here: MaxCut on a square, one layer"></div>
+
+<h2>How good is it?</h2>
+<ul>
+  <li><b>More layers, better answers.</b> As p grows the circuit can approach the exact optimum: QAOA is a discretized form of slow, adiabatic evolution. But each layer adds depth, and noise takes back what depth gives.</li>
+  <li><b>It is a heuristic.</b> There is no proof of an advantage over the best classical algorithms for a problem of practical interest, and classical heuristics for MaxCut are very good. Whether QAOA wins at some size on some problem class is an open research question.</li>
+  <li><b>The hardware graph matters.</b> Each edge of the problem needs a two-qubit interaction. If the problem graph does not match the device's connections, <a href="compiling.html">routing</a> multiplies the depth.</li>
+  <li><b>Constraints.</b> Real problems have rules such as "choose exactly k items". They enter as penalty terms in the cost, which makes the landscape harder.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qaoa.html">QAOA</a> takes the cost as rows <code>i j w</code> for a term w·x<sub>i</sub>·x<sub>j</sub> and <code>i w</code> for w·x<sub>i</sub>, trains the angles and returns the best bits, their cost, their share of the shots and the mean cost. The square of this lesson: an edge is cut when x<sub>i</sub> + x<sub>j</sub> − 2x<sub>i</sub>x<sub>j</sub> = 1, so minimizing the negative cut gives</p>
+<pre><code>=QAOA("0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 -2; 1 -2; 2 -2; 3 -2")</code></pre>
+<p>The lowest cost is −4, at the bits 0101 and 1010: all four edges cut.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>What is the largest cut of a triangle?
+    <details class="answer"><summary>Answer</summary>2. With two colours, two of the three nodes always share one, so one edge is never cut.</details></li>
+  <li>How many angles does QAOA with 3 layers have, and how many two-qubit gates on a graph with 10 edges?
+    <details class="answer"><summary>Answer</summary>6 angles. Each edge costs 2 CX in each layer: 60 CX before routing.</details></li>
+  <li>Why can the result be read from a single measurement, unlike the energy in VQE for a molecule?
+    <details class="answer"><summary>Answer</summary>The cost contains only Z operators, so every measured bit string is itself a candidate solution whose cost is computed classically. Many shots are still used, to find the best string.</details></li>
+</ol>

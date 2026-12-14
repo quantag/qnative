@@ -71,6 +71,16 @@
       else if (g === 'cx' || g === 'cz') { need(2); touched = [one(w[1]), one(w[2])]; ops.push({ m: FIXED[g[1]], t: touched[1], c: [touched[0]], g: g[1] }); }
       else if (g === 'ccx') { need(3); touched = [one(w[1]), one(w[2]), one(w[3])]; ops.push({ m: FIXED.x, t: touched[2], c: [touched[0], touched[1]], g: 'x' }); }
       else if (g === 'swap') { need(2); touched = [one(w[1]), one(w[2])]; ops.push({ swap: touched }); }
+      else if (g === 'qft' || g === 'iqft') {             // qubit 0 of the range is the lowest bit of the number
+        need(1); touched = qubits(w[1]); var list = [], nq = touched.length, j, k;
+        for (j = nq - 1; j >= 0; j--) {
+          list.push({ m: FIXED.h, t: touched[j], c: [], g: 'h' });
+          for (k = j - 1; k >= 0; k--) list.push({ m: [[1, 0], [0, 0], [0, 0], [Math.cos(Math.PI / (1 << (j - k))), Math.sin(Math.PI / (1 << (j - k)))]], t: touched[k], c: [touched[j]], g: 'p' });
+        }
+        for (j = 0; j < nq >> 1; j++) list.push({ swap: [touched[j], touched[nq - 1 - j]] });
+        if (g === 'iqft') list = list.reverse().map(function (o) { return o.swap ? o : { m: [o.m[0], o.m[1], o.m[2], [o.m[3][0], -o.m[3][1]]], t: o.t, c: o.c, g: o.g }; });
+        list.forEach(function (o) { ops.push(o); });
+      }
       else throw new Error('"' + w[0] + '" is not a gate this page knows');
       touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + '": the same qubit twice'); n = Math.max(n, q + 1); });
     });
@@ -165,6 +175,7 @@
       if (pl.hi > pl.lo) svg.appendChild(sv('line', { x1: x, y1: y(pl.lo), x2: x, y2: y(pl.hi), 'class': 'circ__c' }));
       if (op.swap) { op.swap.forEach(function (q) { svg.appendChild(sv('path', { d: 'M' + (x - 6) + ' ' + (y(q) - 6) + ' l12 12 m-12 0 l12 -12', 'class': 'circ__c' })); }); return; }
       op.c.forEach(function (q) { svg.appendChild(sv('circle', { cx: x, cy: y(q), r: 4.5, 'class': 'circ__dot' })); });
+      if (op.c.length && op.g === 'p') { svg.appendChild(sv('circle', { cx: x, cy: y(op.t), r: 4.5, 'class': 'circ__dot' })); return; }
       if (op.c.length && op.g === 'z') svg.appendChild(sv('circle', { cx: x, cy: y(op.t), r: 4.5, 'class': 'circ__dot' }));
       else if (op.c.length && op.g === 'x') {
         svg.appendChild(sv('circle', { cx: x, cy: y(op.t), r: 10, 'class': 'circ__plus' }));

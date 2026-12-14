@@ -29,7 +29,8 @@ Add `src/pages/<name>.html` and its name to `NAV` in `build.py`. In the HTML:
 - `{{fig:name|caption}}` is the picture `src/figures/name.svg` with a caption. The pictures take their colours from
   the page (classes `ax`, `ln`, `dash`, `acc`, `warm`, `pri`, `box`), so they follow the light and dark themes.
 - `<div class="qsim" data-circuit="h 0; cx 0 1"></div>` is a circuit the reader can edit and run; its
-  diagram is drawn from the text. Circuits are in the
+  diagram is drawn from the text. Beyond the gates of `QCOUNTS` the page's simulator knows `qft a-b` and
+  `iqft a-b`; it does not know `oracle` and `phase`. Circuits are in the
   text language of the QNative functions, so the same line works in `QCOUNTS`.
 - `<div class="bloch-widget"></div>` is a Bloch sphere (`data-gates="x h"`, `data-measure="1"`).
 - `<div class="vqe-widget" data-hamiltonian="..." data-ansatz="..." data-ground="..."></div>` is a VQE with two
