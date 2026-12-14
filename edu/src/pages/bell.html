@@ -1,0 +1,32 @@
+title: A Bell pair
+lead: You ran <code>h 0; cx 0 1</code> and got only 00 and 11. This is the smallest entangling circuit, and the first thing to run on any quantum computer.
+
+<h2><span class="level level--1">1 minute</span>What happened</h2>
+<p>The gate H made qubit 0 an equal mix of 0 and 1. The gate CX then copied that undecided value onto qubit 1: flip qubit 1 if qubit 0 is 1.
+The two qubits are now one object. Each alone is random, and together they always match.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>On a simulator you get only 00 and 11, about half each. On a real device a few percent of 01 and 10 appear as well. Those are errors of the device, and their share is a simple measure of its quality.</p>
+
+<h2><span class="level level--2">The math</span>The state, gate by gate</h2>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<p>Outcomes are written with qubit 0 last. As matrices, with the amplitudes in the order 00, 01, 10, 11:</p>
+<div class="eq">[[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]] · 1/√2 (( 1; 1; 0; 0 )) = 1/√2 (( 1; 0; 0; 1 ))</div>
+<p>The probabilities are the squares: 1/2 for 00, 1/2 for 11, and zero for the rest. With N shots the count of 00 is N/2 give or take √N/2: at 1000 shots, 500 ± 16.</p>
+<p>There are four Bell states. Add <code>x 1</code> to get 01 and 10 instead, add <code>z 0</code> to change the sign between the two parts. A sign does not show in these counts. It shows when you measure along x (<a href="entanglement.html">entanglement</a>).</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 1" data-title="Run it here: another Bell state"></div>
+
+<h2><span class="level level--3">Pro</span>What the counts tell you about a device</h2>
+<ul>
+  <li><b>Where the wrong outcomes come from.</b> Mostly readout errors and the error of the one two-qubit gate. A rough budget for a current superconducting device: around 1% for readout of each qubit and a few tenths of a percent for the gate.</li>
+  <li><b>Counts are not the fidelity.</b> A state can give perfect 00 and 11 and have lost its phase. To bound the fidelity you also need the measurement along x, the second circuit of the entanglement lesson.</li>
+  <li><b>Which qubits.</b> On a device the two qubits have to be neighbours, or the compiler adds swaps. Picking a good pair from the calibration data changes the result more than anything in the circuit.</li>
+  <li><b>What it is used for.</b> Bell pairs are the unit of quantum communication and teleportation, and the building block of error-correcting codes.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p><b>Excel.</b> Type into a cell:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></pre>
+<p><b>Flipper Zero.</b> In the QNative app, put H on qubit 0 in the first column. In the second column put a control dot on qubit 0 and X on qubit 1, then run. See <a href="https://docs.qnative.site/runtimes/flipper.html">QNative on a Flipper Zero</a>.</p>
+<p><b>An IBM quantum computer.</b> The same call with the backend <code>ibm</code>. It needs an IBM Quantum account, and each call is a job on the device:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000, "ibm")</code></pre>
+<p>See <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> for the setup, and the <a href="https://docs.qnative.site/playground.html">Playground</a> to run it in the browser with the QNative runtime itself.</p></div>

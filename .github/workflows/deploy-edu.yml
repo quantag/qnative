@@ -1,0 +1,47 @@
+name: Deploy learning portal (edu.qnative.site)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'edu/**'
+      - '.github/workflows/deploy-edu.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-edu
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      EDU_DEPLOY_PATH: ${{ secrets.EDU_DEPLOY_PATH }}
+    steps:
+      # actions/checkout can't fetch SHA-256 repositories, so clone directly
+      - name: Checkout
+        run: |
+          git clone --depth 1 --branch "${GITHUB_REF_NAME}" \
+            "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Build
+        run: python3 edu/build.py
+
+      - name: Upload
+        if: env.EDU_DEPLOY_PATH != ''
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          rsync -avz --delete --no-owner --no-group \
+            --chmod=D2775,F664 \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" \
+            ./edu/site/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"${EDU_DEPLOY_PATH}"/
+
+      - name: Not uploaded
+        if: env.EDU_DEPLOY_PATH == ''
+        run: echo "The secret EDU_DEPLOY_PATH is not set: the portal was built and not uploaded."

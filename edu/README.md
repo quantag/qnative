@@ -1,0 +1,44 @@
+# QNative Learn (edu.qnative.site)
+
+The learning portal: lessons that start from a circuit the reader has just run (on a Flipper Zero, in Excel, on an
+IBM device) and go as deep as the reader wants. Each lesson has three depths: one minute, the mathematics, the
+professional level, and ends with how to run the same thing with QNative.
+
+```
+edu/
+  build.py              builds edu/site from edu/src (Python standard library only)
+  src/template.html     the page frame: header, lesson menu, footer
+  src/pages/*.html      one lesson each: `title:` line, `lead:` line, then HTML
+  src/assets/edu.css    styles, in the palette and fonts of qnative.site
+  src/assets/edu.js     a small state-vector simulator and the widgets (circuit runner, Bloch sphere, VQE)
+  src/assets/fonts*     Inter and JetBrains Mono, self-hosted
+```
+
+## Preview
+
+```bash
+python3 edu/build.py
+cd edu/site && python3 -m http.server 8000     # http://localhost:8000
+```
+
+## Writing a lesson
+
+Add `src/pages/<name>.html` and its name to `NAV` in `build.py`. In the HTML:
+
+- `[[1 0; 0 1]]` is a matrix and `(( a; b ))` a column vector.
+- `<div class="qsim" data-circuit="h 0; cx 0 1"></div>` is a circuit the reader can edit and run. Circuits are in the
+  text language of the QNative functions, so the same line works in `QCOUNTS`.
+- `<div class="bloch-widget"></div>` is a Bloch sphere (`data-gates="x h"`, `data-measure="1"`).
+- `<div class="vqe-widget" data-hamiltonian="..." data-ansatz="..." data-ground="..."></div>` is a VQE with two
+  parameters.
+
+The widgets compute in the reader's browser. Numbers about QNative come from its documentation.
+
+## Deploy
+
+`.github/workflows/deploy-edu.yml` builds the portal on every push to `main` that touches `edu/` and uploads
+`edu/site` to the folder named by the repository secret `EDU_DEPLOY_PATH`, on the server of qnative.site (the same
+SSH secrets as the website). Without that secret the workflow only builds. All links are relative, so the folder can
+be served at `edu.qnative.site` or below any other address.
+
+The fonts and the logo in `src/assets` are copies of those of the website (branch `website`).

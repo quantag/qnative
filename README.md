@@ -30,16 +30,21 @@ gcc -O1 -Iinclude examples/qarm/ghz.c -o ghz -lm && ./ghz
 gcc -O1 -Iinclude tests/conformance/qarm_conformance.c -o conformance -lm && ./conformance   # every test skipped: no runtime
 ```
 
-With the QNative runtime, the same binaries run their quantum instructions on a simulator, IBM Quantum, any QDMI
-device or NVIDIA CUDA-Q:
+With the QNative runtime, the same binaries run their quantum instructions on a simulator or a quantum computer:
 
 ```bash
-qarm-run ./ghz
+qarm-run ./ghz                              # the exact simulator
+qarm-run -b simulator ./ghz                 # shots sampled
+qarm-run -b ibm -c config.json ./ghz        # IBM Quantum; a QDMI or QRMI device is chosen in config.json too
 qarm-run ./conformance
 ```
 
-`qarm-run`, `qarm-cc`, libqarm and the integrations for Excel, PostgreSQL, JavaScript, Android, iOS and AI agents
-are in the [releases](https://github.com/quantag/qnative-releases/releases/latest).
+NVIDIA CUDA-Q is a backend of `qarm_exec.py` (`--backend cudaq`). See
+[Backends](https://docs.qnative.site/runtimes/backends.html).
+
+`qarm-run`, `qarm-cc`, libqarm and the integrations for Excel, PostgreSQL, Android, iOS and AI agents are in the
+[releases](https://github.com/quantag/qnative-releases/releases/latest). The JavaScript module (WebAssembly) is at
+[docs.qnative.site/assets/qarm/](https://docs.qnative.site/runtimes/webassembly.html).
 
 - **Documentation:** [docs.qnative.site](https://docs.qnative.site/) — the QISA reference is at
   [docs.qnative.site/reference/isa.html](https://docs.qnative.site/reference/isa.html)
