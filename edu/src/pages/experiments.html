@@ -1,0 +1,40 @@
+title: Three experiments
+lead: Quantum mechanics was not invented on paper. Three simple experiments show what any theory of nature has to explain, and each of them is a qubit in disguise.
+
+<h2>1. Two slits</h2>
+<p>Send light, or electrons, at a wall with two narrow slits and record where they land on a screen behind it. With one slit open you get a smooth patch. With both open you get bright and dark stripes: an interference pattern, as with water waves.</p>
+<p>Now make the source so weak that one particle is in flight at a time. Each particle lands as a single dot, at a place nobody can predict. Yet after thousands of dots the stripes are there again. And there are places where particles arrive with either slit open alone, and do <b>not</b> arrive with both open.</p>
+<p>Opening a second door made some destinations impossible. Probabilities cannot do that, they only add. Something that can be negative is being added instead: the <a href="complex-numbers.html">amplitudes</a> of the two paths. If you add a detector that tells which slit each particle took, the stripes vanish.</p>
+<div class="card"><b>What it teaches.</b> Each path has an amplitude. Amplitudes of paths you cannot tell apart are added, and the probability is the square of the size of the sum.</div>
+
+<h2>2. Stern and Gerlach</h2>
+<p>In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through a magnet whose field was stronger at one pole. Each atom is a tiny magnet, and such a field pushes it up or down depending on how it is oriented. Randomly oriented magnets should have spread into a smear. The beam split into exactly <b>two</b> spots.</p>
+<p>The property that was measured, the spin of the atom's outer electron along the vertical axis, has only two possible values. Call them up and down, or 0 and 1.</p>
+<p>The experiment becomes stranger in sequence. Take only the "up" atoms and send them through a second, identical magnet: all go up. Turn the second magnet on its side instead: half go left and half right. Take the "left" ones and measure vertically again: half up, half down. The first result has been forgotten.</p>
+<div class="card"><b>What it teaches.</b> A measurement has a discrete set of outcomes. Measuring along one axis destroys what was known along another.</div>
+<p>In the language of this course: the vertical magnet measures Z, the one on its side measures X, and "up" is |0⟩. Here is the sequence, where the gate H before a measurement turns it into a measurement along x:</p>
+<div class="qsim" data-circuit="h 0" data-title="Run it here: an 'up' atom measured sideways"></div>
+
+<h2>3. Three polarizers</h2>
+<p>This one you can do at home with three pairs of polarized sunglasses, or with films from an old display. A polarizer lets through light that vibrates along its axis. Put two of them in a row with their axes crossed at 90°: no light passes.</p>
+<p>Now slide a third polarizer <b>between</b> them, at 45°. Light comes through again. Adding an obstacle made the pair more transparent.</p>
+<p>The middle filter does not merely remove light. A photon that passes it is now polarized at 45°, which is an equal superposition of horizontal and vertical, and so it has a one-half chance at the last filter. For ideal filters and unpolarized light the fractions are ½ after the first, ¼ after the second, ⅛ after the third, against zero without the middle one.</p>
+<div class="card"><b>What it teaches.</b> A state that is definite in one basis is a superposition in another. A measurement leaves the system in the state it found.</div>
+
+<h2>The same three rules</h2>
+<p>All three experiments follow from the rules of the next lessons:</p>
+<ul>
+  <li>the state of a system is a vector of amplitudes (<a href="superposition.html">states and superposition</a>);</li>
+  <li>a measurement gives one of a discrete set of results, with probabilities from the squared amplitudes, and changes the state (<a href="measurement.html">measurement</a>);</li>
+  <li>between measurements the state changes smoothly and reversibly (<a href="evolution.html">evolution</a>).</li>
+</ul>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Two paths lead to a point on the screen with amplitudes 1/2 and −1/2. What is the probability of arriving there with one path open, and with both?
+    <details class="answer"><summary>Answer</summary>One path: |1/2|² = 1/4. Both: |1/2 − 1/2|² = 0. This is a dark stripe.</details></li>
+  <li>An atom came out "up" from a vertical magnet, then "left" from a sideways one. What will a third, vertical magnet show?
+    <details class="answer"><summary>Answer</summary>Up or down with probability 1/2 each.</details></li>
+  <li>The middle polarizer is turned to 0°, parallel to the first. How much light passes all three?
+    <details class="answer"><summary>Answer</summary>None: the middle one changes nothing, and the last is still crossed with the light that reaches it.</details></li>
+</ol>
