@@ -1,0 +1,32 @@
+title: Two qubits and entanglement
+lead: Two qubits are more than two arrows. Together they can be in a state where neither has a state of its own, and their results still always match.
+
+<h2><span class="level level--1">1 minute</span>Coins that agree</h2>
+<p>Take two qubits. Turn the first into a 50/50 mix with H. Then apply CX, which flips the second if the first is 1. Now measure both.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>You get 00 or 11, never 01 or 10. Each qubit alone is a fair coin, and yet they always agree. They would agree just as well a thousand kilometres apart.
+Nothing travels between them: the agreement was made when the CX acted. It cannot send a message, because each side alone sees only random bits.</p>
+
+<h2><span class="level level--2">The math</span>A state that does not factor</h2>
+<p>Two qubits have four amplitudes, for 00, 01, 10 and 11. If the qubits are independent, the four are products of the two pairs:</p>
+<div class="eq">(a|0⟩ + b|1⟩)(c|0⟩ + d|1⟩) = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩</div>
+<p>The circuit above makes the Bell state</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Try to write it as a product: you need ad = 0 and bc = 0, yet ac ≠ 0 and bd ≠ 0. That is impossible. A state that is not a product is called entangled.</p>
+<p>Step by step, with the outcomes written with qubit 0 last:</p>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<h3>Why this is not just two matching coins</h3>
+<p>Two coins prepared in secret as "both 0" or "both 1" would also agree. The difference shows when you measure in another direction.
+Apply H to both qubits before measuring: the Bell pair still agrees every time, and the secret coins would agree only half of the time.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 0; h 1" data-title="Run it here: the Bell pair measured along x still agrees"></div>
+
+<h2><span class="level level--3">Pro</span>Entanglement as a resource and as a cost</h2>
+<ul>
+  <li><b>Bell inequality.</b> No assignment of hidden values to the two qubits reproduces the correlations at intermediate angles. The CHSH test puts a number on it: hidden values give at most 2, a Bell pair gives 2√2.</li>
+  <li><b>Why simulators run out.</b> A state of n qubits without entanglement needs 2n numbers. With entanglement it needs up to 2<sup>n</sup>: 30 qubits take 16 GB as a full state vector, and each further qubit doubles that.</li>
+  <li><b>GHZ as a benchmark.</b> The same circuit continued with more CX gates gives <span class="math">(|00…0⟩ + |11…1⟩)/√2</span>. It is fragile: one lost qubit destroys it.
+  That makes the share of the two right outcomes a quick honest measure of a device, and it falls as the chain grows.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The whole lesson continues in <a href="bell.html">A Bell pair</a>, with the steps for Excel, a Flipper Zero and an IBM device.</p></div>

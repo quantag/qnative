@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Quantag IT Solutions GmbH
+"""Builds the learning portal (edu.qnative.site) from edu/src into edu/site. Standard library only.
+
+    python3 edu/build.py            # writes edu/site
+    cd edu/site && python3 -m http.server 8000
+
+A page is edu/src/pages/<name>.html: a first line `title: ...`, a second line `lead: ...`, then HTML.
+In the HTML, [[1 0; 0 1]] is a matrix and (( a; b )) a column vector.
+Every link is relative, so the site works at edu.qnative.site/ and in a folder such as qnative.site/edu/.
+"""
+import html
+import re
+import shutil
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SRC, OUT = HERE / "src", HERE / "site"
+
+# (section, [pages]) in reading order
+NAV = [
+    ("Start", ["index"]),
+    ("The basics", ["qubit", "bloch-sphere", "gates", "measurement", "entanglement"]),
+    ("What did I just run?", ["bell", "grover", "vqe"]),
+]
+
+
+def cells(text, sep):
+    return [c.strip() for c in text.split(sep)]
+
+
+def matrix(m):
+    rows = [r.split() for r in cells(m.group(1), ";")]
+    body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<table class="mx"><tbody>{body}</tbody></table>'
+
+
+def vector(m):
+    body = "".join(f"<tr><td>{c}</td></tr>" for c in cells(m.group(1), ";"))
+    return f'<table class="mx"><tbody>{body}</tbody></table>'
+
+
+def load(name):
+    text = (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
+    title, lead, body = text.split("\n", 2)
+    assert title.startswith("title:") and lead.startswith("lead:"), name
+    body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
+    body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
+    return title[6:].strip(), lead[5:].strip(), body
+
+
+def build():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(SRC / "assets", OUT / "assets")
+
+    template = (SRC / "template.html").read_text(encoding="utf-8")
+    order = [p for _, pages in NAV for p in pages]
+    pages = {p: load(p) for p in order}
+    for i, name in enumerate(order):
+        title, lead, body = pages[name]
+        nav = []
+        for section, names in NAV:
+            nav.append(f'<p class="side__title">{html.escape(section)}</p><ul>')
+            for n in names:
+                cur = ' class="current" aria-current="page"' if n == name else ""
+                nav.append(f'<li><a{cur} href="{n}.html">{pages[n][0]}</a></li>')
+            nav.append("</ul>")
+        pager = []
+        if i > 0:
+            pager.append(f'<a class="pager__prev" href="{order[i-1]}.html">&larr; {pages[order[i-1]][0]}</a>')
+        if i + 1 < len(order):
+            pager.append(f'<a class="pager__next" href="{order[i+1]}.html">{pages[order[i+1]][0]} &rarr;</a>')
+        page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
+                .replace("{{description}}", html.escape(re.sub(r"<[^>]+>", "", lead), quote=True))
+                .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
+                .replace("{{name}}", name).replace("{{body}}", body))
+        (OUT / f"{name}.html").write_text(page, encoding="utf-8")
+    print(f"{len(order)} pages in {OUT}")
+
+
+if __name__ == "__main__":
+    build()

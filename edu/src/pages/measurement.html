@@ -1,0 +1,33 @@
+title: Measurement
+lead: A quantum computer does not show you the state. It gives one string of zeros and ones for each run, so you run the circuit many times and count.
+
+<h2><span class="level level--1">1 minute</span>Why you got counts</h2>
+<p>When you ran a circuit, the result was a table such as "00: 507, 11: 493". Each run of the circuit, called a shot, ends with a measurement,
+and a measurement gives a plain 0 or 1 for each qubit. The amplitudes decide the odds, and you only see them through the counts.</p>
+<p>Run this a few times with 20 shots, then with 10000. The exact probability does not change, but your estimate of it gets steadier.</p>
+<div class="qsim" data-circuit="ry 0 1.2" data-shots="20"></div>
+
+<h2><span class="level level--2">The math</span>The Born rule and the error of counting</h2>
+<p>For a state with amplitudes <span class="math">a<sub>k</sub></span>, outcome k appears with probability <span class="math">|a<sub>k</sub>|²</span>. This is the Born rule.
+After the measurement the qubits are in the state that was read, so the amplitudes you had are gone: you cannot measure the same copy twice to learn more.</p>
+<p>With N shots, an outcome of probability p is counted about pN times, give or take</p>
+<div class="eq">σ = √( p (1 − p) N )   counts,   or   √( p (1 − p) / N )   as a share</div>
+<p>At p = 0.5 and 1000 shots that is ±16 counts, or ±1.6%. To halve the error you need four times the shots.
+This <span class="math">1/√N</span> is the price list of every quantum result that is an average.</p>
+<h3>Measuring something other than 0 and 1</h3>
+<p>A device measures along z only. To measure along x, turn the qubit first with H and then measure. The average of Z on a qubit is
+<span class="math">⟨Z⟩ = P(0) − P(1)</span>, a number between −1 and 1. Energies are sums of such averages (<a href="vqe.html">VQE</a>).</p>
+
+<h2><span class="level level--3">Pro</span>On hardware</h2>
+<ul>
+  <li><b>Readout errors.</b> A device sometimes reads a 1 as a 0 and the other way round, typically around a percent per qubit, more for the 1.
+  It can be measured and partly corrected (readout mitigation).</li>
+  <li><b>Shots are the budget.</b> An average known to 0.001 needs about a million shots. An energy with many terms needs that for each group of terms that can be measured together.</li>
+  <li><b>Mid-circuit measurement.</b> Devices can measure a qubit in the middle, and choose later gates by the result (dynamic circuits). Error correction is built on this.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The second argument of <code>QCOUNTS</code> is the number of shots. The backend <code>exact</code> gives the probabilities with no shot noise, and <code>simulator</code> draws shots:</p>
+<pre><code>=QCOUNTS("ry 0 1.2", 20, "simulator")
+=QCOUNTS("ry 0 1.2", 10000, "simulator")</code></pre>
+<p>More on backends: <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>

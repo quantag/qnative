@@ -1,0 +1,44 @@
+title: VQE: the lowest energy
+lead: You ran QVQE and got a number and a few parameters. The number is an energy, the lowest one the method could find. This is how it found it, and how far to trust it.
+
+<h2><span class="level level--1">1 minute</span>A loop between two computers</h2>
+<p>Molecules and materials settle in their state of lowest energy, and that energy decides what they do: whether a bond forms, how fast a reaction goes.
+Computing it exactly gets out of reach of ordinary computers quickly as the molecule grows.</p>
+<p>VQE, the variational quantum eigensolver, splits the work. A quantum circuit with a few adjustable angles prepares a trial state, and the device measures its energy.
+An ordinary optimizer looks at the number, changes the angles, and asks again. The loop ends when the energy stops going down.</p>
+<p>Below is that loop for a small model with two angles. Move the sliders and try to get the energy as low as you can. Then let the optimizer do it.</p>
+<div class="vqe-widget" data-hamiltonian="ZZ 1; XI 0.5; IX 0.5" data-ansatz="ry 0 p0; ry 1 p1; cx 0 1" data-ground="−1.414214"></div>
+
+<h2><span class="level level--2">The math</span>Hamiltonian, ansatz, variational principle</h2>
+<p><b>The Hamiltonian</b> H is the matrix whose smallest eigenvalue is the energy we want. It is written as a sum of Pauli strings with coefficients. The model above is</p>
+<div class="eq">H = Z⊗Z + 0.5 X⊗I + 0.5 I⊗X</div>
+<p>which QNative writes as <code>ZZ 1; XI 0.5; IX 0.5</code>: two spins that prefer to be opposite, in a field that pulls each sideways.</p>
+<p><b>The ansatz</b> is the circuit with free parameters, here <code>ry 0 p0; ry 1 p1; cx 0 1</code>. It prepares the state |ψ(p)⟩.</p>
+<p><b>The energy</b> of that state is the average of H:</p>
+<div class="eq">E(p) = ⟨ψ(p)| H |ψ(p)⟩ = ⟨ZZ⟩ + 0.5 ⟨XI⟩ + 0.5 ⟨IX⟩</div>
+<p>Each average is measured from counts. For ZZ, measure both qubits and average +1 for 00 and 11, −1 for 01 and 10. For a term with X, apply H to that qubit first (<a href="measurement.html">measurement</a>).</p>
+<p><b>The variational principle</b> is what makes the loop safe: no state has an energy below the true lowest one, so</p>
+<div class="eq">E(p) ≥ E<sub>0</sub>   for every p</div>
+<p>Lower is always better, and the result is an upper bound. For this model the bound is reached: E<sub>0</sub> = −√2 ≈ −1.414214.</p>
+<p><b>The gradient</b> comes from the device as well. For a rotation gate the derivative is exactly half the difference of two energies, with that angle shifted by ±π/2 (the parameter-shift rule). The optimizer in the box above uses it.</p>
+
+<h2><span class="level level--3">Pro</span>What decides whether a VQE works</h2>
+<ul>
+  <li><b>The ansatz is the ceiling.</b> The best energy of an ansatz is at most as good as the best state it can prepare. Chemistry uses ansätze built from the physics, such as UCCSD, which are accurate and deep.
+  Hardware-efficient ansätze are shallow and can miss the state.</li>
+  <li><b>Local minima and flat landscapes.</b> The optimizer finds a minimum near its start: press "Random start" a few times above. With many qubits and random deep circuits the gradient becomes exponentially small (barren plateaus), and no optimizer helps.</li>
+  <li><b>Shots.</b> Chemical accuracy is 1.6 mHa. Reaching it by counting takes of the order of millions of shots for each energy, times the groups of terms, times the steps of the optimizer. This is the main cost.</li>
+  <li><b>Noise breaks the bound.</b> On a device the measured energy is not that of the state you meant to prepare. The result can lie above or, after error mitigation, even below the true value. Compare with an exact simulation while the problem is still small enough.</li>
+  <li><b>Where it stands.</b> VQE has been run on hardware for small molecules. Nobody has shown an advantage over classical chemistry methods with it. It is a way to learn the whole stack, and a baseline for the methods that follow.</li>
+</ul>
+<h3>A real molecule: H₂</h3>
+<p>Hydrogen at a bond length of 0.735 Å in the STO-3G basis takes 4 qubits and a Hamiltonian of 14 Pauli terms. A UCCSD ansatz has 3 parameters.
+The Hartree-Fock energy is −1.116999 Ha, and the exact energy in this basis, which VQE should reach, is −1.137306 Ha. The difference, 20 mHa, is the correlation energy.
+The program is an open example: <a href="https://github.com/quantag/qnative/blob/main/examples/qarm/h2_vqe.c">h2_vqe.c</a>.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The model of this page in Excel. It fills three cells: the energy −1.414214 and the two parameters.</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1")</code></pre>
+<p>Measured, with shot noise, 100 steps of the optimizer SPSA. The result is then near the minimum, not at it:</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1", , "simulator", 100)</code></pre>
+<p>On a device each step is a job, so you say how many: see <a href="https://docs.qnative.site/functions/qvqe.html">QVQE</a>. For molecules see <a href="https://docs.qnative.site/chemistry.html">Chemistry</a>.</p></div>

@@ -1,0 +1,29 @@
+title: Learn quantum computing from what you just ran
+lead: You ran a circuit on a Flipper Zero, in Excel or on an IBM quantum computer, and now you want to know what it did. Start from that circuit. Each lesson goes as deep as you want: one minute, the mathematics, the professional level.
+
+<h2>What did I just run?</h2>
+<p>Pick the thing you ran. The lesson explains it, lets you change it in the page, and shows how to run it again with QNative.</p>
+<div class="cards">
+  <a href="bell.html"><b>A Bell pair</b><span>Two gates, two qubits that always agree. The smallest circuit that a classical coin cannot copy.</span></a>
+  <a href="grover.html"><b>Grover's search</b><span>Finding a marked item in fewer looks than there are items.</span></a>
+  <a href="vqe.html"><b>VQE</b><span>The lowest energy of a molecule or a model, found by a loop between a quantum circuit and an ordinary optimizer.</span></a>
+</div>
+
+<h2>The basics</h2>
+<p>Five short lessons, in order. They are all you need for the pages above.</p>
+<div class="cards">
+  <a href="qubit.html"><b>1. The qubit</b><span>Two numbers instead of one bit, and what they mean.</span></a>
+  <a href="bloch-sphere.html"><b>2. The Bloch sphere</b><span>A qubit as an arrow you can turn with your hands.</span></a>
+  <a href="gates.html"><b>3. Gates and matrices</b><span>Every gate is a small matrix. Multiply and you know the result.</span></a>
+  <a href="measurement.html"><b>4. Measurement</b><span>Why you get counts, and why you need shots.</span></a>
+  <a href="entanglement.html"><b>5. Two qubits and entanglement</b><span>What two qubits can do that two arrows cannot.</span></a>
+</div>
+
+<h2>How a lesson is built</h2>
+<table class="data">
+  <tr><td><span class="level level--1">1 minute</span></td><td>The idea in plain words, with something to click.</td></tr>
+  <tr><td><span class="level level--2">The math</span></td><td>Vectors and matrices, written out. School algebra and complex numbers are enough.</td></tr>
+  <tr><td><span class="level level--3">Pro</span></td><td>What matters on real hardware: noise, cost in shots and jobs, where the method stops working.</td></tr>
+</table>
+<p>The circuits in the lessons are written the way QNative reads them, such as <code>h 0; cx 0 1</code>. The same line runs in Excel,
+in SQL, in a browser, on a microcontroller and on a quantum computer. The boxes marked "Run it here" compute in your browser with a small simulator: nothing is sent to a server, and no quantum hardware is involved.</p>

@@ -1,0 +1,36 @@
+title: The qubit
+lead: A bit is 0 or 1. A qubit is described by two numbers, and those two numbers decide how often you will read 0 and how often 1.
+
+<h2><span class="level level--1">1 minute</span>Two numbers, one answer</h2>
+<p>A classical bit is like a coin lying on the table: heads or tails. A qubit is more like an arrow that can point in any direction.
+When you measure it, you still get only 0 or 1. The direction of the arrow decides the odds.</p>
+<p>Move the first slider. At the top the qubit always reads 0, at the bottom always 1, and in between it is a matter of chance.</p>
+<div class="bloch-widget" data-gates="x h" data-measure="1" data-title="A qubit you can turn and measure"></div>
+<p>Two things are already visible here. First, the same state gives different answers on different tries. Second, after you measure,
+the arrow jumps to the answer you got: measuring changes the qubit.</p>
+
+<h2><span class="level level--2">The math</span>Amplitudes</h2>
+<p>The state of a qubit is a vector of two complex numbers, called amplitudes:</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩ = (( α; β ))</div>
+<p>Here <span class="math">|0⟩ = (1, 0)</span> and <span class="math">|1⟩ = (0, 1)</span> are the two states that read as 0 and as 1.
+The probabilities are the squared sizes of the amplitudes, and they add up to one:</p>
+<div class="eq">P(0) = |α|²,   P(1) = |β|²,   |α|² + |β|² = 1</div>
+<p>For example <span class="math">α = β = 1/√2 ≈ 0.707</span> gives 0 and 1 half of the time each. This state is written <span class="math">|+⟩</span>.</p>
+<p>Amplitudes are not probabilities. They can be negative or complex, and that is the whole point: two paths to the same answer can add up
+or cancel. <span class="math">|+⟩ = (|0⟩ + |1⟩)/√2</span> and <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span> give the same 50/50 counts,
+yet they are different states, and the gate H tells them apart: it turns the first into a certain 0 and the second into a certain 1.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Run it here: H twice is back at 0, because the paths to 1 cancel"></div>
+
+<h2><span class="level level--3">Pro</span>What a physical qubit adds</h2>
+<ul>
+  <li><b>Global phase does not exist physically.</b> Multiplying both amplitudes by the same <span class="math">e<sup>iγ</sup></span> changes no measurement.
+  That leaves two real numbers for a qubit, which is why it fits on a sphere (<a href="bloch-sphere.html">next lesson</a>).</li>
+  <li><b>A real qubit forgets.</b> Energy relaxation (time T1) pulls it towards |0⟩, dephasing (time T2) scrambles the phase between α and β.
+  On today's superconducting devices these times are of the order of a hundred microseconds, and a circuit has to finish well inside them.</li>
+  <li><b>A noisy qubit is not a vector.</b> It is described by a density matrix, and its arrow is shorter than 1. The vector picture of this lesson is the ideal case.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>In Excel, one qubit turned by H and read 1000 times:</p>
+<pre><code>=QCOUNTS("h 0", 1000)</code></pre>
+<p>You get two rows, the outcomes 0 and 1 with about 500 each. See <a href="https://docs.qnative.site/functions/qcounts.html">QCOUNTS</a> for the same call in SQL and JavaScript.</p></div>

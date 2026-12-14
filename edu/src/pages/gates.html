@@ -1,0 +1,37 @@
+title: Gates and matrices
+lead: A gate is a small matrix. Applying a gate is multiplying the state by that matrix. That is all the mathematics a circuit needs.
+
+<h2><span class="level level--1">1 minute</span>Gates are the instructions</h2>
+<p>A quantum program is a list of gates, applied one after another to qubits that all start at 0. In QNative each gate is a short statement:</p>
+<pre><code>x 0        flip qubit 0
+h 0        put qubit 0 into an equal mix of 0 and 1
+ry 0 0.5   turn qubit 0 by 0.5 radians
+cx 0 1     flip qubit 1 if qubit 0 is 1</code></pre>
+<p>Unlike the gates of an ordinary processor, every quantum gate can be undone: no information is lost until you measure.</p>
+<div class="qsim" data-circuit="x 0; h 1" data-title="Run it here: change the gates and run again"></div>
+<p>The outcome is written with qubit 0 last, so <code>01</code> means qubit 0 gave 1 and qubit 1 gave 0.</p>
+
+<h2><span class="level level--2">The math</span>Multiply</h2>
+<p>The state of a qubit is a column of two amplitudes, and a gate on one qubit is a 2 by 2 matrix:</p>
+<div class="eq">X = [[0 1; 1 0]]  Z = [[1 0; 0 −1]]  H = 1/√2 [[1 1; 1 −1]]</div>
+<p>X swaps the two amplitudes. Z changes the sign of the second one. H on |0⟩:</p>
+<div class="eq">H|0⟩ = 1/√2 [[1 1; 1 −1]] (( 1; 0 )) = 1/√2 (( 1; 1 )) = |+⟩</div>
+<p>Applying H again multiplies by H once more. In the second row 1 − 1 = 0: the two ways to reach |1⟩ cancel, and the qubit is back at |0⟩.
+This cancelling is interference, and every quantum algorithm is a way to arrange it so that wrong answers cancel.</p>
+<p>Gates are <b>unitary</b>: the matrix times its conjugate transpose is the identity. That keeps the probabilities adding up to one, and it is why a gate can always be undone.</p>
+<h3>Two qubits</h3>
+<p>Two qubits have four amplitudes, for 00, 01, 10 and 11, so a gate on two qubits is a 4 by 4 matrix. With the outcomes in that order and the control on qubit 0, CX is:</p>
+<div class="eq">CX = [[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]]</div>
+<p>It swaps the amplitudes of 01 and 11: the two outcomes where qubit 0 is 1.</p>
+
+<h2><span class="level level--3">Pro</span>From your gates to the device's gates</h2>
+<ul>
+  <li><b>A device has a few native gates.</b> IBM's Heron processors, for example, run CZ, √X, X and rotations about z. Everything else is rewritten into them by a compiler (transpiler).</li>
+  <li><b>Two-qubit gates are the expensive ones.</b> They are roughly ten times less accurate than one-qubit gates, and they work only between neighbouring qubits.
+  A <code>cx</code> between distant qubits costs extra swaps. The count and the depth of two-qubit gates is the number to watch.</li>
+  <li><b>A universal set is small.</b> H, T and CX can approximate any circuit. Circuits made only of H, S, CX and the Pauli gates (Clifford circuits) can be simulated fast on a laptop, so the power is in the rest.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The list of gates and how to write them is one page: <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a>.
+To see how a circuit is rewritten for a device, see the <a href="https://docs.qnative.site/runtimes/transpiler.html">transpiler</a>.</p></div>
