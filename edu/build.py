@@ -27,7 +27,7 @@ NAV = [
     ("3. The quantum computer", ["qubit", "bloch-sphere", "quantum-computer", "hardware", "noise"]),
     ("4. Circuits and gates", ["gates", "entanglement", "multi-qubit-gates", "compiling"]),
     ("5. Example circuits", ["bell", "ghz", "teleportation", "superdense-coding", "random-numbers"]),
-    ("6. Algorithms", ["grover", "vqe"]),
+    ("6. Algorithms", ["deutsch-jozsa", "bernstein-vazirani", "grover", "fourier", "shor", "vqe", "qaoa"]),
 ]
 
 

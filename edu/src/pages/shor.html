@@ -1,0 +1,52 @@
+title: Shor's algorithm
+lead: Factoring a large number into primes takes classical computers longer than the age of the universe, and much of today's cryptography relies on that. In 1994 Peter Shor showed that a quantum computer can do it efficiently.
+
+<h2>Why factoring matters</h2>
+<p>Multiplying two primes of a thousand digits takes a computer no time. Finding them again from the product is, as far as anyone knows, hopeless: the best classical method needs a time that grows almost exponentially with the number of digits. The RSA cryptosystem is built on this gap. Shor's algorithm needs a time that grows only as a small power of the number of digits.</p>
+
+<h2>From factoring to a period</h2>
+<p>The quantum computer does one specific job inside a classical procedure. To factor N:</p>
+<ol>
+  <li>Pick a number a between 1 and N that shares no factor with N.</li>
+  <li>Look at the sequence a⁰, a¹, a², … modulo N. It repeats. Find its <b>period</b> r, the smallest r with a<sup>r</sup> = 1 modulo N. <i>This is the quantum step.</i></li>
+  <li>If r is even, then <span class="math">a<sup>r</sup> − 1 = (a<sup>r/2</sup> − 1)(a<sup>r/2</sup> + 1)</span> is a multiple of N. The greatest common divisors of N with the two brackets are, most of the time, the factors. If not, pick another a.</li>
+</ol>
+<p><b>Example.</b> N = 15, a = 7. The powers of 7 modulo 15 are 1, 7, 4, 13, 1, 7, 4, 13 …, so r = 4. Then 7² = 49, and</p>
+<div class="eq">gcd(49 − 1, 15) = 3,    gcd(49 + 1, 15) = 5</div>
+<p>Steps 1 and 3 are easy classically: Euclid's algorithm for the gcd is over two thousand years old. Only the period is hard.</p>
+
+<h2>Finding the period</h2>
+<p>Use two registers: a counting register and a work register.</p>
+<ol>
+  <li>Put the counting register into a superposition of all x.</li>
+  <li>Compute a<sup>x</sup> mod N into the work register. Now every x is paired with its value.</li>
+  <li>All x that share one value differ by multiples of r, so the counting register is periodic with the period r.</li>
+  <li>Apply the inverse <a href="fourier.html">Fourier transform</a> to the counting register and measure. The result is close to a multiple of 2<sup>t</sup>/r.</li>
+  <li>From a few such results, classical arithmetic (continued fractions) gives r.</li>
+</ol>
+<p>This is <a href="fourier.html">phase estimation</a> for the unitary "multiply by a modulo N".</p>
+
+<h3>Run a small one</h3>
+<p>The modular exponentiation for N = 15 needs more gates than a page should hold, so this box uses a stand-in with the same period: f(x) = x mod 4, which simply copies the two lowest bits of x into qubits 4 and 5. The period is 4, as for 7<sup>x</sup> mod 15.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 4; cx 1 5; iqft 0-3" data-title="Run it here: look at the last four bits of each outcome"></div>
+<p>The counting register is the last four bits. It reads only 0000, 0100, 1000 or 1100: the numbers 0, 4, 8 and 12, the multiples of 16/r. From 4 or 12 one gets 16/4 = 4, so r = 4.</p>
+
+<h2>What it takes for real</h2>
+<p>The expensive part is step 2, the arithmetic. For an N of 2048 bits, the size used in practice, the circuit has thousands of logical qubits and billions of gates, all of which must work. That needs <a href="noise.html">error correction</a>.</p>
+<p>Published estimates of the hardware needed have fallen steadily and now stand at around a million physical qubits or fewer, running for days. No such machine exists. On today's devices Shor's algorithm has factored only numbers like 15 and 21, with circuits simplified by knowing the answer.</p>
+<p>The response does not wait: data encrypted today can be stored and decrypted later. New public-key schemes that Shor's algorithm does not break, <b>post-quantum cryptography</b>, have been standardized and are being rolled out. Symmetric ciphers such as AES are only weakened by <a href="grover.html">Grover's search</a>, and longer keys repair that.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>QNative has a statement for the arithmetic step: <code>oracle</code> adds f(x) from a table of values to a second register. Period finding for 15 with f(x) = 7<sup>x</sup> mod 15, on 8 counting qubits and 4 work qubits:</p>
+<pre><code>h 0-7; oracle 0-7 8-11; iqft 0-7</code></pre>
+<p>It runs on the simulator. How to pass the table of values is described under <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a>. A table of all values is a teaching tool: a real speed-up needs the function compiled into gates.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Find the period of a = 2 modulo 15 and use it to factor 15.
+    <details class="answer"><summary>Answer</summary>2, 4, 8, 16 = 1: r = 4. 2² = 4, gcd(3, 15) = 3 and gcd(5, 15) = 5.</details></li>
+  <li>For N = 15 and a = 14 the period is 2. What goes wrong?
+    <details class="answer"><summary>Answer</summary>14¹ + 1 = 15 is a multiple of N, so the gcds give 1 and 15: no factor. Pick another a.</details></li>
+  <li>Why is AES not broken by Shor's algorithm?
+    <details class="answer"><summary>Answer</summary>It has no hidden period to find. Only the generic quadratic speed-up of Grover's search applies.</details></li>
+</ol>
