@@ -31,6 +31,8 @@ NAV = [
     ("7. Quantum chemistry", ["molecular-hamiltonian", "hartree-fock", "fermion-mappings", "uccsd", "active-space", "molecules"]),
     ("8. Measurement-based and topological", ["stabilizers", "mbqc", "surface-code", "topological-qubits"]),
 ]
+# pages outside the course: in no menu and no pager, linked from the footer
+EXTRA = ["privacy"]
 
 
 def cells(text, sep):
@@ -70,8 +72,8 @@ def build():
 
     template = (SRC / "template.html").read_text(encoding="utf-8")
     order = [p for _, pages in NAV for p in pages]
-    pages = {p: load(p) for p in order}
-    for i, name in enumerate(order):
+    pages = {p: load(p) for p in order + EXTRA}
+    for i, name in enumerate(order + EXTRA):
         title, lead, body = pages[name]
         nav = []
         for section, names in NAV:
@@ -81,7 +83,7 @@ def build():
                 nav.append(f'<li><a{cur} href="{n}.html">{pages[n][0]}</a></li>')
             nav.append("</ul>")
         pager = []
-        if i > 0:
+        if 0 < i < len(order):
             pager.append(f'<a class="pager__prev" href="{order[i-1]}.html">&larr; {pages[order[i-1]][0]}</a>')
         if i + 1 < len(order):
             pager.append(f'<a class="pager__next" href="{order[i+1]}.html">{pages[order[i+1]][0]} &rarr;</a>')
@@ -90,7 +92,7 @@ def build():
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
         (OUT / f"{name}.html").write_text(page, encoding="utf-8")
-    print(f"{len(order)} pages in {OUT}")
+    print(f"{len(order) + len(EXTRA)} pages in {OUT}")
 
 
 if __name__ == "__main__":
