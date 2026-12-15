@@ -135,6 +135,7 @@ svg.circ { display: block; color: var(--fg); }
 .pager__next { margin-left: auto; }
 .foot { border-top: 1px solid var(--card-border); padding: 20px 24px; display: flex; gap: 22px; font-size: 13.5px; color: var(--fg-muted); }
 .foot a { color: var(--fg-muted); }
+.foot__cookies { font: inherit; color: var(--fg-muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
 @media (max-width: 860px) {
   .shell { grid-template-columns: 1fr; }
@@ -147,3 +148,4 @@ svg.circ { display: block; color: var(--fg); }
   h1 { font-size: 28px; }
   .bar { grid-template-columns: 56px minmax(0, 1fr) 110px; }
 }
+.content .foot__cookies { color: inherit; }
