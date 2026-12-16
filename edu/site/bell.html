@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Bell pair · QNative Learn</title>
+  <meta name="description" content="You ran h 0; cx 0 1 and got only 00 and 11. This is the smallest entangling circuit, and the first thing to run on any quantum computer.">
+  <link rel="canonical" href="https://edu.qnative.site/bell.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="A Bell pair · QNative Learn">
+  <meta property="og:description" content="You ran h 0; cx 0 1 and got only 00 and 11. This is the smallest entangling circuit, and the first thing to run on any quantum computer.">
+  <meta property="og:url" content="https://edu.qnative.site/bell.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-bell">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a class="current" aria-current="page" href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>A Bell pair</h1>
+    <p class="lead">You ran <code>h 0; cx 0 1</code> and got only 00 and 11. This is the smallest entangling circuit, and the first thing to run on any quantum computer.</p>
+
+<h2><span class="level level--1">1 minute</span>What happened</h2>
+<p>The gate H made qubit 0 an equal mix of 0 and 1. The gate CX then copied that undecided value onto qubit 1: flip qubit 1 if qubit 0 is 1.
+The two qubits are now one object. Each alone is random, and together they always match.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>On a simulator you get only 00 and 11, about half each. On a real device a few percent of 01 and 10 appear as well. Those are errors of the device, and their share is a simple measure of its quality.</p>
+
+<h2><span class="level level--2">The math</span>The state, gate by gate</h2>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<p>Outcomes are written with qubit 0 last. As matrices, with the amplitudes in the order 00, 01, 10, 11:</p>
+<div class="eq"><table class="mx"><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table> · 1/√2 <table class="mx"><tbody><tr><td>1</td></tr><tr><td>1</td></tr><tr><td>0</td></tr><tr><td>0</td></tr></tbody></table> = 1/√2 <table class="mx"><tbody><tr><td>1</td></tr><tr><td>0</td></tr><tr><td>0</td></tr><tr><td>1</td></tr></tbody></table></div>
+<p>The probabilities are the squares: 1/2 for 00, 1/2 for 11, and zero for the rest. With N shots the count of 00 is N/2 give or take √N/2: at 1000 shots, 500 ± 16.</p>
+<p>There are four Bell states. Add <code>x 1</code> to get 01 and 10 instead, add <code>z 0</code> to change the sign between the two parts. A sign does not show in these counts. It shows when you measure along x (<a href="entanglement.html">entanglement</a>).</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 1" data-title="Run it here: another Bell state"></div>
+
+<h2><span class="level level--3">Pro</span>What the counts tell you about a device</h2>
+<ul>
+  <li><b>Where the wrong outcomes come from.</b> Mostly readout errors and the error of the one two-qubit gate. A rough budget for a current superconducting device: around 1% for readout of each qubit and a few tenths of a percent for the gate.</li>
+  <li><b>Counts are not the fidelity.</b> A state can give perfect 00 and 11 and have lost its phase. To bound the fidelity you also need the measurement along x, the second circuit of the entanglement lesson.</li>
+  <li><b>Which qubits.</b> On a device the two qubits have to be neighbours, or the compiler adds swaps. Picking a good pair from the calibration data changes the result more than anything in the circuit.</li>
+  <li><b>What it is used for.</b> Bell pairs are the unit of quantum communication and teleportation, and the building block of error-correcting codes.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p><b>Excel.</b> Type into a cell:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></pre>
+<p><b>Flipper Zero.</b> In the QNative app, put H on qubit 0 in the first column. In the second column put a control dot on qubit 0 and X on qubit 1, then run. See <a href="https://docs.qnative.site/runtimes/flipper.html">QNative on a Flipper Zero</a>.</p>
+<p><b>An IBM quantum computer.</b> The same call with the backend <code>ibm</code>. It needs an IBM Quantum account, and each call is a job on the device:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000, "ibm")</code></pre>
+<p>See <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> for the setup, and the <a href="https://docs.qnative.site/playground.html">Playground</a> to run it in the browser with the QNative runtime itself.</p></div>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>5.1 Bell pairs</b> of the workbook <a href="downloads/QNative-course-5-example-circuits.xlsx" download>5. Example circuits (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="compiling.html">&larr; From a circuit to a device</a>
+<a class="pager__next" href="ghz.html">GHZ states &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>States and superposition · QNative Learn</title>
+  <meta name="description" content="The first rule of quantum mechanics: the state of a system is a vector of length 1, and any combination of allowed states is again an allowed state.">
+  <link rel="canonical" href="https://edu.qnative.site/superposition.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="States and superposition · QNative Learn">
+  <meta property="og:description" content="The first rule of quantum mechanics: the state of a system is a vector of length 1, and any combination of allowed states is again an allowed state.">
+  <meta property="og:url" content="https://edu.qnative.site/superposition.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-superposition">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a class="current" aria-current="page" href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>States and superposition</h1>
+    <p class="lead">The first rule of quantum mechanics: the state of a system is a vector of length 1, and any combination of allowed states is again an allowed state.</p>
+
+<h2>The rule</h2>
+<p>Take a system with two states that a measurement can tell apart: spin up and down, a photon polarized horizontally or vertically, an atom in its lowest or its next energy level. Call them |0⟩ and |1⟩. Then every vector</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1</div>
+<p>is also a possible state of the system. This is the <b>superposition principle</b>. The complex numbers α and β are the amplitudes, in the notation of <a href="vectors.html">lesson 1.2</a>.</p>
+
+<h2>What a superposition is not</h2>
+<p><b>It is not ignorance.</b> "The qubit is really 0 or 1 and we do not know which" describes a coin under a cup. A coin under a cup cannot show interference. The state |+⟩ = (|0⟩ + |1⟩)/√2 can: apply H and you get 0 every time. A coin that is secretly 0 or 1 would give 50/50 after H.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Run it here: a superposition goes back to a certain 0"></div>
+<p><b>It is not "0 and 1 at the same time"</b> in any sense you could use. One measurement gives one bit. What the superposition has is a definite value of something else. |+⟩ gives a random answer to the question "0 or 1?", and a certain answer to the question "+ or −?".</p>
+
+<h2>The relative phase</h2>
+<p>The states <span class="math">(|0⟩ + |1⟩)/√2</span> and <span class="math">(|0⟩ − |1⟩)/√2</span> have the same probabilities for 0 and 1. They differ in the <b>relative phase</b> between the two terms, and they are orthogonal: a measurement in the right basis tells them apart with certainty.</p>
+<p>A phase in front of the whole vector is different. <span class="math">|ψ⟩</span> and <span class="math">e<sup>iγ</sup>|ψ⟩</span> give the same probabilities for every possible measurement, so they are the same physical state. This <b>global phase</b> can always be dropped.</p>
+
+<h2>Many systems</h2>
+<p>For two systems the states that can be told apart are 00, 01, 10 and 11, and the rule is the same: any normalized combination of the four is a state. The combinations that are not <a href="tensor-product.html">products</a> are the entangled states. Nothing new had to be assumed for them. Entanglement is the superposition principle applied to more than one system.</p>
+
+<h2>Why we do not see it every day</h2>
+<p>A superposition survives only while the system does not leave a trace of "which one" in its surroundings. A stray photon or a collision with an air molecule is enough of a trace. For a large warm object this happens within a time far too short to notice. This process is called <b>decoherence</b>. Building a quantum computer is mostly the engineering of keeping it away.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Are <span class="math">|+⟩</span> and <span class="math">−|+⟩</span> different states?
+    <details class="answer"><summary>Answer</summary>No. They differ by the global phase −1.</details></li>
+  <li>Are <span class="math">(|0⟩ + i|1⟩)/√2</span> and <span class="math">(|0⟩ − i|1⟩)/√2</span> different states?
+    <details class="answer"><summary>Answer</summary>Yes. The relative phase differs, and their inner product is 0.</details></li>
+  <li>A source gives |0⟩ or |1⟩ at random, half each. Another gives |+⟩ every time. How do you tell the sources apart?
+    <details class="answer"><summary>Answer</summary>Apply H and measure. The second source always gives 0. The first still gives 0 and 1 half of the time each.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>2.2 Superposition</b> of the workbook <a href="downloads/QNative-course-2-quantum-physics.xlsx" download>2. Quantum physics (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="experiments.html">&larr; Three experiments</a>
+<a class="pager__next" href="measurement.html">Measurement &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

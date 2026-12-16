@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anyons and topological qubits · QNative Learn</title>
+  <meta name="description" content="The most ambitious idea for building a quantum computer: store information in a property of matter that no local disturbance can change, and compute by moving particles around each other. It is also the least proven.">
+  <link rel="canonical" href="https://edu.qnative.site/topological-qubits.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Anyons and topological qubits · QNative Learn">
+  <meta property="og:description" content="The most ambitious idea for building a quantum computer: store information in a property of matter that no local disturbance can change, and compute by moving particles around each other. It is also the least proven.">
+  <meta property="og:url" content="https://edu.qnative.site/topological-qubits.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-topological-qubits">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a class="current" aria-current="page" href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Anyons and topological qubits</h1>
+    <p class="lead">The most ambitious idea for building a quantum computer: store information in a property of matter that no local disturbance can change, and compute by moving particles around each other. It is also the least proven.</p>
+
+<h2>Topology</h2>
+<p>Topology is the part of geometry that does not change under stretching and bending. A knot stays a knot however the rope is pulled. The number of times one loop winds around another is a whole number, and a small push cannot change it.</p>
+<p>The idea of topological quantum computing is to store quantum information in such properties. Noise acts locally and by small amounts. Information that no local action can read or change is protected by physics, before any error correction.</p>
+
+<h2>Anyons</h2>
+<p>In three dimensions every particle is a boson or a fermion: exchanging two identical particles multiplies the state by +1 or by −1. In a flat, two-dimensional system a third kind is possible. The paths of two particles going around each other cannot be untangled in a plane, and the state can remember how they went.</p>
+<ul>
+  <li>For <b>abelian anyons</b> an exchange multiplies the state by a phase e<sup>iφ</sup> that is neither +1 nor −1.</li>
+  <li>For <b>non-abelian anyons</b> a set of particles at fixed positions has several states of the same energy, and an exchange applies a <b>unitary matrix</b> to that space. Different orders of exchanges give different matrices.</li>
+</ul>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 235" width="380" height="235" role="img" aria-label="World lines of anyons: two are exchanged, forming a braid">
+<text x="16" y="205" class="fmut">time ↑</text>
+<circle cx="90" cy="190" r="6" class="ffg"/>
+<circle cx="150" cy="190" r="6" class="ffg"/>
+<circle cx="250" cy="190" r="6" class="ffg"/>
+<circle cx="310" cy="190" r="6" class="ffg"/>
+<path d="M90 190 C90 130 150 130 150 70 L150 30" class="acc"/>
+<path d="M150 190 C150 150 128 138 122 132" class="warm"/><path d="M112 124 C96 110 90 100 90 70 L90 30" class="warm"/>
+<path d="M250 190 L250 30" class="pri"/><path d="M310 190 L310 30" class="pri"/>
+<text x="120" y="222" text-anchor="middle">exchanged</text>
+<text x="280" y="222" text-anchor="middle">left alone</text>
+</svg>
+<figcaption>The paths of four anyons in time. Exchanging two of them twists their paths into a braid. The gate depends only on the pattern of the braid, not on the exact paths.</figcaption></figure>
+<p>Anyons are not elementary particles. They are collective excitations of many electrons, in systems such as the fractional quantum Hall effect.</p>
+
+<h2>Computing by braiding</h2>
+<ol>
+  <li><b>Qubits</b> are stored in the shared state of several non-abelian anyons. The information is in no single place, so no local measurement reveals it.</li>
+  <li><b>Gates</b> are exchanges. Moving the anyons around each other draws a braid in space and time, and the braid is the gate. Wobbles in the paths do not matter.</li>
+  <li><b>Measurement</b> is done by bringing two anyons together and seeing what they combine into.</li>
+</ol>
+<p>Which gates are possible depends on the kind of anyon. The simplest non-abelian kind, related to <b>Majorana zero modes</b>, gives only Clifford gates by braiding, and has to be completed with <a href="surface-code.html">magic states</a>. A richer kind, the Fibonacci anyons, would be universal by braiding alone.</p>
+
+<h2>The connection to the surface code</h2>
+<p>The surface code is the same idea made from ordinary qubits. Its codewords form a topologically ordered state, first described by Alexei Kitaev as the toric code. The ends of error chains in it behave as abelian anyons, and a logical error is such an anyon travelling across the whole patch. In the surface code the protection is maintained actively, by measuring checks. A topological material would provide it passively, through an energy gap.</p>
+<p>This also allows anyons to be simulated. Processors with superconducting qubits and with trapped ions have prepared states with non-abelian topological order and braided their excitations. These experiments demonstrate the mathematics. They do not provide the passive protection, since the qubits underneath are ordinary noisy ones.</p>
+
+<h2>Where it stands</h2>
+<p>The main hardware effort is on Majorana zero modes at the ends of superconducting nanowires, pursued above all by Microsoft. It has a difficult history: an influential 2018 paper reporting their signature was retracted, and later announcements of a topological qubit, including a processor presented in 2025, have been disputed by other physicists. A qubit with demonstrated topological protection, in the sense of this lesson, does not yet exist.</p>
+<p>If it can be built, the reward is large: qubits with very low error rates from the start, and so far less overhead for error correction. Until then, this approach is a bet with a long horizon, and the machines of the next years will be built from the platforms of <a href="hardware.html">lesson 3.4</a> with codes like the surface code.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Why are anyons possible in two dimensions and not in three?
+    <details class="answer"><summary>Answer</summary>In three dimensions a loop of one particle around another can be lifted over it and shrunk to nothing, so two exchanges must equal doing nothing, which leaves only +1 and −1. In a plane the loop cannot be removed.</details></li>
+  <li>What makes a gate done by braiding robust?
+    <details class="answer"><summary>Answer</summary>It depends only on the topology of the braid, which small errors in the paths do not change.</details></li>
+  <li>Is braiding Majorana zero modes enough for universal quantum computing?
+    <details class="answer"><summary>Answer</summary>No. It gives Clifford gates. A non-Clifford gate has to be added, for example with magic states.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>8.4 Topological qubits</b> of the workbook <a href="downloads/QNative-course-8-mbqc-topological.xlsx" download>8. Measurement-based and topological (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="surface-code.html">&larr; The surface code</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

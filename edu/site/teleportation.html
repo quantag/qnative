@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teleportation · QNative Learn</title>
+  <meta name="description" content="Moving the state of a qubit to another qubit far away, using one shared Bell pair and two classical bits. Nothing travels faster than light and nothing is copied.">
+  <link rel="canonical" href="https://edu.qnative.site/teleportation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Teleportation · QNative Learn">
+  <meta property="og:description" content="Moving the state of a qubit to another qubit far away, using one shared Bell pair and two classical bits. Nothing travels faster than light and nothing is copied.">
+  <meta property="og:url" content="https://edu.qnative.site/teleportation.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-teleportation">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a class="current" aria-current="page" href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Teleportation</h1>
+    <p class="lead">Moving the state of a qubit to another qubit far away, using one shared Bell pair and two classical bits. Nothing travels faster than light and nothing is copied.</p>
+
+<h2>The task</h2>
+<p>Alice has a qubit in a state <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span> that she does not know. She wants Bob to have it. She cannot measure it and phone the result: one measurement gives one bit and destroys the state. She cannot <a href="no-cloning.html">copy</a> it either.</p>
+<p>What they can do: share a <a href="bell.html">Bell pair</a> in advance, one qubit each, and talk over an ordinary channel.</p>
+
+<h2>The protocol</h2>
+<ol>
+  <li><b>Share.</b> Qubits 1 (Alice) and 2 (Bob) are prepared as a Bell pair: <code>h 1; cx 1 2</code>.</li>
+  <li><b>Alice's measurement.</b> She applies <code>cx 0 1; h 0</code> to her two qubits, the one to send and her half of the pair, and measures both. She gets two random bits.</li>
+  <li><b>The call.</b> She sends the two bits to Bob.</li>
+  <li><b>Bob's correction.</b> If the bit from qubit 1 is 1 he applies X. If the bit from qubit 0 is 1 he applies Z. His qubit is now in the state |ψ⟩.</li>
+</ol>
+
+<h2>Why it works</h2>
+<p>Write the three qubits before Alice's measurement and regroup the terms by her two qubits. With qubit 0 written first here, for readability:</p>
+<div class="eq">|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2  =  ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>after her gates <code>cx 0 1; h 0</code> have been applied. Each of her four results comes with probability ¼ and leaves Bob with |ψ⟩ up to a known error: nothing, an X, a Z, or both. Her two bits say which, and he undoes it.</p>
+<p>Three things to notice:</p>
+<ul>
+  <li>Alice's results are completely random. They carry no information about α and β.</li>
+  <li>Until the two bits arrive, Bob's qubit looks like pure noise to him. So nothing useful moves faster than the phone call.</li>
+  <li>Alice's qubit is left in |0⟩ or |1⟩. The original is gone, as no-cloning demands.</li>
+</ul>
+
+<h2>Run it</h2>
+<p>The circuit below prepares on qubit 0 a state with a 23% chance of 1 and teleports it to qubit 2. Bob's corrections are written as the controlled gates <code>cx 1 2</code> and <code>cz 0 2</code>: a gate controlled by a qubit that is then measured does the same as measuring first and applying the gate if the result was 1 (the principle of deferred measurement).</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2" data-title="Run it here: the first bit of each outcome is Bob's qubit"></div>
+<p>The outcomes are written q2 q1 q0. Add up the four that start with 1: about 23%, whatever Alice's two bits were. Change the angle in the first line and Bob's share follows.</p>
+
+<h2>On real hardware</h2>
+<p>A real teleportation measures Alice's qubits in the middle of the circuit and applies Bob's gates depending on the results. Circuits with such steps are called <b>dynamic circuits</b>. The same mechanism, a measurement followed by a conditional correction, is the heartbeat of <a href="noise.html">error correction</a>.</p>
+<p>Teleportation is not a curiosity. It is how quantum networks pass states between distant nodes, how some architectures move qubits around inside one machine, and how fault-tolerant computers apply their expensive gates.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The circuit of this page, as written, in Excel:</p>
+<pre><code>=QCOUNTS("ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2", 1000)</code></pre>
+<p>For the version with a real measurement in the middle and conditional gates, see <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a>, which has teleportation as its example.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many classical bits and how many shared Bell pairs does it take to teleport one qubit?
+    <details class="answer"><summary>Answer</summary>Two bits and one pair. The pair is used up.</details></li>
+  <li>Bob forgets the corrections. What does he find if he measures his qubit many times, over many runs?
+    <details class="answer"><summary>Answer</summary>0 and 1 half of the time each, whatever |ψ⟩ was. Without Alice's bits his qubit carries no information.</details></li>
+  <li>Why does teleportation not copy the state?
+    <details class="answer"><summary>Answer</summary>Alice's measurement leaves her qubit in a basis state that has nothing to do with α and β. At no time do two copies exist.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>5.3 Teleportation</b> of the workbook <a href="downloads/QNative-course-5-example-circuits.xlsx" download>5. Example circuits (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="ghz.html">&larr; GHZ states</a>
+<a class="pager__next" href="superdense-coding.html">Superdense coding &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

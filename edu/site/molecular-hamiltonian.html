@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The molecular Hamiltonian · QNative Learn</title>
+  <meta name="description" content="Chemistry is the quantum mechanics of electrons moving around nuclei. This lesson states the problem that quantum computers are expected to help with first: the energy of the electrons of a molecule.">
+  <link rel="canonical" href="https://edu.qnative.site/molecular-hamiltonian.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The molecular Hamiltonian · QNative Learn">
+  <meta property="og:description" content="Chemistry is the quantum mechanics of electrons moving around nuclei. This lesson states the problem that quantum computers are expected to help with first: the energy of the electrons of a molecule.">
+  <meta property="og:url" content="https://edu.qnative.site/molecular-hamiltonian.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-molecular-hamiltonian">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a class="current" aria-current="page" href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The molecular Hamiltonian</h1>
+    <p class="lead">Chemistry is the quantum mechanics of electrons moving around nuclei. This lesson states the problem that quantum computers are expected to help with first: the energy of the electrons of a molecule.</p>
+
+<h2>What chemists want to know</h2>
+<p>Will these two molecules react? How fast? Which shape does this molecule take, what colour is it, how strongly does it bind to that protein? Nearly all such questions reduce to <b>energies</b>: of the molecule in its lowest state, in excited states, and along the path of a reaction. An energy difference of a few thousandths of a hartree decides whether a reaction runs in a second or in a year.</p>
+
+<h2>The Hamiltonian</h2>
+<p>Nuclei are thousands of times heavier than electrons and move slowly. In the <b>Born-Oppenheimer approximation</b> they are held still at chosen positions, and one solves for the electrons alone. Their energy is the observable</p>
+<div class="eq">H = (kinetic energy of the electrons) + (attraction to the nuclei) + (repulsion between electrons) + (repulsion between nuclei)</div>
+<p>The last term is a constant for fixed nuclei. The lowest eigenvalue of H is the <b>ground-state energy</b> of the molecule in that geometry (<a href="eigenvalues.html">lesson 1.4</a>). Repeat it for many geometries and you get the energy surface on which chemistry happens.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 278" width="440" height="278" role="img" aria-label="Energy of a molecule against the distance between its nuclei">
+<line x1="50" y1="20" x2="50" y2="230" class="ax"/>
+<line x1="50" y1="230" x2="420" y2="230" class="ax"/>
+<text x="235" y="268" text-anchor="middle">distance between the nuclei</text>
+<text x="18" y="125" text-anchor="middle" transform="rotate(-90 18 125)">energy</text>
+<polyline points="65,44.5 68,72.9 71,97.2 74,118.0 77,135.7 80,150.5 83,163.0 86,173.3 89,181.7 92,188.5 95,193.9 98,198.0 101,201.0 104,203.1 107,204.4 110,204.9 113,204.9 116,204.4 119,203.5 122,202.2 125,200.6 128,198.7 131,196.7 134,194.5 137,192.1 140,189.7 143,187.2 146,184.7 149,182.1 152,179.6 155,177.0 158,174.5 161,172.0 164,169.6 167,167.2 170,164.8 173,162.5 176,160.3 179,158.1 182,156.0 185,154.0 188,152.0 191,150.1 194,148.3 197,146.5 200,144.8 203,143.2 206,141.6 209,140.1 212,138.7 215,137.3 218,136.0 221,134.7 224,133.5 227,132.4 230,131.3 233,130.2 236,129.2 239,128.3 242,127.4 245,126.5 248,125.7 251,124.9 254,124.1 257,123.4 260,122.7 263,122.1 266,121.5 269,120.9 272,120.3 275,119.8 278,119.3 281,118.8 284,118.4 287,118.0 290,117.6 293,117.2 296,116.8 299,116.4 302,116.1 305,115.8 308,115.5 311,115.2 314,114.9 317,114.7 320,114.4 323,114.2 326,114.0 329,113.8 332,113.6 335,113.4 338,113.2 341,113.1 344,112.9 347,112.8 350,112.6 353,112.5 356,112.3 359,112.2 362,112.1 365,112.0 368,111.9 371,111.8 374,111.7 377,111.6 380,111.5 383,111.4 386,111.4 389,111.3 392,111.2 395,111.2 398,111.1 401,111.0 404,111.0 407,110.9 410,110.9" class="acc"/>
+<polyline points="62,21.5 65,43.1 68,61.8 71,78.0 74,92.0 77,103.9 80,114.0 83,122.5 86,129.5 89,135.4 92,140.1 95,143.9 98,146.8 101,148.9 104,150.4 107,151.3 110,151.8 113,151.7 116,151.4 119,150.7 122,149.7 125,148.5 128,147.1 131,145.6 134,143.9 137,142.1 140,140.2 143,138.3 146,136.3 149,134.3 152,132.3 155,130.3 158,128.2 161,126.2 164,124.2 167,122.3 170,120.4 173,118.5 176,116.6 179,114.8 182,113.1 185,111.3 188,109.7 191,108.1 194,106.5 197,105.0 200,103.5 203,102.1 206,100.7 209,99.4 212,98.2 215,96.9 218,95.8 221,94.6 224,93.5 227,92.5 230,91.5 233,90.5 236,89.6 239,88.7 242,87.9 245,87.1 248,86.3 251,85.6 254,84.8 257,84.2 260,83.5 263,82.9 266,82.3 269,81.7 272,81.2 275,80.7 278,80.2 281,79.7 284,79.3 287,78.8 290,78.4 293,78.0 296,77.6 299,77.3 302,77.0 305,76.6 308,76.3 311,76.0 314,75.7 317,75.5 320,75.2 323,75.0 326,74.7 329,74.5 332,74.3 335,74.1 338,73.9 341,73.7 344,73.6 347,73.4 350,73.2 353,73.1 356,72.9 359,72.8 362,72.7 365,72.6 368,72.4 371,72.3 374,72.2 377,72.1 380,72.0 383,71.9 386,71.8 389,71.8 392,71.7 395,71.6 398,71.5 401,71.5 404,71.4 407,71.3 410,71.3" class="warm"/>
+<line x1="50" y1="110" x2="420" y2="110" class="dash"/>
+<text x="416" y="103" text-anchor="end" class="fmut">separate atoms</text>
+<text x="300" y="60" text-anchor="start">Hartree-Fock</text>
+<text x="170" y="200" text-anchor="start">exact</text>
+<line x1="111" y1="205" x2="111" y2="230" class="dash"/>
+<text x="111" y="244" text-anchor="middle" class="fmut">bond length</text>
+</svg>
+<figcaption>The energy of a molecule of two atoms against the distance between them. The minimum is the bond length and its depth the bond energy. The Hartree-Fock approximation of the next lesson is good near the minimum and fails when the bond is stretched.</figcaption></figure>
+
+<h2>Why it is hard</h2>
+<p>Without the repulsion between electrons the problem would split into one small problem for each electron. With it, every electron's motion depends on where all the others are. The state of N electrons spread over M orbitals lives in a space whose size grows like the number of ways to place them, which is exponential:</p>
+<table class="data">
+  <tr><th>system</th><th>spin orbitals</th><th>size of the space</th></tr>
+  <tr><td>H₂, smallest basis</td><td>4</td><td>6 states with two electrons</td></tr>
+  <tr><td>water, smallest basis</td><td>14</td><td>about 1,000</td></tr>
+  <tr><td>50 electrons in 100 spin orbitals</td><td>100</td><td>about 10²⁹</td></tr>
+</table>
+<p>Classical chemistry has clever approximations: Hartree-Fock, density functional theory, coupled cluster. They work very well for most molecules. They struggle where many electrons are strongly entangled with each other: stretched bonds, transition metals, the active centres of some enzymes and catalysts. These <b>strongly correlated</b> systems are where a quantum computer is expected to matter.</p>
+
+<h2>Why a quantum computer fits</h2>
+<p>The difficulty is that the state has exponentially many amplitudes. A quantum computer holds such a state naturally: n qubits carry 2<sup>n</sup> amplitudes (<a href="tensor-product.html">lesson 1.5</a>). One qubit for each spin orbital is enough to represent any state of the electrons. This is Feynman's argument from <a href="evolution.html">lesson 2.4</a>, applied to molecules.</p>
+
+<h2>Units and accuracy</h2>
+<ul>
+  <li>Energies are given in <b>hartree</b> (Ha). One hartree is 27.2 electronvolts, or 627.5 kcal/mol.</li>
+  <li><b>Chemical accuracy</b> is 1 kcal/mol, about 1.6 mHa. Reaction rates at room temperature change by a factor of five for each kcal/mol, so results worse than this are of limited use.</li>
+  <li>The total energy of water is about −75 Ha. Chemical accuracy is therefore a relative error of two parts in a hundred thousand.</li>
+</ul>
+
+<h2>The path of this module</h2>
+<ol>
+  <li>Choose orbitals and find the best single-configuration state: <a href="hartree-fock.html">Hartree-Fock</a>.</li>
+  <li>Write H in terms of those orbitals and <a href="fermion-mappings.html">map it to qubits</a>.</li>
+  <li>Prepare a trial state with an <a href="uccsd.html">ansatz</a> and minimize its energy with <a href="vqe.html">VQE</a>.</li>
+  <li>Keep it small with an <a href="active-space.html">active space</a>.</li>
+  <li><a href="molecules.html">Three molecules</a>, step by step.</li>
+</ol>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Convert chemical accuracy, 1.6 mHa, to electronvolts.
+    <details class="answer"><summary>Answer</summary>0.0016 × 27.2 ≈ 0.043 eV.</details></li>
+  <li>What does the Born-Oppenheimer approximation fix, and what does it leave to solve?
+    <details class="answer"><summary>Answer</summary>The positions of the nuclei are fixed. The quantum problem of the electrons remains, once for each geometry.</details></li>
+  <li>How many qubits represent the electrons of a molecule described with 20 spatial orbitals?
+    <details class="answer"><summary>Answer</summary>40: each spatial orbital holds a spin-up and a spin-down electron, so there are 40 spin orbitals.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>7.1 Hamiltonian</b> of the workbook <a href="downloads/QNative-course-7-chemistry.xlsx" download>7. Quantum chemistry (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="qaoa.html">&larr; QAOA</a>
+<a class="pager__next" href="hartree-fock.html">Orbitals and Hartree-Fock &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

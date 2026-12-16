@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The surface code · QNative Learn</title>
+  <meta name="description" content="The error-correcting code that most hardware roadmaps are built around. Qubits sit on a flat grid, every check involves only neighbours, and it tolerates error rates that real devices can reach.">
+  <link rel="canonical" href="https://edu.qnative.site/surface-code.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The surface code · QNative Learn">
+  <meta property="og:description" content="The error-correcting code that most hardware roadmaps are built around. Qubits sit on a flat grid, every check involves only neighbours, and it tolerates error rates that real devices can reach.">
+  <meta property="og:url" content="https://edu.qnative.site/surface-code.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-surface-code">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a class="current" aria-current="page" href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The surface code</h1>
+    <p class="lead">The error-correcting code that most hardware roadmaps are built around. Qubits sit on a flat grid, every check involves only neighbours, and it tolerates error rates that real devices can reach.</p>
+
+<h2>The layout</h2>
+<p>The data qubits sit on the corners of a chessboard. Each square is a <a href="stabilizers.html">stabilizer</a> of the qubits at its corners: the squares of one colour measure the product of Z, those of the other colour the product of X. Along the edges there are checks on two qubits.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" width="500" height="250" role="img" aria-label="The surface code of distance 3: nine data qubits and eight checks">
+<rect x="80" y="60" width="70" height="70" class="facc" opacity="0.28"/>
+<text x="115.0" y="100.0" text-anchor="middle">Z</text>
+<rect x="80" y="130" width="70" height="70" class="fwarm" opacity="0.28"/>
+<text x="115.0" y="170.0" text-anchor="middle">X</text>
+<rect x="150" y="60" width="70" height="70" class="fwarm" opacity="0.28"/>
+<text x="185.0" y="100.0" text-anchor="middle">X</text>
+<rect x="150" y="130" width="70" height="70" class="facc" opacity="0.28"/>
+<text x="185.0" y="170.0" text-anchor="middle">Z</text>
+<path d="M150 60 Q185 30 220 60 Z" class="facc" opacity="0.28"/>
+<text x="185" y="50" text-anchor="middle">Z</text>
+<path d="M80 200 Q115 230 150 200 Z" class="facc" opacity="0.28"/>
+<text x="115" y="220" text-anchor="middle">Z</text>
+<path d="M80 60 Q50 95 80 130 Z" class="fwarm" opacity="0.28"/>
+<text x="66" y="100" text-anchor="middle">X</text>
+<path d="M220 130 Q250 165 220 200 Z" class="fwarm" opacity="0.28"/>
+<text x="234" y="170" text-anchor="middle">X</text>
+<circle cx="80" cy="60" r="9" class="ffg"/>
+<circle cx="80" cy="130" r="9" class="ffg"/>
+<circle cx="80" cy="200" r="9" class="ffg"/>
+<circle cx="150" cy="60" r="9" class="ffg"/>
+<circle cx="150" cy="130" r="9" class="ffg"/>
+<circle cx="150" cy="200" r="9" class="ffg"/>
+<circle cx="220" cy="60" r="9" class="ffg"/>
+<circle cx="220" cy="130" r="9" class="ffg"/>
+<circle cx="220" cy="200" r="9" class="ffg"/>
+<circle cx="300" cy="70" r="9" class="ffg"/><text x="318" y="75" text-anchor="start">data qubit</text>
+<rect x="290" y="100" width="20" height="20" class="facc" opacity="0.28"/><text x="318" y="115" text-anchor="start">Z check of its corners</text>
+<rect x="290" y="135" width="20" height="20" class="fwarm" opacity="0.28"/><text x="318" y="150" text-anchor="start">X check of its corners</text>
+</svg>
+<figcaption>The surface code of distance 3. Nine data qubits, four Z checks and four X checks. In hardware each check has a helper qubit of its own in the middle of its square: 17 qubits for one logical qubit.</figcaption></figure>
+<p>A Z check and an X check that overlap always share two qubits, so they commute, and all the checks can be measured together. Each check needs four CX gates to its neighbours and one measurement, exactly as in the <a href="stabilizers.html">parity circuits</a> of the previous lesson. One such sweep over all checks is a <b>round</b>, and rounds are repeated without end while the computer runs.</p>
+
+<h2>How errors show up</h2>
+<p>An X error on a data qubit flips the Z checks next to it. A Z error flips the X checks. A chain of errors is silent along its length and flips only the checks at its two ends. So the syndrome is a set of points, and the task of the <b>decoder</b>, a classical program, is to guess which chains produced them. The standard method pairs the points up by the shortest total length (minimum-weight matching).</p>
+<p>The measurements of the checks are faulty too. That is why rounds are repeated: a check that changes from one round to the next marks an event, and the decoder matches events in space and in time.</p>
+
+<h2>Logical qubit and distance</h2>
+<p>With d × d data qubits there are d² − 1 checks, so exactly one logical qubit is left. Its logical X is a line of X operators from one edge to the opposite one, and its logical Z a line of Z in the other direction. Both touch d qubits: d is the <b>distance</b>.</p>
+<p>A chain of errors is harmless as long as the decoder pairs it correctly. It becomes a logical error when the errors together with the correction form a line across the whole patch. That takes about d/2 errors in the wrong places.</p>
+
+<h2>The threshold</h2>
+<p>If the physical error rate p is below a threshold of about 1%, a larger patch is exponentially better. Roughly,</p>
+<div class="eq">logical error per round ≈ 0.1 · (p / p<sub>th</sub>)<sup>(d+1)/2</sup></div>
+<table class="data">
+  <tr><th>p = 0.1%</th><th>physical qubits</th><th>logical error per round, roughly</th></tr>
+  <tr><td>d = 3</td><td>17</td><td>10⁻³</td></tr>
+  <tr><td>d = 11</td><td>241</td><td>10⁻⁷</td></tr>
+  <tr><td>d = 25</td><td>1,249</td><td>10⁻¹⁴</td></tr>
+</table>
+<p>The number of physical qubits is 2d² − 1. An algorithm with billions of operations needs something like the last line for each logical qubit, which is where estimates of a million physical qubits come from.</p>
+<p>In 2024 an experiment on a superconducting processor showed this scaling in practice: going from distance 3 to 5 to 7, the logical error rate fell by about a factor of two at each step, and the logical qubit lived longer than its best physical qubit.</p>
+
+<h2>Computing with it</h2>
+<ul>
+  <li><b>Lattice surgery.</b> Two patches are merged along an edge by measuring checks across the gap, then split again. This measures a joint logical operator and gives the logical CX.</li>
+  <li><b>Clifford gates</b> are comparatively cheap.</li>
+  <li><b>The T gate</b> cannot be done directly. It is applied by consuming a specially prepared <b>magic state</b>, and preparing good ones (distillation or cultivation) takes a large share of the machine.</li>
+</ul>
+<p>The surface code is not the only candidate. Codes with long-range connections, the quantum LDPC codes, store many logical qubits in one block with fewer physical qubits each, and platforms that can move qubits or connect distant ones are built to use them.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qec.html">QEC</a> runs a code with noise on the simulator, decodes it and returns the logical error rate. The surface code of distance 3 at p = 0.1%, and a repetition code at two distances to see the threshold at work:</p>
+<pre><code>=QEC("surface", 3, , 0.001, 100000)
+=QEC("repetition", 3, , 0.01)
+=QEC("repetition", 5, , 0.01)</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many physical qubits does a surface code patch of distance 7 use?
+    <details class="answer"><summary>Answer</summary>2 · 49 − 1 = 97.</details></li>
+  <li>Two X errors sit on neighbouring data qubits that share one Z check. What does that check show?
+    <details class="answer"><summary>Answer</summary>Nothing: it is flipped twice. Only the checks at the two ends of the chain fire.</details></li>
+  <li>The physical error rate is 2%, above the threshold. What happens when you enlarge the patch?
+    <details class="answer"><summary>Answer</summary>The logical qubit gets worse: more qubits bring more errors than the code can remove.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>8.3 Surface code</b> of the workbook <a href="downloads/QNative-course-8-mbqc-topological.xlsx" download>8. Measurement-based and topological (Excel)</a> has 6 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="mbqc.html">&larr; Cluster states and measurement-based computing</a>
+<a class="pager__next" href="topological-qubits.html">Anyons and topological qubits &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

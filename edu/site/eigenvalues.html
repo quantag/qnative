@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eigenvalues, Hermitian and unitary matrices · QNative Learn</title>
+  <meta name="description" content="Two families of matrices run quantum mechanics. Unitary matrices are what you can do to a state. Hermitian matrices are what you can measure, and their eigenvalues are the results.">
+  <link rel="canonical" href="https://edu.qnative.site/eigenvalues.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Eigenvalues, Hermitian and unitary matrices · QNative Learn">
+  <meta property="og:description" content="Two families of matrices run quantum mechanics. Unitary matrices are what you can do to a state. Hermitian matrices are what you can measure, and their eigenvalues are the results.">
+  <meta property="og:url" content="https://edu.qnative.site/eigenvalues.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-eigenvalues">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a class="current" aria-current="page" href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Eigenvalues, Hermitian and unitary matrices</h1>
+    <p class="lead">Two families of matrices run quantum mechanics. Unitary matrices are what you can do to a state. Hermitian matrices are what you can measure, and their eigenvalues are the results.</p>
+
+<h2>Eigenvectors and eigenvalues</h2>
+<p>Most vectors change direction when a matrix acts on them. An <b>eigenvector</b> does not: the matrix only multiplies it by a number, its <b>eigenvalue</b> λ.</p>
+<div class="eq">A|v⟩ = λ|v⟩</div>
+<p>For Z the eigenvectors can be read off directly:</p>
+<div class="eq">Z|0⟩ = +1·|0⟩     Z|1⟩ = −1·|1⟩</div>
+<p>For X they are the vectors |+⟩ and |−⟩ of the previous lessons: <span class="math">X|+⟩ = |+⟩</span> and <span class="math">X|−⟩ = −|−⟩</span>.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 280" width="350" height="280" role="img" aria-label="The matrix Z keeps the direction of its eigenvectors and changes other vectors">
+<line x1="30" y1="140" x2="320" y2="140" class="ax"/><polygon points="320.0,140.0 313.6,142.7 313.6,137.3" class="fmut"/>
+<line x1="170" y1="265" x2="170" y2="15" class="ax"/><polygon points="170.0,15.0 172.7,21.4 167.3,21.4" class="fmut"/>
+<line x1="170.0" y1="140.0" x2="262.8" y2="140.0" class="acc"/><polygon points="270.0,140.0 261.6,143.3 261.6,136.7" class="facc"/>
+<text x="264.0" y="128.0" text-anchor="middle">|0⟩ = Z|0⟩</text>
+<line x1="170.0" y1="140.0" x2="170.0" y2="47.2" class="pri"/><polygon points="170.0,40.0 173.3,48.4 166.7,48.4" class="fpri"/>
+<text x="196.0" y="46.0" text-anchor="middle">|1⟩</text>
+<line x1="170.0" y1="140.0" x2="170.0" y2="232.8" class="pri"/><polygon points="170.0,240.0 166.7,231.6 173.3,231.6" class="fpri"/>
+<text x="204.0" y="240.0" text-anchor="middle">Z|1⟩</text>
+<line x1="170.0" y1="140.0" x2="241.1" y2="80.3" class="warm"/><polygon points="246.6,75.7 242.3,83.7 238.1,78.5" class="fwarm"/>
+<text x="260.6" y="71.7" text-anchor="middle">v</text>
+<line x1="170.0" y1="140.0" x2="241.1" y2="199.7" class="warm"/><polygon points="246.6,204.3 238.1,201.5 242.3,196.3" class="fwarm"/>
+<text x="264.6" y="216.3" text-anchor="middle">Zv</text>
+<line x1="246.6" y1="83.7" x2="246.6" y2="196.3" class="dash"/>
+</svg>
+<figcaption>The matrix Z leaves |0⟩ where it is and turns |1⟩ around: both stay on their own line, so they are eigenvectors, with the eigenvalues +1 and −1. Any other vector v changes its direction.</figcaption></figure>
+<p>To find eigenvalues in general, solve <span class="math">det(A − λI) = 0</span>. For a 2 by 2 matrix (a b; c d) the determinant is ad − bc, so for X:</p>
+<div class="eq">det <table class="mx"><tbody><tr><td>−λ</td><td>1</td></tr><tr><td>1</td><td>−λ</td></tr></tbody></table> = λ² − 1 = 0,   λ = ±1</div>
+
+<h2>Hermitian matrices: what can be measured</h2>
+<p>A matrix is <b>Hermitian</b> if it equals its own dagger: <span class="math">A† = A</span>. Hermitian matrices have two properties that make them the right objects for measurements:</p>
+<ul>
+  <li>their eigenvalues are real numbers, as the reading of an instrument must be;</li>
+  <li>eigenvectors with different eigenvalues are orthogonal, so they form a basis.</li>
+</ul>
+<p>A quantity that can be measured, an <b>observable</b>, is a Hermitian matrix. A measurement returns one of its eigenvalues and leaves the system in the matching eigenvector.
+The matrices X, Y and Z are Hermitian, each with the eigenvalues +1 and −1. The energy of a system is the observable called the <b>Hamiltonian</b>, and finding its smallest eigenvalue is the job of <a href="vqe.html">VQE</a>.</p>
+<p>The average result over many measurements of A in the state |ψ⟩ is the <b>expectation value</b>:</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩</div>
+<p>For Z in the state α|0⟩ + β|1⟩ this gives <span class="math">|α|² − |β|²</span>: plus one times the probability of 0, minus one times the probability of 1.</p>
+
+<h2>Unitary matrices: what can be done</h2>
+<p>A matrix is <b>unitary</b> if its dagger is its inverse:</p>
+<div class="eq">U†U = I</div>
+<p>A unitary matrix keeps inner products, and so it keeps lengths: if |ψ⟩ has length 1, so has U|ψ⟩. Probabilities still add up to one after the gate. That is why every quantum gate is a unitary matrix, and why every gate can be undone by applying U†.</p>
+<p>The eigenvalues of a unitary matrix are numbers of size 1, of the form <span class="math">e<sup>iφ</sup></span>. The algorithm that reads the angle φ, phase estimation, is the core of Shor's algorithm.</p>
+<p>X, Y, Z and H are both Hermitian and unitary, which is rare. S and T are unitary only:</p>
+<div class="eq">S†S = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−i</td></tr></tbody></table> <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>i</td></tr></tbody></table> = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></tbody></table></div>
+<div class="qsim" data-circuit="h 0; s 0; sdg 0; h 0" data-title="Run it here: sdg is the dagger of s, so the circuit returns to 0"></div>
+
+<h2>From one to the other</h2>
+<p>The two families are connected. If H is Hermitian, then <span class="math">U = e<sup>−iHt</sup></span> is unitary. This is how a system with the Hamiltonian H changes in the time t, and it is where the rotation gates come from: <code>rz</code> by the angle θ is <span class="math">e<sup>−iθZ/2</sup></span>.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Find the eigenvalues of <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Answer</summary>det(Y − λI) = λ² − (−i)(i) = λ² − 1 = 0, so λ = ±1.</details></li>
+  <li>Is <span class="math">S = (1 0; 0 i)</span> Hermitian?
+    <details class="answer"><summary>Answer</summary>No: S† has −i where S has i. Its eigenvalues 1 and i are not both real.</details></li>
+  <li>What is ⟨X⟩ in the state |0⟩, and in the state |+⟩?
+    <details class="answer"><summary>Answer</summary>⟨0|X|0⟩ = ⟨0|1⟩ = 0: the results +1 and −1 come equally often. ⟨+|X|+⟩ = 1: the result is always +1.</details></li>
+  <li>Why can the matrix (1 1; 0 1) not be a quantum gate?
+    <details class="answer"><summary>Answer</summary>It is not unitary: it sends |1⟩ to (1, 1), which has length √2, so probabilities would no longer add up to one.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>1.4 Eigenvalues</b> of the workbook <a href="downloads/QNative-course-1-linear-algebra.xlsx" download>1. Linear algebra (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="matrices.html">&larr; Matrices as transformations</a>
+<a class="pager__next" href="tensor-product.html">The tensor product &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

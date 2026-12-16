@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Deutsch-Jozsa algorithm · QNative Learn</title>
+  <meta name="description" content="The first algorithm in which a quantum computer provably needs fewer questions than a classical one. The problem is artificial. The two tricks inside it, asking about all inputs at once and phase kickback, are in every algorithm that follows.">
+  <link rel="canonical" href="https://edu.qnative.site/deutsch-jozsa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The Deutsch-Jozsa algorithm · QNative Learn">
+  <meta property="og:description" content="The first algorithm in which a quantum computer provably needs fewer questions than a classical one. The problem is artificial. The two tricks inside it, asking about all inputs at once and phase kickback, are in every algorithm that follows.">
+  <meta property="og:url" content="https://edu.qnative.site/deutsch-jozsa.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-deutsch-jozsa">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a class="current" aria-current="page" href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The Deutsch-Jozsa algorithm</h1>
+    <p class="lead">The first algorithm in which a quantum computer provably needs fewer questions than a classical one. The problem is artificial. The two tricks inside it, asking about all inputs at once and phase kickback, are in every algorithm that follows.</p>
+
+<h2>The problem</h2>
+<p>Someone gives you a function f that takes n bits and returns one bit, as a black box, also called an <b>oracle</b>: you can ask for f(x) and nothing else. You are promised that f is one of two kinds:</p>
+<ul>
+  <li><b>constant</b>: the same answer for every input, or</li>
+  <li><b>balanced</b>: 0 for exactly half of the inputs and 1 for the other half.</li>
+</ul>
+<p>Which kind is it? Classically, to be certain, you may have to ask more than half of all inputs: 2<sup>n−1</sup> + 1 questions in the worst case. The quantum algorithm asks <b>once</b>.</p>
+
+<h2>The phase oracle</h2>
+<p>A quantum oracle has to be a unitary, so it cannot simply output f(x). One convenient form puts the answer into the sign of the amplitude:</p>
+<div class="eq">|x⟩  →  (−1)<sup>f(x)</sup> |x⟩</div>
+<p>On a single basis state this is a global phase and does nothing visible. On a superposition of all inputs it marks every x with its own sign, in one application.</p>
+
+<h2>The algorithm</h2>
+<ol>
+  <li>Apply H to all n qubits: an equal superposition of all 2<sup>n</sup> inputs.</li>
+  <li>Apply the oracle once.</li>
+  <li>Apply H to all qubits again and measure.</li>
+</ol>
+<p>If the result is all zeros, f is constant. Anything else means balanced.</p>
+<p><b>Why.</b> The final H gates bring the amplitude of the outcome 00…0 to the average of all the signs:</p>
+<div class="eq">amplitude of |00…0⟩ = (1/2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup>f(x)</sup></div>
+<p>For a constant f every sign is the same and the sum is ±1: the outcome is certain. For a balanced f the plus and minus signs cancel exactly: the outcome 00…0 never appears. This is interference doing a computation.</p>
+
+<h2>Run it</h2>
+<p>A balanced function on three bits: f(x) = x₀ XOR x₂. Its phase oracle is a Z on qubit 0 and a Z on qubit 2.</p>
+<div class="qsim" data-circuit="h 0-2; z 0; z 2; h 0-2" data-title="Run it here: balanced, so the outcome is not 000"></div>
+<p>A constant function has an oracle that does nothing (f = 0), or flips every sign (f = 1), which is a global phase. Delete the two Z gates and run again: the outcome becomes 000.</p>
+
+<h2>What it is worth</h2>
+<p>The speed-up is from exponentially many questions to one, but only if you demand certainty. A classical computer that asks a few random inputs gets the right answer with high probability. So this algorithm has no practical use. Its value is historical and educational: it was the first proof, in 1992, that the quantum model can beat the classical one, and it led directly to Simon's and then Shor's algorithm.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>For n = 10, how many classical questions guarantee the answer?
+    <details class="answer"><summary>Answer</summary>2⁹ + 1 = 513.</details></li>
+  <li>What is the phase oracle of f(x) = x₁?
+    <details class="answer"><summary>Answer</summary>A Z gate on qubit 1: it flips the sign exactly where that bit is 1.</details></li>
+  <li>The function is neither constant nor balanced. What can the algorithm return?
+    <details class="answer"><summary>Answer</summary>Anything: the amplitude of 00…0 is between 0 and 1. The promise is part of the problem.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>6.1 Deutsch-Jozsa</b> of the workbook <a href="downloads/QNative-course-6-algorithms.xlsx" download>6. Algorithms (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="random-numbers.html">&larr; Random numbers</a>
+<a class="pager__next" href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

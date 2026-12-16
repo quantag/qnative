@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Superdense coding · QNative Learn</title>
+  <meta name="description" content="The mirror image of teleportation: with a shared Bell pair, one qubit carries two classical bits.">
+  <link rel="canonical" href="https://edu.qnative.site/superdense-coding.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Superdense coding · QNative Learn">
+  <meta property="og:description" content="The mirror image of teleportation: with a shared Bell pair, one qubit carries two classical bits.">
+  <meta property="og:url" content="https://edu.qnative.site/superdense-coding.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-superdense-coding">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a class="current" aria-current="page" href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Superdense coding</h1>
+    <p class="lead">The mirror image of teleportation: with a shared Bell pair, one qubit carries two classical bits.</p>
+
+<h2>The task</h2>
+<p>Measuring one qubit gives one bit, so it seems one qubit can carry one bit and no more. That is true for a qubit on its own. If Alice and Bob share a <a href="bell.html">Bell pair</a> beforehand, Alice can send Bob two bits by sending him a single qubit.</p>
+
+<h2>The protocol</h2>
+<ol>
+  <li><b>Share.</b> <code>h 0; cx 0 1</code>. Alice keeps qubit 0, Bob qubit 1.</li>
+  <li><b>Encode.</b> Alice applies one of four operations to her qubit, depending on the two bits she wants to send:
+    <table class="data">
+      <tr><th>message</th><td>00</td><td>01</td><td>10</td><td>11</td></tr>
+      <tr><th>Alice applies</th><td>nothing</td><td><code>z 0</code></td><td><code>x 0</code></td><td><code>x 0; z 0</code></td></tr>
+    </table></li>
+  <li><b>Send.</b> She sends her qubit to Bob. He now holds both.</li>
+  <li><b>Decode.</b> Bob undoes the Bell circuit, <code>cx 0 1; h 0</code>, and measures. The outcome is the message.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 0; cx 0 1; h 0" data-title="Run it here: Alice sends 10. Replace 'x 0' by 'z 0', by both, or delete it"></div>
+
+<h2>Why it works</h2>
+<p>Alice's four operations turn the shared pair into the four <b>Bell states</b>:</p>
+<div class="eq">(|00⟩ + |11⟩)/√2,  (|00⟩ − |11⟩)/√2,  (|01⟩ + |10⟩)/√2,  (|01⟩ − |10⟩)/√2</div>
+<p>These four are orthogonal to each other, so a measurement can tell them apart with certainty. But it has to be a measurement on both qubits together. That is what Bob's two gates do: they map the four Bell states onto 00, 01, 10 and 11.</p>
+<p>The remarkable part is that Alice touched only her own qubit and still moved the pair between four fully distinguishable states. Someone who intercepts her qubit alone learns nothing: on its own it is a random bit in all four cases.</p>
+
+<h2>What it shows</h2>
+<p>Entanglement is a resource that can be stored and spent. One shared pair plus one sent qubit buys two bits. In <a href="teleportation.html">teleportation</a> one shared pair plus two sent bits buys one qubit. Neither sends information faster than light, because something always has to travel.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Without a shared pair, how many bits can Alice send with one qubit?
+    <details class="answer"><summary>Answer</summary>One. This limit is known as Holevo's bound.</details></li>
+  <li>An eavesdropper measures Alice's qubit on its way. What does she see?
+    <details class="answer"><summary>Answer</summary>0 or 1 with equal probability for every message. The message is in the correlations between the two qubits.</details></li>
+  <li>Which Bell state does <code>h 0; cx 0 1; z 0</code> prepare?
+    <details class="answer"><summary>Answer</summary>(|00⟩ − |11⟩)/√2: Z changes the sign of the part where qubit 0 is 1.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>5.4 Superdense coding</b> of the workbook <a href="downloads/QNative-course-5-example-circuits.xlsx" download>5. Example circuits (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="teleportation.html">&larr; Teleportation</a>
+<a class="pager__next" href="random-numbers.html">Random numbers &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

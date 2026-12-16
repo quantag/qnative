@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bloch sphere · QNative Learn</title>
+  <meta name="description" content="Every state of one qubit is a point on a sphere. Gates are rotations of that sphere. This picture is named after the physicist Felix Bloch.">
+  <link rel="canonical" href="https://edu.qnative.site/bloch-sphere.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The Bloch sphere · QNative Learn">
+  <meta property="og:description" content="Every state of one qubit is a point on a sphere. Gates are rotations of that sphere. This picture is named after the physicist Felix Bloch.">
+  <meta property="og:url" content="https://edu.qnative.site/bloch-sphere.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-bloch-sphere">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a class="current" aria-current="page" href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The Bloch sphere</h1>
+    <p class="lead">Every state of one qubit is a point on a sphere. Gates are rotations of that sphere. This picture is named after the physicist Felix Bloch.</p>
+
+<h2><span class="level level--1">1 minute</span>An arrow on a globe</h2>
+<p>Put |0⟩ at the north pole and |1⟩ at the south pole. Every other state of one qubit is somewhere else on the globe.
+How far south the arrow points sets the odds of reading 1. The direction around the axis, the longitude, is the phase: it does not change the odds, but gates see it.</p>
+<p>Press the gates and watch the arrow. Drag the sphere to look at it from another side.</p>
+<div class="bloch-widget" data-title="Gates turn the arrow"></div>
+<p>Things to try: H takes the north pole to the point x on the equator. Z then turns it half way round the equator. H again brings it down to the south pole.
+You have just built an X out of H, Z, H.</p>
+
+<h2><span class="level level--2">The math</span>Two angles</h2>
+<p>Because the global phase does not matter and the probabilities add up to one, a qubit needs just two real numbers, the angles θ and φ:</p>
+<div class="eq">|ψ⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩</div>
+<p>The point on the sphere is <span class="math">(sin θ cos φ, sin θ sin φ, cos θ)</span>. Note the half angle: |0⟩ and |1⟩ are perpendicular as vectors,
+and opposite on the sphere.</p>
+<table class="data">
+  <tr><th>state</th><th>θ, φ</th><th>where</th></tr>
+  <tr><td class="math">|0⟩</td><td>0°</td><td>north pole</td></tr>
+  <tr><td class="math">|1⟩</td><td>180°</td><td>south pole</td></tr>
+  <tr><td class="math">|+⟩ = (|0⟩ + |1⟩)/√2</td><td>90°, 0°</td><td>+x on the equator</td></tr>
+  <tr><td class="math">|−⟩ = (|0⟩ − |1⟩)/√2</td><td>90°, 180°</td><td>−x on the equator</td></tr>
+  <tr><td class="math">(|0⟩ + i|1⟩)/√2</td><td>90°, 90°</td><td>+y on the equator</td></tr>
+</table>
+<p>The gates X, Y and Z are half turns about the axes x, y and z. S is a quarter turn about z and T an eighth.
+<code>rx</code>, <code>ry</code> and <code>rz</code> turn by any angle you give. H is a half turn about the axis half way between x and z.</p>
+
+<h2><span class="level level--3">Pro</span>Where the picture stops</h2>
+<ul>
+  <li><b>One qubit only.</b> Two qubits are not two spheres: an entangled pair has no arrow for each qubit (<a href="entanglement.html">entanglement</a>).
+  A state of n qubits has 2<sup>n</sup> amplitudes, and that growth is where quantum computing gets its room.</li>
+  <li><b>Inside the sphere.</b> A noisy state is a point inside the ball. Dephasing pulls the point towards the z axis, relaxation pulls it to the north pole.</li>
+  <li><b>Hardware gates.</b> On many devices a rotation about z costs nothing: it is done by shifting the phase of later control pulses.
+  Compilers therefore rewrite circuits into z rotations plus a small set of physical pulses, such as √X.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>Turn a qubit a third of the way down with <code>ry</code> and read it 1000 times. The expected share of ones is sin²(θ/2) = sin²(30°) = 25%:</p>
+<pre><code>=QCOUNTS("ry 0 pi/3", 1000)</code></pre>
+<div class="qsim" data-circuit="ry 0 pi/3"></div></div>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>3.2 Bloch sphere</b> of the workbook <a href="downloads/QNative-course-3-quantum-computer.xlsx" download>3. The quantum computer (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="qubit.html">&larr; The qubit</a>
+<a class="pager__next" href="quantum-computer.html">What makes a quantum computer &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Active spaces · QNative Learn</title>
+  <meta name="description" content="Most electrons of a molecule do nothing interesting. An active space treats only the few that matter on the quantum computer and leaves the rest to Hartree-Fock. It is how a molecule is made to fit on the qubits you have.">
+  <link rel="canonical" href="https://edu.qnative.site/active-space.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Active spaces · QNative Learn">
+  <meta property="og:description" content="Most electrons of a molecule do nothing interesting. An active space treats only the few that matter on the quantum computer and leaves the rest to Hartree-Fock. It is how a molecule is made to fit on the qubits you have.">
+  <meta property="og:url" content="https://edu.qnative.site/active-space.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-active-space">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a class="current" aria-current="page" href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Active spaces</h1>
+    <p class="lead">Most electrons of a molecule do nothing interesting. An active space treats only the few that matter on the quantum computer and leaves the rest to Hartree-Fock. It is how a molecule is made to fit on the qubits you have.</p>
+
+<h2>The idea</h2>
+<p>Take water. Two of its ten electrons sit in the 1s orbital of oxygen, deep below everything else, and are the same in water, in ice and in almost any molecule containing oxygen. Chemistry happens among the outer electrons, in the orbitals near the border between occupied and empty.</p>
+<p>So the orbitals are divided into three groups:</p>
+<table class="data">
+  <tr><th>group</th><th>treatment</th></tr>
+  <tr><td><b>Core</b> (lowest)</td><td>always doubly occupied, as in Hartree-Fock. No qubits.</td></tr>
+  <tr><td><b>Active</b> (around the border)</td><td>any occupation allowed. Two qubits for each orbital.</td></tr>
+  <tr><td><b>Virtual</b> (highest)</td><td>always empty. No qubits.</td></tr>
+</table>
+<p>An active space is named by two numbers: the active electrons and the active orbitals. "4 electrons in 4 orbitals" for water keeps the four highest electrons and the four orbitals around the border: 8 qubits instead of 14.</p>
+<p>The energy of the core electrons and their repulsion of the active ones are not thrown away. They go into the constant and the one-electron terms of the Hamiltonian, so the result is still the total energy of the molecule.</p>
+
+<h2>Frozen core</h2>
+<p>The mildest active space freezes only the inner shells of the atoms: 1s for Li to Ne, and 1s, 2s, 2p for Na to Ar. It costs almost nothing in accuracy for energy differences and is a standard option. For lithium hydride it removes one orbital, 2 qubits out of 12.</p>
+
+<h2>What you pay</h2>
+<p>The correlation of the electrons left outside is lost. That splits correlation in two kinds:</p>
+<ul>
+  <li><b>Static correlation</b>: a few configurations with large weights, as in stretched bonds. A well-chosen small active space captures it. This is the hard part classically, and the part the quantum computer is asked to do.</li>
+  <li><b>Dynamic correlation</b>: very many configurations with small weights, the electrons dodging each other. It needs many orbitals, and it is what classical methods do well. In practice it is added afterwards with classical corrections.</li>
+</ul>
+<p>Choosing the active space is a skill. Too small and the answer is wrong. Unbalanced, for example a bonding orbital without its antibonding partner, and it is wrong in a way that is hard to see. Chemists look at orbital energies and occupations, or use automatic selection schemes.</p>
+
+<h2>Sizes</h2>
+<table class="data">
+  <tr><th>active space</th><th>qubits</th><th>where it stands</th></tr>
+  <tr><td>2 electrons in 2 orbitals</td><td>4</td><td>H₂. Runs on any device.</td></tr>
+  <tr><td>4 in 4</td><td>8</td><td>an exact state-vector simulation takes milliseconds</td></tr>
+  <tr><td>about 16 in 16</td><td>32</td><td>near the limit of exact classical diagonalization on a workstation</td></tr>
+  <tr><td>50 in 50 and more</td><td>100+</td><td>beyond exact classical methods. The target of fault-tolerant machines.</td></tr>
+</table>
+<p>The interesting problems, such as the iron-molybdenum cofactor with which bacteria fix nitrogen, need active spaces of this last kind.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The last two arguments of <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> are the active electrons and orbitals, and <code>frozen-core</code> is an option word. With the atoms of water in the cells A1:D4:</p>
+<pre><code>=QMOLECULE(A1:D4, "info")                  the whole molecule: 14 qubits
+=QMOLECULE(A1:D4, "info", , , 4, 4)        4 electrons in 4 orbitals: 8 qubits
+=QMOLECULE(A1:D4, "frozen-core info")      without the 1s of oxygen</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many qubits does an active space of 6 electrons in 6 orbitals need?
+    <details class="answer"><summary>Answer</summary>12.</details></li>
+  <li>Does the Hamiltonian of an active space give the energy of the active electrons only?
+    <details class="answer"><summary>Answer</summary>No. The energy of the frozen electrons and the repulsion of the nuclei are in its constant term, so its lowest eigenvalue is a total energy of the molecule.</details></li>
+  <li>For which of the two is a small active space a good approximation: breaking the triple bond of N₂, or the weak attraction between two argon atoms?
+    <details class="answer"><summary>Answer</summary>The bond breaking: static correlation among six electrons. The attraction between argon atoms is pure dynamic correlation spread over many orbitals.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>7.5 Active spaces</b> of the workbook <a href="downloads/QNative-course-7-chemistry.xlsx" download>7. Quantum chemistry (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="uccsd.html">&larr; The UCCSD ansatz</a>
+<a class="pager__next" href="molecules.html">H₂, LiH and H₂O step by step &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

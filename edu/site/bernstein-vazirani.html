@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Bernstein-Vazirani algorithm · QNative Learn</title>
+  <meta name="description" content="A hidden string of n bits is found with one question instead of n. It is the Deutsch-Jozsa circuit, read differently, and the cleanest example of phase kickback.">
+  <link rel="canonical" href="https://edu.qnative.site/bernstein-vazirani.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The Bernstein-Vazirani algorithm · QNative Learn">
+  <meta property="og:description" content="A hidden string of n bits is found with one question instead of n. It is the Deutsch-Jozsa circuit, read differently, and the cleanest example of phase kickback.">
+  <meta property="og:url" content="https://edu.qnative.site/bernstein-vazirani.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-bernstein-vazirani">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a class="current" aria-current="page" href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The Bernstein-Vazirani algorithm</h1>
+    <p class="lead">A hidden string of n bits is found with one question instead of n. It is the Deutsch-Jozsa circuit, read differently, and the cleanest example of phase kickback.</p>
+
+<h2>The problem</h2>
+<p>A black box holds a secret string s of n bits. Given x, it returns the parity of the bits of x at the positions where s has a 1:</p>
+<div class="eq">f(x) = s·x = s₀x₀ XOR s₁x₁ XOR … XOR s<sub>n−1</sub>x<sub>n−1</sub></div>
+<p>Classically you find s by asking n times: the inputs 100…0, 010…0 and so on reveal one bit each, and no strategy does better. The quantum algorithm asks once.</p>
+
+<h2>Phase kickback</h2>
+<p>Oracles are usually built as "add f(x) to a helper qubit": <span class="math">|x⟩|y⟩ → |x⟩|y XOR f(x)⟩</span>. For this f that is a CX from every qubit where s has a 1 to the helper.</p>
+<p>Prepare the helper in <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span>. Flipping it turns |−⟩ into −|−⟩. So whenever f(x) = 1 the state picks up a minus sign, and the helper itself does not change:</p>
+<div class="eq">|x⟩|−⟩  →  (−1)<sup>f(x)</sup> |x⟩|−⟩</div>
+<p>The sign has been "kicked back" onto the input. A CX seems to act on its target, and here it changed only its control. This is how the bit oracle becomes the phase oracle of the <a href="deutsch-jozsa.html">previous lesson</a>.</p>
+
+<h2>The algorithm</h2>
+<ol>
+  <li>Put the helper into |−⟩: X, then H. Apply H to the n input qubits.</li>
+  <li>Apply the oracle once.</li>
+  <li>Apply H to the input qubits and measure them. The result is s.</li>
+</ol>
+<p><b>Why.</b> After the oracle each input qubit i is in <span class="math">(|0⟩ + (−1)<sup>s<sub>i</sub></sup>|1⟩)/√2</span>: it is |+⟩ where s has a 0 and |−⟩ where s has a 1. The final H turns |+⟩ into 0 and |−⟩ into 1. The qubits are never entangled with each other, and each simply reads out its own bit of s.</p>
+
+<h2>Run it</h2>
+<p>The secret is s = 101, with qubit 0 last. Qubits 0 to 2 are the input and qubit 3 is the helper. The oracle is the two CX gates in the middle.</p>
+<div class="qsim" data-circuit="x 3; h 0-3; cx 0 3; cx 2 3; h 0-3" data-title="Run it here: the last three bits of the outcome are the secret"></div>
+<p>The outcome is 1101: the helper, back at 1, and then 101. Change the oracle, for example to <code>cx 1 3</code> alone, and the outcome follows.</p>
+
+<h2>On real devices</h2>
+<p>This circuit is a popular benchmark. The right answer is a single known string, so the share of shots that give it is a direct score, and the circuit can be made as wide as the device. Its CX gates all meet at one helper qubit, so on a chip the compiler has to <a href="compiling.html">route</a> them, and the score drops with the number of ones in s.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<pre><code>=QCOUNTS("x 3; h 0-3; cx 0 3; cx 2 3; h 0-3", 1000)</code></pre>
+<p>On the simulator every shot gives 1101. On a device, the share of 1101 is the score.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Write the oracle for s = 011 on three input qubits with the helper on qubit 3.
+    <details class="answer"><summary>Answer</summary><code>cx 0 3; cx 1 3</code>: the ones of s are at the positions 0 and 1.</details></li>
+  <li>The helper is left in |0⟩ instead of |−⟩. What does the circuit measure on the input qubits?
+    <details class="answer"><summary>Answer</summary>No sign is kicked back in a definite way: the helper becomes entangled with the input instead. The input qubits then give s only half of the time, and 00…0 otherwise.</details></li>
+  <li>How many two-qubit gates does the circuit need for a secret of 20 bits with 7 ones?
+    <details class="answer"><summary>Answer</summary>Seven, before routing.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>6.2 Bernstein-Vazirani</b> of the workbook <a href="downloads/QNative-course-6-algorithms.xlsx" download>6. Algorithms (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="deutsch-jozsa.html">&larr; The Deutsch-Jozsa algorithm</a>
+<a class="pager__next" href="grover.html">Grover's search &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noise and error correction · QNative Learn</title>
+  <meta name="description" content="Real qubits make errors, millions of times more often than transistors. This lesson names the errors, shows how they limit a circuit, and gives the idea that makes large quantum computers possible anyway.">
+  <link rel="canonical" href="https://edu.qnative.site/noise.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Noise and error correction · QNative Learn">
+  <meta property="og:description" content="Real qubits make errors, millions of times more often than transistors. This lesson names the errors, shows how they limit a circuit, and gives the idea that makes large quantum computers possible anyway.">
+  <meta property="og:url" content="https://edu.qnative.site/noise.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-noise">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a class="current" aria-current="page" href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Noise and error correction</h1>
+    <p class="lead">Real qubits make errors, millions of times more often than transistors. This lesson names the errors, shows how they limit a circuit, and gives the idea that makes large quantum computers possible anyway.</p>
+
+<h2>Where the errors come from</h2>
+<table class="data">
+  <tr><th>error</th><th>what happens</th><th>measured by</th></tr>
+  <tr><td>Relaxation</td><td>a qubit in |1⟩ loses its energy and falls to |0⟩</td><td>the time T1</td></tr>
+  <tr><td>Dephasing</td><td>the relative phase of a superposition drifts randomly</td><td>the time T2</td></tr>
+  <tr><td>Gate error</td><td>a pulse turns the state a little too far, or disturbs a neighbour</td><td>error per gate</td></tr>
+  <tr><td>Readout error</td><td>a 1 is reported as 0, or the reverse</td><td>error per measurement</td></tr>
+  <tr><td>Crosstalk, leakage, loss</td><td>qubits disturb each other, leave the two levels, or disappear</td><td>depends on the platform</td></tr>
+</table>
+<p>The first two are <a href="superposition.html">decoherence</a>: the surroundings learn something about the qubit. On the <a href="bloch-sphere.html">Bloch sphere</a> the arrow shrinks towards the axis and then drifts to the north pole.</p>
+
+<h2>How errors add up</h2>
+<p>If each gate fails with probability p, a circuit of N gates runs without any failure with probability</p>
+<div class="eq">(1 − p)<sup>N</sup> ≈ e<sup>−pN</sup></div>
+<p>With p = 0.001, a thousand gates succeed 37% of the time and ten thousand almost never. Useful algorithms need millions to billions of gates. Better qubits alone will not close that gap.</p>
+<p><b>Error mitigation</b> helps a little: one runs variations of the circuit and corrects the averages afterwards. It costs many more shots and does not scale to long circuits. The real answer is error correction.</p>
+
+<h2>The idea of error correction</h2>
+<p>Classically you protect a bit by repeating it, 0 as 000 and 1 as 111, and taking the majority. Three obstacles seem to forbid this for qubits: a state <a href="no-cloning.html">cannot be copied</a>, measuring it destroys it, and errors are continuous instead of plain flips. All three can be avoided.</p>
+<p>The <b>bit-flip code</b> stores one qubit in three. Two CX gates turn <span class="math">α|0⟩ + β|1⟩</span> into the entangled state</p>
+<div class="eq">α|000⟩ + β|111⟩</div>
+<p>This is not three copies. Now suppose an X error hits one of the three. One can find out which, without learning α or β, by asking only whether neighbouring qubits agree. These yes-or-no questions are called the <b>syndrome</b>. The answer names the flipped qubit, and it is flipped back.</p>
+<p>In the circuit below, qubit 0 holds a state with a 23% chance of 1. Lines 2 and 3 encode it, line 4 is the error, lines 5 and 6 decode, and the last gate repairs qubit 0 when both helpers say it was hit. The 23% survives. Move the error to another qubit, or remove it.</p>
+<div class="qsim" data-circuit="ry 0 1.0; cx 0 1; cx 0 2; x 0; cx 0 1; cx 0 2; ccx 1 2 0" data-title="Run it here: the last bit of each outcome is qubit 0"></div>
+<p>A code against phase errors is the same construction in the basis |+⟩, |−⟩. Combining the two protects against every error on one qubit, because any error is a combination of a bit flip, a phase flip and both. Measuring the syndrome is what turns a small continuous error into one of these or none.</p>
+
+<h2>The threshold</h2>
+<p>Error correction adds qubits and gates, which are themselves faulty. It only helps if the physical error rate is below a <b>threshold</b>, around one percent for the best known code, the surface code. Below it, enlarging the code makes the logical qubit better and better, exponentially.</p>
+<p>The price is size. Depending on the error rates and the code, one good logical qubit takes from about a hundred to a few thousand physical qubits, and a large algorithm needs hundreds or thousands of logical qubits.</p>
+<p>Experiments have crossed the line: logical qubits whose error falls as the code grows have been demonstrated on several platforms. Turning that into machines with many logical qubits is the main engineering task of the field. <a href="stabilizers.html">Module 8</a> goes into the codes.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qec.html">QEC</a> runs error-correcting codes and reports logical error rates, so you can see a threshold with your own numbers.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Each gate fails with probability 0.005. What is the chance that a circuit of 200 gates has no failure?
+    <details class="answer"><summary>Answer</summary>0.995²⁰⁰ ≈ e⁻¹ ≈ 37%.</details></li>
+  <li>Why is <span class="math">α|000⟩ + β|111⟩</span> not a violation of the no-cloning theorem?
+    <details class="answer"><summary>Answer</summary>Three copies would be the product (α|0⟩ + β|1⟩)⊗3, which has eight terms. The encoded state is entangled and has two.</details></li>
+  <li>In the bit-flip code, X errors hit two of the three qubits. What happens?
+    <details class="answer"><summary>Answer</summary>The majority is now wrong. The correction flips the third qubit as well and the logical state is flipped: an undetected logical error. The code only handles one error at a time.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>3.5 Noise</b> of the workbook <a href="downloads/QNative-course-3-quantum-computer.xlsx" download>3. The quantum computer (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="hardware.html">&larr; Types of quantum computers</a>
+<a class="pager__next" href="gates.html">Gates and matrices &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>
