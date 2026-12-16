@@ -117,8 +117,20 @@ def build():
             pager.append(f'<a class="pager__prev" href="{order[i-1]}.html">&larr; {pages[order[i-1]][0]}</a>')
         if i + 1 < len(order):
             pager.append(f'<a class="pager__next" href="{order[i+1]}.html">{pages[order[i+1]][0]} &rarr;</a>')
+        description = re.sub(r"<[^>]+>", "", lead)
+        jsonld = ""
+        if name == "index":      # the course as a record a search engine reads
+            course = {"@context": "https://schema.org", "@type": "Course", "name": re.sub(r"<[^>]+>", "", title),
+                      "description": html.unescape(description), "url": SITE_URL + "/", "inLanguage": "en",
+                      "isAccessibleForFree": True,
+                      "provider": {"@type": "Organization", "name": "Quantag IT Solutions GmbH",
+                                   "url": "https://qnative.site/"}}
+            jsonld = ('\n  <script type="application/ld+json">'
+                      + json.dumps(course, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
-                .replace("{{description}}", html.escape(re.sub(r"<[^>]+>", "", lead), quote=True))
+                .replace("{{description}}", html.escape(description, quote=True))
+                .replace("{{url}}", SITE_URL + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{jsonld}}", jsonld)
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
         (OUT / f"{name}.html").write_text(page, encoding="utf-8")
