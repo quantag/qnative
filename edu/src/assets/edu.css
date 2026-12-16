@@ -149,3 +149,4 @@ svg.circ { display: block; color: var(--fg); }
   .bar { grid-template-columns: 56px minmax(0, 1fr) 110px; }
 }
 .content .foot__cookies { color: inherit; }
+ul.downloads { padding-left: 20px; } ul.downloads li { margin: 4px 0; }

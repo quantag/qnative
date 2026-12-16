@@ -46,3 +46,10 @@ The widgets compute in the reader's browser. Numbers about QNative come from its
 links are relative, so the site also works below any other address.
 
 The fonts and the logo in `src/assets` are copies of those of the website (branch `website`).
+
+## Excel workbooks
+
+`src/downloads` holds the students' workbooks of the eight modules, and `src/workbooks.json` says which sheet of
+which workbook belongs to each lesson; `build.py` adds a "Practice in Excel" box to each lesson and the list on the
+start page. The workbooks are written by the QNative sources (`make_course.py`); copy the students' files here
+again when they change. The teachers' versions are not published.

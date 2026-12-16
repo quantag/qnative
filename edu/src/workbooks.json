@@ -1,0 +1,207 @@
+{
+ "complex-numbers": {
+  "file": "QNative-course-1-linear-algebra.xlsx",
+  "sheet": "1.1 Complex numbers",
+  "tasks": 4
+ },
+ "vectors": {
+  "file": "QNative-course-1-linear-algebra.xlsx",
+  "sheet": "1.2 Vectors",
+  "tasks": 4
+ },
+ "matrices": {
+  "file": "QNative-course-1-linear-algebra.xlsx",
+  "sheet": "1.3 Matrices",
+  "tasks": 4
+ },
+ "eigenvalues": {
+  "file": "QNative-course-1-linear-algebra.xlsx",
+  "sheet": "1.4 Eigenvalues",
+  "tasks": 4
+ },
+ "tensor-product": {
+  "file": "QNative-course-1-linear-algebra.xlsx",
+  "sheet": "1.5 Tensor product",
+  "tasks": 3
+ },
+ "experiments": {
+  "file": "QNative-course-2-quantum-physics.xlsx",
+  "sheet": "2.1 Experiments",
+  "tasks": 3
+ },
+ "superposition": {
+  "file": "QNative-course-2-quantum-physics.xlsx",
+  "sheet": "2.2 Superposition",
+  "tasks": 3
+ },
+ "measurement": {
+  "file": "QNative-course-2-quantum-physics.xlsx",
+  "sheet": "2.3 Measurement",
+  "tasks": 3
+ },
+ "evolution": {
+  "file": "QNative-course-2-quantum-physics.xlsx",
+  "sheet": "2.4 Evolution",
+  "tasks": 3
+ },
+ "no-cloning": {
+  "file": "QNative-course-2-quantum-physics.xlsx",
+  "sheet": "2.5 No cloning",
+  "tasks": 3
+ },
+ "qubit": {
+  "file": "QNative-course-3-quantum-computer.xlsx",
+  "sheet": "3.1 The qubit",
+  "tasks": 2
+ },
+ "bloch-sphere": {
+  "file": "QNative-course-3-quantum-computer.xlsx",
+  "sheet": "3.2 Bloch sphere",
+  "tasks": 3
+ },
+ "quantum-computer": {
+  "file": "QNative-course-3-quantum-computer.xlsx",
+  "sheet": "3.3 A quantum computer",
+  "tasks": 2
+ },
+ "hardware": {
+  "file": "QNative-course-3-quantum-computer.xlsx",
+  "sheet": "3.4 Types",
+  "tasks": 2
+ },
+ "noise": {
+  "file": "QNative-course-3-quantum-computer.xlsx",
+  "sheet": "3.5 Noise",
+  "tasks": 4
+ },
+ "gates": {
+  "file": "QNative-course-4-circuits.xlsx",
+  "sheet": "4.1 Gates",
+  "tasks": 5
+ },
+ "entanglement": {
+  "file": "QNative-course-4-circuits.xlsx",
+  "sheet": "4.2 Entanglement",
+  "tasks": 4
+ },
+ "multi-qubit-gates": {
+  "file": "QNative-course-4-circuits.xlsx",
+  "sheet": "4.3 Many qubits",
+  "tasks": 4
+ },
+ "compiling": {
+  "file": "QNative-course-4-circuits.xlsx",
+  "sheet": "4.4 To a device",
+  "tasks": 4
+ },
+ "bell": {
+  "file": "QNative-course-5-example-circuits.xlsx",
+  "sheet": "5.1 Bell pairs",
+  "tasks": 2
+ },
+ "ghz": {
+  "file": "QNative-course-5-example-circuits.xlsx",
+  "sheet": "5.2 GHZ",
+  "tasks": 4
+ },
+ "teleportation": {
+  "file": "QNative-course-5-example-circuits.xlsx",
+  "sheet": "5.3 Teleportation",
+  "tasks": 2
+ },
+ "superdense-coding": {
+  "file": "QNative-course-5-example-circuits.xlsx",
+  "sheet": "5.4 Superdense coding",
+  "tasks": 3
+ },
+ "random-numbers": {
+  "file": "QNative-course-5-example-circuits.xlsx",
+  "sheet": "5.5 Random numbers",
+  "tasks": 4
+ },
+ "deutsch-jozsa": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.1 Deutsch-Jozsa",
+  "tasks": 3
+ },
+ "bernstein-vazirani": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.2 Bernstein-Vazirani",
+  "tasks": 2
+ },
+ "grover": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.3 Grover",
+  "tasks": 2
+ },
+ "fourier": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.4 Fourier",
+  "tasks": 4
+ },
+ "shor": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.5 Shor",
+  "tasks": 3
+ },
+ "vqe": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.6 VQE",
+  "tasks": 2
+ },
+ "qaoa": {
+  "file": "QNative-course-6-algorithms.xlsx",
+  "sheet": "6.7 QAOA",
+  "tasks": 3
+ },
+ "molecular-hamiltonian": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.1 Hamiltonian",
+  "tasks": 3
+ },
+ "hartree-fock": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.2 Hartree-Fock",
+  "tasks": 3
+ },
+ "fermion-mappings": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.3 Mappings",
+  "tasks": 3
+ },
+ "uccsd": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.4 UCCSD",
+  "tasks": 2
+ },
+ "active-space": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.5 Active spaces",
+  "tasks": 2
+ },
+ "molecules": {
+  "file": "QNative-course-7-chemistry.xlsx",
+  "sheet": "7.6 Molecules",
+  "tasks": 3
+ },
+ "stabilizers": {
+  "file": "QNative-course-8-mbqc-topological.xlsx",
+  "sheet": "8.1 Stabilizers",
+  "tasks": 3
+ },
+ "mbqc": {
+  "file": "QNative-course-8-mbqc-topological.xlsx",
+  "sheet": "8.2 MBQC",
+  "tasks": 3
+ },
+ "surface-code": {
+  "file": "QNative-course-8-mbqc-topological.xlsx",
+  "sheet": "8.3 Surface code",
+  "tasks": 6
+ },
+ "topological-qubits": {
+  "file": "QNative-course-8-mbqc-topological.xlsx",
+  "sheet": "8.4 Topological qubits",
+  "tasks": 3
+ }
+}
