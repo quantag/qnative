@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QAOA · QNative Learn</title>
+  <meta name="description" content="The quantum approximate optimization algorithm looks for good solutions of yes-or-no problems, such as splitting a network into two groups. Like VQE it is a loop between a short quantum circuit and a classical optimizer.">
+  <link rel="canonical" href="https://edu.qnative.site/qaoa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="QAOA · QNative Learn">
+  <meta property="og:description" content="The quantum approximate optimization algorithm looks for good solutions of yes-or-no problems, such as splitting a network into two groups. Like VQE it is a loop between a short quantum circuit and a classical optimizer.">
+  <meta property="og:url" content="https://edu.qnative.site/qaoa.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-qaoa">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a class="current" aria-current="page" href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>QAOA</h1>
+    <p class="lead">The quantum approximate optimization algorithm looks for good solutions of yes-or-no problems, such as splitting a network into two groups. Like VQE it is a loop between a short quantum circuit and a classical optimizer.</p>
+
+<h2>The kind of problem</h2>
+<p>Many planning problems come down to choosing n bits so that a cost is as small as possible. The standard example is <b>MaxCut</b>: colour each node of a graph black or white so that as many edges as possible join two different colours.</p>
+<p>Take a square: four nodes 0, 1, 2, 3 and the edges 0-1, 1-2, 2-3, 3-0. Colouring the nodes alternately, 0101, cuts all four edges. For four nodes you can see this. For hundreds of nodes with a tangled graph no efficient exact method is known.</p>
+
+<h2>The cost as a Hamiltonian</h2>
+<p>Give each node a qubit. An edge between i and j is cut when the two bits differ, which the operator Z<sub>i</sub>Z<sub>j</sub> detects: it is −1 for different bits and +1 for equal ones. So the cost</p>
+<div class="eq">C = Σ<sub>edges</sub> Z<sub>i</sub>Z<sub>j</sub></div>
+<p>is lowest for the best cut, and the problem has become "find the lowest energy state of C", as in <a href="vqe.html">VQE</a>. The answer is a plain bit string, so measuring gives it directly.</p>
+
+<h2>The circuit</h2>
+<ol>
+  <li>Start in the equal superposition of all bit strings: H on every qubit.</li>
+  <li><b>Cost layer.</b> Apply <span class="math">e<sup>−iγC</sup></span>: every bit string gets a phase proportional to its cost. For one edge this is <code>cx i j; rz j 2γ; cx i j</code>.</li>
+  <li><b>Mixer layer.</b> Apply <code>rx</code> by the angle 2β to every qubit. This lets amplitude flow between bit strings, and the phases from the cost layer decide where it flows.</li>
+  <li>Repeat the two layers p times, each with its own γ and β, then measure.</li>
+</ol>
+<p>A classical optimizer adjusts the 2p angles so that the measured cost is as low as possible. With good angles, interference raises the probability of low-cost strings.</p>
+
+<h3>Run it</h3>
+<p>The square with one layer, at its best angles γ = 7π/8 and β = π/8. A random guess cuts 2 edges on average. This circuit cuts 3 on average, and the two perfect colourings 0101 and 1010 are the most likely outcomes.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 1; rz 1 7*pi/4; cx 0 1; cx 1 2; rz 2 7*pi/4; cx 1 2; cx 2 3; rz 3 7*pi/4; cx 2 3; cx 3 0; rz 0 7*pi/4; cx 3 0; rx 0-3 pi/4" data-title="Run it here: MaxCut on a square, one layer"></div>
+
+<h2>How good is it?</h2>
+<ul>
+  <li><b>More layers, better answers.</b> As p grows the circuit can approach the exact optimum: QAOA is a discretized form of slow, adiabatic evolution. But each layer adds depth, and noise takes back what depth gives.</li>
+  <li><b>It is a heuristic.</b> There is no proof of an advantage over the best classical algorithms for a problem of practical interest, and classical heuristics for MaxCut are very good. Whether QAOA wins at some size on some problem class is an open research question.</li>
+  <li><b>The hardware graph matters.</b> Each edge of the problem needs a two-qubit interaction. If the problem graph does not match the device's connections, <a href="compiling.html">routing</a> multiplies the depth.</li>
+  <li><b>Constraints.</b> Real problems have rules such as "choose exactly k items". They enter as penalty terms in the cost, which makes the landscape harder.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qaoa.html">QAOA</a> takes the cost as rows <code>i j w</code> for a term w·x<sub>i</sub>·x<sub>j</sub> and <code>i w</code> for w·x<sub>i</sub>, trains the angles and returns the best bits, their cost, their share of the shots and the mean cost. The square of this lesson: an edge is cut when x<sub>i</sub> + x<sub>j</sub> − 2x<sub>i</sub>x<sub>j</sub> = 1, so minimizing the negative cut gives</p>
+<pre><code>=QAOA("0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 -2; 1 -2; 2 -2; 3 -2")</code></pre>
+<p>The lowest cost is −4, at the bits 0101 and 1010: all four edges cut.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>What is the largest cut of a triangle?
+    <details class="answer"><summary>Answer</summary>2. With two colours, two of the three nodes always share one, so one edge is never cut.</details></li>
+  <li>How many angles does QAOA with 3 layers have, and how many two-qubit gates on a graph with 10 edges?
+    <details class="answer"><summary>Answer</summary>6 angles. Each edge costs 2 CX in each layer: 60 CX before routing.</details></li>
+  <li>Why can the result be read from a single measurement, unlike the energy in VQE for a molecule?
+    <details class="answer"><summary>Answer</summary>The cost contains only Z operators, so every measured bit string is itself a candidate solution whose cost is computed classically. Many shots are still used, to find the best string.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>6.7 QAOA</b> of the workbook <a href="downloads/QNative-course-6-algorithms.xlsx" download>6. Algorithms (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="vqe.html">&larr; VQE: the lowest energy</a>
+<a class="pager__next" href="molecular-hamiltonian.html">The molecular Hamiltonian &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

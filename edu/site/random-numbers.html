@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random numbers · QNative Learn</title>
+  <meta name="description" content="The simplest useful quantum circuit is one gate. A qubit in an equal superposition, measured, is a coin that no one could have predicted, by the laws of physics and not for lack of knowledge.">
+  <link rel="canonical" href="https://edu.qnative.site/random-numbers.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Random numbers · QNative Learn">
+  <meta property="og:description" content="The simplest useful quantum circuit is one gate. A qubit in an equal superposition, measured, is a coin that no one could have predicted, by the laws of physics and not for lack of knowledge.">
+  <meta property="og:url" content="https://edu.qnative.site/random-numbers.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-random-numbers">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a class="current" aria-current="page" href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Random numbers</h1>
+    <p class="lead">The simplest useful quantum circuit is one gate. A qubit in an equal superposition, measured, is a coin that no one could have predicted, by the laws of physics and not for lack of knowledge.</p>
+
+<h2>The circuit</h2>
+<p>Apply H to n qubits and measure. Each of the 2<sup>n</sup> outcomes has the same probability, and every measured bit is independent of the others.</p>
+<div class="qsim" data-circuit="h 0-2" data-title="Run it here: three random bits, eight equally likely outcomes"></div>
+<p><code>h 0-2</code> is short for H on the qubits 0, 1 and 2.</p>
+
+<h2>Why it is different from a computer's random numbers</h2>
+<p>The random numbers of an ordinary program are <b>pseudo-random</b>: produced by a formula from a starting value, the seed. Whoever knows the seed knows every number. That is fine for simulations and dangerous for cryptographic keys.</p>
+<p>A classical physical source, such as electronic noise, is unpredictable in practice. The outcome of measuring |+⟩ is unpredictable in principle: according to quantum mechanics there is nothing, anywhere, that determines it beforehand (<a href="superposition.html">lesson 2.2</a>). Commercial quantum random number generators use this, usually with photons.</p>
+<p>The box above is an honest example of the difference. It runs in your browser, so its "measurements" are pseudo-random numbers. Only the run on a device is the real thing.</p>
+
+<h2>What a real device adds</h2>
+<ul>
+  <li><b>Bias.</b> Readout errors and relaxation make 0 slightly more likely than 1. The raw bits are not perfectly fair.</li>
+  <li><b>Extraction.</b> Biased bits are turned into fewer, fair ones. The oldest method is von Neumann's: take the bits in pairs, output 0 for the pair 01, 1 for 10, and discard 00 and 11.</li>
+  <li><b>Trust.</b> How do you know the bits came from a quantum process and not from a recording? Certified randomness answers this with tests that only entangled qubits can pass, building on the Bell and <a href="ghz.html">GHZ</a> experiments.</li>
+</ul>
+
+<h2>Other distributions</h2>
+<p>A rotation instead of H gives a biased coin with any bias you want: after <code>ry</code> by the angle θ the probability of 1 is sin²(θ/2).</p>
+<div class="qsim" data-circuit="ry 0 pi/3" data-title="Run it here: a coin that shows 1 a quarter of the time"></div>
+<p>Circuits that entangle the qubits produce distributions over many bits that are hard to sample from classically. That observation is behind the "quantum supremacy" experiments, and it is the idea of sampling as a computational task.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qrand.html">QRAND</a> returns random numbers between 0 and 1. On the default backend they are pseudo-random. With the backend <code>ibm</code> the bits are measurements of qubits:</p>
+<pre><code>=QRAND()               one number
+=QRAND(5, 3)           5 rows and 3 columns of numbers
+=QRAND(1, 1, "ibm")    one number from measured qubits</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many qubits give a uniformly random number from 0 to 255?
+    <details class="answer"><summary>Answer</summary>Eight: 2⁸ = 256 outcomes.</details></li>
+  <li>A device gives 1 with probability 0.48. What is the probability that von Neumann's method outputs a bit from a pair, and is that bit fair?
+    <details class="answer"><summary>Answer</summary>The pairs 01 and 10 each have probability 0.52 · 0.48 ≈ 0.25, so a bit comes out of about half of the pairs. It is exactly fair, because the two pairs are equally likely.</details></li>
+  <li>Why is the result of <code>h 0</code> on a simulator not truly random?
+    <details class="answer"><summary>Answer</summary>The simulator computes the probabilities exactly and then draws the outcome with the computer's pseudo-random generator.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>5.5 Random numbers</b> of the workbook <a href="downloads/QNative-course-5-example-circuits.xlsx" download>5. Example circuits (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="superdense-coding.html">&larr; Superdense coding</a>
+<a class="pager__next" href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

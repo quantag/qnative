@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrices as transformations · QNative Learn</title>
+  <meta name="description" content="A matrix turns one vector into another. In a quantum computer every gate is a matrix, and running a circuit is multiplying by matrices in order.">
+  <link rel="canonical" href="https://edu.qnative.site/matrices.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Matrices as transformations · QNative Learn">
+  <meta property="og:description" content="A matrix turns one vector into another. In a quantum computer every gate is a matrix, and running a circuit is multiplying by matrices in order.">
+  <meta property="og:url" content="https://edu.qnative.site/matrices.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-matrices">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a class="current" aria-current="page" href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Matrices as transformations</h1>
+    <p class="lead">A matrix turns one vector into another. In a quantum computer every gate is a matrix, and running a circuit is multiplying by matrices in order.</p>
+
+<h2>A matrix acts on a vector</h2>
+<p>A 2 by 2 matrix times a column gives a column. Each entry of the result is a row of the matrix times the column:</p>
+<div class="eq"><table class="mx"><tbody><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></tbody></table> <table class="mx"><tbody><tr><td>x</td></tr><tr><td>y</td></tr></tbody></table> = <table class="mx"><tbody><tr><td>ax+by</td></tr><tr><td>cx+dy</td></tr></tbody></table></div>
+<p>The columns of a matrix tell you what it does to the basis: the first column is where |0⟩ goes, the second is where |1⟩ goes. For the gate X:</p>
+<div class="eq">X = <table class="mx"><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>    X|0⟩ = |1⟩,   X|1⟩ = |0⟩</div>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 250" width="470" height="250" role="img" aria-label="The gate H sends the basis vectors to plus and minus">
+<line x1="5" y1="150" x2="185" y2="150" class="ax"/><polygon points="185.0,150.0 178.6,152.7 178.6,147.3" class="fmut"/>
+<line x1="90" y1="235" x2="90" y2="45" class="ax"/><polygon points="90.0,45.0 92.7,51.4 87.3,51.4" class="fmut"/>
+<text x="90.0" y="26.0" text-anchor="middle">before</text>
+<line x1="90.0" y1="150.0" x2="162.8" y2="150.0" class="acc"/><polygon points="170.0,150.0 161.6,153.3 161.6,146.7" class="facc"/>
+<text x="186.0" y="166.0" text-anchor="middle">|0⟩</text>
+<line x1="90.0" y1="150.0" x2="90.0" y2="77.2" class="warm"/><polygon points="90.0,70.0 93.3,78.4 86.7,78.4" class="fwarm"/>
+<text x="106.0" y="62.0" text-anchor="middle">|1⟩</text>
+<line x1="265" y1="150" x2="445" y2="150" class="ax"/><polygon points="445.0,150.0 438.6,152.7 438.6,147.3" class="fmut"/>
+<line x1="350" y1="235" x2="350" y2="45" class="ax"/><polygon points="350.0,45.0 352.7,51.4 347.3,51.4" class="fmut"/>
+<text x="350.0" y="26.0" text-anchor="middle">after H</text>
+<line x1="350.0" y1="150.0" x2="401.5" y2="98.5" class="acc"/><polygon points="406.6,93.4 403.0,101.7 398.3,97.0" class="facc"/>
+<text x="422.6" y="85.4" text-anchor="middle">H|0⟩ = |+⟩</text>
+<line x1="350.0" y1="150.0" x2="401.5" y2="201.5" class="warm"/><polygon points="406.6,206.6 398.3,203.0 403.0,198.3" class="fwarm"/>
+<text x="422.6" y="222.6" text-anchor="middle">H|1⟩ = |−⟩</text>
+<line x1="200.0" y1="150.0" x2="242.8" y2="150.0" class="ln"/><polygon points="250.0,150.0 241.6,153.3 241.6,146.7" class="fln"/>
+<text x="225.0" y="140.0" text-anchor="middle">H</text>
+</svg>
+<figcaption>A matrix is known by what it does to the basis vectors. The gate H sends |0⟩ to |+⟩ and |1⟩ to |−⟩.</figcaption></figure>
+<p>The action is <b>linear</b>: <span class="math">A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩</span>. Knowing what a gate does to the basis states is knowing what it does to every state.</p>
+
+<h2>Multiplying matrices</h2>
+<p>Applying A and then B is one matrix, the product BA. The entry in row r and column c of the product is row r of the left matrix times column c of the right one.</p>
+<div class="eq">Z X = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−1</td></tr></tbody></table> <table class="mx"><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table> = <table class="mx"><tbody><tr><td>0</td><td>1</td></tr><tr><td>−1</td><td>0</td></tr></tbody></table></div>
+<div class="eq">X Z = <table class="mx"><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table> <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−1</td></tr></tbody></table> = <table class="mx"><tbody><tr><td>0</td><td>−1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table></div>
+<p>Two things to notice. The order matters: <span class="math">ZX = −XZ</span>, the matrices do not <b>commute</b>.
+And the order of writing is reversed against the order of time: in <span class="math">BA|ψ⟩</span> the matrix A acts first. A circuit is read from left to right, its formula from right to left.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="Run it here: H, then Z, then H is the matrix HZH = X"></div>
+
+<h2>The identity and the inverse</h2>
+<p>The identity matrix I changes nothing. The inverse of A undoes it: <span class="math">A⁻¹A = I</span>. For the gates of this lesson, <span class="math">XX = I</span> and <span class="math">ZZ = I</span>: each is its own inverse.</p>
+
+<h2>The conjugate transpose</h2>
+<p>The <b>dagger</b> of a matrix, A†, is its transpose with every entry conjugated: rows become columns, and i becomes −i.</p>
+<div class="eq">S = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>i</td></tr></tbody></table>    S† = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−i</td></tr></tbody></table></div>
+<p>It is the operation that turns a ket into a bra: <span class="math">(|ψ⟩)† = ⟨ψ|</span>, and <span class="math">(A|ψ⟩)† = ⟨ψ|A†</span>. The next lesson uses it to say which matrices are allowed as gates.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Compute <span class="math">H|1⟩</span> for <span class="math">H = 1/√2 (1 1; 1 −1)</span>.
+    <details class="answer"><summary>Answer</summary>The second column of H: (1, −1)/√2 = |−⟩.</details></li>
+  <li>Compute the matrix <span class="math">HH</span>.
+    <details class="answer"><summary>Answer</summary>½ (1+1, 1−1; 1−1, 1+1) = I. H undoes itself.</details></li>
+  <li>A circuit applies S and then H. Which product describes it, HS or SH?
+    <details class="answer"><summary>Answer</summary>HS: the matrix next to the state acts first.</details></li>
+  <li>Compute the dagger of <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Answer</summary>Transpose: (0 i; −i 0). Conjugate: (0 −i; i 0). So Y† = Y.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>1.3 Matrices</b> of the workbook <a href="downloads/QNative-course-1-linear-algebra.xlsx" download>1. Linear algebra (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="vectors.html">&larr; Vectors and Dirac notation</a>
+<a class="pager__next" href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

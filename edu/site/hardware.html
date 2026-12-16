@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Types of quantum computers · QNative Learn</title>
+  <meta name="description" content="A qubit can be a superconducting circuit, a single atom, a particle of light or an electron in silicon. Each kind makes a different trade between speed, accuracy, size and connectivity. Nobody knows yet which will win.">
+  <link rel="canonical" href="https://edu.qnative.site/hardware.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Types of quantum computers · QNative Learn">
+  <meta property="og:description" content="A qubit can be a superconducting circuit, a single atom, a particle of light or an electron in silicon. Each kind makes a different trade between speed, accuracy, size and connectivity. Nobody knows yet which will win.">
+  <meta property="og:url" content="https://edu.qnative.site/hardware.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-hardware">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a class="current" aria-current="page" href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Types of quantum computers</h1>
+    <p class="lead">A qubit can be a superconducting circuit, a single atom, a particle of light or an electron in silicon. Each kind makes a different trade between speed, accuracy, size and connectivity. Nobody knows yet which will win.</p>
+
+<p>The numbers in this lesson are orders of magnitude, to compare the kinds with each other. Record values change every few months: for those, look at what each maker publishes.</p>
+
+<h2>Superconducting circuits</h2>
+<p>A small circuit of superconducting metal on a chip behaves like an artificial atom. Its two lowest energy levels are the qubit, and the most common design is called the transmon. Gates are microwave pulses.</p>
+<ul>
+  <li><b>Conditions:</b> about 0.01 kelvin, in a dilution refrigerator.</li>
+  <li><b>Strengths:</b> fast gates, tens to hundreds of nanoseconds. Made with chip-industry methods. The largest general-purpose processors so far.</li>
+  <li><b>Weaknesses:</b> coherence of only about a tenth of a millisecond to a millisecond. Each qubit talks only to its neighbours on the chip. No two qubits are exactly alike. Wiring and cooling grow with the size.</li>
+  <li><b>Who builds them:</b> IBM, Google, Rigetti, IQM, Alice &amp; Bob and others.</li>
+</ul>
+
+<h2>Trapped ions</h2>
+<p>Single charged atoms, for example of ytterbium, barium or calcium, are held in a vacuum by electric fields. Two internal states of each atom are the qubit. Gates are laser or microwave pulses, and the ions interact through their shared motion.</p>
+<ul>
+  <li><b>Strengths:</b> all ions of a kind are identical. Coherence of seconds to minutes. The most accurate gates and readout of any platform. Any ion can interact with any other.</li>
+  <li><b>Weaknesses:</b> slow. A two-qubit gate takes from tens of microseconds to a millisecond, a thousand times longer than in a superconducting chip. Scaling past a few dozen ions needs ions to be shuttled or modules to be linked.</li>
+  <li><b>Who builds them:</b> Quantinuum, IonQ, Alpine Quantum Technologies and others.</li>
+</ul>
+
+<h2>Neutral atoms</h2>
+<p>Uncharged atoms, often rubidium, strontium or ytterbium, are held by focused laser beams called optical tweezers and arranged in any pattern. To interact, two atoms are excited to very large Rydberg states.</p>
+<ul>
+  <li><b>Strengths:</b> hundreds to thousands of identical qubits in one array. The arrangement can be changed during the computation by moving atoms. Long coherence.</li>
+  <li><b>Weaknesses:</b> slow readout and slow cycles. Atoms are sometimes lost and have to be replaced. Two-qubit gates are behind ions in accuracy.</li>
+  <li><b>Who builds them:</b> QuEra, Pasqal, Atom Computing, Infleqtion, planqc and others.</li>
+</ul>
+
+<h2>Photons</h2>
+<p>The qubit is carried by particles of light: by their path, their polarization or their time of arrival. Gates are optical elements on a chip.</p>
+<ul>
+  <li><b>Strengths:</b> light hardly interacts with anything, so the qubits do not decohere, and they travel through ordinary optical fibre. Most of the machine works at room temperature.</li>
+  <li><b>Weaknesses:</b> for the same reason two photons hardly interact with each other, so two-qubit gates only succeed some of the time. Lost photons are the main error. These machines compute by measurement (<a href="mbqc.html">lesson 8.2</a>) and need very large numbers of components.</li>
+  <li><b>Who builds them:</b> PsiQuantum, Xanadu, Quandela and others.</li>
+</ul>
+
+<h2>Spins in semiconductors</h2>
+<p>The spin of a single electron, trapped in a tiny structure in silicon called a quantum dot, is the qubit. It is the direct descendant of the Stern-Gerlach experiment. A related kind uses defects in diamond.</p>
+<ul>
+  <li><b>Strengths:</b> the qubits are a few tens of nanometres across, millions would fit on a chip, and they can be made in existing chip factories. Some designs work above 1 kelvin.</li>
+  <li><b>Weaknesses:</b> the youngest of the main platforms: processors have a handful to a few dozen qubits, and making them all alike is hard.</li>
+  <li><b>Who builds them:</b> Intel, Quantum Motion, Diraq and others. Diamond: Quantum Brilliance and others.</li>
+</ul>
+
+<h2>Two that are different in kind</h2>
+<p><b>Quantum annealers.</b> Machines such as those of D-Wave have thousands of superconducting qubits but no gates. They let the qubits settle towards a low-energy state of a problem you encode in their couplings. They are built for optimization problems and cannot run the circuits of this course.</p>
+<p><b>Topological qubits.</b> An approach, pursued above all by Microsoft, that would store a qubit in a collective state of matter that local noise cannot disturb. It promises qubits that need far less error correction. A working qubit of this kind has not been convincingly demonstrated yet (<a href="topological-qubits.html">lesson 8.4</a>).</p>
+
+<h2>Side by side</h2>
+<table class="data">
+  <tr><th>kind</th><th>two-qubit gate takes</th><th>state survives</th><th>connections</th></tr>
+  <tr><td>superconducting</td><td>10 to 500 ns</td><td>0.1 to 1 ms</td><td>neighbours on the chip</td></tr>
+  <tr><td>trapped ions</td><td>10 µs to 1 ms</td><td>seconds to minutes</td><td>any to any</td></tr>
+  <tr><td>neutral atoms</td><td>about 1 µs</td><td>seconds</td><td>neighbours, and atoms can be moved</td></tr>
+  <tr><td>photons</td><td>set by the optics</td><td>until the photon is lost</td><td>by wiring the light</td></tr>
+  <tr><td>spins in silicon</td><td>10 ns to 1 µs</td><td>milliseconds to seconds</td><td>neighbours</td></tr>
+</table>
+<p>What counts is not one column but the ratio: how many gates fit into the time the state survives, and how accurate each is. Fast and short-lived can equal slow and long-lived.</p>
+
+<h2>What it means for your program</h2>
+<p>A circuit is written without a machine in mind. A compiler then rewrites it for one device: into that device's own gates, and with extra swaps where two qubits are not connected (<a href="compiling.html">lesson 4.4</a>). The same circuit can be shallow on an ion trap, where everything is connected, and deep on a chip, and it will still finish sooner on the chip.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The backend <code>ibm</code> runs a circuit on IBM's superconducting processors, and <code>qdmi</code> on devices that offer the QDMI interface. The circuit text stays the same: see <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Platform A: gates of 100 ns, coherence 0.2 ms. Platform B: gates of 100 µs, coherence 10 s. Which fits more gates into its coherence time?
+    <details class="answer"><summary>Answer</summary>A: 0.2 ms / 100 ns = 2,000. B: 10 s / 100 µs = 100,000. B fits more, and A finishes its 2,000 gates five hundred times sooner.</details></li>
+  <li>Why can a D-Wave annealer not run Grover's algorithm?
+    <details class="answer"><summary>Answer</summary>It has no gates. It only relaxes towards a low-energy state of a programmed problem.</details></li>
+  <li>Your circuit has a <code>cx</code> between qubits that are far apart on a superconducting chip. What will the compiler do?
+    <details class="answer"><summary>Answer</summary>Insert swap gates to bring the two states next to each other, which makes the circuit deeper and noisier.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>3.4 Types</b> of the workbook <a href="downloads/QNative-course-3-quantum-computer.xlsx" download>3. The quantum computer (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="quantum-computer.html">&larr; What makes a quantum computer</a>
+<a class="pager__next" href="noise.html">Noise and error correction &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

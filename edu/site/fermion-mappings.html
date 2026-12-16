@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From electrons to qubits · QNative Learn</title>
+  <meta name="description" content="Electrons obey a sign rule that qubits do not. A mapping translates the electronic Hamiltonian into Pauli strings while keeping that rule. Jordan-Wigner is the simplest, and parity and Bravyi-Kitaev are variations with different costs.">
+  <link rel="canonical" href="https://edu.qnative.site/fermion-mappings.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="From electrons to qubits · QNative Learn">
+  <meta property="og:description" content="Electrons obey a sign rule that qubits do not. A mapping translates the electronic Hamiltonian into Pauli strings while keeping that rule. Jordan-Wigner is the simplest, and parity and Bravyi-Kitaev are variations with different costs.">
+  <meta property="og:url" content="https://edu.qnative.site/fermion-mappings.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-fermion-mappings">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a class="current" aria-current="page" href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>From electrons to qubits</h1>
+    <p class="lead">Electrons obey a sign rule that qubits do not. A mapping translates the electronic Hamiltonian into Pauli strings while keeping that rule. Jordan-Wigner is the simplest, and parity and Bravyi-Kitaev are variations with different costs.</p>
+
+<h2>Occupation numbers</h2>
+<p>With the orbitals fixed, a state of the electrons is described by saying which spin orbitals are occupied. That is one bit for each spin orbital, so one qubit for each: 1 for occupied, 0 for empty.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 170" width="430" height="170" role="img" aria-label="Spin orbitals mapped to qubits: an occupied orbital is 1">
+<rect x="40" y="30" width="70" height="40" rx="6" class="box"/><text x="75" y="20" text-anchor="middle" class="fmut">orbital 1 ↑</text>
+<circle cx="75" cy="50" r="9" class="facc"/>
+<line x1="75" y1="74" x2="75" y2="104" class="dash"/>
+<rect x="53" y="106" width="44" height="34" rx="4" class="box"/><text x="75" y="128" text-anchor="middle">1</text><text x="75" y="158" text-anchor="middle" class="fmut">qubit 0</text>
+<rect x="132" y="30" width="70" height="40" rx="6" class="box"/><text x="167" y="20" text-anchor="middle" class="fmut">orbital 2 ↑</text>
+<line x1="167" y1="74" x2="167" y2="104" class="dash"/>
+<rect x="145" y="106" width="44" height="34" rx="4" class="box"/><text x="167" y="128" text-anchor="middle">0</text><text x="167" y="158" text-anchor="middle" class="fmut">qubit 1</text>
+<rect x="224" y="30" width="70" height="40" rx="6" class="box"/><text x="259" y="20" text-anchor="middle" class="fmut">orbital 1 ↓</text>
+<circle cx="259" cy="50" r="9" class="facc"/>
+<line x1="259" y1="74" x2="259" y2="104" class="dash"/>
+<rect x="237" y="106" width="44" height="34" rx="4" class="box"/><text x="259" y="128" text-anchor="middle">1</text><text x="259" y="158" text-anchor="middle" class="fmut">qubit 2</text>
+<rect x="316" y="30" width="70" height="40" rx="6" class="box"/><text x="351" y="20" text-anchor="middle" class="fmut">orbital 2 ↓</text>
+<line x1="351" y1="74" x2="351" y2="104" class="dash"/>
+<rect x="329" y="106" width="44" height="34" rx="4" class="box"/><text x="351" y="128" text-anchor="middle">0</text><text x="351" y="158" text-anchor="middle" class="fmut">qubit 3</text>
+</svg>
+<figcaption>The Hartree-Fock state of H₂ in the smallest basis: both electrons in the lowest orbital, one with each spin. In the order QNative uses, spin-up orbitals first, the qubits 0 and 2 are 1.</figcaption></figure>
+
+<h2>Creating and removing electrons</h2>
+<p>The Hamiltonian is written with two kinds of operators for each spin orbital p: <span class="math">a<sub>p</sub>†</span> puts an electron into it and <span class="math">a<sub>p</sub></span> takes one out. In this language</p>
+<div class="eq">H = Σ h<sub>pq</sub> a<sub>p</sub>†a<sub>q</sub> + ½ Σ h<sub>pqrs</sub> a<sub>p</sub>†a<sub>q</sub>†a<sub>r</sub>a<sub>s</sub> + constant</div>
+<p>The numbers h are the integrals from the <a href="hartree-fock.html">previous lesson</a>. The first sum moves one electron from orbital q to p, the second moves two at once: that is the repulsion.</p>
+<p>The fermionic sign rule is in how these operators combine: exchanging two of them on different orbitals gives a minus sign, <span class="math">a<sub>p</sub>a<sub>q</sub> = −a<sub>q</sub>a<sub>p</sub></span>. Operators on different qubits simply commute. The mapping has to repair that.</p>
+
+<h2>Jordan-Wigner</h2>
+<p>On one qubit, the matrix that turns |1⟩ into |0⟩ is <span class="math">(X + iY)/2</span>. The Jordan-Wigner mapping uses it and adds a string of Z gates on all the qubits before it:</p>
+<div class="eq">a<sub>p</sub> = Z₀ Z₁ … Z<sub>p−1</sub> · (X<sub>p</sub> + iY<sub>p</sub>)/2</div>
+<p>The Z string counts the electrons in the orbitals before p and gives −1 if their number is odd. That is exactly the sign an electron collects when it is moved past the others.</p>
+<p>Substituting into H turns every term into a sum of <b>Pauli strings</b> with real coefficients. For H₂ in STO-3G the result has 4 qubits and 14 strings besides the constant, for example</p>
+<div class="eq">H = −0.0906 + 0.1722 Z₀ − 0.2258 Z₁ + 0.1209 Z₁Z₀ + … + 0.0452 X₃X₂X₁X₀ + …</div>
+<p><b>The cost.</b> Jordan-Wigner is simple, and the occupation of an orbital is one qubit. But the Z strings can be as long as the whole register, which means long chains of two-qubit gates.</p>
+
+<h2>Parity and Bravyi-Kitaev</h2>
+<ul>
+  <li><b>Parity mapping.</b> Qubit p stores the parity of the number of electrons in the orbitals 0 to p instead of the occupation of p. The Z strings disappear, and updating becomes the long part. Its practical benefit: the number of electrons of each spin is fixed, so two qubits always hold known values and can be removed. H₂ needs 2 qubits instead of 4.</li>
+  <li><b>Bravyi-Kitaev.</b> Stores a mix of occupations and parities in a tree arrangement, so that every operator touches only about log₂ n qubits instead of n.</li>
+</ul>
+<p>All three describe the same physics and give the same energies. They differ in how many gates the circuits need.</p>
+
+<h2>Tapering</h2>
+<p>Molecules have symmetries: the number of electrons, their spin, mirror planes of the geometry. Each symmetry fixes the value of some combination of qubits in the ground state, and each such qubit can be removed. This is <b>tapering</b>. H₂ shrinks to a single qubit:</p>
+<div class="eq">H = −0.3211 + 0.7959 Z + 0.1809 X</div>
+<p>You can now solve the hydrogen molecule with the tools of module 1. The state |1⟩ gives −0.3211 − 0.7959 = −1.1170 Ha, the Hartree-Fock energy. The lowest eigenvalue is</p>
+<div class="eq">−0.3211 − √(0.7959² + 0.1809²) = −1.1373 Ha</div>
+<p>the exact energy. Try to reach it with one rotation:</p>
+<div class="vqe-widget" data-hamiltonian="I -0.32112415; Z 0.79587485; X 0.1809312" data-ansatz="ry 0 p0; rz 0 p1" data-ground="−1.137306"></div>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The mapping is a word in the options of <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a>. Each call returns the Hamiltonian as rows of a Pauli string and its coefficient:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735")                    Jordan-Wigner, 4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "parity")          2 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "bravyi-kitaev")   4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "taper")           1 qubit: the three rows above</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>In Jordan-Wigner, which basis state of 4 qubits is "electrons in the spin orbitals 0 and 2"? Write it with qubit 0 last.
+    <details class="answer"><summary>Answer</summary>0101.</details></li>
+  <li>How long is the Z string of a<sub>p</sub> for p = 9 in Jordan-Wigner?
+    <details class="answer"><summary>Answer</summary>Nine Z gates, on the qubits 0 to 8.</details></li>
+  <li>Using the one-qubit Hamiltonian of H₂, what is the energy of the state |0⟩, and what does it tell you?
+    <details class="answer"><summary>Answer</summary>−0.3211 + 0.7959 = +0.4748 Ha. It is far above the others: this is the state with both electrons in the upper orbital.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>7.3 Mappings</b> of the workbook <a href="downloads/QNative-course-7-chemistry.xlsx" download>7. Quantum chemistry (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="hartree-fock.html">&larr; Orbitals and Hartree-Fock</a>
+<a class="pager__next" href="uccsd.html">The UCCSD ansatz &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

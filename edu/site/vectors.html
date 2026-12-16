@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectors and Dirac notation · QNative Learn</title>
+  <meta name="description" content="A quantum state is a column of complex numbers. Dirac&#x27;s bra-ket notation is a compact way to write such columns and the products between them.">
+  <link rel="canonical" href="https://edu.qnative.site/vectors.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Vectors and Dirac notation · QNative Learn">
+  <meta property="og:description" content="A quantum state is a column of complex numbers. Dirac&#x27;s bra-ket notation is a compact way to write such columns and the products between them.">
+  <meta property="og:url" content="https://edu.qnative.site/vectors.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-vectors">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a class="current" aria-current="page" href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Vectors and Dirac notation</h1>
+    <p class="lead">A quantum state is a column of complex numbers. Dirac's bra-ket notation is a compact way to write such columns and the products between them.</p>
+
+<h2>Kets: column vectors</h2>
+<p>A vector with two complex entries is written as a <b>ket</b>:</p>
+<div class="eq">|ψ⟩ = <table class="mx"><tbody><tr><td>α</td></tr><tr><td>β</td></tr></tbody></table></div>
+<p>Vectors are added entry by entry and multiplied by numbers entry by entry. Two vectors get their own names, and together they are called the computational basis:</p>
+<div class="eq">|0⟩ = <table class="mx"><tbody><tr><td>1</td></tr><tr><td>0</td></tr></tbody></table>   |1⟩ = <table class="mx"><tbody><tr><td>0</td></tr><tr><td>1</td></tr></tbody></table></div>
+<p>Every vector with two entries is a combination of them. Such a combination is called a <b>superposition</b>:</p>
+<div class="eq"><table class="mx"><tbody><tr><td>α</td></tr><tr><td>β</td></tr></tbody></table> = α|0⟩ + β|1⟩</div>
+
+<h2>Bras and the inner product</h2>
+<p>The <b>bra</b> ⟨ψ| is the same vector turned into a row, with every entry conjugated:</p>
+<div class="eq">⟨ψ| = ( α*  β* )</div>
+<p>A bra times a ket is a single number, the <b>inner product</b>. For <span class="math">|φ⟩ = γ|0⟩ + δ|1⟩</span>:</p>
+<div class="eq">⟨ψ|φ⟩ = α*γ + β*δ</div>
+<p>Three facts carry most of the course:</p>
+<ul>
+  <li><b>Length.</b> <span class="math">⟨ψ|ψ⟩ = |α|² + |β|²</span> is the squared length of the vector. A quantum state always has length 1: it is <b>normalized</b>.</li>
+  <li><b>Orthogonality.</b> If <span class="math">⟨ψ|φ⟩ = 0</span> the vectors are orthogonal. States that a measurement can tell apart with certainty are orthogonal: <span class="math">⟨0|1⟩ = 0</span>.</li>
+  <li><b>Overlap.</b> <span class="math">|⟨φ|ψ⟩|²</span> is the probability that a system in the state |ψ⟩ is found in the state |φ⟩ when you test for it. In particular <span class="math">α = ⟨0|ψ⟩</span>, and |α|² is the probability of reading 0.</li>
+</ul>
+
+<h2>Bases</h2>
+<p>A <b>basis</b> is a set of orthogonal vectors of length 1 that every vector can be built from. |0⟩ and |1⟩ are one basis. Another one that is used all the time:</p>
+<div class="eq">|+⟩ = 1/√2 <table class="mx"><tbody><tr><td>1</td></tr><tr><td>1</td></tr></tbody></table>   |−⟩ = 1/√2 <table class="mx"><tbody><tr><td>1</td></tr><tr><td>−1</td></tr></tbody></table></div>
+<p>Check: <span class="math">⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0</span>, and both have length 1. The same state has different coordinates in different bases:
+<span class="math">|0⟩ = (|+⟩ + |−⟩)/√2</span>. Choosing the basis in which to measure is a large part of designing a quantum algorithm.</p>
+
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" aria-label="A state as a vector with components along the basis states">
+<line x1="40" y1="200" x2="330" y2="200" class="ax"/><polygon points="330.0,200.0 323.6,202.7 323.6,197.3" class="fmut"/>
+<line x1="150" y1="250" x2="150" y2="25" class="ax"/><polygon points="150.0,25.0 152.7,31.4 147.3,31.4" class="fmut"/>
+<text x="322.0" y="218.0" text-anchor="middle">|0⟩</text>
+<text x="130.0" y="34.0" text-anchor="middle">|1⟩</text>
+<line x1="150.0" y1="200.0" x2="251.0" y2="99.0" class="pri"/><polygon points="256.1,93.9 252.5,102.2 247.8,97.5" class="fpri"/>
+<text x="278.1" y="90.0" text-anchor="middle">|+⟩</text>
+<line x1="150.0" y1="200.0" x2="192.6" y2="242.6" class="pri"/><polygon points="197.7,247.7 189.5,244.2 194.2,239.5" class="fpri"/>
+<text x="222.0" y="256.0" text-anchor="middle">|−⟩</text>
+<line x1="272.9" y1="114.0" x2="272.9" y2="200" class="dash"/><line x1="272.9" y1="114.0" x2="150" y2="114.0" class="dash"/>
+<line x1="150.0" y1="200.0" x2="267.0" y2="118.1" class="acc"/><polygon points="272.9,114.0 267.9,121.5 264.1,116.0" class="facc"/>
+<text x="292.9" y="116.0" text-anchor="middle">|ψ⟩</text>
+<text x="272.9" y="218.0" text-anchor="middle">α</text>
+<text x="138.0" y="118.0" text-anchor="middle">β</text>
+<path d="M300 200 A150 150 0 0 0 150 50" class="dash"/>
+</svg>
+<figcaption>A state with real amplitudes drawn as an arrow of length 1. Its components along |0⟩ and |1⟩ are α and β. The pair |+⟩, |−⟩ is the same pair of axes turned by 45°. With complex amplitudes the picture needs more dimensions, and the algebra stays the same.</figcaption></figure>
+<h2>More entries</h2>
+<p>Nothing changes for longer vectors. Two qubits are a vector with 4 entries, three qubits one with 8, n qubits one with 2<sup>n</sup>. The inner product is still the sum of conjugated entries times entries.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Is <span class="math">(3/5)|0⟩ + (4i/5)|1⟩</span> normalized?
+    <details class="answer"><summary>Answer</summary>Yes: (3/5)² + |4i/5|² = 9/25 + 16/25 = 1.</details></li>
+  <li>Normalize the vector <span class="math">|0⟩ + 2|1⟩</span>.
+    <details class="answer"><summary>Answer</summary>Its squared length is 1 + 4 = 5, so divide by √5: (|0⟩ + 2|1⟩)/√5.</details></li>
+  <li>Compute <span class="math">⟨+|0⟩</span>. What is the probability that a qubit in |0⟩ is found in |+⟩?
+    <details class="answer"><summary>Answer</summary>⟨+|0⟩ = 1/√2, so the probability is 1/2.</details></li>
+  <li>Compute ⟨ψ|φ⟩ for <span class="math">|ψ⟩ = (|0⟩ + i|1⟩)/√2</span> and <span class="math">|φ⟩ = (|0⟩ − i|1⟩)/√2</span>.
+    <details class="answer"><summary>Answer</summary>(1·1 + (i)*·(−i))/2 = (1 + (−i)(−i))/2 = (1 − 1)/2 = 0. They are orthogonal: do not forget to conjugate the bra.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>1.2 Vectors</b> of the workbook <a href="downloads/QNative-course-1-linear-algebra.xlsx" download>1. Linear algebra (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="complex-numbers.html">&larr; Complex numbers</a>
+<a class="pager__next" href="matrices.html">Matrices as transformations &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

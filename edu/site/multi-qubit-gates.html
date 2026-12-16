@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gates on many qubits and universal sets · QNative Learn</title>
+  <meta name="description" content="A handful of gates is enough to build every quantum computation. This lesson adds the gates with more than one control, shows how gates are built from each other, and says which sets are complete.">
+  <link rel="canonical" href="https://edu.qnative.site/multi-qubit-gates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Gates on many qubits and universal sets · QNative Learn">
+  <meta property="og:description" content="A handful of gates is enough to build every quantum computation. This lesson adds the gates with more than one control, shows how gates are built from each other, and says which sets are complete.">
+  <meta property="og:url" content="https://edu.qnative.site/multi-qubit-gates.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-multi-qubit-gates">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a class="current" aria-current="page" href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Gates on many qubits and universal sets</h1>
+    <p class="lead">A handful of gates is enough to build every quantum computation. This lesson adds the gates with more than one control, shows how gates are built from each other, and says which sets are complete.</p>
+
+<h2>Controlled gates</h2>
+<p>A <b>controlled</b> gate applies a one-qubit gate U to the target only in the part of the state where the control is 1. CX is the controlled X, CZ the controlled Z. As a matrix, with the control as the first qubit:</p>
+<div class="eq">controlled-U = <table class="mx"><tbody><tr><td>I</td><td>0</td></tr><tr><td>0</td><td>U</td></tr></tbody></table></div>
+<p>The control is not measured. If it is in a superposition, both things happen in superposition, and the two qubits become <a href="entanglement.html">entangled</a>.</p>
+<p>CZ has a pleasant property: it only changes the sign of |11⟩, so it does not matter which qubit is called the control.</p>
+
+<h2>Building gates from gates</h2>
+<p>Because <span class="math">HZH = X</span>, a CZ between two H gates on the target is a CX. Devices whose native two-qubit gate is CZ make every CX this way:</p>
+<div class="qsim" data-circuit="x 0; h 1; cz 0 1; h 1" data-title="Run it here: H, CZ, H acts as cx 0 1"></div>
+<p>Three CX gates in alternating directions exchange the states of two qubits. This is the SWAP gate, and it is what a compiler inserts when two qubits are not neighbours:</p>
+<div class="qsim" data-circuit="x 0; cx 0 1; cx 1 0; cx 0 1" data-title="Run it here: the 1 moves from qubit 0 to qubit 1"></div>
+
+<h2>The Toffoli gate</h2>
+<p><code>ccx</code>, the Toffoli gate, flips the target only if both controls are 1. On basis states it computes the AND of two bits into a third. With it, and X for NOT, any classical logic circuit can be run on a quantum computer, reversibly. This is how the arithmetic inside Shor's algorithm and the oracles of Grover's algorithm are built.</p>
+<div class="qsim" data-circuit="x 0; x 1; ccx 0 1 2" data-title="Run it here: remove one of the X gates and the target stays 0"></div>
+<p>No device has a native Toffoli. It is compiled into one- and two-qubit gates: the standard form uses 6 CX gates and 7 T gates. Gates with more controls cost more still, which is why the count of controls matters in every estimate.</p>
+
+<h2>Universal sets</h2>
+<p>A set of gates is <b>universal</b> if every unitary on any number of qubits can be built from it, to any accuracy you ask for.</p>
+<ul>
+  <li><b>All one-qubit rotations plus CX</b> is universal, exactly. This is the set in which circuits are usually written.</li>
+  <li><b>H, T and CX</b> is universal too, although it is finite. Rotations by arbitrary angles are approximated by long words of H and T, and the length grows only slowly with the accuracy (the Solovay-Kitaev theorem).</li>
+</ul>
+<p>Entangling gates are indispensable: without them n qubits are n separate arrows, which is easy to simulate.</p>
+
+<h2>Clifford gates, and why T is special</h2>
+<p>The gates H, S and CX generate the <b>Clifford group</b>. Circuits made only of them can produce large entangled states, yet they can be simulated efficiently on a classical computer (the Gottesman-Knill theorem). All the quantum power comes from adding one gate outside the group, such as T.</p>
+<p>This matters in practice. In error-corrected machines Clifford gates are cheap and T gates are expensive, so the cost of a large algorithm is quoted as its <b>T count</b>.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>What does <code>cz 0 1</code> do to the state |+⟩|+⟩? Is the result entangled?
+    <details class="answer"><summary>Answer</summary>It gives (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2. The product test of lesson 1.5 fails: ¼ · (−¼) ≠ ¼ · ¼. It is entangled.</details></li>
+  <li>How many CX gates does a SWAP cost, and a SWAP on a device whose native gate is CZ?
+    <details class="answer"><summary>Answer</summary>Three CX. With CZ: three CZ and H gates around them.</details></li>
+  <li>Is the set {H, S, CX} universal?
+    <details class="answer"><summary>Answer</summary>No. It generates only Clifford circuits. Adding T makes it universal.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>4.3 Many qubits</b> of the workbook <a href="downloads/QNative-course-4-circuits.xlsx" download>4. Circuits and gates (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="entanglement.html">&larr; Two qubits and entanglement</a>
+<a class="pager__next" href="compiling.html">From a circuit to a device &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

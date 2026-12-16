@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GHZ states · QNative Learn</title>
+  <meta name="description" content="The Bell pair extended to many qubits: all zeros and all ones in superposition. It is named after Greenberger, Horne and Zeilinger, and it is the standard first test of a multi-qubit device.">
+  <link rel="canonical" href="https://edu.qnative.site/ghz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="GHZ states · QNative Learn">
+  <meta property="og:description" content="The Bell pair extended to many qubits: all zeros and all ones in superposition. It is named after Greenberger, Horne and Zeilinger, and it is the standard first test of a multi-qubit device.">
+  <meta property="og:url" content="https://edu.qnative.site/ghz.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-ghz">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a class="current" aria-current="page" href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>GHZ states</h1>
+    <p class="lead">The Bell pair extended to many qubits: all zeros and all ones in superposition. It is named after Greenberger, Horne and Zeilinger, and it is the standard first test of a multi-qubit device.</p>
+
+<h2>The circuit</h2>
+<p>One H, then a chain of CX gates that passes the superposition along:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3" data-title="Run it here: a GHZ state of 4 qubits"></div>
+<p>Only two outcomes appear, 0000 and 1111. The state is</p>
+<div class="eq">|GHZ⟩ = (|00…0⟩ + |11…1⟩)/√2</div>
+<p>Step by step for three qubits, with qubit 0 written last:</p>
+<div class="eq">|000⟩ → (|000⟩ + |001⟩)/√2 → (|000⟩ + |011⟩)/√2 → (|000⟩ + |111⟩)/√2</div>
+
+<h2>Stronger than pairs</h2>
+<p>Measure any one qubit of a GHZ state and all the others are fixed at once. Lose one qubit and the rest are left with no entanglement at all: just a classical mixture of all zeros and all ones. The entanglement belongs to the whole and to no pair inside it.</p>
+<p>The GHZ state also gives the sharpest conflict with the idea that outcomes are fixed in advance. Measure all three qubits along x, which means applying H to each first. Quantum mechanics says the number of ones is always even:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; h 0; h 1; h 2" data-title="Run it here: only 000, 011, 101 and 110 appear"></div>
+<p>Any assignment of predetermined values that reproduces the other measurements of this state (two qubits along y and one along x) predicts an odd number here, every single time. For a Bell pair the conflict shows only in statistics. Here one run is enough in principle.</p>
+
+<h2>Shallower circuits</h2>
+<p>The chain above has a depth that grows with the number of qubits. Spreading from the middle outwards, or as a tree, reaches n qubits in about log n layers on a device where the needed pairs are connected:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 0 2; cx 1 3" data-title="Run it here: the same state in fewer layers"></div>
+
+<h2>As a benchmark</h2>
+<p>On a real device, wrong outcomes appear next to the two right ones, and the share of all-zeros plus all-ones falls as the chain grows. One flipped qubit anywhere spoils the outcome, so this share roughly follows the product of all the gate and readout fidelities.</p>
+<p>Counts alone do not prove the state: a device that had lost the phase between the two parts would give the same counts. The full test also measures the parity along x, as above. The largest GHZ state a machine can prepare with a fidelity above one half is a common way to say how many qubits it can really entangle.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>In Excel, a GHZ state of 5 qubits, on the simulator and on an IBM device:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000)
+=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000, "ibm")</code></pre>
+<p>On a Flipper Zero the QNative app shows this circuit on 4 qubits: H, then a control dot with X in each next column.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many CX gates does a GHZ state of n qubits need?
+    <details class="answer"><summary>Answer</summary>n − 1, in a chain or in a tree.</details></li>
+  <li>Each CX has a fidelity of 0.99 and each readout 0.98. Estimate the share of right outcomes for 10 qubits.
+    <details class="answer"><summary>Answer</summary>0.99⁹ · 0.98¹⁰ ≈ 0.91 · 0.82 ≈ 0.75.</details></li>
+  <li>You measure one qubit of a 3-qubit GHZ state and get 1. What is the state of the other two?
+    <details class="answer"><summary>Answer</summary>|11⟩, a product state. The entanglement is gone.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>5.2 GHZ</b> of the workbook <a href="downloads/QNative-course-5-example-circuits.xlsx" download>5. Example circuits (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="bell.html">&larr; A Bell pair</a>
+<a class="pager__next" href="teleportation.html">Teleportation &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The tensor product · QNative Learn</title>
+  <meta name="description" content="One qubit is a vector with 2 entries. The tensor product is the rule that builds the vector of several qubits from those of each, and it is the reason the description grows as 2 to the power n.">
+  <link rel="canonical" href="https://edu.qnative.site/tensor-product.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The tensor product · QNative Learn">
+  <meta property="og:description" content="One qubit is a vector with 2 entries. The tensor product is the rule that builds the vector of several qubits from those of each, and it is the reason the description grows as 2 to the power n.">
+  <meta property="og:url" content="https://edu.qnative.site/tensor-product.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-tensor-product">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a class="current" aria-current="page" href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The tensor product</h1>
+    <p class="lead">One qubit is a vector with 2 entries. The tensor product is the rule that builds the vector of several qubits from those of each, and it is the reason the description grows as 2 to the power n.</p>
+
+<h2>Combining two vectors</h2>
+<p>The tensor product of two vectors multiplies every entry of the first by the whole second vector:</p>
+<div class="eq"><table class="mx"><tbody><tr><td>a</td></tr><tr><td>b</td></tr></tbody></table> ⊗ <table class="mx"><tbody><tr><td>c</td></tr><tr><td>d</td></tr></tbody></table> = <table class="mx"><tbody><tr><td>ac</td></tr><tr><td>ad</td></tr><tr><td>bc</td></tr><tr><td>bd</td></tr></tbody></table></div>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="The tensor product of two vectors with two entries has four entries">
+<rect x="20" y="70" width="54" height="30" rx="4" class="box"/><text x="47.0" y="90.0" text-anchor="middle">a</text>
+<rect x="20" y="104" width="54" height="30" rx="4" class="box"/><text x="47.0" y="124.0" text-anchor="middle">b</text>
+<text x="95.0" y="108.0" text-anchor="middle">⊗</text>
+<rect x="116" y="70" width="54" height="30" rx="4" class="box"/><text x="143.0" y="90.0" text-anchor="middle">c</text>
+<rect x="116" y="104" width="54" height="30" rx="4" class="box"/><text x="143.0" y="124.0" text-anchor="middle">d</text>
+<text x="196.0" y="108.0" text-anchor="middle">=</text>
+<rect x="220" y="36" width="70" height="30" rx="4" class="box"/><text x="255.0" y="56.0" text-anchor="middle">a·c</text>
+<rect x="220" y="70" width="70" height="30" rx="4" class="box"/><text x="255.0" y="90.0" text-anchor="middle">a·d</text>
+<rect x="220" y="104" width="70" height="30" rx="4" class="box"/><text x="255.0" y="124.0" text-anchor="middle">b·c</text>
+<rect x="220" y="138" width="70" height="30" rx="4" class="box"/><text x="255.0" y="158.0" text-anchor="middle">b·d</text>
+<text x="316.0" y="56.0" text-anchor="start" class="fmut">00</text>
+<text x="316.0" y="90.0" text-anchor="start" class="fmut">01</text>
+<text x="316.0" y="124.0" text-anchor="start" class="fmut">10</text>
+<text x="316.0" y="158.0" text-anchor="start" class="fmut">11</text>
+<text x="47.0" y="58.0" text-anchor="middle">first</text>
+<text x="143.0" y="58.0" text-anchor="middle">second</text>
+</svg>
+<figcaption>Each entry of the first vector multiplies the whole second vector. The four results belong to the outcomes 00, 01, 10 and 11.</figcaption></figure>
+<p>Two vectors with 2 entries give one with 4. The four entries belong to the four joint outcomes 00, 01, 10 and 11. In kets the sign ⊗ is usually dropped:</p>
+<div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = <table class="mx"><tbody><tr><td>0</td></tr><tr><td>1</td></tr><tr><td>0</td></tr><tr><td>0</td></tr></tbody></table></div>
+<p>With n qubits the vector has 2<sup>n</sup> entries: 8 for three qubits, about a thousand for ten, about 10<sup>15</sup> for fifty. A classical simulator has to store them all. A quantum computer does not store them: it is the state.</p>
+
+<h2>Combining two matrices</h2>
+<p>The same rule works for matrices: every entry of the first is multiplied by the whole second matrix. A gate A on one qubit and a gate B on the other act together as A ⊗ B:</p>
+<div class="eq">X ⊗ I = <table class="mx"><tbody><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>The rule that makes this useful: gates on different qubits act independently.</p>
+<div class="eq">(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩</div>
+<p>A gate on one qubit of many is that gate tensored with identities on all the others.</p>
+
+<h2>Which qubit is which</h2>
+<p>In this course and in QNative an outcome is written with qubit 0 last, as Qiskit writes it. So |01⟩ means qubit 1 is 0 and qubit 0 is 1, and a Pauli string such as <code>XI</code> is X on qubit 1 and the identity on qubit 0. Many textbooks number from the left. Check the convention before you compare formulas.</p>
+<div class="qsim" data-circuit="x 0" data-title="Run it here: add a second line 'h 1' and see which bit changes"></div>
+
+<h2>Vectors that are not products</h2>
+<p>Every product of two vectors is a vector with 4 entries, but not every vector with 4 entries is a product. From the rule above, a product (ac, ad, bc, bd) always has</p>
+<div class="eq">(first entry)(last entry) = (second entry)(third entry)</div>
+<p>because both sides are abcd. The vector <span class="math">(1, 0, 0, 1)/√2</span>, which is <span class="math">(|00⟩ + |11⟩)/√2</span>, fails the test: ½ on the left, 0 on the right.
+It cannot be split into a state of the first qubit and a state of the second. Such states are called <b>entangled</b>, and lesson <a href="entanglement.html">4.2</a> is about them.</p>
+<p>The same holds for matrices: CX is not a product A ⊗ B of two one-qubit gates. Gates that are not products are the ones that create entanglement.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Write <span class="math">|+⟩ ⊗ |0⟩</span> as a column with four entries.
+    <details class="answer"><summary>Answer</summary>(1, 0, 1, 0)/√2, which is (|00⟩ + |10⟩)/√2.</details></li>
+  <li>How many amplitudes describe 20 qubits?
+    <details class="answer"><summary>Answer</summary>2²⁰ = 1,048,576.</details></li>
+  <li>Is <span class="math">(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</span> a product state?
+    <details class="answer"><summary>Answer</summary>Yes. The test gives ¼ = ¼, and indeed it is |+⟩ ⊗ |+⟩.</details></li>
+  <li>Is <span class="math">(|01⟩ − |10⟩)/√2</span> a product state?
+    <details class="answer"><summary>Answer</summary>No: first times last is 0, second times third is −½. It is entangled.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>1.5 Tensor product</b> of the workbook <a href="downloads/QNative-course-1-linear-algebra.xlsx" download>1. Linear algebra (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="eigenvalues.html">&larr; Eigenvalues, Hermitian and unitary matrices</a>
+<a class="pager__next" href="experiments.html">Three experiments &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

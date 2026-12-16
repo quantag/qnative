@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measurement · QNative Learn</title>
+  <meta name="description" content="A quantum computer does not show you the state. It gives one string of zeros and ones for each run, so you run the circuit many times and count.">
+  <link rel="canonical" href="https://edu.qnative.site/measurement.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Measurement · QNative Learn">
+  <meta property="og:description" content="A quantum computer does not show you the state. It gives one string of zeros and ones for each run, so you run the circuit many times and count.">
+  <meta property="og:url" content="https://edu.qnative.site/measurement.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-measurement">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a class="current" aria-current="page" href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Measurement</h1>
+    <p class="lead">A quantum computer does not show you the state. It gives one string of zeros and ones for each run, so you run the circuit many times and count.</p>
+
+<h2><span class="level level--1">1 minute</span>Why you got counts</h2>
+<p>When you ran a circuit, the result was a table such as "00: 507, 11: 493". Each run of the circuit, called a shot, ends with a measurement,
+and a measurement gives a plain 0 or 1 for each qubit. The amplitudes decide the odds, and you only see them through the counts.</p>
+<p>Run this a few times with 20 shots, then with 10000. The exact probability does not change, but your estimate of it gets steadier.</p>
+<div class="qsim" data-circuit="ry 0 1.2" data-shots="20"></div>
+
+<h2><span class="level level--2">The math</span>The Born rule and the error of counting</h2>
+<p>For a state with amplitudes <span class="math">a<sub>k</sub></span>, outcome k appears with probability <span class="math">|a<sub>k</sub>|²</span>. This is the Born rule.
+After the measurement the qubits are in the state that was read, so the amplitudes you had are gone: you cannot measure the same copy twice to learn more.</p>
+<p>With N shots, an outcome of probability p is counted about pN times, give or take</p>
+<div class="eq">σ = √( p (1 − p) N )   counts,   or   √( p (1 − p) / N )   as a share</div>
+<p>At p = 0.5 and 1000 shots that is ±16 counts, or ±1.6%. To halve the error you need four times the shots.
+This <span class="math">1/√N</span> is the price list of every quantum result that is an average.</p>
+<h3>Measuring something other than 0 and 1</h3>
+<p>A device measures along z only. To measure along x, turn the qubit first with H and then measure. The average of Z on a qubit is
+<span class="math">⟨Z⟩ = P(0) − P(1)</span>, a number between −1 and 1. Energies are sums of such averages (<a href="vqe.html">VQE</a>).</p>
+
+<h2><span class="level level--3">Pro</span>On hardware</h2>
+<ul>
+  <li><b>Readout errors.</b> A device sometimes reads a 1 as a 0 and the other way round, typically around a percent per qubit, more for the 1.
+  It can be measured and partly corrected (readout mitigation).</li>
+  <li><b>Shots are the budget.</b> An average known to 0.001 needs about a million shots. An energy with many terms needs that for each group of terms that can be measured together.</li>
+  <li><b>Mid-circuit measurement.</b> Devices can measure a qubit in the middle, and choose later gates by the result (dynamic circuits). Error correction is built on this.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The second argument of <code>QCOUNTS</code> is the number of shots. The backend <code>exact</code> gives the probabilities with no shot noise, and <code>simulator</code> draws shots:</p>
+<pre><code>=QCOUNTS("ry 0 1.2", 20, "simulator")
+=QCOUNTS("ry 0 1.2", 10000, "simulator")</code></pre>
+<p>More on backends: <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>2.3 Measurement</b> of the workbook <a href="downloads/QNative-course-2-quantum-physics.xlsx" download>2. Quantum physics (Excel)</a> has 3 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="superposition.html">&larr; States and superposition</a>
+<a class="pager__next" href="evolution.html">Evolution and the Hamiltonian &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QNative — ordinary software on quantum computers</title>
-  <meta name="description" content="QNative puts quantum operations inside ordinary C and C++ programs. Compile once with clang or gcc; under a QNative runtime the quantum operations run on a simulator or a quantum computer, on any other CPU the same binary computes the answer classically. Quantum functions in Excel, PostgreSQL, JavaScript, Android and iOS.">
+  <title>QNative — quantum for Excel, SQL and ordinary software</title>
+  <meta name="description" content="QNative: quantum for Excel, SQL and ordinary C and C++ programs. QNative puts quantum operations inside ordinary C and C++ programs. Compile once with clang or gcc; under a QNative runtime the quantum operations run on a simulator or a quantum computer, on any other CPU the same binary computes the answer classically. Quantum functions in Excel, PostgreSQL, JavaScript, Android and iOS.">
   <meta name="keywords" content="QNative, QISA, quantum computing, quantum instruction set, hybrid quantum classical, C, C++, AArch64, x86-64, Grover, Shor, VQE, QAOA, quantum in Excel, quantum in SQL, PostgreSQL, WebAssembly, IBM Quantum, QDMI, CUDA-Q, quantum CPU, Quantag">
   <link rel="canonical" href="https://qnative.site/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="QNative — ordinary software on quantum computers">
-  <meta property="og:description" content="One binary for every machine: quantum where a QPU exists, classical everywhere else.">
+  <meta property="og:title" content="QNative — quantum for Excel, SQL and ordinary software">
+  <meta property="og:description" content="Quantum functions in Excel formulas, SQL queries and ordinary C programs. One binary for every machine: quantum where a QPU exists, classical everywhere else.">
   <meta property="og:url" content="https://qnative.site/">
   <meta property="og:image" content="https://qnative.site/assets/images/hero-1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QNative","description":"Quantum computing for Excel, SQL and ordinary C and C++ programs: quantum functions that run on a simulator or a quantum computer.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux, macOS","url":"https://qnative.site/","downloadUrl":"https://github.com/quantag/qnative-releases/releases/latest","publisher":{"@type":"Organization","name":"Quantag IT Solutions GmbH","url":"https://quantag-it.com/"}}</script>
   <meta name="theme-color" content="#161D50">
   <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
   <link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,6 +40,7 @@
         <ul class="navigation__list">
           <li><a class="navigation__link active" href="/">Home</a></li>
           <li><a class="navigation__link" data-docs="" href="https://docs.qnative.site/" target="_blank" rel="noopener">Docs</a></li>
+          <li><a class="navigation__link" href="https://edu.qnative.site/" target="_blank" rel="noopener">Learn</a></li>
           <li><a class="navigation__link" data-docs="playground.html" href="https://docs.qnative.site/playground.html" target="_blank" rel="noopener">Playground</a></li>
           <li><a class="navigation__link" data-github="releases/latest" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a></li>
           <li><a class="navigation__link" href="https://github.com/quantag/qnative" target="_blank" rel="noopener">QISA</a></li>
@@ -75,18 +78,18 @@
     <div class="slider__item">
       <img src="assets/images/hero-3.webp" srcset="assets/images/hero-3-sm.webp 960w, assets/images/hero-3.webp 1920w" sizes="100vw" alt="" loading="lazy">
       <div class="slider__content">
-        <h2>Quantum <br> in Excel</h2>
+        <h2>Quantum <br> for Excel</h2>
         <div class="slider__actions">
-          <a class="btn" data-docs="excel-web/" href="https://docs.qnative.site/excel-web/" target="_blank" rel="noopener">Quantum in Excel</a>
+          <a class="btn" data-docs="excel-web/" href="https://docs.qnative.site/excel-web/" target="_blank" rel="noopener">Quantum for Excel</a>
         </div>
       </div>
     </div>
     <div class="slider__item">
       <img src="assets/images/hero-4.webp" srcset="assets/images/hero-4-sm.webp 960w, assets/images/hero-4.webp 1920w" sizes="100vw" alt="" loading="lazy">
       <div class="slider__content">
-        <h2>Quantum <br> in SQL</h2>
+        <h2>Quantum <br> for SQL</h2>
         <div class="slider__actions">
-          <a class="btn" data-docs="postgres/" href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum in SQL</a>
+          <a class="btn" data-docs="postgres/" href="https://docs.qnative.site/postgres/" target="_blank" rel="noopener">Quantum for SQL</a>
         </div>
       </div>
     </div>
@@ -348,6 +351,7 @@ turn 1&gt;   RRGG  black 2  white 0    <span class="c-dim">[qcpu: 245 cycles, 35
     <a href="https://quantag-it.com/" target="_blank" rel="noopener"><img src="assets/images/logo-horizontal.svg" alt="Quantag IT Solutions"></a>
     <ul class="footer__links">
       <li><a data-docs="" href="https://docs.qnative.site/" target="_blank" rel="noopener">Docs</a></li>
+      <li><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Learn</a></li>
       <li><a data-github="releases/latest" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a></li>
       <li><a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">QISA on GitHub</a></li>
       <li><a href="privacy.html">Privacy Policy</a></li>

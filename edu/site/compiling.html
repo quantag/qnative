@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a circuit to a device · QNative Learn</title>
+  <meta name="description" content="The circuit you write and the circuit that runs are different. A compiler, often called a transpiler, rewrites yours for one particular machine. Knowing its steps explains most of what you see in real results.">
+  <link rel="canonical" href="https://edu.qnative.site/compiling.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="From a circuit to a device · QNative Learn">
+  <meta property="og:description" content="The circuit you write and the circuit that runs are different. A compiler, often called a transpiler, rewrites yours for one particular machine. Knowing its steps explains most of what you see in real results.">
+  <meta property="og:url" content="https://edu.qnative.site/compiling.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-compiling">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a class="current" aria-current="page" href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>From a circuit to a device</h1>
+    <p class="lead">The circuit you write and the circuit that runs are different. A compiler, often called a transpiler, rewrites yours for one particular machine. Knowing its steps explains most of what you see in real results.</p>
+
+<h2>Step 1: the device's own gates</h2>
+<p>Each machine has a small set of <b>native gates</b>, the operations its control pulses implement directly. A typical superconducting processor has a rotation about z, the gate √X, X, and one two-qubit gate such as CZ. Everything else is rewritten.</p>
+<p>A rotation about z is special: on most devices it is done by shifting the phase of all later pulses, so it takes no time and adds no error. Any one-qubit gate can be written with two √X gates and three z rotations at most. The gate H, for instance, is</p>
+<div class="eq">H = rz(π/2) · √X · rz(π/2)   up to a global phase</div>
+<div class="qsim" data-circuit="rz 0 pi/2; sx 0; rz 0 pi/2; rz 0 pi/2; sx 0; rz 0 pi/2" data-title="Run it here: H written in native gates, applied twice, returns to 0"></div>
+
+<h2>Step 2: which qubit goes where</h2>
+<p>On a chip a two-qubit gate works only between neighbours. The pattern of neighbours is the <b>coupling map</b>. IBM's processors, for example, use a pattern called heavy-hex, in which each qubit has two or three neighbours.</p>
+<p>The compiler first chooses which physical qubit holds each of your qubits (the <b>layout</b>). Then, wherever your circuit asks for a gate between qubits that are not neighbours, it inserts SWAP gates to bring them together (<b>routing</b>). Each SWAP is three two-qubit gates.</p>
+<p>This is the main reason a circuit grows. A circuit in which every qubit talks to every other, such as the Fourier transform, can become several times deeper on a chip. On trapped ions, where any pair can interact, routing costs nothing.</p>
+
+<h2>Step 3: making it shorter</h2>
+<p>The compiler then simplifies: neighbouring gates that cancel are removed, runs of one-qubit gates are merged into one, two-qubit blocks are resynthesized with fewer gates. Higher optimization levels try harder and take longer.</p>
+<p>A good compiler also uses the <b>calibration data</b> of the day. Qubits on the same chip differ in quality by a factor of several, so placing the circuit on the best ones can matter more than any other step.</p>
+
+<h2>The numbers to watch</h2>
+<table class="data">
+  <tr><th>number</th><th>why it matters</th></tr>
+  <tr><td>Two-qubit gate count</td><td>these are the least accurate gates, so their number sets the error</td></tr>
+  <tr><td>Depth</td><td>the number of layers of gates. It sets how long the qubits have to stay coherent</td></tr>
+  <tr><td>Width</td><td>how many qubits are used, helpers included</td></tr>
+</table>
+<p>A rough forecast of the success of a run, from <a href="noise.html">lesson 3.5</a>, is <span class="math">(1 − p)<sup>N</sup></span> with N the count of two-qubit gates and p their error. Compare circuits by these numbers after compiling, not before.</p>
+
+<h2>After the gates</h2>
+<p>Below the gates there is one more level. Each native gate becomes a shaped microwave or laser <b>pulse</b>, scheduled in time, with idle qubits sometimes given extra pulses that protect them (dynamical decoupling). Most users never work at this level, but it is where the gate errors are decided.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>When you choose the backend of a device, QNative compiles the circuit for it: native gates, layout and routing on the device's coupling map. See <a href="https://docs.qnative.site/runtimes/transpiler.html">The device compiler</a> for the steps and their results.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>On a line of qubits 0-1-2-3, you need <code>cx 0 3</code>. How many extra SWAPs are needed at least, and how many two-qubit gates is that?
+    <details class="answer"><summary>Answer</summary>Two SWAPs bring the states next to each other, for example moving qubit 0's state to position 2. That is 6 extra two-qubit gates, 7 with the CX itself.</details></li>
+  <li>Why are z rotations called "virtual" on many devices?
+    <details class="answer"><summary>Answer</summary>No pulse is sent. The phase reference of the following pulses is shifted in software, which costs no time and adds no error.</details></li>
+  <li>Two compiled versions of a circuit: A has 40 two-qubit gates and depth 60, B has 55 and depth 30. Which is better?
+    <details class="answer"><summary>Answer</summary>It depends on the device. If gate errors dominate, A. If the qubits lose coherence quickly, B. In practice one estimates both, or runs both.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>4.4 To a device</b> of the workbook <a href="downloads/QNative-course-4-circuits.xlsx" download>4. Circuits and gates (Excel)</a> has 4 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="multi-qubit-gates.html">&larr; Gates on many qubits and universal sets</a>
+<a class="pager__next" href="bell.html">A Bell pair &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

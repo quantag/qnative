@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The UCCSD ansatz · QNative Learn</title>
+  <meta name="description" content="To find a molecule&#x27;s energy with VQE you need a circuit that can prepare its ground state. UCCSD builds that circuit from chemistry: start from Hartree-Fock and let electrons jump to empty orbitals.">
+  <link rel="canonical" href="https://edu.qnative.site/uccsd.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="The UCCSD ansatz · QNative Learn">
+  <meta property="og:description" content="To find a molecule&#x27;s energy with VQE you need a circuit that can prepare its ground state. UCCSD builds that circuit from chemistry: start from Hartree-Fock and let electrons jump to empty orbitals.">
+  <meta property="og:url" content="https://edu.qnative.site/uccsd.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-uccsd">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a class="current" aria-current="page" href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>The UCCSD ansatz</h1>
+    <p class="lead">To find a molecule's energy with VQE you need a circuit that can prepare its ground state. UCCSD builds that circuit from chemistry: start from Hartree-Fock and let electrons jump to empty orbitals.</p>
+
+<h2>The idea</h2>
+<p>The <a href="hartree-fock.html">Hartree-Fock</a> state is a good first guess, and it is trivial to prepare: an X gate on each qubit of an occupied spin orbital. The true ground state adds to it small amounts of other configurations, in which electrons have been moved up:</p>
+<ul>
+  <li>a <b>single excitation</b> moves one electron from an occupied orbital i to an empty orbital a;</li>
+  <li>a <b>double excitation</b> moves two electrons at once, from i, j to a, b.</li>
+</ul>
+<p>Doubles carry most of the correlation, because the repulsion acts between pairs. Singles let the orbitals adjust.</p>
+
+<h2>Unitary coupled cluster</h2>
+<p>Collect all the excitations in one operator, each with its own amplitude θ:</p>
+<div class="eq">T = Σ θ<sub>ia</sub> a<sub>a</sub>†a<sub>i</sub> + Σ θ<sub>ijab</sub> a<sub>a</sub>†a<sub>b</sub>†a<sub>j</sub>a<sub>i</sub></div>
+<p>Classical coupled cluster applies e<sup>T</sup>, which is not unitary and so cannot be a circuit. The unitary version uses</p>
+<div class="eq">|ψ(θ)⟩ = e<sup>T − T†</sup> |Hartree-Fock⟩</div>
+<p>T − T† is anti-Hermitian, so its exponential is <a href="eigenvalues.html">unitary</a>. With singles and doubles this is <b>UCCSD</b>. With all θ at zero the circuit does nothing and the state is Hartree-Fock itself, which makes zero a natural starting point for the optimizer.</p>
+
+<h2>From the operator to gates</h2>
+<p>After the <a href="fermion-mappings.html">mapping to qubits</a> each excitation becomes a sum of Pauli strings: 2 for a single and 8 for a double in Jordan-Wigner. The exponential of the sum is approximated by the product of the exponentials of its parts, one step of the Trotter formula. Each part is a <b>Pauli rotation</b></p>
+<div class="eq">e<sup>−iθP/2</sup>,   P a Pauli string such as X₃X₂X₁Y₀</div>
+<p>and a Pauli rotation on k qubits compiles into one <code>rz</code> between two ladders of k − 1 CX gates, with one-qubit gates to turn X and Y into Z.</p>
+<p>For H₂ in STO-3G: 4 qubits, 2 singles and 1 double, so 3 parameters and 2 + 2 + 8 = 12 Pauli rotations. By symmetry the two singles turn out to be zero, and one number, the amplitude of the double, carries the whole correlation energy.</p>
+
+<h2>How it grows</h2>
+<table class="data">
+  <tr><th>molecule, STO-3G</th><th>qubits</th><th>UCCSD parameters</th></tr>
+  <tr><td>H₂</td><td>4</td><td>3</td></tr>
+  <tr><td>LiH</td><td>12</td><td>92</td></tr>
+  <tr><td>water, 4 electrons in 4 orbitals</td><td>8</td><td>26</td></tr>
+</table>
+<p>The number of doubles grows as (occupied)² × (empty)², and each is several multi-qubit rotations. Already for small molecules the circuit has thousands of two-qubit gates, more than today's devices can run with a useful signal. On simulators and for learning it is the standard.</p>
+
+<h2>Alternatives</h2>
+<ul>
+  <li><b>Hardware-efficient ansätze</b>: layers of rotations and native entangling gates with no chemistry in them. Shallow, but the optimizer can get lost and symmetries are not kept.</li>
+  <li><b>ADAPT-VQE</b>: grows the ansatz one excitation at a time, always adding the one that lowers the energy most. Much shorter circuits for the same accuracy, at the price of more measurements.</li>
+  <li><b>Phase estimation</b> (<a href="fourier.html">lesson 6.4</a>): no ansatz at all, but it needs a fault-tolerant machine.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p><a href="https://docs.qnative.site/functions/quccsd.html">QUCCSD</a> returns the ansatz as rows: the X gates of the Hartree-Fock state, then the excitations as Pauli rotations with their parameters. Its arguments are the electrons and the orbitals, and the same mapping as the Hamiltonian's:</p>
+<pre><code>=QUCCSD(2, 2)                 hydrogen: 2 electrons in 2 orbitals
+=QUCCSD(2, 2, "parity")       for a Hamiltonian in the parity mapping
+=QUCCSD(4, 4, , , "d")        doubles only</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How do you prepare the Hartree-Fock state of H₂ on 4 qubits in Jordan-Wigner, with spin-up orbitals first?
+    <details class="answer"><summary>Answer</summary><code>x 0; x 2</code>.</details></li>
+  <li>Why e<sup>T − T†</sup> and not e<sup>T</sup>?
+    <details class="answer"><summary>Answer</summary>A circuit is a unitary. e<sup>T</sup> is not unitary; the exponential of an anti-Hermitian operator is.</details></li>
+  <li>A Pauli rotation acts on 4 qubits. How many CX gates does its standard circuit need?
+    <details class="answer"><summary>Answer</summary>Six: a ladder of 3 before the rz and 3 after.</details></li>
+</ol>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>7.4 UCCSD</b> of the workbook <a href="downloads/QNative-course-7-chemistry.xlsx" download>7. Quantum chemistry (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="fermion-mappings.html">&larr; From electrons to qubits</a>
+<a class="pager__next" href="active-space.html">Active spaces &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

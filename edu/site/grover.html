@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grover's search · QNative Learn</title>
+  <meta name="description" content="You have N boxes and one holds the prize. Opening them one by one takes about N/2 tries. Grover&#x27;s algorithm finds it in about √N steps.">
+  <link rel="canonical" href="https://edu.qnative.site/grover.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Grover's search · QNative Learn">
+  <meta property="og:description" content="You have N boxes and one holds the prize. Opening them one by one takes about N/2 tries. Grover&#x27;s algorithm finds it in about √N steps.">
+  <meta property="og:url" content="https://edu.qnative.site/grover.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-grover">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a class="current" aria-current="page" href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Grover's search</h1>
+    <p class="lead">You have N boxes and one holds the prize. Opening them one by one takes about N/2 tries. Grover's algorithm finds it in about √N steps.</p>
+
+<h2><span class="level level--1">1 minute</span>Turn up the right answer</h2>
+<p>The algorithm starts with all answers equally likely. Then it repeats two moves. The first, the oracle, marks the right answer by flipping the sign of its amplitude:
+nothing you could see in the counts. The second, the diffusion, turns that hidden sign into a bigger amplitude for the marked answer and smaller ones for the rest.</p>
+<p>With 2 qubits there are 4 answers, and one round is enough to find the marked one, here 11, every time:</p>
+<div class="qsim" data-circuit="h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1" data-title="Run it here: 4 boxes, the prize in 11"></div>
+<p>The first line makes the equal mix. The second is the oracle for 11. The last five are the diffusion.</p>
+
+<h2><span class="level level--2">The math</span>A rotation towards the answer</h2>
+<p>After <code>h</code> on all n qubits each of the N = 2<sup>n</sup> answers has the amplitude 1/√N. Call the marked answer w.</p>
+<ul>
+  <li><b>Oracle:</b> the amplitude of w changes sign. For w = 11 that is exactly the gate <code>cz</code>.</li>
+  <li><b>Diffusion:</b> every amplitude is mirrored about the average of all of them, a → 2·average − a.</li>
+</ul>
+<p>For N = 4: the amplitudes start as (½, ½, ½, ½). After the oracle they are (½, ½, ½, −½), with the average ¼. Mirroring gives (0, 0, 0, 1). The answer is certain.</p>
+<p>In general the state stays in a plane and each round turns it by the angle 2θ towards w, where <span class="math">sin θ = 1/√N</span>. After k rounds</p>
+<div class="eq">P(w) = sin²( (2k + 1) θ ),   best at   k ≈ (π/4) √N</div>
+<p>Going on after that turns the state past the answer and the probability falls again. With 3 qubits (N = 8) two rounds give 94.5%, and a third would bring it down to 33%:</p>
+<div class="qsim" data-circuit="h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2" data-title="Run it here: 8 boxes, the prize in 111, two rounds"></div>
+<p>Here <code>h 2; ccx 0 1 2; h 2</code> flips the sign of 111: it is the oracle, and it is also the middle of the diffusion.</p>
+
+<h2><span class="level level--3">Pro</span>What the speedup is worth</h2>
+<ul>
+  <li><b>It is quadratic, not exponential.</b> √N instead of N. For a million items that is about 800 rounds instead of 500,000 looks. It does not make hard problems easy, and it is proven that no quantum algorithm searches an unstructured list faster.</li>
+  <li><b>The oracle is the real program.</b> It is a circuit that checks an answer, not one that knows it. Its cost is paid in every round, in gates and in depth.</li>
+  <li><b>Depth meets noise.</b> Each round needs gates controlled by many qubits, and those break into many two-qubit gates. On current devices the result is good for a handful of qubits and fades after that. A practical gain from Grover is expected only with error correction.</li>
+  <li><b>Unknown number of answers.</b> With M marked items the best round count is about (π/4)√(N/M). If M is unknown, one estimates it first (quantum counting) or tries growing numbers of rounds.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The two-qubit search in Excel:</p>
+<pre><code>=QCOUNTS("h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1", 1000)</code></pre>
+<p>On a Flipper Zero the same seven columns fit on the screen of the QNative app: a control dot with Z is <code>cz</code>.</p>
+<p>For real searches the oracle is written as an ordinary function and QNative builds the circuit: see <a href="https://docs.qnative.site/qarm/oracles.html">Oracles</a>.</p></div>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>6.3 Grover</b> of the workbook <a href="downloads/QNative-course-6-algorithms.xlsx" download>6. Algorithms (Excel)</a> has 2 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="bernstein-vazirani.html">&larr; The Bernstein-Vazirani algorithm</a>
+<a class="pager__next" href="fourier.html">The Fourier transform and phase estimation &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>

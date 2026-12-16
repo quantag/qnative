@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gates and matrices · QNative Learn</title>
+  <meta name="description" content="A gate is a small matrix. Applying a gate is multiplying the state by that matrix. That is all the mathematics a circuit needs.">
+  <link rel="canonical" href="https://edu.qnative.site/gates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QNative Learn">
+  <meta property="og:title" content="Gates and matrices · QNative Learn">
+  <meta property="og:description" content="A gate is a small matrix. Applying a gate is multiplying the state by that matrix. That is all the mathematics a circuit needs.">
+  <meta property="og:url" content="https://edu.qnative.site/gates.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/edu.css">
+  <script src="assets/analytics.js"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-gates">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Learn</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/">Home</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Download</a>
+  </nav>
+  <button type="button" class="top__theme" aria-label="Switch theme" title="Switch theme">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lessons">
+<p class="side__title">Course</p><ul>
+<li><a href="index.html">Quantum computing, from the first vector to the first algorithm</a></li>
+<li><a href="ran.html">What did I just run?</a></li>
+</ul>
+<p class="side__title">1. Linear algebra</p><ul>
+<li><a href="complex-numbers.html">Complex numbers</a></li>
+<li><a href="vectors.html">Vectors and Dirac notation</a></li>
+<li><a href="matrices.html">Matrices as transformations</a></li>
+<li><a href="eigenvalues.html">Eigenvalues, Hermitian and unitary matrices</a></li>
+<li><a href="tensor-product.html">The tensor product</a></li>
+</ul>
+<p class="side__title">2. Quantum physics</p><ul>
+<li><a href="experiments.html">Three experiments</a></li>
+<li><a href="superposition.html">States and superposition</a></li>
+<li><a href="measurement.html">Measurement</a></li>
+<li><a href="evolution.html">Evolution and the Hamiltonian</a></li>
+<li><a href="no-cloning.html">No cloning, and uncertainty</a></li>
+</ul>
+<p class="side__title">3. The quantum computer</p><ul>
+<li><a href="qubit.html">The qubit</a></li>
+<li><a href="bloch-sphere.html">The Bloch sphere</a></li>
+<li><a href="quantum-computer.html">What makes a quantum computer</a></li>
+<li><a href="hardware.html">Types of quantum computers</a></li>
+<li><a href="noise.html">Noise and error correction</a></li>
+</ul>
+<p class="side__title">4. Circuits and gates</p><ul>
+<li><a class="current" aria-current="page" href="gates.html">Gates and matrices</a></li>
+<li><a href="entanglement.html">Two qubits and entanglement</a></li>
+<li><a href="multi-qubit-gates.html">Gates on many qubits and universal sets</a></li>
+<li><a href="compiling.html">From a circuit to a device</a></li>
+</ul>
+<p class="side__title">5. Example circuits</p><ul>
+<li><a href="bell.html">A Bell pair</a></li>
+<li><a href="ghz.html">GHZ states</a></li>
+<li><a href="teleportation.html">Teleportation</a></li>
+<li><a href="superdense-coding.html">Superdense coding</a></li>
+<li><a href="random-numbers.html">Random numbers</a></li>
+</ul>
+<p class="side__title">6. Algorithms</p><ul>
+<li><a href="deutsch-jozsa.html">The Deutsch-Jozsa algorithm</a></li>
+<li><a href="bernstein-vazirani.html">The Bernstein-Vazirani algorithm</a></li>
+<li><a href="grover.html">Grover's search</a></li>
+<li><a href="fourier.html">The Fourier transform and phase estimation</a></li>
+<li><a href="shor.html">Shor's algorithm</a></li>
+<li><a href="vqe.html">VQE: the lowest energy</a></li>
+<li><a href="qaoa.html">QAOA</a></li>
+</ul>
+<p class="side__title">7. Quantum chemistry</p><ul>
+<li><a href="molecular-hamiltonian.html">The molecular Hamiltonian</a></li>
+<li><a href="hartree-fock.html">Orbitals and Hartree-Fock</a></li>
+<li><a href="fermion-mappings.html">From electrons to qubits</a></li>
+<li><a href="uccsd.html">The UCCSD ansatz</a></li>
+<li><a href="active-space.html">Active spaces</a></li>
+<li><a href="molecules.html">H₂, LiH and H₂O step by step</a></li>
+</ul>
+<p class="side__title">8. Measurement-based and topological</p><ul>
+<li><a href="stabilizers.html">Stabilizers</a></li>
+<li><a href="mbqc.html">Cluster states and measurement-based computing</a></li>
+<li><a href="surface-code.html">The surface code</a></li>
+<li><a href="topological-qubits.html">Anyons and topological qubits</a></li>
+</ul>
+  </nav>
+  <main class="content">
+    <h1>Gates and matrices</h1>
+    <p class="lead">A gate is a small matrix. Applying a gate is multiplying the state by that matrix. That is all the mathematics a circuit needs.</p>
+
+<h2><span class="level level--1">1 minute</span>Gates are the instructions</h2>
+<p>A quantum program is a list of gates, applied one after another to qubits that all start at 0. In QNative each gate is a short statement:</p>
+<pre><code>x 0        flip qubit 0
+h 0        put qubit 0 into an equal mix of 0 and 1
+ry 0 0.5   turn qubit 0 by 0.5 radians
+cx 0 1     flip qubit 1 if qubit 0 is 1</code></pre>
+<p>Unlike the gates of an ordinary processor, every quantum gate can be undone: no information is lost until you measure.</p>
+<div class="qsim" data-circuit="x 0; h 1" data-title="Run it here: change the gates and run again"></div>
+<p>The outcome is written with qubit 0 last, so <code>01</code> means qubit 0 gave 1 and qubit 1 gave 0.</p>
+
+<h2><span class="level level--2">The math</span>Multiply</h2>
+<p>The state of a qubit is a column of two amplitudes, and a gate on one qubit is a 2 by 2 matrix:</p>
+<div class="eq">X = <table class="mx"><tbody><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></tbody></table>  Z = <table class="mx"><tbody><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>−1</td></tr></tbody></table>  H = 1/√2 <table class="mx"><tbody><tr><td>1</td><td>1</td></tr><tr><td>1</td><td>−1</td></tr></tbody></table></div>
+<p>X swaps the two amplitudes. Z changes the sign of the second one. H on |0⟩:</p>
+<div class="eq">H|0⟩ = 1/√2 <table class="mx"><tbody><tr><td>1</td><td>1</td></tr><tr><td>1</td><td>−1</td></tr></tbody></table> <table class="mx"><tbody><tr><td>1</td></tr><tr><td>0</td></tr></tbody></table> = 1/√2 <table class="mx"><tbody><tr><td>1</td></tr><tr><td>1</td></tr></tbody></table> = |+⟩</div>
+<p>Applying H again multiplies by H once more. In the second row 1 − 1 = 0: the two ways to reach |1⟩ cancel, and the qubit is back at |0⟩.
+This cancelling is interference, and every quantum algorithm is a way to arrange it so that wrong answers cancel.</p>
+<p>Gates are <b>unitary</b>: the matrix times its conjugate transpose is the identity. That keeps the probabilities adding up to one, and it is why a gate can always be undone.</p>
+<h3>Two qubits</h3>
+<p>Two qubits have four amplitudes, for 00, 01, 10 and 11, so a gate on two qubits is a 4 by 4 matrix. With the outcomes in that order and the control on qubit 0, CX is:</p>
+<div class="eq">CX = <table class="mx"><tbody><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<p>It swaps the amplitudes of 01 and 11: the two outcomes where qubit 0 is 1.</p>
+
+<h2><span class="level level--3">Pro</span>From your gates to the device's gates</h2>
+<ul>
+  <li><b>A device has a few native gates.</b> IBM's Heron processors, for example, run CZ, √X, X and rotations about z. Everything else is rewritten into them by a compiler (transpiler).</li>
+  <li><b>Two-qubit gates are the expensive ones.</b> They are roughly ten times less accurate than one-qubit gates, and they work only between neighbouring qubits.
+  A <code>cx</code> between distant qubits costs extra swaps. The count and the depth of two-qubit gates is the number to watch.</li>
+  <li><b>A universal set is small.</b> H, T and CX can approximate any circuit. Circuits made only of H, S, CX and the Pauli gates (Clifford circuits) can be simulated fast on a laptop, so the power is in the rest.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The list of gates and how to write them is one page: <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a>.
+To see how a circuit is rewritten for a device, see the <a href="https://docs.qnative.site/runtimes/transpiler.html">transpiler</a>.</p></div>
+
+<div class="run"><h3>Practice in Excel</h3>
+<p>The sheet <b>4.1 Gates</b> of the workbook <a href="downloads/QNative-course-4-circuits.xlsx" download>4. Circuits and gates (Excel)</a> has 5 tasks for this lesson. Each answer is checked in the workbook as you type it, and circuits run with the <a href="https://docs.qnative.site/runtimes/excel.html">QNative add-in</a> for Excel.</p>
+</div>
+
+    <div class="pager">
+<a class="pager__prev" href="noise.html">&larr; Noise and error correction</a>
+<a class="pager__next" href="entanglement.html">Two qubits and entanglement &rarr;</a>
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/legal-notice.html">Legal notice</a>
+  <a href="privacy.html">Privacy</a>
+  <button type="button" class="foot__cookies" data-consent-open>Cookie settings</button>
+</footer>
+<script src="assets/edu.js"></script>
+</body>
+</html>
