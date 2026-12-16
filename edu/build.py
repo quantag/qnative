@@ -18,6 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "src", HERE / "site"
+SITE_URL = "https://edu.qnative.site"   # where the portal is published
 
 # (section, [pages]) in reading order
 NAV = [
@@ -92,6 +93,12 @@ def build():
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
         (OUT / f"{name}.html").write_text(page, encoding="utf-8")
+    # for search engines: the lessons at the portal's public address
+    urls = ["" if p == "index" else f"{p}.html" for p in order]
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     print(f"{len(order) + len(EXTRA)} pages in {OUT}")
 
 
