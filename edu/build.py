@@ -12,6 +12,7 @@ edu/src/figures/name.svg with its caption.
 Every link is relative, so the site works at edu.qnative.site/ and in a folder such as qnative.site/edu/.
 """
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -34,6 +35,9 @@ NAV = [
 ]
 # pages outside the course: in no menu and no pager, linked from the footer
 EXTRA = ["privacy"]
+# the Excel workbook of each lesson: src/workbooks.json, {page: {file, sheet, tasks}}; the files in src/downloads
+WORKBOOKS = json.loads((SRC / "workbooks.json").read_text(encoding="utf-8"))
+ADDIN = "https://docs.qnative.site/runtimes/excel.html"
 
 
 def cells(text, sep):
@@ -63,13 +67,38 @@ def load(name):
     body = re.sub(r"\{\{fig:([a-z0-9-]+)\|(.+?)\}\}", figure, body, flags=re.S)
     body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
     body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
+    if name in WORKBOOKS:
+        body += workbook_box(WORKBOOKS[name])
+    body = body.replace("{{workbooks}}", workbook_list())
     return title[6:].strip(), lead[5:].strip(), body
+
+
+def module_title(file):
+    n = int(file.split("-")[2])
+    return next(section for section, _ in NAV if section.startswith(f"{n}. "))
+
+
+def workbook_box(w):
+    tasks = f"{w['tasks']} task" + ("s" if w["tasks"] != 1 else "")
+    return (f'\n<div class="run"><h3>Practice in Excel</h3>\n'
+            f'<p>The sheet <b>{html.escape(w["sheet"])}</b> of the workbook '
+            f'<a href="downloads/{w["file"]}" download>{html.escape(module_title(w["file"]))} (Excel)</a> has '
+            f'{tasks} for this lesson. Each answer is checked in the workbook as you type it, and circuits run with '
+            f'the <a href="{ADDIN}">QNative add-in</a> for Excel.</p>\n</div>\n')
+
+
+def workbook_list():
+    files = sorted({w["file"] for w in WORKBOOKS.values()}, key=lambda f: int(f.split("-")[2]))
+    items = "".join(f'  <li><a href="downloads/{f}" download>{html.escape(module_title(f))}</a></li>\n'
+                    for f in files)
+    return f'<ul class="downloads">\n{items}</ul>'
 
 
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
+    shutil.copytree(SRC / "downloads", OUT / "downloads")
 
     template = (SRC / "template.html").read_text(encoding="utf-8")
     order = [p for _, pages in NAV for p in pages]
