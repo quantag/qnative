@@ -6,7 +6,7 @@
     python3 bindings/excel/make_course.py [FOLDER]
 
   examples/excel/course/QNative-course-<n>-<name>.xlsx           for students: tasks with empty yellow cells
-  examples/excel/course/QNative-course-<n>-<name>-teacher.xlsx   for teachers: the same tasks solved, with notes
+  examples/excel/course/teacher/QNative-course-<n>-<name>-teacher.xlsx   for teachers: the same tasks solved, with notes
 
 A sheet for each lesson of the module, a Start sheet with the score. Each task has yellow cells for the answer and a
 Check cell that turns green when the answer is right. A circuit is checked by what it does: the workbook runs it with
@@ -468,8 +468,9 @@ def main():
         os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "examples", "excel", "course")
     os.makedirs(out, exist_ok=True)
     for module in sorted(MODULES):
-        for variant, suffix in (("student", ""), ("teacher", "-teacher")):
-            path = os.path.join(out, name(module) + suffix + ".xlsx")
+        for variant, suffix, folder in (("student", "", out), ("teacher", "-teacher", os.path.join(out, "teacher"))):
+            os.makedirs(folder, exist_ok=True)
+            path = os.path.join(folder, name(module) + suffix + ".xlsx")
             build(module, variant).save(path)
             print("wrote", path)
 
