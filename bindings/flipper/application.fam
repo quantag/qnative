@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Quantag IT Solutions GmbH
+# QNative for Flipper Zero: a circuit editor and simulator of up to 12 qubits (docs/site/runtimes/flipper.md)
+App(
+    appid="qnative",
+    name="QNative",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="qnative_app",
+    requires=["gui", "storage", "expansion"],
+    sources=["qflip_sim.c", "qnative_flipper.c", "qnative_ibm.c"],  # not wifi/: the firmware of the WiFi board
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_icon="qnative_10px.png",
+    fap_version="1.0",
+    fap_author="Quantag IT Solutions GmbH",
+    fap_weburl="https://docs.qnative.site/runtimes/flipper.html",
+    fap_description="A quantum circuit of up to 12 qubits: place gates, run it, see the outcomes",
+)

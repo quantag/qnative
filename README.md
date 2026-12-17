@@ -8,7 +8,8 @@
 The program's own C functions and tables are the instructions' operands. There is no circuit language in the program.
 
 This repository holds the open part of [QNative](https://qnative.site/): the specification and what a program or a
-runtime needs to implement it.
+runtime needs to implement it, and the source code of QNative's bindings for languages, hosts and devices, and of its
+examples.
 
 | | |
 |---|---|
@@ -20,6 +21,21 @@ runtime needs to implement it.
 | [`docs/qarm_runtime_guide.md`](docs/qarm_runtime_guide.md) | How to write a runtime |
 | [`runtime/minimal`](runtime/minimal) | A conforming runtime of about 200 lines (Core and Circuit profiles), as a QEMU plugin |
 | [`examples/qarm`](examples/qarm) | Programs to start from: GHZ and Toffoli, Grover's search, VQE for H2 |
+
+## Bindings and examples
+
+| | |
+|---|---|
+| [`bindings/`](bindings) | QNative for Excel (desktop and web), PostgreSQL, Python, JavaScript, C# and .NET, Unity, Java, Rust, Go, MATLAB, Godot, Android, iOS, AI agents (MCP), ESP32, STM32 and Flipper Zero |
+| [`bindings/core/qnative_core.h`](bindings/core/qnative_core.h) | The interface of the QNative functions that every binding calls |
+| [`examples/`](examples) | Programs and workbooks: C, C#, Java, Rust, PostgreSQL, Excel, the codebreaker game, Roblox |
+
+The bindings are thin layers over QNative's engine (libqarm and the core of the QNative functions). The engine is
+not in this repository: it comes as binaries, under the QNative License, in every
+[release](https://github.com/quantag/qnative-releases/releases/latest), inside the packages for each language and
+host. The build files of the bindings expect the engine's sources beside them, so build on a release's package, as
+the binding's page on [docs.qnative.site](https://docs.qnative.site/) describes. `bindings/js/libqarm.wasm` is not
+here either; it is at [docs.qnative.site/assets/qarm/](https://docs.qnative.site/runtimes/webassembly.html).
 
 ## Try it
 
@@ -56,4 +72,7 @@ Some sections of the specification and the runtime guide mention parts of QNativ
 
 ## License
 
-Copyright 2026 Quantag IT Solutions GmbH. Licensed under the Apache License, Version 2.0 (`LICENSE`).
+Copyright 2026 Quantag IT Solutions GmbH. Everything in this repository is licensed under the Apache License,
+Version 2.0 (`LICENSE`); see `NOTICE`. The QNative engine, distributed as binaries in the releases, is under the
+[QNative License](https://docs.qnative.site/reference/license.html): free for personal use, teaching, non-commercial
+research and a 90-day evaluation by companies.

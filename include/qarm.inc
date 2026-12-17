@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Quantag IT Solutions GmbH
 // Q-ARM v1 GNU/LLVM AArch64 assembler macros.
 // Angles are signed 32-bit integers in units pi / 2^29, NOT radians.
 // The branch executes on both machines; only Q-ARM interprets the skipped data.

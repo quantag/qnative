@@ -53,6 +53,18 @@ QARM_API const char *qarm_rt_where(const qarm_rt *r);                           
 
 /* QCIRC, QRAND, QCAPS on the backend of the configuration */
 QARM_API int qarm_rt_circuit(const qarm_circuit *c, int shots, uint64_t *samples);  /* 1 (on ibm or simulated), -1 refused */
+/* QCIRC with more than 64 qubits, on a device (ibm, iqm, qbraid, qdmi, qrmi): (qubits + 63) / 64 words per shot in samples, bit q
+ * of a shot in its word q / 64. Up to QARM_RT_MAX_QUBITS qubits (a gate's qubit is a byte) and the device's. On
+ * exact and simulator it takes the same circuits as qarm_rt_circuit, one word per shot. */
+#define QARM_RT_MAX_QUBITS 256
+QARM_API int qarm_rt_circuit_bits(const qarm_circuit *c, int shots, uint64_t *samples);
+/* QCIRC sent to the ibm backend and not waited for (config.json's "run": "ticket"): ticket (160 characters or
+ * more) names the job, "ibm job ID on DEVICE, N qubits, S shots". 1 sent, -1 refused.
+ * qarm_rt_circuit_fetch asks for the job of a ticket, also from another process or days later (IBM keeps a job's
+ * result): 1 done, with *shots shots of *qubits bits in *samples ((qubits + 63) / 64 words each, as
+ * qarm_rt_circuit_bits; free() them); 0 not yet, state says where it is ("queued", "running"); -1 failed or refused. */
+QARM_API int qarm_rt_circuit_send(const qarm_circuit *c, int shots, char *ticket, size_t len);
+QARM_API int qarm_rt_circuit_fetch(const char *ticket, uint64_t **samples, int *shots, int *qubits, char *state, size_t len);
 QARM_API int qarm_rt_dcircuit(const qarm_dcircuit *c, int shots, uint64_t *out);    /* QDCIRC: the same */
 QARM_API int qarm_rt_rand(void *buf, int n);                                          /* 1 from ibm's measurements, 0 pseudo */
 QARM_API int qarm_rt_caps(qarm_capabilities *caps);
@@ -61,6 +73,13 @@ QARM_API int qarm_rt_caps(qarm_capabilities *caps);
 QARM_API int qarm_rt_evolve(const qarm_evolution *e, double *out, double *bound, double *err, uint32_t *how, uint64_t *steps);
 /* QLINDBLAD: as qarm_rt_evolve, for an open system; the exact backend only. 0, or -1 refused */
 QARM_API int qarm_rt_lindblad(const qarm_lindblad *l, double *out, double *bound, double *err, uint32_t *how, uint64_t *steps);
+
+/* QANNEAL: the low states of an Ising cost, sum h[v] s_v + sum J[k] s_a s_b over the couplings (a, b) =
+ * (edges[2k], edges[2k + 1]), s = +1 or -1, n up to 64. reads states into samples: bit v set when s_v = -1 (x_v = 1
+ * of a QUBO). device 0: simulated annealing on this computer; 1: the quantum annealer of config.json's "dwave"
+ * (D-Wave Leap), the variables placed on its qubits as chains. 0 simulated, 1 from the annealer, -1 refused */
+QARM_API int qarm_rt_anneal(int n, const double *h, int ne, const int *edges, const double *J, int reads, int device,
+                            uint64_t *samples);
 
 /* QSEARCH: a phase oracle as tools/qarm_oracle.py writes it; Grover simulated on the search register's amplitudes */
 typedef struct qarm_oracle qarm_oracle;
@@ -89,7 +108,12 @@ QARM_API uint32_t qarm_lib_isa(void);          /* the QISA version it implements
  * 0, or -1 (the reason as a message). */
 QARM_API int qarm_lib_set(const char *name, const char *value);
 QARM_API const char *qarm_lib_get(const char *name);       /* the value in effect, or NULL */
-QARM_API const char *qarm_lib_backend(void);   /* "exact", "simulator", "ibm", "qdmi" or "qrmi": the backend of the settings */
+/* config.json's "run" (QARM_RUN): "wait" (the default) or "ticket" */
+QARM_API const char *qarm_lib_run(void);
+QARM_API const char *qarm_lib_backend(void);   /* "exact", "simulator", "ibm" or "qdmi": the backend of the settings */
+/* the simulator's noise (QARM_NOISE, or config.json's "simulator": {"noise": ...}): "p1 0.001, p2 0.01, readout 0.01",
+ * or "none", also on every other backend; when the setting is refused, why: "noise \"0.7\": ..." */
+QARM_API const char *qarm_lib_noise(void);
 /* Reports ("QCIRC: 5 qubits, ...", refusals with their reasons) go to stderr as "[qarm: ...]"; with a function, to
  * it instead (without the brackets), QARM_QUIET aside; NULL: stderr again. The library is not thread-safe: call it
  * from one thread at a time. */

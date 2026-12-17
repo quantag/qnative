@@ -1,0 +1,15 @@
+; QNative for Godot: the QNative functions as the class QNative, for GDScript. See README.md.
+[configuration]
+
+entry_symbol = "qnative_library_init"
+compatibility_minimum = "4.3"
+reloadable = false
+
+[libraries]
+
+linux.x86_64 = "res://addons/qnative/bin/libqnative.linux.x86_64.so"
+linux.arm64 = "res://addons/qnative/bin/libqnative.linux.arm64.so"
+windows.x86_64 = "res://addons/qnative/bin/qnative.windows.x86_64.dll"
+macos = "res://addons/qnative/bin/libqnative.macos.universal.dylib"
+android.arm64 = "res://addons/qnative/bin/libqnative.android.arm64.so"
+android.x86_64 = "res://addons/qnative/bin/libqnative.android.x86_64.so"

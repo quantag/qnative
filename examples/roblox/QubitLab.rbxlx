@@ -1,0 +1,1783 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">QubitLab</string>
+      </Properties>
+      <Item class="ModuleScript" referent="2">
+        <Properties>
+          <string name="Name">Checker</string>
+          <string name="Source"><![CDATA[--!nonstrict
+-- Decides whether a circuit solves a lesson task. Used by the client for instant
+-- feedback and by the server before progress is saved.
+
+local function load(name)
+	if script then
+		return require(script.Parent[name])
+	end
+	return require("./" .. name)
+end
+
+local Simulator = load("Simulator")
+
+local Checker = {}
+
+Checker.TOLERANCE = 0.01
+
+-- How many blocks of each gate a circuit uses.
+function Checker.countByGate(circuit)
+	local counts = {}
+	for _, column in circuit do
+		for _, op in column do
+			counts[op.gate] = (counts[op.gate] or 0) + 1
+		end
+	end
+	return counts
+end
+
+-- Returns solved, reason. reason is "invalid", "blocks", "goal" or nil.
+function Checker.check(lesson, taskIndex, circuit)
+	local task = lesson.tasks[taskIndex]
+	if not task then
+		return false, "invalid"
+	end
+	local n = lesson.qubits
+	local ok = Simulator.validate(n, circuit, task.gates, task.columns)
+	if not ok then
+		return false, "invalid"
+	end
+	if task.limits then
+		local counts = Checker.countByGate(circuit)
+		for gate, limit in task.limits do
+			if (counts[gate] or 0) > limit then
+				return false, "invalid"
+			end
+		end
+	end
+	if task.minBlocks and Simulator.countOps(circuit) < task.minBlocks then
+		return false, "blocks"
+	end
+
+	if task.goal == "search" then
+		-- The circuit must find the chest wherever the treasure is hidden.
+		local size = bit32.lshift(1, n)
+		for marked = 0, size - 1 do
+			local p = Simulator.probabilities(Simulator.run(n, circuit, { marked = marked }))
+			if p[marked + 1] < 1 - Checker.TOLERANCE then
+				return false, "goal"
+			end
+		end
+		return true
+	end
+
+	if not task.target then
+		-- Sandbox task: nothing to solve.
+		return false, "goal"
+	end
+
+	local p = Simulator.probabilities(Simulator.run(n, circuit))
+	for i = 1, #p do
+		local want = task.target[Simulator.label(i - 1, n)] or 0
+		if math.abs(p[i] - want) > Checker.TOLERANCE then
+			return false, "goal"
+		end
+	end
+	return true
+end
+
+return Checker
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="3">
+        <Properties>
+          <string name="Name">Lessons</string>
+          <string name="Source"><![CDATA[--!nonstrict
+-- Lesson content. All player-facing text lives here.
+-- A task is solved when the circuit's exact probabilities match `target`
+-- (keys are labels with qubit 1 first), or, for goal = "search", when the
+-- circuit finds the marked chest for every possible hiding place.
+
+local Lessons = {}
+
+Lessons.GATE_NAMES = {
+	X = "X",
+	Y = "Y",
+	Z = "Z",
+	H = "H",
+	S = "S",
+	T = "T",
+	CX = "IF-FLIP",
+	CZ = "IF-Z",
+	SWAP = "SWAP",
+	ORACLE = "HINT",
+	MIRROR = "MIRROR",
+}
+
+Lessons.GATE_HELP = {
+	X = "X flips a qubit: 0 becomes 1, and 1 becomes 0.",
+	Y = "Y flips a qubit and also turns its hidden arrow.",
+	Z = "Z turns the hidden arrow of the 1 part. On its own you cannot see it.",
+	H = "H mixes a qubit: half 0 and half 1 at the same time.",
+	S = "S gives the hidden arrow a quarter turn.",
+	T = "T gives the hidden arrow an eighth of a turn.",
+	CX = "IF-FLIP: if the IF qubit is 1, the next qubit flips.",
+	CZ = "IF-Z: if the IF qubit is 1, the next qubit gets a Z.",
+	SWAP = "SWAP makes two qubits trade places.",
+	ORACLE = "HINT secretly marks the chest with the treasure. It does not tell you which one.",
+	MIRROR = "MIRROR makes the marked chest stand out from the others.",
+}
+
+Lessons.list = {
+	{
+		id = 1,
+		title = "1. Bit or Qubit?",
+		qubits = 1,
+		intro = "A normal computer bit is like a lamp: OFF is 0, ON is 1. "
+			.. "A qubit also starts at 0. Blue means 0 and orange means 1.",
+		tasks = {
+			{
+				text = "Turn the qubit from 0 to 1. Pick the X block, put it on the wire, then press RUN.",
+				gates = { "X" },
+				columns = 1,
+				target = { ["1"] = 1 },
+				hint = "The qubit is still 0. Put one X block on the wire.",
+				success = "The X block flipped the qubit from 0 to 1, just like a light switch.",
+			},
+			{
+				text = "Now flip it twice. What do you think happens?",
+				gates = { "X" },
+				columns = 2,
+				minBlocks = 2,
+				target = { ["0"] = 1 },
+				hint = "Use two X blocks, one after the other.",
+				success = "Two flips bring the qubit back to 0. So far a qubit acts like a normal bit.",
+			},
+		},
+	},
+	{
+		id = 2,
+		title = "2. Superposition",
+		qubits = 1,
+		intro = "Here is what a normal bit cannot do. The H block puts a qubit into a mix of 0 and 1. "
+			.. "When you measure it, you get 0 or 1 by chance.",
+		tasks = {
+			{
+				text = "Make a qubit that is half 0 and half 1. We will measure it 100 times and count.",
+				gates = { "X", "H" },
+				columns = 2,
+				target = { ["0"] = 0.5, ["1"] = 0.5 },
+				hint = "Try the H block. The two bars should be about the same height.",
+				success = "About half of the 100 tries gave 0 and half gave 1. "
+					.. "It is never exactly 50 and 50, because each try is a coin toss.",
+			},
+		},
+	},
+	{
+		id = 3,
+		title = "3. Entanglement",
+		qubits = 2,
+		intro = "Now you have two qubits. The IF-FLIP block joins them: "
+			.. "if the IF qubit is 1, the other qubit flips.",
+		tasks = {
+			{
+				text = "Make both qubits 1. You have only one X block, so use IF-FLIP for the second qubit.",
+				gates = { "X", "CX" },
+				columns = 2,
+				limits = { X = 1 },
+				target = { ["11"] = 1 },
+				hint = "Put X on the top qubit first. Then put IF-FLIP with IF on the top qubit.",
+				success = "The top qubit was 1, so IF-FLIP flipped the bottom one too.",
+			},
+			{
+				text = "Make two magic coins that always match: both 0 or both 1, never different.",
+				gates = { "X", "H", "CX" },
+				columns = 2,
+				target = { ["00"] = 0.5, ["11"] = 0.5 },
+				hint = "Put H on the top qubit, then IF-FLIP with IF on the top qubit.",
+				success = "The qubits are entangled. Each one is random, but they always agree. "
+					.. "Only the 00 and 11 bars have counts.",
+			},
+		},
+	},
+	{
+		id = 4,
+		title = "4. Interference",
+		qubits = 1,
+		intro = "A qubit has a hidden arrow that you cannot see when you measure. "
+			.. "Hidden arrows can add up or cancel out. This is called interference.",
+		tasks = {
+			{
+				text = "Use the H block twice. Will the qubit be even more mixed?",
+				gates = { "H" },
+				columns = 2,
+				minBlocks = 2,
+				target = { ["0"] = 1 },
+				hint = "Put two H blocks on the wire.",
+				success = "The second H undid the first one. The 1 parts cancelled out and only 0 is left.",
+			},
+			{
+				text = "Turn 0 into 1 without the X block. You have only H and Z.",
+				gates = { "H", "Z" },
+				columns = 3,
+				target = { ["1"] = 1 },
+				hint = "Put a Z between two H blocks: H, Z, H.",
+				success = "Z turned the hidden arrow, so this time the 0 parts cancelled out. H, Z, H works just like X.",
+			},
+		},
+	},
+	{
+		id = 5,
+		title = "5. Treasure Search",
+		qubits = 2,
+		intro = "A treasure is hidden in one of four chests: 00, 01, 10 or 11. "
+			.. "Opening chests one by one can take three tries. "
+			.. "A quantum trick called Grover's search needs the hint only once.",
+		tasks = {
+			{
+				text = "Find the treasure every time. Use H on both qubits, then HINT, then MIRROR.",
+				gates = { "H", "ORACLE", "MIRROR" },
+				columns = 3,
+				goal = "search",
+				hint = "Column 1: H on both qubits. Column 2: HINT. Column 3: MIRROR.",
+				success = "All 100 tries opened the right chest. "
+					.. "H looked at all four chests at once, HINT marked one, and MIRROR made it stand out.",
+			},
+		},
+	},
+	{
+		id = 6,
+		title = "Free Lab",
+		sandbox = true,
+		qubits = 3,
+		intro = "No task here. Build any circuit you like with three qubits and see what comes out.",
+		tasks = {
+			{
+				text = "Try things. Can you make three coins that always match?",
+				gates = { "X", "Z", "H", "CX", "CZ" },
+				columns = 8,
+			},
+		},
+	},
+}
+
+function Lessons.byId(id)
+	for _, lesson in Lessons.list do
+		if lesson.id == id then
+			return lesson
+		end
+	end
+	return nil
+end
+
+-- Number of lessons that count toward progress (the sandbox does not).
+function Lessons.countGraded()
+	local count = 0
+	for _, lesson in Lessons.list do
+		if not lesson.sandbox then
+			count += 1
+		end
+	end
+	return count
+end
+
+return Lessons
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Simulator</string>
+          <string name="Source"><![CDATA[--!nonstrict
+-- Qubit Lab state-vector simulator.
+-- Pure Luau, no Roblox APIs, so the same file runs in Roblox and in the luau CLI tests.
+-- Qubits are numbered from 1. Basis index i holds qubit q in bit (q - 1).
+-- Labels are written with qubit 1 first, so "10" means q1 = 1, q2 = 0.
+
+local Simulator = {}
+
+Simulator.MAX_QUBITS = 10
+
+local R = math.sqrt(0.5)
+
+-- 2x2 matrices as { a_re, a_im, b_re, b_im, c_re, c_im, d_re, d_im } for [[a, b], [c, d]].
+local SINGLE = {
+	X = { 0, 0, 1, 0, 1, 0, 0, 0 },
+	Y = { 0, 0, 0, -1, 0, 1, 0, 0 },
+	Z = { 1, 0, 0, 0, 0, 0, -1, 0 },
+	H = { R, 0, R, 0, R, 0, -R, 0 },
+	S = { 1, 0, 0, 0, 0, 0, 0, 1 },
+	T = { 1, 0, 0, 0, 0, 0, R, R },
+}
+
+local TWO = { CX = true, CZ = true, SWAP = true }
+
+-- Gates that act on the whole register and fill a column on their own.
+local FULL = { ORACLE = true, MIRROR = true }
+
+Simulator.SINGLE = SINGLE
+Simulator.TWO = TWO
+Simulator.FULL = FULL
+
+function Simulator.kind(gate)
+	if SINGLE[gate] then
+		return "single"
+	elseif TWO[gate] then
+		return "two"
+	elseif FULL[gate] then
+		return "full"
+	end
+	return nil
+end
+
+local function isIndex(x, max)
+	return type(x) == "number" and x == math.floor(x) and x >= 1 and x <= max
+end
+
+function Simulator.new(n)
+	assert(isIndex(n, Simulator.MAX_QUBITS), "qubit count must be 1.." .. Simulator.MAX_QUBITS)
+	local size = bit32.lshift(1, n)
+	local re = table.create(size, 0)
+	local im = table.create(size, 0)
+	re[1] = 1
+	return { n = n, size = size, re = re, im = im }
+end
+
+local function applySingle(state, m, q)
+	local re, im = state.re, state.im
+	local bit = bit32.lshift(1, q - 1)
+	local a1, a2, b1, b2, c1, c2, d1, d2 = m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8]
+	for i = 0, state.size - 1 do
+		if bit32.band(i, bit) == 0 then
+			local lo, hi = i + 1, i + bit + 1
+			local xr, xi, yr, yi = re[lo], im[lo], re[hi], im[hi]
+			re[lo] = a1 * xr - a2 * xi + b1 * yr - b2 * yi
+			im[lo] = a1 * xi + a2 * xr + b1 * yi + b2 * yr
+			re[hi] = c1 * xr - c2 * xi + d1 * yr - d2 * yi
+			im[hi] = c1 * xi + c2 * xr + d1 * yi + d2 * yr
+		end
+	end
+end
+
+local function applyTwo(state, gate, control, target)
+	local re, im = state.re, state.im
+	local cbit = bit32.lshift(1, control - 1)
+	local tbit = bit32.lshift(1, target - 1)
+	for i = 0, state.size - 1 do
+		local hasC = bit32.band(i, cbit) ~= 0
+		local hasT = bit32.band(i, tbit) ~= 0
+		if gate == "CX" then
+			if hasC and not hasT then
+				local a, b = i + 1, i + tbit + 1
+				re[a], re[b] = re[b], re[a]
+				im[a], im[b] = im[b], im[a]
+			end
+		elseif gate == "CZ" then
+			if hasC and hasT then
+				re[i + 1] = -re[i + 1]
+				im[i + 1] = -im[i + 1]
+			end
+		elseif gate == "SWAP" then
+			if hasC and not hasT then
+				local a, b = i + 1, i - cbit + tbit + 1
+				re[a], re[b] = re[b], re[a]
+				im[a], im[b] = im[b], im[a]
+			end
+		end
+	end
+end
+
+-- Flips the sign of one basis state: the "hint" used by the search lesson.
+local function applyOracle(state, marked)
+	state.re[marked + 1] = -state.re[marked + 1]
+	state.im[marked + 1] = -state.im[marked + 1]
+end
+
+-- Reflects every amplitude about the average (the Grover diffusion step).
+local function applyMirror(state)
+	local re, im = state.re, state.im
+	local sr, si = 0, 0
+	for i = 1, state.size do
+		sr += re[i]
+		si += im[i]
+	end
+	local mr, mi = sr / state.size, si / state.size
+	for i = 1, state.size do
+		re[i] = 2 * mr - re[i]
+		im[i] = 2 * mi - im[i]
+	end
+end
+
+-- Checks one op against the register size. Returns ok, error text.
+function Simulator.checkOp(n, op)
+	if type(op) ~= "table" then
+		return false, "op must be a table"
+	end
+	local kind = Simulator.kind(op.gate)
+	if kind == "single" then
+		if not isIndex(op.target, n) then
+			return false, "bad target"
+		end
+	elseif kind == "two" then
+		if not isIndex(op.target, n) or not isIndex(op.control, n) or op.target == op.control then
+			return false, "bad control or target"
+		end
+	elseif kind ~= "full" then
+		return false, "unknown gate"
+	end
+	return true
+end
+
+-- Checks a whole circuit: an array of columns, each an array of ops.
+-- allowed is an optional array of gate names, maxColumns an optional limit.
+function Simulator.validate(n, circuit, allowed, maxColumns)
+	if not isIndex(n, Simulator.MAX_QUBITS) then
+		return false, "bad qubit count"
+	end
+	if type(circuit) ~= "table" then
+		return false, "circuit must be a table"
+	end
+	local columnCount = #circuit
+	for key in circuit do
+		if not isIndex(key, columnCount) then
+			return false, "circuit must be an array"
+		end
+	end
+	if maxColumns and columnCount > maxColumns then
+		return false, "too many columns"
+	end
+	local allowedSet
+	if allowed then
+		allowedSet = {}
+		for _, gate in allowed do
+			allowedSet[gate] = true
+		end
+	end
+	for _, column in circuit do
+		if type(column) ~= "table" then
+			return false, "column must be a table"
+		end
+		local opCount = #column
+		if opCount > n then
+			return false, "too many ops in a column"
+		end
+		for key in column do
+			if not isIndex(key, opCount) then
+				return false, "column must be an array"
+			end
+		end
+		local used = {}
+		for _, op in column do
+			local ok, err = Simulator.checkOp(n, op)
+			if not ok then
+				return false, err
+			end
+			if allowedSet and not allowedSet[op.gate] then
+				return false, "gate not allowed here"
+			end
+			local kind = Simulator.kind(op.gate)
+			if kind == "full" then
+				if opCount > 1 then
+					return false, "this block needs a column of its own"
+				end
+			else
+				if used[op.target] or (kind == "two" and used[op.control]) then
+					return false, "two blocks on one qubit"
+				end
+				used[op.target] = true
+				if kind == "two" then
+					used[op.control] = true
+				end
+			end
+		end
+	end
+	return true
+end
+
+function Simulator.countOps(circuit)
+	local count = 0
+	for _, column in circuit do
+		count += #column
+	end
+	return count
+end
+
+-- context.marked is the basis index the ORACLE block flips (default 0).
+function Simulator.applyOp(state, op, context)
+	local kind = Simulator.kind(op.gate)
+	if kind == "single" then
+		applySingle(state, SINGLE[op.gate], op.target)
+	elseif kind == "two" then
+		applyTwo(state, op.gate, op.control, op.target)
+	elseif op.gate == "ORACLE" then
+		local marked = (context and context.marked) or 0
+		assert(marked >= 0 and marked < state.size, "marked state out of range")
+		applyOracle(state, marked)
+	elseif op.gate == "MIRROR" then
+		applyMirror(state)
+	else
+		error("unknown gate " .. tostring(op.gate))
+	end
+end
+
+function Simulator.applyColumn(state, column, context)
+	for _, op in column do
+		Simulator.applyOp(state, op, context)
+	end
+end
+
+-- Runs a validated circuit from |00...0> and returns the final state.
+function Simulator.run(n, circuit, context)
+	local state = Simulator.new(n)
+	for _, column in circuit do
+		Simulator.applyColumn(state, column, context)
+	end
+	return state
+end
+
+-- Probability of every basis state, as an array where entry i + 1 is basis index i.
+function Simulator.probabilities(state)
+	local p = table.create(state.size, 0)
+	for i = 1, state.size do
+		p[i] = state.re[i] * state.re[i] + state.im[i] * state.im[i]
+	end
+	return p
+end
+
+-- Chance that qubit q is measured as 1.
+function Simulator.marginal(state, q)
+	local bit = bit32.lshift(1, q - 1)
+	local total = 0
+	for i = 0, state.size - 1 do
+		if bit32.band(i, bit) ~= 0 then
+			total += state.re[i + 1] * state.re[i + 1] + state.im[i + 1] * state.im[i + 1]
+		end
+	end
+	return total
+end
+
+-- "10" for basis index 1 on two qubits: qubit 1 is written first.
+function Simulator.label(index, n)
+	local chars = table.create(n)
+	for q = 1, n do
+		chars[q] = if bit32.band(index, bit32.lshift(1, q - 1)) ~= 0 then "1" else "0"
+	end
+	return table.concat(chars)
+end
+
+-- Measures the whole register `shots` times. Returns counts, entry i + 1 for basis index i.
+-- random is an optional function returning a number in [0, 1).
+function Simulator.sample(state, shots, random)
+	random = random or math.random
+	local p = Simulator.probabilities(state)
+	local counts = table.create(state.size, 0)
+	for _ = 1, shots do
+		local r = random()
+		local acc = 0
+		local chosen = state.size
+		for i = 1, state.size do
+			acc += p[i]
+			if r < acc then
+				chosen = i
+				break
+			end
+		end
+		counts[chosen] += 1
+	end
+	return counts
+end
+
+return Simulator
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="5">
+      <Properties>
+        <string name="Name">QubitLabRemotes</string>
+      </Properties>
+      <Item class="RemoteFunction" referent="6">
+        <Properties>
+          <string name="Name">GetProgress</string>
+        </Properties>
+      </Item>
+      <Item class="RemoteFunction" referent="7">
+        <Properties>
+          <string name="Name">SubmitSolution</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="8">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="9">
+      <Properties>
+        <string name="Name">QubitLabServer</string>
+      </Properties>
+      <Item class="Script" referent="10">
+        <Properties>
+          <string name="Name">Main</string>
+          <token name="RunContext">0</token>
+          <string name="Source"><![CDATA[--!nonstrict
+-- Qubit Lab server: builds the lab, checks solutions and saves which lessons are done.
+-- The only thing stored about a player is a list of true/false flags, one per lesson.
+
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local shared = ReplicatedStorage:WaitForChild("QubitLab")
+local Lessons = require(shared:WaitForChild("Lessons"))
+local Checker = require(shared:WaitForChild("Checker"))
+
+local remotes = ReplicatedStorage:WaitForChild("QubitLabRemotes")
+local getProgress = remotes:WaitForChild("GetProgress")
+local submitSolution = remotes:WaitForChild("SubmitSolution")
+
+local GRADED = Lessons.countGraded()
+local SUBMIT_INTERVAL = 0.3
+
+---------------------------------------------------------------------------
+-- World
+---------------------------------------------------------------------------
+
+local COLOR_FLOOR = Color3.fromRGB(28, 32, 52)
+local COLOR_PEDESTAL = Color3.fromRGB(52, 60, 96)
+local COLOR_TRIM = Color3.fromRGB(90, 220, 255)
+local COLOR_ZERO = Color3.fromRGB(60, 160, 255)
+
+local function part(props, parent)
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	for key, value in props do
+		p[key] = value
+	end
+	p.Parent = parent
+	return p
+end
+
+local function textOnFace(target, face, text, canvas)
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face
+	gui.CanvasSize = canvas
+	gui.LightInfluence = 0
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextScaled = true
+	label.TextWrapped = true
+	label.Text = text
+	label.Parent = gui
+	gui.Parent = target
+end
+
+local function buildStation(lesson, position, parent)
+	local model = Instance.new("Model")
+	model.Name = "Station" .. lesson.id
+
+	local pedestal = part({
+		Name = "Pedestal",
+		Size = Vector3.new(8, 1, 8),
+		Position = position + Vector3.new(0, 0.5, 0),
+		Color = COLOR_PEDESTAL,
+		Material = Enum.Material.Metal,
+	}, model)
+	part({
+		Name = "Trim",
+		Size = Vector3.new(8.4, 0.2, 8.4),
+		Position = position + Vector3.new(0, 1.1, 0),
+		Color = if lesson.sandbox then Color3.fromRGB(255, 200, 80) else COLOR_TRIM,
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+	}, model)
+
+	local orbs = Instance.new("Folder")
+	orbs.Name = "Orbs"
+	orbs.Parent = model
+	for q = 1, lesson.qubits do
+		local x = (q - (lesson.qubits + 1) / 2) * 2.6
+		part({
+			Name = "Qubit" .. q,
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.new(2, 2, 2),
+			Position = position + Vector3.new(x, 5, 0),
+			Color = COLOR_ZERO,
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+		}, orbs)
+	end
+
+	local sign = Instance.new("BillboardGui")
+	sign.Name = "Sign"
+	sign.Size = UDim2.new(12, 0, 2.4, 0)
+	sign.StudsOffset = Vector3.new(0, 8.5, 0)
+	sign.MaxDistance = 150
+	sign.LightInfluence = 0
+	sign.Adornee = pedestal
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.Font = Enum.Font.GothamBold
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.TextStrokeTransparency = 0.4
+	label.TextScaled = true
+	label.Text = lesson.title
+	label.Parent = sign
+	sign.Parent = pedestal
+
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText = "Start"
+	prompt.ObjectText = lesson.title
+	prompt.MaxActivationDistance = 14
+	prompt.RequiresLineOfSight = false
+	prompt.HoldDuration = 0
+	prompt:SetAttribute("LessonId", lesson.id)
+	prompt.Parent = pedestal
+
+	model.PrimaryPart = pedestal
+	model.Parent = parent
+end
+
+local function buildWorld()
+	local old = Workspace:FindFirstChild("QubitLab")
+	if old then
+		old:Destroy()
+	end
+	local root = Instance.new("Folder")
+	root.Name = "QubitLab"
+
+	part({
+		Name = "Floor",
+		Size = Vector3.new(160, 1, 110),
+		Position = Vector3.new(0, -0.5, 0),
+		Color = COLOR_FLOOR,
+		Material = Enum.Material.SmoothPlastic,
+	}, root)
+
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Name = "Spawn"
+	spawn.Anchored = true
+	spawn.Size = Vector3.new(10, 1, 10)
+	spawn.Position = Vector3.new(0, 0.5, 34)
+	spawn.Color = COLOR_PEDESTAL
+	spawn.Material = Enum.Material.Metal
+	spawn.TopSurface = Enum.SurfaceType.Smooth
+	spawn.Neutral = true
+	spawn.Parent = root
+
+	local stations = Instance.new("Folder")
+	stations.Name = "Stations"
+	stations.Parent = root
+	local count = #Lessons.list
+	for index, lesson in Lessons.list do
+		local x = (index - (count + 1) / 2) * 22
+		buildStation(lesson, Vector3.new(x, 0, 0), stations)
+	end
+
+	local plaque = part({
+		Name = "Plaque",
+		Size = Vector3.new(60, 14, 1),
+		Position = Vector3.new(0, 9, -30),
+		Color = Color3.fromRGB(18, 20, 36),
+		Material = Enum.Material.SmoothPlastic,
+	}, root)
+	local plaqueText = "QUBIT LAB\nMade by Quantag, the team behind QNative\n"
+		.. "This lab is a simulator. It is not a real quantum computer."
+	textOnFace(plaque, Enum.NormalId.Front, plaqueText, Vector2.new(1800, 420))
+	textOnFace(plaque, Enum.NormalId.Back, plaqueText, Vector2.new(1800, 420))
+
+	root.Parent = Workspace
+end
+
+buildWorld()
+
+---------------------------------------------------------------------------
+-- Progress
+---------------------------------------------------------------------------
+
+local store = nil
+do
+	-- Fails in an unpublished place or when API access is off. The game still works,
+	-- progress then lasts only for the session.
+	local ok, result = pcall(function()
+		return DataStoreService:GetDataStore("QubitLabProgress_v1")
+	end)
+	if ok then
+		store = result
+	else
+		warn("QubitLab: progress will not be saved: " .. tostring(result))
+	end
+end
+
+-- sessions[player] = { completed = { bool... }, tasks = { [lessonId] = { [taskIndex] = true } },
+--                      loaded = bool, dirty = bool, lastSubmit = number }
+local sessions = {}
+
+local function emptyCompleted()
+	local list = table.create(GRADED, false)
+	return list
+end
+
+local function countCompleted(completed)
+	local count = 0
+	for i = 1, GRADED do
+		if completed[i] then
+			count += 1
+		end
+	end
+	return count
+end
+
+local function loadProgress(player)
+	local completed = emptyCompleted()
+	if store then
+		local ok, data = pcall(function()
+			return store:GetAsync("p_" .. player.UserId)
+		end)
+		if ok and type(data) == "table" and type(data.completed) == "table" then
+			for i = 1, GRADED do
+				completed[i] = data.completed[i] == true
+			end
+		elseif not ok then
+			warn("QubitLab: could not load progress: " .. tostring(data))
+		end
+	end
+	return completed
+end
+
+local function saveProgress(player)
+	local session = sessions[player]
+	if not (store and session and session.loaded and session.dirty) then
+		return
+	end
+	session.dirty = false
+	local ok, err = pcall(function()
+		store:SetAsync("p_" .. player.UserId, { completed = session.completed })
+	end)
+	if not ok then
+		session.dirty = true
+		warn("QubitLab: could not save progress: " .. tostring(err))
+	end
+end
+
+local function onPlayerAdded(player)
+	if sessions[player] then
+		return
+	end
+	local session = { completed = emptyCompleted(), tasks = {}, loaded = false, dirty = false, lastSubmit = 0 }
+	sessions[player] = session
+
+	local stats = Instance.new("Folder")
+	stats.Name = "leaderstats"
+	local lessonsDone = Instance.new("IntValue")
+	lessonsDone.Name = "Lessons"
+	lessonsDone.Parent = stats
+	stats.Parent = player
+
+	local completed = loadProgress(player)
+	if sessions[player] ~= session then
+		return -- the player left while loading
+	end
+	-- Keep anything solved while the load was running.
+	for i = 1, GRADED do
+		if session.completed[i] then
+			completed[i] = true
+			session.dirty = true
+		end
+	end
+	session.completed = completed
+	session.loaded = true
+	lessonsDone.Value = countCompleted(completed)
+end
+
+local function onPlayerRemoving(player)
+	saveProgress(player)
+	sessions[player] = nil
+end
+
+Players.PlayerAdded:Connect(onPlayerAdded)
+Players.PlayerRemoving:Connect(onPlayerRemoving)
+for _, player in Players:GetPlayers() do
+	task.spawn(onPlayerAdded, player)
+end
+
+game:BindToClose(function()
+	for _, player in Players:GetPlayers() do
+		saveProgress(player)
+	end
+end)
+
+getProgress.OnServerInvoke = function(player)
+	local session = sessions[player]
+	local waited = 0
+	while session and not session.loaded and waited < 10 do
+		waited += task.wait(0.1)
+	end
+	session = sessions[player]
+	return if session then session.completed else emptyCompleted()
+end
+
+-- Returns solved, completed list. Everything the client sends is checked again here.
+submitSolution.OnServerInvoke = function(player, lessonId, taskIndex, circuit)
+	local session = sessions[player]
+	if not session then
+		return false, emptyCompleted()
+	end
+	local now = os.clock()
+	if now - session.lastSubmit < SUBMIT_INTERVAL then
+		return false, session.completed
+	end
+	session.lastSubmit = now
+
+	if type(lessonId) ~= "number" or type(taskIndex) ~= "number" then
+		return false, session.completed
+	end
+	local lesson = Lessons.byId(lessonId)
+	if not lesson or lesson.sandbox or not lesson.tasks[taskIndex] then
+		return false, session.completed
+	end
+
+	local ok, solved = pcall(Checker.check, lesson, taskIndex, circuit)
+	if not (ok and solved) then
+		return false, session.completed
+	end
+
+	local done = session.tasks[lessonId]
+	if not done then
+		done = {}
+		session.tasks[lessonId] = done
+	end
+	done[taskIndex] = true
+
+	local all = true
+	for index in lesson.tasks do
+		if not done[index] then
+			all = false
+			break
+		end
+	end
+	if all and not session.completed[lessonId] then
+		session.completed[lessonId] = true
+		session.dirty = true
+		local stats = player:FindFirstChild("leaderstats")
+		local value = stats and stats:FindFirstChild("Lessons")
+		if value then
+			value.Value = countCompleted(session.completed)
+		end
+		task.spawn(saveProgress, player)
+	end
+	return true, session.completed
+end
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="11">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="12">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="13">
+        <Properties>
+          <string name="Name">QubitLabClient</string>
+        </Properties>
+        <Item class="LocalScript" referent="14">
+          <Properties>
+            <string name="Name">Main</string>
+            <string name="Source"><![CDATA[--!nonstrict
+-- Qubit Lab client: the lesson screen where a player builds a circuit and runs it.
+-- The whole interface is built here in code, so the place file needs no hand-made GUI.
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local shared = ReplicatedStorage:WaitForChild("QubitLab")
+local Simulator = require(shared:WaitForChild("Simulator"))
+local Lessons = require(shared:WaitForChild("Lessons"))
+local Checker = require(shared:WaitForChild("Checker"))
+
+local remotes = ReplicatedStorage:WaitForChild("QubitLabRemotes")
+local getProgress = remotes:WaitForChild("GetProgress")
+local submitSolution = remotes:WaitForChild("SubmitSolution")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local SHOTS = 100
+local STEP_TIME = 0.45
+local GRADED = Lessons.countGraded()
+
+local C = {
+	panel = Color3.fromRGB(22, 26, 46),
+	card = Color3.fromRGB(36, 42, 72),
+	slot = Color3.fromRGB(48, 56, 92),
+	slotLit = Color3.fromRGB(82, 96, 150),
+	wire = Color3.fromRGB(110, 120, 160),
+	text = Color3.fromRGB(240, 244, 255),
+	dim = Color3.fromRGB(170, 178, 210),
+	zero = Color3.fromRGB(60, 160, 255),
+	one = Color3.fromRGB(255, 150, 40),
+	good = Color3.fromRGB(80, 210, 130),
+	warn = Color3.fromRGB(255, 200, 90),
+	run = Color3.fromRGB(60, 180, 110),
+	plain = Color3.fromRGB(70, 80, 125),
+	close = Color3.fromRGB(200, 80, 90),
+	selected = Color3.fromRGB(255, 255, 255),
+}
+
+local GATE_COLORS = {
+	X = Color3.fromRGB(230, 90, 90),
+	Y = Color3.fromRGB(200, 110, 200),
+	Z = Color3.fromRGB(90, 140, 240),
+	H = Color3.fromRGB(240, 180, 60),
+	S = Color3.fromRGB(90, 190, 200),
+	T = Color3.fromRGB(90, 200, 150),
+	CX = Color3.fromRGB(160, 110, 240),
+	CZ = Color3.fromRGB(110, 120, 240),
+	SWAP = Color3.fromRGB(120, 180, 120),
+	ORACLE = Color3.fromRGB(230, 120, 60),
+	MIRROR = Color3.fromRGB(70, 190, 210),
+}
+
+---------------------------------------------------------------------------
+-- Small GUI helpers
+---------------------------------------------------------------------------
+
+local function make(className, props, parent)
+	local inst = Instance.new(className)
+	for key, value in props do
+		inst[key] = value
+	end
+	inst.Parent = parent
+	return inst
+end
+
+local function round(inst, scale)
+	make("UICorner", { CornerRadius = UDim.new(scale or 0.15, 0) }, inst)
+end
+
+local function label(props, parent, maxTextSize)
+	local base = {
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamMedium,
+		TextColor3 = C.text,
+		TextScaled = true,
+		TextWrapped = true,
+	}
+	for key, value in props do
+		base[key] = value
+	end
+	local inst = make("TextLabel", base, parent)
+	make("UITextSizeConstraint", { MaxTextSize = maxTextSize or 28, MinTextSize = 8 }, inst)
+	return inst
+end
+
+local function button(props, parent, maxTextSize)
+	local base = {
+		AutoButtonColor = true,
+		BorderSizePixel = 0,
+		Font = Enum.Font.GothamBold,
+		TextColor3 = C.text,
+		TextScaled = true,
+		BackgroundColor3 = C.plain,
+	}
+	for key, value in props do
+		base[key] = value
+	end
+	local inst = make("TextButton", base, parent)
+	round(inst, 0.2)
+	make("UITextSizeConstraint", { MaxTextSize = maxTextSize or 26, MinTextSize = 8 }, inst)
+	return inst
+end
+
+local function clear(frame)
+	for _, child in frame:GetChildren() do
+		if not child:IsA("UILayout") and not child:IsA("UICorner") and not child:IsA("UIPadding") then
+			child:Destroy()
+		end
+	end
+end
+
+local function orbColor(p1)
+	return C.zero:Lerp(C.one, math.clamp(p1, 0, 1))
+end
+
+---------------------------------------------------------------------------
+-- Static interface
+---------------------------------------------------------------------------
+
+local gui = make("ScreenGui", {
+	Name = "QubitLabGui",
+	ResetOnSpawn = false,
+	IgnoreGuiInset = false,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, playerGui)
+
+local hud = make("Frame", {
+	Name = "Hud",
+	AnchorPoint = Vector2.new(0.5, 0),
+	Position = UDim2.new(0.5, 0, 0, 6),
+	Size = UDim2.new(0.5, 0, 0.09, 0),
+	BackgroundColor3 = C.panel,
+	BackgroundTransparency = 0.25,
+	BorderSizePixel = 0,
+}, gui)
+round(hud, 0.3)
+make("UISizeConstraint", { MaxSize = Vector2.new(560, 64), MinSize = Vector2.new(220, 36) }, hud)
+local hudTitle = label({
+	Size = UDim2.fromScale(0.94, 0.5),
+	Position = UDim2.fromScale(0.03, 0.04),
+	Font = Enum.Font.GothamBold,
+	Text = "Qubit Lab",
+}, hud, 22)
+label({
+	Size = UDim2.fromScale(0.94, 0.4),
+	Position = UDim2.fromScale(0.03, 0.54),
+	TextColor3 = C.dim,
+	Text = "Walk to a glowing station and start a lesson",
+}, hud, 16)
+
+local panel = make("Frame", {
+	Name = "LessonPanel",
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.5),
+	Size = UDim2.fromScale(0.9, 0.9),
+	BackgroundColor3 = C.panel,
+	BorderSizePixel = 0,
+	Visible = false,
+}, gui)
+round(panel, 0.03)
+make("UISizeConstraint", { MaxSize = Vector2.new(1100, 760) }, panel)
+
+local titleLabel = label({
+	Size = UDim2.fromScale(0.8, 0.07),
+	Position = UDim2.fromScale(0.03, 0.015),
+	Font = Enum.Font.GothamBold,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "",
+}, panel, 34)
+
+local closeButton = button({
+	Size = UDim2.fromScale(0.12, 0.06),
+	Position = UDim2.fromScale(0.85, 0.02),
+	BackgroundColor3 = C.close,
+	Text = "Close",
+}, panel)
+
+local introLabel = label({
+	Size = UDim2.fromScale(0.94, 0.1),
+	Position = UDim2.fromScale(0.03, 0.09),
+	TextColor3 = C.dim,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top,
+	Text = "",
+}, panel, 20)
+
+local taskCard = make("Frame", {
+	Size = UDim2.fromScale(0.94, 0.09),
+	Position = UDim2.fromScale(0.03, 0.195),
+	BackgroundColor3 = C.card,
+	BorderSizePixel = 0,
+}, panel)
+round(taskCard, 0.2)
+local taskLabel = label({
+	Size = UDim2.fromScale(0.96, 0.84),
+	Position = UDim2.fromScale(0.02, 0.08),
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "",
+}, taskCard, 22)
+
+local circuitFrame = make("Frame", {
+	Size = UDim2.fromScale(0.94, 0.27),
+	Position = UDim2.fromScale(0.03, 0.3),
+	BackgroundColor3 = C.card,
+	BorderSizePixel = 0,
+}, panel)
+round(circuitFrame, 0.06)
+
+local paletteFrame = make("Frame", {
+	Size = UDim2.fromScale(0.6, 0.075),
+	Position = UDim2.fromScale(0.03, 0.585),
+	BackgroundTransparency = 1,
+}, panel)
+make("UIListLayout", {
+	FillDirection = Enum.FillDirection.Horizontal,
+	Padding = UDim.new(0.015, 0),
+	SortOrder = Enum.SortOrder.LayoutOrder,
+	VerticalAlignment = Enum.VerticalAlignment.Center,
+}, paletteFrame)
+
+local runButton = button({
+	Size = UDim2.fromScale(0.17, 0.075),
+	Position = UDim2.fromScale(0.65, 0.585),
+	BackgroundColor3 = C.run,
+	Text = "RUN",
+}, panel, 30)
+
+local clearButton = button({
+	Size = UDim2.fromScale(0.13, 0.075),
+	Position = UDim2.fromScale(0.84, 0.585),
+	Text = "Clear",
+}, panel)
+
+local helpLabel = label({
+	Size = UDim2.fromScale(0.94, 0.045),
+	Position = UDim2.fromScale(0.03, 0.668),
+	TextColor3 = C.dim,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Text = "",
+}, panel, 18)
+
+local histogramFrame = make("Frame", {
+	Size = UDim2.fromScale(0.5, 0.26),
+	Position = UDim2.fromScale(0.03, 0.72),
+	BackgroundColor3 = C.card,
+	BorderSizePixel = 0,
+}, panel)
+round(histogramFrame, 0.06)
+
+local feedbackLabel = label({
+	Size = UDim2.fromScale(0.41, 0.17),
+	Position = UDim2.fromScale(0.56, 0.72),
+	TextXAlignment = Enum.TextXAlignment.Left,
+	TextYAlignment = Enum.TextYAlignment.Top,
+	Text = "",
+}, panel, 20)
+
+local nextButton = button({
+	Size = UDim2.fromScale(0.25, 0.075),
+	Position = UDim2.fromScale(0.72, 0.9),
+	BackgroundColor3 = C.good,
+	Text = "Next",
+	Visible = false,
+}, panel, 28)
+
+---------------------------------------------------------------------------
+-- Lesson state
+---------------------------------------------------------------------------
+
+local completed = table.create(GRADED, false)
+local lesson = nil
+local taskIndex = 1
+local task_ = nil -- the current task table
+local columns = {} -- columns[c] = array of ops
+local selectedGate = nil
+local running = false
+local solvedCurrent = false
+local runToken = 0 -- changes whenever the screen is reset, so an old run stops quietly
+
+local slotButtons = {} -- slotButtons[row][column]
+local orbFrames = {} -- orbFrames[row]
+local paletteButtons = {} -- paletteButtons[gate]
+
+local function refreshHud()
+	local count = 0
+	for i = 1, GRADED do
+		if completed[i] then
+			count += 1
+		end
+	end
+	hudTitle.Text = string.format("Qubit Lab   lessons done: %d of %d", count, GRADED)
+end
+
+-- What sits on every wire of one column: map row -> { op = op, text = string }.
+local function occupancy(column)
+	local map = {}
+	for _, op in column do
+		local kind = Simulator.kind(op.gate)
+		if kind == "single" then
+			map[op.target] = { op = op, text = Lessons.GATE_NAMES[op.gate] }
+		elseif kind == "two" then
+			local targetText = if op.gate == "CX" then "FLIP" elseif op.gate == "CZ" then "Z" else "SWAP"
+			local controlText = if op.gate == "SWAP" then "SWAP" else "IF"
+			map[op.control] = { op = op, text = controlText }
+			map[op.target] = { op = op, text = targetText }
+		else
+			for row = 1, lesson.qubits do
+				map[row] = { op = op, text = Lessons.GATE_NAMES[op.gate] }
+			end
+		end
+	end
+	return map
+end
+
+local function worldOrbs()
+	local root = Workspace:FindFirstChild("QubitLab")
+	local stations = root and root:FindFirstChild("Stations")
+	local station = stations and lesson and stations:FindFirstChild("Station" .. lesson.id)
+	return station and station:FindFirstChild("Orbs")
+end
+
+local function showState(state)
+	local orbs = worldOrbs()
+	for q = 1, lesson.qubits do
+		local color = orbColor(Simulator.marginal(state, q))
+		if orbFrames[q] then
+			orbFrames[q].BackgroundColor3 = color
+		end
+		local orb = orbs and orbs:FindFirstChild("Qubit" .. q)
+		if orb then
+			orb.Color = color
+		end
+	end
+end
+
+local function renderSlots(litColumn)
+	for c = 1, task_.columns do
+		local map = occupancy(columns[c])
+		for row = 1, lesson.qubits do
+			local slot = slotButtons[row][c]
+			local cell = map[row]
+			if cell then
+				slot.Text = cell.text
+				slot.BackgroundColor3 = GATE_COLORS[cell.op.gate] or C.plain
+			else
+				slot.Text = ""
+				slot.BackgroundColor3 = if c == litColumn then C.slotLit else C.slot
+			end
+			slot.BackgroundTransparency = if litColumn and c ~= litColumn then 0.35 else 0
+		end
+	end
+end
+
+local function setFeedback(text, color)
+	feedbackLabel.Text = text
+	feedbackLabel.TextColor3 = color or C.text
+end
+
+local function showHistogram(counts, markedIndex)
+	clear(histogramFrame)
+	if not counts then
+		label({
+			Size = UDim2.fromScale(0.9, 0.5),
+			Position = UDim2.fromScale(0.05, 0.25),
+			TextColor3 = C.dim,
+			Text = "Press RUN to measure the qubits " .. SHOTS .. " times.",
+		}, histogramFrame, 20)
+		return
+	end
+	local size = #counts
+	local width = 1 / size
+	for i = 1, size do
+		local cell = make("Frame", {
+			Size = UDim2.fromScale(width, 1),
+			Position = UDim2.fromScale((i - 1) * width, 0),
+			BackgroundTransparency = 1,
+		}, histogramFrame)
+		local fraction = counts[i] / SHOTS
+		local barHeight = math.max(0.01, 0.62 * fraction)
+		make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.fromScale(0.5, 0.8),
+			Size = UDim2.fromScale(0.6, barHeight),
+			BackgroundColor3 = if markedIndex == i then C.warn else C.zero:Lerp(C.one, (i - 1) / math.max(1, size - 1)),
+			BorderSizePixel = 0,
+		}, cell)
+		label({
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.fromScale(0.5, 0.8 - barHeight),
+			Size = UDim2.fromScale(0.95, 0.14),
+			Text = tostring(counts[i]),
+		}, cell, 18)
+		label({
+			Position = UDim2.fromScale(0.025, 0.82),
+			Size = UDim2.fromScale(0.95, 0.16),
+			Font = Enum.Font.Code,
+			TextColor3 = if markedIndex == i then C.warn else C.dim,
+			Text = Simulator.label(i - 1, lesson.qubits),
+		}, cell, 20)
+	end
+end
+
+local function resetRunView()
+	runToken += 1
+	running = false
+	solvedCurrent = false
+	nextButton.Visible = false
+	showHistogram(nil)
+	if lesson then
+		showState(Simulator.new(lesson.qubits))
+		renderSlots(nil)
+	end
+end
+
+local function selectGate(gate)
+	selectedGate = gate
+	for name, btn in paletteButtons do
+		local stroke = btn:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Transparency = if name == gate then 0 else 1
+		end
+	end
+	helpLabel.Text = if gate then Lessons.GATE_HELP[gate] else "Pick a block, then tap an empty square on a wire. Tap a block to remove it."
+end
+
+local function removeOp(c, op)
+	local column = columns[c]
+	local index = table.find(column, op)
+	if index then
+		table.remove(column, index)
+	end
+end
+
+local function countGate(gate)
+	local count = 0
+	for _, column in columns do
+		for _, op in column do
+			if op.gate == gate then
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
+local function onSlot(row, c)
+	if running then
+		return
+	end
+	local map = occupancy(columns[c])
+	if map[row] then
+		removeOp(c, map[row].op)
+		resetRunView()
+		return
+	end
+	if not selectedGate then
+		setFeedback("Pick a block first.", C.warn)
+		return
+	end
+	local limit = task_.limits and task_.limits[selectedGate]
+	if limit and countGate(selectedGate) >= limit then
+		setFeedback(
+			string.format("You have only %d %s block here.", limit, Lessons.GATE_NAMES[selectedGate]),
+			C.warn
+		)
+		return
+	end
+	local kind = Simulator.kind(selectedGate)
+	local op
+	if kind == "single" then
+		op = { gate = selectedGate, target = row }
+	elseif kind == "two" then
+		if lesson.qubits < 2 then
+			return
+		end
+		local target = row % lesson.qubits + 1
+		if map[target] then
+			setFeedback("This block needs two free squares, one under the other.", C.warn)
+			return
+		end
+		op = { gate = selectedGate, control = row, target = target }
+	else
+		if next(map) ~= nil then
+			setFeedback("This block needs an empty column.", C.warn)
+			return
+		end
+		op = { gate = selectedGate }
+	end
+	table.insert(columns[c], op)
+	setFeedback("")
+	resetRunView()
+end
+
+local function buildCircuitView()
+	clear(circuitFrame)
+	slotButtons = {}
+	orbFrames = {}
+	local n = lesson.qubits
+	local cols = task_.columns
+	local rowHeight = 1 / n
+	local slotArea = 0.78
+	local slotWidth = slotArea / cols
+	for row = 1, n do
+		local rowFrame = make("Frame", {
+			Size = UDim2.fromScale(1, rowHeight),
+			Position = UDim2.fromScale(0, (row - 1) * rowHeight),
+			BackgroundTransparency = 1,
+		}, circuitFrame)
+		label({
+			Size = UDim2.fromScale(0.07, 0.6),
+			Position = UDim2.fromScale(0.015, 0.2),
+			Font = Enum.Font.Code,
+			Text = "q" .. row,
+		}, rowFrame, 24)
+		local orbHolder = make("Frame", {
+			Size = UDim2.fromScale(0.09, 0.8),
+			Position = UDim2.fromScale(0.09, 0.1),
+			BackgroundTransparency = 1,
+		}, rowFrame)
+		local orb = make("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = C.zero,
+			BorderSizePixel = 0,
+		}, orbHolder)
+		make("UIAspectRatioConstraint", { AspectRatio = 1 }, orb)
+		round(orb, 0.5)
+		orbFrames[row] = orb
+		-- The wire.
+		make("Frame", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.fromScale(0.2, 0.5),
+			Size = UDim2.new(slotArea, 0, 0, 3),
+			BackgroundColor3 = C.wire,
+			BorderSizePixel = 0,
+		}, rowFrame)
+		slotButtons[row] = {}
+		for c = 1, cols do
+			local holder = make("Frame", {
+				Size = UDim2.fromScale(slotWidth, 1),
+				Position = UDim2.fromScale(0.2 + (c - 1) * slotWidth, 0),
+				BackgroundTransparency = 1,
+			}, rowFrame)
+			local slot = button({
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromScale(0.86, 0.8),
+				BackgroundColor3 = C.slot,
+				Text = "",
+			}, holder, 22)
+			make("UISizeConstraint", { MaxSize = Vector2.new(150, 90) }, slot)
+			slot.Activated:Connect(function()
+				onSlot(row, c)
+			end)
+			slotButtons[row][c] = slot
+		end
+	end
+end
+
+local function buildPalette()
+	clear(paletteFrame)
+	paletteButtons = {}
+	local count = #task_.gates
+	local width = math.min(0.22, (1 - 0.015 * (count - 1)) / count)
+	for order, gate in task_.gates do
+		local btn = button({
+			Size = UDim2.fromScale(width, 0.92),
+			LayoutOrder = order,
+			BackgroundColor3 = GATE_COLORS[gate] or C.plain,
+			Text = Lessons.GATE_NAMES[gate],
+		}, paletteFrame, 24)
+		make("UIStroke", {
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+			Color = C.selected,
+			Thickness = 3,
+			Transparency = 1,
+		}, btn)
+		btn.Activated:Connect(function()
+			if not running then
+				selectGate(gate)
+			end
+		end)
+		paletteButtons[gate] = btn
+	end
+end
+
+local function loadTask(index)
+	taskIndex = index
+	task_ = lesson.tasks[index]
+	columns = {}
+	for c = 1, task_.columns do
+		columns[c] = {}
+	end
+	local total = #lesson.tasks
+	taskLabel.Text = if total > 1
+		then string.format("Task %d of %d. %s", index, total, task_.text)
+		else task_.text
+	buildCircuitView()
+	buildPalette()
+	selectGate(if #task_.gates == 1 then task_.gates[1] else nil)
+	setFeedback("")
+	resetRunView()
+end
+
+local function openLesson(id)
+	local found = Lessons.byId(id)
+	if not found then
+		return
+	end
+	if lesson then
+		showState(Simulator.new(lesson.qubits))
+	end
+	lesson = found
+	titleLabel.Text = lesson.title
+	introLabel.Text = lesson.intro
+	panel.Visible = true
+	hud.Visible = false
+	loadTask(1)
+end
+
+local function closeLesson()
+	runToken += 1
+	running = false
+	if lesson then
+		showState(Simulator.new(lesson.qubits))
+	end
+	panel.Visible = false
+	hud.Visible = true
+end
+
+local function copyCircuit()
+	local circuit = {}
+	for c, column in columns do
+		local copy = {}
+		for i, op in column do
+			copy[i] = { gate = op.gate, target = op.target, control = op.control }
+		end
+		circuit[c] = copy
+	end
+	return circuit
+end
+
+local function reportSolved(lessonId, index, circuit)
+	local ok, solved, list = pcall(function()
+		return submitSolution:InvokeServer(lessonId, index, circuit)
+	end)
+	if ok and solved and type(list) == "table" then
+		for i = 1, GRADED do
+			completed[i] = list[i] == true
+		end
+		refreshHud()
+	end
+end
+
+local function run()
+	if running or not lesson then
+		return
+	end
+	running = true
+	runToken += 1
+	local token = runToken
+	nextButton.Visible = false
+	setFeedback("")
+	showHistogram(nil)
+
+	local circuit = copyCircuit()
+	local context = nil
+	if task_.goal == "search" then
+		context = { marked = math.random(0, bit32.lshift(1, lesson.qubits) - 1) }
+	end
+
+	local state = Simulator.new(lesson.qubits)
+	showState(state)
+	renderSlots(0)
+	task.wait(STEP_TIME * 0.6)
+	for c = 1, task_.columns do
+		if token ~= runToken then
+			return
+		end
+		if #columns[c] > 0 then
+			renderSlots(c)
+			Simulator.applyColumn(state, circuit[c], context)
+			showState(state)
+			task.wait(STEP_TIME)
+		end
+	end
+	if token ~= runToken then
+		return
+	end
+	renderSlots(nil)
+
+	local counts = Simulator.sample(state, SHOTS)
+	showHistogram(counts, context and (context.marked + 1) or nil)
+
+	local solved, reason = Checker.check(lesson, taskIndex, circuit)
+	local prefix = ""
+	if context then
+		prefix = "The treasure was in chest " .. Simulator.label(context.marked, lesson.qubits) .. " (yellow). "
+	end
+	if lesson.sandbox then
+		setFeedback("Each bar shows how many of the " .. SHOTS .. " tries gave that answer.", C.dim)
+	elseif solved then
+		solvedCurrent = true
+		setFeedback(prefix .. task_.success, C.good)
+		local isLast = taskIndex >= #lesson.tasks
+		nextButton.Text = if isLast then "Lesson done!" else "Next task"
+		nextButton.Visible = true
+		task.spawn(reportSolved, lesson.id, taskIndex, circuit)
+	elseif reason == "blocks" then
+		setFeedback("Not yet. " .. task_.hint, C.warn)
+	else
+		setFeedback(prefix .. "Not yet. " .. task_.hint, C.warn)
+	end
+	running = false
+end
+
+---------------------------------------------------------------------------
+-- Wiring
+---------------------------------------------------------------------------
+
+runButton.Activated:Connect(function()
+	task.spawn(run)
+end)
+
+clearButton.Activated:Connect(function()
+	if running or not lesson then
+		return
+	end
+	for c = 1, task_.columns do
+		columns[c] = {}
+	end
+	setFeedback("")
+	resetRunView()
+end)
+
+closeButton.Activated:Connect(closeLesson)
+
+nextButton.Activated:Connect(function()
+	if not (lesson and solvedCurrent) then
+		return
+	end
+	if taskIndex < #lesson.tasks then
+		loadTask(taskIndex + 1)
+	else
+		closeLesson()
+	end
+end)
+
+ProximityPromptService.PromptTriggered:Connect(function(prompt, who)
+	if who ~= player then
+		return
+	end
+	local id = prompt:GetAttribute("LessonId")
+	if type(id) == "number" and not panel.Visible then
+		openLesson(id)
+	end
+end)
+
+refreshHud()
+task.spawn(function()
+	local ok, list = pcall(function()
+		return getProgress:InvokeServer()
+	end)
+	if ok and type(list) == "table" then
+		for i = 1, GRADED do
+			completed[i] = completed[i] or list[i] == true
+		end
+		refreshHud()
+	end
+end)
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

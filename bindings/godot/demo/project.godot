@@ -1,0 +1,14 @@
+; QNative for Godot: the demo project. Open this folder in Godot 4.3 or newer and press Play (F5).
+config_version=5
+
+[application]
+
+config/name="QNative: quantum coins"
+config/description="Two entangled coins that always land the same way, and a quantum coin, with QNative's simulator."
+run/main_scene="res://quantum_coins.tscn"
+config/features=PackedStringArray("4.3")
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=480

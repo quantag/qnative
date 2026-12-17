@@ -1,4 +1,4 @@
-QNative — QISA
+QNative — QISA, bindings and examples
 Copyright 2026 Quantag IT Solutions GmbH (https://quantag-it.com)
 
 This product includes software developed at Quantag IT Solutions GmbH.
@@ -6,3 +6,7 @@ Author: Sergii Salata <sergii.salata@quantag-it.com>
 
 Licensed under the Apache License, Version 2.0 (see LICENSE). Under section 4(d) of the license, any redistribution
 of this software or of a derivative work must include a readable copy of the attribution notices in this NOTICE file.
+
+The QNative engine (libqarm and the core of the QNative functions), which the bindings call, is not part of this
+repository. It is distributed as binaries in the releases (https://github.com/quantag/qnative-releases) under the
+QNative License.
