@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Quantag IT Solutions GmbH
+#
+# The crate qnative: the QNative functions for Rust. packaging/build_crate.py puts libqarm for each system into
+# native/<system>/ and packages it; build.rs embeds the one for the target into the program.
+[package]
+name = "qnative"
+version = "0.0.0-dev"
+edition = "2021"
+rust-version = "1.70"
+license-file = "LICENSE"
+description = "Quantum functions for Rust: run quantum circuits, find molecular ground states with VQE, evolve quantum systems in time, and solve yes/no optimization problems with QAOA, on an exact simulator on this computer or on IBM Quantum hardware. The same functions as QNative's Excel add-in, PostgreSQL extension, C# and Java packages; libqarm for Windows x64, Linux x64 and ARM64, and macOS is in the crate."
+homepage = "https://docs.qnative.site/runtimes/rust.html"
+documentation = "https://docs.qnative.site/runtimes/rust.html"
+repository = "https://github.com/quantag/qnative-releases"
+readme = "README.md"
+keywords = ["quantum", "qaoa", "vqe", "optimization", "simulator"]
+categories = ["science", "simulation", "mathematics"]
+include = ["src/**", "examples/**", "build.rs", "native/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]

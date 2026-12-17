@@ -1,0 +1,14 @@
+{
+    "name": "QNative.Tests.Editor",
+    "rootNamespace": "QNative.Tests",
+    "references": ["QNative"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

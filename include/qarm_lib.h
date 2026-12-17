@@ -9,8 +9,9 @@
  * circuit is an array of 16-byte qarm_gate; a Hamiltonian, qarm_pauli terms; an ansatz, qarm_op operations. The
  * functions are those of qarm_rt.h:
  *
- *   circuits      qarm_rt_circuit (QCIRC: shots of a circuit measured at the end), qarm_rt_dcircuit (QDCIRC: mid-
- *                 circuit measurements, resets, conditions, parity), qarm_rt_rand (QRAND), qarm_rt_caps (QCAPS)
+ *   circuits      qarm_rt_circuit (QCIRC: shots of a circuit measured at the end), qarm_rt_circuit_bits (QCIRC of
+ *                 more than 64 qubits on a device), qarm_rt_dcircuit (QDCIRC: mid-circuit measurements, resets,
+ *                 conditions, parity), qarm_rt_rand (QRAND), qarm_rt_caps (QCAPS)
  *   variational   qarm_rt_load a Hamiltonian and an ansatz, then qarm_rt_expect_n (energies), qarm_rt_grad,
  *                 qarm_rt_vsample (bitstrings), qarm_rt_submit / qarm_rt_poll / qarm_rt_wait (asynchronous),
  *                 qarm_rt_session, qarm_rt_free
@@ -18,7 +19,7 @@
  *   oracles       qarm_rt_oracle_parse an oracle (tools/qarm_oracle.py's text), then qarm_rt_search, _min, _count,
  *                 _ampest, _period, _simon, _bv, _collision
  *   the library   qarm_lib_version, qarm_lib_isa, qarm_lib_set / _get (settings: QARM_CONFIG, QARM_BACKEND, ...),
- *                 qarm_lib_backend, qarm_lib_on_message, qarm_lib_last_message
+ *                 qarm_lib_backend, qarm_lib_noise, qarm_lib_on_message, qarm_lib_last_message
  *
  * The backend is the configuration's, as for any libqarm program: exact by default; simulator; ibm (IBM Quantum);
  * qdmi (a device behind QDMI). qarm_rt_load copies its tables; the others are read during the call. Memory the

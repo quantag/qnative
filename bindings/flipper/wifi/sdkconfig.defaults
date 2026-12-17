@@ -1,0 +1,9 @@
+# QNative for Flipper Zero, the WiFi board: an ESP32-S2 (the WiFi Developer Board) or an ESP32, 4 MB of flash.
+# The target comes from idf.py set-target; sdkconfig.defaults.esp32s2 adds what the Developer Board needs.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# TLS to IBM runs in the main task.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+# IBM's servers are checked against the certificates built into the firmware.
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y

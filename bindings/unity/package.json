@@ -1,0 +1,17 @@
+{
+  "name": "com.quantag.qnative",
+  "version": "0.0.0-dev",
+  "displayName": "QNative",
+  "description": "Quantum computing in Unity: run quantum circuits, draw random numbers from measured qubits, find a molecule's lowest energy (VQE), evolve quantum systems in time, solve yes/no optimization problems (QAOA) and keep a logical qubit with error correction. The same functions as QNative for Excel, PostgreSQL, .NET and JavaScript, on a simulator inside the game.",
+  "unity": "2021.3",
+  "author": { "name": "Quantag IT Solutions GmbH", "url": "https://docs.qnative.site/runtimes/unity.html" },
+  "documentationUrl": "https://docs.qnative.site/runtimes/unity.html",
+  "keywords": ["quantum", "quantum computing", "qubit", "simulator", "education", "qnative"],
+  "samples": [
+    {
+      "displayName": "Quantum coins",
+      "description": "Two entangled coins that always land the same way, and one quantum random coin: a script to put on any GameObject.",
+      "path": "Samples~/QuantumCoins"
+    }
+  ]
+}

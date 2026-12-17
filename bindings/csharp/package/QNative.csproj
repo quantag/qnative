@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SPDX-License-Identifier: Apache-2.0 -->
+  <!-- Copyright 2026 Quantag IT Solutions GmbH -->
+  <!-- The NuGet package QNative: Qarm.cs and QNative.cs, and libqarm built with QARM_QNATIVE=ON for each system in
+       $(NativeDir)/<rid>/native/ (win-x64, linux-x64, linux-arm64, osx-arm64, osx-x64). packaging/build_nuget.py
+       builds the native library and calls dotnet pack. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>QNative</AssemblyName>
+    <RootNamespace>QNative</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>QNative</PackageId>
+    <Version>0.0.0-dev</Version>
+    <Authors>Quantag IT Solutions GmbH</Authors>
+    <Company>Quantag IT Solutions GmbH</Company>
+    <Copyright>Copyright 2026 Quantag IT Solutions GmbH</Copyright>
+    <Title>QNative: quantum computing for .NET</Title>
+    <Description>Quantum functions for C# and .NET: run quantum circuits, find molecular ground states with VQE, evolve quantum systems in time, and solve yes/no optimization problems with QAOA. The same functions as QNative's Excel add-in and PostgreSQL extension, on an exact simulator on this computer, or on IBM Quantum hardware.</Description>
+    <PackageTags>quantum;quantum-computing;qaoa;vqe;optimization;simulator;qnative</PackageTags>
+    <PackageProjectUrl>https://docs.qnative.site/runtimes/dotnet.html</PackageProjectUrl>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <NativeDir Condition="'$(NativeDir)' == ''">$(MSBuildThisFileDirectory)native</NativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Qarm.cs;../QNative.cs" />
+    <None Include="$(NativeDir)/**/*" Pack="true" PackagePath="runtimes" />
+    <None Include="../../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../excel-web/icon-64.png" Pack="true" PackagePath="/icon.png" />
+  </ItemGroup>
+</Project>

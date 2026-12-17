@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Quantag IT Solutions GmbH
+# The Rust examples of QNative; src/main.rs says how to run them.
+[package]
+name = "qnative-examples"
+version = "1.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+qnative = "1.12"

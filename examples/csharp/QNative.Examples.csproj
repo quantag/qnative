@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: Apache-2.0
+     Copyright 2026 Quantag IT Solutions GmbH
+     The C# examples of QNative; Program.cs says how to run them. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>QNativeExamples</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="QNative" Version="1.10.*" />
+  </ItemGroup>
+</Project>

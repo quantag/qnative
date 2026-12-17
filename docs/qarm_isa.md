@@ -8,8 +8,8 @@ in the Dynamic profile. Version 1.4 adds `PARITY` to dynamic circuits: a classic
 classical bits within the shot, in the Parity profile. Version 1.5 adds table oracles: `ORACLE` and `PHASE` gates
 in circuits, whose classical function is given by a table of its values, in the Table profile. Version 1.0 was
 published on
-2026-11-28 (release `isa-v1.0`). Quantag
-IT Solutions GmbH. The specification is under Apache-2.0, like the rest of this repository.
+2026-11-28 (release `isa-v1.0` of github.com/quantag/cpu-qpu). Quantag
+IT Solutions GmbH. The specification is under Apache-2.0 and published at https://github.com/quantag/qnative.
 
 **With it:**
 - `include/qarm_isa.h`: the constants and layouts, normative and self-contained (C99);
