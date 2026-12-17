@@ -78,19 +78,27 @@ def module_title(file):
     return next(section for section, _ in NAV if section.startswith(f"{n}. "))
 
 
+def book(file):
+    """the textbook of the module of a workbook"""
+    return file.replace("QNative-course-", "QNative-book-")
+
+
 def workbook_box(w):
     tasks = f"{w['tasks']} task" + ("s" if w["tasks"] != 1 else "")
+    title = html.escape(module_title(w["file"]))
     return (f'\n<div class="run"><h3>Practice in Excel</h3>\n'
-            f'<p>The sheet <b>{html.escape(w["sheet"])}</b> of the workbook '
-            f'<a href="downloads/{w["file"]}" download>{html.escape(module_title(w["file"]))} (Excel)</a> has '
-            f'{tasks} for this lesson. Each answer is checked in the workbook as you type it, and circuits run with '
-            f'the <a href="{ADDIN}">QNative add-in</a> for Excel.</p>\n</div>\n')
+            f'<p>This lesson is the chapter <b>{html.escape(w["sheet"])}</b> of the textbook '
+            f'<a href="downloads/{book(w["file"])}" download>{title} (Excel)</a>: the same text, with circuits that '
+            f'run as you change their gates and the exercises at the end. The workbook '
+            f'<a href="downloads/{w["file"]}" download>{title}: exercises (Excel)</a> has the {tasks} alone. '
+            f'Each answer is checked as you type it, and circuits run with the <a href="{ADDIN}">QNative add-in</a> '
+            f'for Excel.</p>\n</div>\n')
 
 
 def workbook_list():
     files = sorted({w["file"] for w in WORKBOOKS.values()}, key=lambda f: int(f.split("-")[2]))
-    items = "".join(f'  <li><a href="downloads/{f}" download>{html.escape(module_title(f))}</a></li>\n'
-                    for f in files)
+    items = "".join(f'  <li>{html.escape(module_title(f))}: <a href="downloads/{book(f)}" download>textbook</a> · '
+                    f'<a href="downloads/{f}" download>exercises</a></li>\n' for f in files)
     return f'<ul class="downloads">\n{items}</ul>'
 
 
