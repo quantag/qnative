@@ -1,0 +1,50 @@
+title: From Feynman to quantum computers
+lead: In 1981 Richard Feynman asked how to simulate nature, which is quantum, with computers, which are not. His answer was to build computers out of quantum systems. Forty years later you can run one from a web page.
+
+<h2>The idea</h2>
+<p>The state of n qubits is described by 2<sup>n</sup> complex numbers. A classical computer that tracks it needs memory that doubles with each qubit: 30 qubits take 16 GB, 50 qubits about 16 petabytes. At a conference on the physics of computation at MIT in May 1981, Richard Feynman pointed out that this makes nature very hard to simulate, and proposed the way out: "Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical." His talk was published in 1982 as "Simulating physics with computers". Paul Benioff had already shown in 1980 that a computer could in principle run on quantum mechanics, and Yuri Manin made a similar suggestion in 1980.</p>
+<p>The browser simulator of this book keeps all 2<sup>n</sup> numbers and stops at 10 qubits. The QNative simulator on a laptop goes to about 30. Beyond that only a quantum computer can hold the state.</p>
+
+<h2>Algorithms</h2>
+<table class="data">
+  <tr><th>Year</th><th>Who</th><th>What</th></tr>
+  <tr><td>1985</td><td>David Deutsch</td><td>The universal quantum computer; the first problem a quantum computer solves with fewer queries than any classical one</td></tr>
+  <tr><td>1992</td><td>Deutsch and Jozsa</td><td>An exponential separation for an artificial problem (<a href="deutsch-jozsa.html">Deutsch–Jozsa</a>)</td></tr>
+  <tr><td>1993–94</td><td>Bernstein and Vazirani; Simon</td><td>Quantum complexity theory; Simon's problem, which inspired Shor</td></tr>
+  <tr><td>1994</td><td>Peter Shor</td><td>Factoring and discrete logarithms in polynomial time: a quantum computer would break RSA (<a href="shor.html">Shor's algorithm</a>)</td></tr>
+  <tr><td>1995–96</td><td>Shor; Steane</td><td>Quantum error-correcting codes: quantum information can be protected</td></tr>
+  <tr><td>1996</td><td>Lov Grover</td><td>Searching N items in about √N steps (<a href="grover.html">Grover search</a>)</td></tr>
+  <tr><td>1997–99</td><td>Kitaev; Aharonov and Ben-Or; Knill, Laflamme and Zurek</td><td>The threshold theorem: below a certain error rate, arbitrarily long computations are possible</td></tr>
+  <tr><td>2014</td><td>Peruzzo, McClean and others; Farhi, Goldstone and Gutmann</td><td>Variational algorithms for noisy devices: <a href="vqe.html">VQE</a> for chemistry and <a href="qaoa.html">QAOA</a> for optimization</td></tr>
+</table>
+<p>Shor's algorithm turned a curiosity into a field: governments and companies started funding the construction of quantum computers, and cryptographers started designing post-quantum cryptography, which NIST standardised in 2024.</p>
+
+<h2>Hardware</h2>
+<p>In 1995 Ignacio Cirac and Peter Zoller proposed a quantum computer made of ions held in an electromagnetic trap and controlled by lasers; the same year David Wineland and Christopher Monroe at NIST made the first quantum logic gate with an ion. In 2001 a group at IBM ran Shor's algorithm on a 7-qubit NMR machine and factored 15. In 1999 Yasunobu Nakamura and colleagues at NEC showed a superconducting qubit; the transmon design of 2007, from Robert Schoelkopf's group at Yale, became the workhorse of IBM and Google.</p>
+<p>In May 2016 IBM put a 5-qubit processor on the internet, free for anyone: the first quantum computer in the cloud. In 2019 Google reported that its 53-qubit Sycamore processor sampled random circuits faster than the best supercomputers then could, a claim of "quantum supremacy" that classical algorithms later contested. In 2024 Google showed that a surface-code logical qubit gets better as it grows (<a href="surface-code.html">The surface code</a>), a key step towards error correction. Today several technologies compete: superconducting circuits (IBM, Google, Rigetti, IQM), trapped ions (Quantinuum, IonQ), neutral atoms (QuEra, Pasqal, Atom Computing), photons (PsiQuantum, Xanadu) and spins in silicon (Module 3, <a href="quantum-computer.html">Types of quantum computers</a>).</p>
+
+<h2>Where we are</h2>
+<p>Today's machines have from tens to over a thousand physical qubits, with error rates per two-qubit gate around 10<sup>−3</sup>. That is enough for experiments, for teaching, and for testing algorithms; it is not yet enough to beat classical computers on a useful problem, and no one has done that convincingly. A fault-tolerant quantum computer needs many physical qubits per logical qubit and error rates below the threshold; the major companies plan such machines for the end of this decade. Be wary of anyone who promises a quantum advantage today.</p>
+<p>What you can do today is what this book is for: learn how quantum computers work by running circuits, first on a simulator, then on a real IBM device, and see for yourself how far the hardware has come and where its noise lies.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Three entangled qubits: a GHZ state"></div>
+<p>To run this circuit on IBM hardware, see <a href="ibm.html">Run on IBM Quantum</a>.</p>
+
+<div class="quiz" data-id="hcomp-1" data-type="number" data-answer="1024" data-tol="0">
+<p>How many complex numbers describe the state of 10 qubits?</p>
+<p class="quiz__why">2<sup>10</sup> = 1024. Each added qubit doubles the number.</p>
+</div>
+<div class="quiz" data-id="hcomp-2" data-answer="2">
+<p>Which algorithm made governments take quantum computing seriously, and why?</p>
+<ol><li>Grover's, because it speeds up all databases</li><li>Deutsch–Jozsa, because it is exponentially faster</li><li>Shor's, because it would break widely used public-key cryptography</li><li>VQE, because it solves chemistry</li></ol>
+<p class="quiz__why">Factoring large numbers efficiently breaks RSA, which protects much of the internet.</p>
+</div>
+<div class="quiz" data-id="hcomp-3" data-answer="0">
+<p>When did a quantum computer first become available to anyone over the internet?</p>
+<ol><li>2016, IBM</li><li>2019, Google</li><li>2001, IBM</li><li>1995, NIST</li></ol>
+<p class="quiz__why">IBM's 5-qubit device went online in May 2016.</p>
+</div>
+<div class="quiz" data-id="hcomp-4" data-answer="1">
+<p>What does the threshold theorem say?</p>
+<ol><li>Quantum computers need at least 50 qubits to be useful</li><li>If the error rate per operation is below a threshold, error correction allows arbitrarily long computations</li><li>Errors grow exponentially with the number of qubits</li></ol>
+<p class="quiz__why">Below threshold, adding more physical qubits per logical qubit suppresses the logical error rate.</p>
+</div>

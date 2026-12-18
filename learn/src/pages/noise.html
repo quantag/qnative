@@ -1,0 +1,46 @@
+title: Noise and error correction
+lead: Real qubits make errors, millions of times more often than transistors. This lesson names the errors, shows how they limit a circuit, and gives the idea that makes large quantum computers possible anyway.
+
+<h2>Where the errors come from</h2>
+<table class="data">
+  <tr><th>error</th><th>what happens</th><th>measured by</th></tr>
+  <tr><td>Relaxation</td><td>a qubit in |1⟩ loses its energy and falls to |0⟩</td><td>the time T1</td></tr>
+  <tr><td>Dephasing</td><td>the relative phase of a superposition drifts randomly</td><td>the time T2</td></tr>
+  <tr><td>Gate error</td><td>a pulse turns the state a little too far, or disturbs a neighbour</td><td>error per gate</td></tr>
+  <tr><td>Readout error</td><td>a 1 is reported as 0, or the reverse</td><td>error per measurement</td></tr>
+  <tr><td>Crosstalk, leakage, loss</td><td>qubits disturb each other, leave the two levels, or disappear</td><td>depends on the platform</td></tr>
+</table>
+<p>The first two are <a href="superposition.html">decoherence</a>: the surroundings learn something about the qubit. On the <a href="bloch-sphere.html">Bloch sphere</a> the arrow shrinks towards the axis and then drifts to the north pole.</p>
+
+<h2>How errors add up</h2>
+<p>If each gate fails with probability p, a circuit of N gates runs without any failure with probability</p>
+<div class="eq">(1 − p)<sup>N</sup> ≈ e<sup>−pN</sup></div>
+<p>With p = 0.001, a thousand gates succeed 37% of the time and ten thousand almost never. Useful algorithms need millions to billions of gates. Better qubits alone will not close that gap.</p>
+<p><b>Error mitigation</b> helps a little: one runs variations of the circuit and corrects the averages afterwards. It costs many more shots and does not scale to long circuits. The real answer is error correction.</p>
+
+<h2>The idea of error correction</h2>
+<p>Classically you protect a bit by repeating it, 0 as 000 and 1 as 111, and taking the majority. Three obstacles seem to forbid this for qubits: a state <a href="no-cloning.html">cannot be copied</a>, measuring it destroys it, and errors are continuous instead of plain flips. All three can be avoided.</p>
+<p>The <b>bit-flip code</b> stores one qubit in three. Two CX gates turn <span class="math">α|0⟩ + β|1⟩</span> into the entangled state</p>
+<div class="eq">α|000⟩ + β|111⟩</div>
+<p>This is not three copies. Now suppose an X error hits one of the three. One can find out which, without learning α or β, by asking only whether neighbouring qubits agree. These yes-or-no questions are called the <b>syndrome</b>. The answer names the flipped qubit, and it is flipped back.</p>
+<p>In the circuit below, qubit 0 holds a state with a 23% chance of 1. Lines 2 and 3 encode it, line 4 is the error, lines 5 and 6 decode, and the last gate repairs qubit 0 when both helpers say it was hit. The 23% survives. Move the error to another qubit, or remove it.</p>
+<div class="qsim" data-circuit="ry 0 1.0; cx 0 1; cx 0 2; x 0; cx 0 1; cx 0 2; ccx 1 2 0" data-title="Run it here: the last bit of each outcome is qubit 0"></div>
+<p>A code against phase errors is the same construction in the basis |+⟩, |−⟩. Combining the two protects against every error on one qubit, because any error is a combination of a bit flip, a phase flip and both. Measuring the syndrome is what turns a small continuous error into one of these or none.</p>
+
+<h2>The threshold</h2>
+<p>Error correction adds qubits and gates, which are themselves faulty. It only helps if the physical error rate is below a <b>threshold</b>, around one percent for the best known code, the surface code. Below it, enlarging the code makes the logical qubit better and better, exponentially.</p>
+<p>The price is size. Depending on the error rates and the code, one good logical qubit takes from about a hundred to a few thousand physical qubits, and a large algorithm needs hundreds or thousands of logical qubits.</p>
+<p>Experiments have crossed the line: logical qubits whose error falls as the code grows have been demonstrated on several platforms. Turning that into machines with many logical qubits is the main engineering task of the field. <a href="stabilizers.html">Module 8</a> goes into the codes.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qec.html">QEC</a> runs error-correcting codes and reports logical error rates, so you can see a threshold with your own numbers.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Each gate fails with probability 0.005. What is the chance that a circuit of 200 gates has no failure?
+    <details class="answer"><summary>Answer</summary>0.995²⁰⁰ ≈ e⁻¹ ≈ 37%.</details></li>
+  <li>Why is <span class="math">α|000⟩ + β|111⟩</span> not a violation of the no-cloning theorem?
+    <details class="answer"><summary>Answer</summary>Three copies would be the product (α|0⟩ + β|1⟩)⊗3, which has eight terms. The encoded state is entangled and has two.</details></li>
+  <li>In the bit-flip code, X errors hit two of the three qubits. What happens?
+    <details class="answer"><summary>Answer</summary>The majority is now wrong. The correction flips the third qubit as well and the logical state is flipped: an undetected logical error. The code only handles one error at a time.</details></li>
+</ol>

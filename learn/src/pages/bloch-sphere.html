@@ -1,0 +1,40 @@
+title: The Bloch sphere
+lead: Every state of one qubit is a point on a sphere. Gates are rotations of that sphere. This picture is named after the physicist Felix Bloch.
+
+<h2><span class="level level--1">1 minute</span>An arrow on a globe</h2>
+<p>Put |0⟩ at the north pole and |1⟩ at the south pole. Every other state of one qubit is somewhere else on the globe.
+How far south the arrow points sets the odds of reading 1. The direction around the axis, the longitude, is the phase: it does not change the odds, but gates see it.</p>
+<p>Press the gates and watch the arrow. Drag the sphere to look at it from another side.</p>
+<div class="bloch-widget" data-title="Gates turn the arrow"></div>
+<p>Things to try: H takes the north pole to the point x on the equator. Z then turns it half way round the equator. H again brings it down to the south pole.
+You have just built an X out of H, Z, H.</p>
+
+<h2><span class="level level--2">The math</span>Two angles</h2>
+<p>Because the global phase does not matter and the probabilities add up to one, a qubit needs just two real numbers, the angles θ and φ:</p>
+<div class="eq">|ψ⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩</div>
+<p>The point on the sphere is <span class="math">(sin θ cos φ, sin θ sin φ, cos θ)</span>. Note the half angle: |0⟩ and |1⟩ are perpendicular as vectors,
+and opposite on the sphere.</p>
+<table class="data">
+  <tr><th>state</th><th>θ, φ</th><th>where</th></tr>
+  <tr><td class="math">|0⟩</td><td>0°</td><td>north pole</td></tr>
+  <tr><td class="math">|1⟩</td><td>180°</td><td>south pole</td></tr>
+  <tr><td class="math">|+⟩ = (|0⟩ + |1⟩)/√2</td><td>90°, 0°</td><td>+x on the equator</td></tr>
+  <tr><td class="math">|−⟩ = (|0⟩ − |1⟩)/√2</td><td>90°, 180°</td><td>−x on the equator</td></tr>
+  <tr><td class="math">(|0⟩ + i|1⟩)/√2</td><td>90°, 90°</td><td>+y on the equator</td></tr>
+</table>
+<p>The gates X, Y and Z are half turns about the axes x, y and z. S is a quarter turn about z and T an eighth.
+<code>rx</code>, <code>ry</code> and <code>rz</code> turn by any angle you give. H is a half turn about the axis half way between x and z.</p>
+
+<h2><span class="level level--3">Pro</span>Where the picture stops</h2>
+<ul>
+  <li><b>One qubit only.</b> Two qubits are not two spheres: an entangled pair has no arrow for each qubit (<a href="entanglement.html">entanglement</a>).
+  A state of n qubits has 2<sup>n</sup> amplitudes, and that growth is where quantum computing gets its room.</li>
+  <li><b>Inside the sphere.</b> A noisy state is a point inside the ball. Dephasing pulls the point towards the z axis, relaxation pulls it to the north pole.</li>
+  <li><b>Hardware gates.</b> On many devices a rotation about z costs nothing: it is done by shifting the phase of later control pulses.
+  Compilers therefore rewrite circuits into z rotations plus a small set of physical pulses, such as √X.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>Turn a qubit a third of the way down with <code>ry</code> and read it 1000 times. The expected share of ones is sin²(θ/2) = sin²(30°) = 25%:</p>
+<pre><code>=QCOUNTS("ry 0 pi/3", 1000)</code></pre>
+<div class="qsim" data-circuit="ry 0 pi/3"></div></div>

@@ -1,0 +1,51 @@
+title: What makes a quantum computer
+lead: A quantum computer is a set of qubits that can be prepared, changed by gates and measured, kept quiet long enough to finish a computation. This lesson says what that requires and what such a machine is good for.
+
+<h2>The model</h2>
+<p>Almost all quantum computers follow the <b>circuit model</b>, and so does the rest of this course:</p>
+<ol>
+  <li>start with n qubits, all in |0⟩;</li>
+  <li>apply a sequence of gates, each a unitary matrix acting on one or two qubits;</li>
+  <li>measure the qubits and get n classical bits;</li>
+  <li>repeat many times, because one run gives one random sample.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Run it here: a whole quantum program in three gates"></div>
+<p>Between the first and the third step the state is a vector with 2<sup>n</sup> amplitudes (<a href="tensor-product.html">the tensor product</a>). The computer never shows this vector. An algorithm has to arrange the amplitudes so that the few bits you do get are the ones you want.</p>
+
+<h2>Five requirements</h2>
+<p>In 2000 the physicist David DiVincenzo listed what a physical system needs to serve as a quantum computer. The list still frames the field:</p>
+<table class="data">
+  <tr><th></th><th>requirement</th><th>what it means in practice</th></tr>
+  <tr><td>1</td><td>Qubits that scale</td><td>well-defined two-state systems, and a way to make many of them</td></tr>
+  <tr><td>2</td><td>Initialization</td><td>all qubits can be put into |0⟩ before a run</td></tr>
+  <tr><td>3</td><td>Long coherence</td><td>the state survives much longer than a gate takes</td></tr>
+  <tr><td>4</td><td>A universal set of gates</td><td>one-qubit rotations and at least one entangling two-qubit gate</td></tr>
+  <tr><td>5</td><td>Measurement</td><td>each qubit can be read out individually</td></tr>
+</table>
+<p>Requirements 3 and 4 pull against each other. A qubit that is easy to control is coupled to the outside world, and the outside world is also what destroys its state. Every kind of hardware in the <a href="hardware.html">next lesson</a> is a different compromise between the two.</p>
+
+<h2>What it is good for</h2>
+<p>A quantum computer is not a faster computer. For most everyday tasks it gives no gain at all. It is a different kind of machine that is faster for some problems with the right structure:</p>
+<ul>
+  <li><b>Simulating quantum systems</b>: molecules, materials, magnets. This is the original purpose and the most likely first use (modules 6 and <a href="molecular-hamiltonian.html">7</a>).</li>
+  <li><b>Factoring and discrete logarithms</b>: Shor's algorithm, exponentially faster than the best known classical methods, and the reason cryptography is being changed.</li>
+  <li><b>Search and optimization</b>: Grover's algorithm gives a quadratic gain. Whether heuristic methods give more is an open question.</li>
+</ul>
+<p>The widespread picture "it tries all answers at once" is wrong. A superposition over all answers gives one random answer when measured. The gain comes from interference, and only problems with exploitable structure allow it.</p>
+
+<h2>The classical computer around it</h2>
+<p>No quantum computer works alone. A classical computer compiles the circuit to the gates of the device, sends the control pulses, collects the results and often decides what to run next. Programs such as <a href="vqe.html">VQE</a> are loops between the two. A quantum processor is therefore best seen as an accelerator next to an ordinary processor, in the way a graphics card is.</p>
+
+<h2>Two eras</h2>
+<p><b>Noisy devices.</b> Today's machines have from tens to a few thousand physical qubits, and each gate fails with a probability between about one in a hundred and one in ten thousand. A circuit of a few thousand gates is at the edge of what gives a signal.</p>
+<p><b>Fault-tolerant devices.</b> With <a href="noise.html">error correction</a>, many physical qubits form one logical qubit whose errors can be made as rare as needed. The known algorithms with a proven advantage, Shor's among them, need this. The first logical qubits that beat their physical parts have been shown in laboratories, and large machines of this kind are what the hardware roadmaps aim at.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>A device has excellent qubits, but any two of them can only be measured together, never singly. Which requirement fails?
+    <details class="answer"><summary>Answer</summary>The fifth: measurement of individual qubits.</details></li>
+  <li>A gate takes 50 nanoseconds and the state survives for 100 microseconds. Roughly how many gates fit?
+    <details class="answer"><summary>Answer</summary>100 µs / 50 ns = 2000 in a row. In practice fewer, because errors build up long before the end.</details></li>
+  <li>Why does a superposition of all 2<sup>n</sup> inputs not solve every search problem at once?
+    <details class="answer"><summary>Answer</summary>A measurement returns one random input. Without interference that raises the amplitude of the right answer, nothing is gained.</details></li>
+</ol>

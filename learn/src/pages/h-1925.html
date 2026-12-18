@@ -1,0 +1,45 @@
+title: Matrices and waves: 1925 and 1926
+lead: In eighteen months the patchwork of the old quantum theory was replaced by a complete theory, found twice, in two forms that looked nothing alike.
+
+<h2>Heisenberg on Helgoland</h2>
+<p>In June 1925 Werner Heisenberg, 23 and suffering from hay fever, went to the island of Helgoland in the North Sea. There he decided to build a theory only from quantities that can be observed: the frequencies and intensities of spectral lines, not the orbits of electrons that nobody can see. Each line belongs to a pair of states, so he wrote the position of the electron as a table of numbers with two indices, x<sub>nm</sub>. Multiplying two such tables required a strange rule, and with it, the order mattered: x·p was not p·x.</p>
+<p>Back in Göttingen, Max Born recognised the tables as <b>matrices</b>, then unfamiliar to most physicists. With Pascual Jordan he found the central rule of the new theory:</p>
+<div class="eq">x p − p x = iħ</div>
+<p>In November 1925 Born, Heisenberg and Jordan published the full <b>matrix mechanics</b> (the "three-man paper"). Wolfgang Pauli used it in early 1926 to derive the hydrogen spectrum, a hard calculation that convinced the doubters. In Cambridge, Paul Dirac read Heisenberg's paper and found the same structure independently, by relating the commutator to the Poisson bracket of classical mechanics.</p>
+
+<h2>Pauli and spin</h2>
+<p>1925 brought two more pieces. Wolfgang Pauli stated the <b>exclusion principle</b>: no two electrons in an atom can be in the same state. It explained the shell structure of atoms and the periodic table. To make it work he needed a fourth quantum number with two values. In autumn 1925 two young Dutch physicists, George Uhlenbeck and Samuel Goudsmit, proposed that it is an intrinsic angular momentum of the electron, <b>spin</b>, with two values, up and down. Spin, the most natural qubit in nature, had already been seen without being understood in the experiment of Otto Stern and Walther Gerlach in 1922 (Module 2, <a href="experiments.html">The experiments</a>).</p>
+
+<h2>Schrödinger's equation</h2>
+<p>Erwin Schrödinger in Zürich disliked the abstract matrices. Taking de Broglie's matter waves seriously, he asked what equation such a wave obeys. Over the Christmas holiday of 1925, in a hotel in Arosa, he found it, and published it in four papers in the first half of 1926:</p>
+<div class="eq">iħ ∂ψ/∂t = H ψ</div>
+<p>Here ψ is the wave function and H the energy operator, the <b>Hamiltonian</b>. For the hydrogen atom the allowed standing waves of the equation have exactly Bohr's energies, with no extra postulates. Physicists, who knew how to solve wave equations, embraced <b>wave mechanics</b> with relief.</p>
+<p>The two theories looked completely different: one with matrices of numbers and no pictures, the other with smooth waves. In 1926 Schrödinger, and independently Carl Eckart, showed that they are mathematically equivalent. In modern language, both describe a state as a vector and an observable as an operator on that vector space. Matrices are what you get when you pick a basis, which is how a quantum computer is described: the state of n qubits is a vector of 2<sup>n</sup> complex numbers, and every gate is a matrix.</p>
+
+<div class="qsim" data-circuit="h 0; s 0; h 0" data-title="Gates are matrices, and their order matters"></div>
+<p>Try it: <code>h 0; s 0; h 0</code> gives 0 and 1 with equal probability. Now swap two gates to <code>s 0; h 0; h 0</code>: the result is always 0. Matrices do not commute, just as Heisenberg found for x and p.</p>
+
+<h2>Born's probabilities</h2>
+<p>What is ψ? Schrödinger first hoped it described the electron smeared out as a cloud of charge. That failed: a wave packet spreads, but electrons arrive whole, at one point. In June 1926 Max Born, studying collisions, proposed in a footnote that the square of the wave function gives the <b>probability</b> of finding the particle:</p>
+<div class="eq">P(x) = |ψ(x)|²</div>
+<p>This is the Born rule. For a qubit in the state α|0⟩ + β|1⟩ it says: measured, it gives 0 with probability |α|² and 1 with probability |β|². Every bar chart a circuit in this book draws is the Born rule at work. Born received the Nobel Prize for it only in 1954; Heisenberg received the prize for 1932, Schrödinger and Dirac for 1933.</p>
+
+<div class="quiz" data-id="h1925-1" data-answer="2">
+<p>What did Born recognise in Heisenberg's tables of numbers?</p>
+<ol><li>Fourier series</li><li>Differential equations</li><li>Matrices</li><li>Probabilities</li></ol>
+<p class="quiz__why">Heisenberg's multiplication rule for the tables is matrix multiplication, which is not commutative.</p>
+</div>
+<div class="quiz" data-id="h1925-2" data-type="number" data-answer="0.36" data-tol="0.01">
+<p>A qubit is in the state 0.8|0⟩ + 0.6|1⟩. With what probability does a measurement give 1?</p>
+<p class="quiz__why">By the Born rule, |0.6|² = 0.36. The probabilities 0.64 and 0.36 add up to 1.</p>
+</div>
+<div class="quiz" data-id="h1925-3" data-answer="0">
+<p>Who proposed that the electron has spin?</p>
+<ol><li>Uhlenbeck and Goudsmit</li><li>Stern and Gerlach</li><li>Pauli</li><li>Dirac</li></ol>
+<p class="quiz__why">Uhlenbeck and Goudsmit proposed spin in 1925. Stern and Gerlach had seen its effect in 1922; Pauli at first opposed the idea; Dirac derived it from relativity in 1928.</p>
+</div>
+<div class="quiz" data-id="h1925-4" data-answer="1">
+<p>In what sense are matrix mechanics and wave mechanics the same theory?</p>
+<ol><li>They agree only for hydrogen</li><li>Both describe states as vectors and observables as operators; they differ in the choice of description</li><li>Wave mechanics is the classical limit of matrix mechanics</li></ol>
+<p class="quiz__why">Schrödinger and Eckart showed the equivalence in 1926; von Neumann gave the common framework, Hilbert space, in 1932.</p>
+</div>

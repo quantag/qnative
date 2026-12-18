@@ -1,0 +1,40 @@
+title: Teleport
+lead: Alice sends you a qubit by teleportation. You hold one half of a Bell pair, she phones you two bits, and the rest is up to you.
+
+<div class="game-teleport"></div>
+
+<h2>How the game works</h2>
+<p>Every round is the protocol of the chapter <a href="teleportation.html">Teleportation</a>, run on the simulator: Alice's qubit 0 is prepared in a random state, qubits 1 and 2 form a Bell pair, Alice applies <code>cx 0 1; h 0</code> and measures her two qubits. Her two results are random, each of the four pairs with probability ¼, whatever her state was.</p>
+<p>Your qubit is then in Alice's state up to one of four known errors. The table is the whole game:</p>
+<table class="data">
+  <tr><th>Bit of qubit 0</th><th>Bit of qubit 1</th><th>Your qubit is</th><th>Correction</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>nothing</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, then Z</td></tr>
+</table>
+<p>Look at the orange arrow before you correct: X turns the Bloch sphere half way round the x axis, Z half way round the z axis. After the right correction the two arrows coincide.</p>
+
+<h2>Send a word</h2>
+<p>A letter is 8 bits, so 8 teleportations and 16 phone bits. Teleportation is no faster and no cheaper than the phone for classical data: it is the way to move <i>quantum</i> states, which cannot be copied or read out. Cut the phone line and watch: Bob's qubits carry no information without Alice's bits, which is why teleportation never sends anything faster than light.</p>
+
+<h2>Quantum lock</h2>
+<p>Bob's lock is a quantum state. To check your key he must estimate the state of the qubit you teleported, and one copy is not enough: a measurement gives one bit and destroys the rest. He measures many copies in three bases and reconstructs the Bloch vector (quantum state tomography). The more copies, the finer the check. This is also how laboratories check that a teleportation worked.</p>
+
+<h2>On two Flipper Zeros</h2>
+<p>The same game is designed for two Flipper Zero devices. Alice's Flipper, with a WiFi board, sends the circuit to an IBM quantum computer; the two classical bits of every run go to Bob's Flipper by radio, and Bob's Flipper applies the correction and measures. All three qubits sit on the same IBM chip: what travels between the two devices is exactly what the protocol says must travel, two classical bits per qubit.</p>
+
+<div class="quiz" data-id="gt-1" data-answer="2">
+<p>Alice's bits are 1 and 0 (qubit 0 gave 1, qubit 1 gave 0). Which correction does Bob apply?</p>
+<ol><li>Nothing</li><li>X</li><li>Z</li><li>X, then Z</li></ol>
+<p class="quiz__why">The bit of qubit 1 decides X, the bit of qubit 0 decides Z. Here only Z.</p>
+</div>
+<div class="quiz" data-id="gt-2" data-type="number" data-answer="16" data-tol="0">
+<p>How many classical bits must Alice phone to teleport the letter "Q", one bit per qubit?</p>
+<p class="quiz__why">8 qubits, 2 bits each: 16.</p>
+</div>
+<div class="quiz" data-id="gt-3" data-answer="1">
+<p>Why can Bob's lock not be opened by one teleported qubit?</p>
+<ol><li>Teleportation loses part of the state</li><li>One measurement of one copy gives one bit and cannot reveal the state</li><li>The radio is too slow</li></ol>
+<p class="quiz__why">Teleportation is perfect on the simulator. The limit is measurement: a single copy of an unknown state cannot be read out, so the check needs many copies.</p>
+</div>

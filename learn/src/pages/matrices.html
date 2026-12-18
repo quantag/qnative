@@ -1,0 +1,38 @@
+title: Matrices as transformations
+lead: A matrix turns one vector into another. In a quantum computer every gate is a matrix, and running a circuit is multiplying by matrices in order.
+
+<h2>A matrix acts on a vector</h2>
+<p>A 2 by 2 matrix times a column gives a column. Each entry of the result is a row of the matrix times the column:</p>
+<div class="eq">[[a b; c d]] (( x; y )) = (( ax+by; cx+dy ))</div>
+<p>The columns of a matrix tell you what it does to the basis: the first column is where |0⟩ goes, the second is where |1⟩ goes. For the gate X:</p>
+<div class="eq">X = [[0 1; 1 0]]    X|0⟩ = |1⟩,   X|1⟩ = |0⟩</div>
+{{fig:matrix-h|A matrix is known by what it does to the basis vectors. The gate H sends |0⟩ to |+⟩ and |1⟩ to |−⟩.}}
+<p>The action is <b>linear</b>: <span class="math">A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩</span>. Knowing what a gate does to the basis states is knowing what it does to every state.</p>
+
+<h2>Multiplying matrices</h2>
+<p>Applying A and then B is one matrix, the product BA. The entry in row r and column c of the product is row r of the left matrix times column c of the right one.</p>
+<div class="eq">Z X = [[1 0; 0 −1]] [[0 1; 1 0]] = [[0 1; −1 0]]</div>
+<div class="eq">X Z = [[0 1; 1 0]] [[1 0; 0 −1]] = [[0 −1; 1 0]]</div>
+<p>Two things to notice. The order matters: <span class="math">ZX = −XZ</span>, the matrices do not <b>commute</b>.
+And the order of writing is reversed against the order of time: in <span class="math">BA|ψ⟩</span> the matrix A acts first. A circuit is read from left to right, its formula from right to left.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="Run it here: H, then Z, then H is the matrix HZH = X"></div>
+
+<h2>The identity and the inverse</h2>
+<p>The identity matrix I changes nothing. The inverse of A undoes it: <span class="math">A⁻¹A = I</span>. For the gates of this lesson, <span class="math">XX = I</span> and <span class="math">ZZ = I</span>: each is its own inverse.</p>
+
+<h2>The conjugate transpose</h2>
+<p>The <b>dagger</b> of a matrix, A†, is its transpose with every entry conjugated: rows become columns, and i becomes −i.</p>
+<div class="eq">S = [[1 0; 0 i]]    S† = [[1 0; 0 −i]]</div>
+<p>It is the operation that turns a ket into a bra: <span class="math">(|ψ⟩)† = ⟨ψ|</span>, and <span class="math">(A|ψ⟩)† = ⟨ψ|A†</span>. The next lesson uses it to say which matrices are allowed as gates.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Compute <span class="math">H|1⟩</span> for <span class="math">H = 1/√2 (1 1; 1 −1)</span>.
+    <details class="answer"><summary>Answer</summary>The second column of H: (1, −1)/√2 = |−⟩.</details></li>
+  <li>Compute the matrix <span class="math">HH</span>.
+    <details class="answer"><summary>Answer</summary>½ (1+1, 1−1; 1−1, 1+1) = I. H undoes itself.</details></li>
+  <li>A circuit applies S and then H. Which product describes it, HS or SH?
+    <details class="answer"><summary>Answer</summary>HS: the matrix next to the state acts first.</details></li>
+  <li>Compute the dagger of <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Answer</summary>Transpose: (0 i; −i 0). Conjugate: (0 −i; i 0). So Y† = Y.</details></li>
+</ol>

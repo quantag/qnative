@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" width="420" height="215" role="img" aria-label="A cluster state: qubits on a grid joined by CZ gates, measured column by column">
+<line x1="50" y1="40" x2="112" y2="40" class="acc" stroke-width="1.6"/>
+<line x1="50" y1="40" x2="50" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="50" y1="102" x2="112" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="50" y1="102" x2="50" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="50" y1="164" x2="112" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="112" y1="40" x2="174" y2="40" class="acc" stroke-width="1.6"/>
+<line x1="112" y1="40" x2="112" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="112" y1="102" x2="174" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="112" y1="102" x2="112" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="112" y1="164" x2="174" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="174" y1="40" x2="236" y2="40" class="acc" stroke-width="1.6"/>
+<line x1="174" y1="40" x2="174" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="174" y1="102" x2="236" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="174" y1="102" x2="174" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="174" y1="164" x2="236" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="236" y1="40" x2="298" y2="40" class="acc" stroke-width="1.6"/>
+<line x1="236" y1="40" x2="236" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="236" y1="102" x2="298" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="236" y1="102" x2="236" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="236" y1="164" x2="298" y2="164" class="acc" stroke-width="1.6"/>
+<line x1="298" y1="40" x2="298" y2="102" class="acc" stroke-width="1.6"/>
+<line x1="298" y1="102" x2="298" y2="164" class="acc" stroke-width="1.6"/>
+<circle cx="50" cy="40" r="12" class="box"/><path d="M44 44 a6 6 0 0 1 12 0 M50 44 l4 -9" class="ln"/>
+<circle cx="50" cy="102" r="12" class="box"/><path d="M44 106 a6 6 0 0 1 12 0 M50 106 l4 -9" class="ln"/>
+<circle cx="50" cy="164" r="12" class="box"/><path d="M44 168 a6 6 0 0 1 12 0 M50 168 l4 -9" class="ln"/>
+<circle cx="112" cy="40" r="12" class="box"/><path d="M106 44 a6 6 0 0 1 12 0 M112 44 l4 -9" class="ln"/>
+<circle cx="112" cy="102" r="12" class="box"/><path d="M106 106 a6 6 0 0 1 12 0 M112 106 l4 -9" class="ln"/>
+<circle cx="112" cy="164" r="12" class="box"/><path d="M106 168 a6 6 0 0 1 12 0 M112 168 l4 -9" class="ln"/>
+<circle cx="174" cy="40" r="12" class="ffg"/>
+<circle cx="174" cy="102" r="12" class="ffg"/>
+<circle cx="174" cy="164" r="12" class="ffg"/>
+<circle cx="236" cy="40" r="12" class="ffg"/>
+<circle cx="236" cy="102" r="12" class="ffg"/>
+<circle cx="236" cy="164" r="12" class="ffg"/>
+<circle cx="298" cy="40" r="12" class="ffg"/>
+<circle cx="298" cy="102" r="12" class="ffg"/>
+<circle cx="298" cy="164" r="12" class="ffg"/>
+<text x="81" y="200" text-anchor="middle" class="fmut">measured</text>
+<text x="236" y="200" text-anchor="middle" class="fmut">still to be measured</text>
+<line x1="330" y1="200" x2="360" y2="200" class="acc" stroke-width="1.6"/><text x="368" y="204" text-anchor="start" class="fmut">CZ</text>
+</svg>

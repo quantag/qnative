@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 170" width="430" height="170" role="img" aria-label="Spin orbitals mapped to qubits: an occupied orbital is 1">
+<rect x="40" y="30" width="70" height="40" rx="6" class="box"/><text x="75" y="20" text-anchor="middle" class="fmut">orbital 1 ↑</text>
+<circle cx="75" cy="50" r="9" class="facc"/>
+<line x1="75" y1="74" x2="75" y2="104" class="dash"/>
+<rect x="53" y="106" width="44" height="34" rx="4" class="box"/><text x="75" y="128" text-anchor="middle">1</text><text x="75" y="158" text-anchor="middle" class="fmut">qubit 0</text>
+<rect x="132" y="30" width="70" height="40" rx="6" class="box"/><text x="167" y="20" text-anchor="middle" class="fmut">orbital 2 ↑</text>
+<line x1="167" y1="74" x2="167" y2="104" class="dash"/>
+<rect x="145" y="106" width="44" height="34" rx="4" class="box"/><text x="167" y="128" text-anchor="middle">0</text><text x="167" y="158" text-anchor="middle" class="fmut">qubit 1</text>
+<rect x="224" y="30" width="70" height="40" rx="6" class="box"/><text x="259" y="20" text-anchor="middle" class="fmut">orbital 1 ↓</text>
+<circle cx="259" cy="50" r="9" class="facc"/>
+<line x1="259" y1="74" x2="259" y2="104" class="dash"/>
+<rect x="237" y="106" width="44" height="34" rx="4" class="box"/><text x="259" y="128" text-anchor="middle">1</text><text x="259" y="158" text-anchor="middle" class="fmut">qubit 2</text>
+<rect x="316" y="30" width="70" height="40" rx="6" class="box"/><text x="351" y="20" text-anchor="middle" class="fmut">orbital 2 ↓</text>
+<line x1="351" y1="74" x2="351" y2="104" class="dash"/>
+<rect x="329" y="106" width="44" height="34" rx="4" class="box"/><text x="351" y="128" text-anchor="middle">0</text><text x="351" y="158" text-anchor="middle" class="fmut">qubit 3</text>
+</svg>

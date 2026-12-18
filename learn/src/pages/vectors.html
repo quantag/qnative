@@ -1,0 +1,44 @@
+title: Vectors and Dirac notation
+lead: A quantum state is a column of complex numbers. Dirac's bra-ket notation is a compact way to write such columns and the products between them.
+
+<h2>Kets: column vectors</h2>
+<p>A vector with two complex entries is written as a <b>ket</b>:</p>
+<div class="eq">|ψ⟩ = (( α; β ))</div>
+<p>Vectors are added entry by entry and multiplied by numbers entry by entry. Two vectors get their own names, and together they are called the computational basis:</p>
+<div class="eq">|0⟩ = (( 1; 0 ))   |1⟩ = (( 0; 1 ))</div>
+<p>Every vector with two entries is a combination of them. Such a combination is called a <b>superposition</b>:</p>
+<div class="eq">(( α; β )) = α|0⟩ + β|1⟩</div>
+
+<h2>Bras and the inner product</h2>
+<p>The <b>bra</b> ⟨ψ| is the same vector turned into a row, with every entry conjugated:</p>
+<div class="eq">⟨ψ| = ( α*  β* )</div>
+<p>A bra times a ket is a single number, the <b>inner product</b>. For <span class="math">|φ⟩ = γ|0⟩ + δ|1⟩</span>:</p>
+<div class="eq">⟨ψ|φ⟩ = α*γ + β*δ</div>
+<p>Three facts carry most of the course:</p>
+<ul>
+  <li><b>Length.</b> <span class="math">⟨ψ|ψ⟩ = |α|² + |β|²</span> is the squared length of the vector. A quantum state always has length 1: it is <b>normalized</b>.</li>
+  <li><b>Orthogonality.</b> If <span class="math">⟨ψ|φ⟩ = 0</span> the vectors are orthogonal. States that a measurement can tell apart with certainty are orthogonal: <span class="math">⟨0|1⟩ = 0</span>.</li>
+  <li><b>Overlap.</b> <span class="math">|⟨φ|ψ⟩|²</span> is the probability that a system in the state |ψ⟩ is found in the state |φ⟩ when you test for it. In particular <span class="math">α = ⟨0|ψ⟩</span>, and |α|² is the probability of reading 0.</li>
+</ul>
+
+<h2>Bases</h2>
+<p>A <b>basis</b> is a set of orthogonal vectors of length 1 that every vector can be built from. |0⟩ and |1⟩ are one basis. Another one that is used all the time:</p>
+<div class="eq">|+⟩ = 1/√2 (( 1; 1 ))   |−⟩ = 1/√2 (( 1; −1 ))</div>
+<p>Check: <span class="math">⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0</span>, and both have length 1. The same state has different coordinates in different bases:
+<span class="math">|0⟩ = (|+⟩ + |−⟩)/√2</span>. Choosing the basis in which to measure is a large part of designing a quantum algorithm.</p>
+
+{{fig:basis|A state with real amplitudes drawn as an arrow of length 1. Its components along |0⟩ and |1⟩ are α and β. The pair |+⟩, |−⟩ is the same pair of axes turned by 45°. With complex amplitudes the picture needs more dimensions, and the algebra stays the same.}}
+<h2>More entries</h2>
+<p>Nothing changes for longer vectors. Two qubits are a vector with 4 entries, three qubits one with 8, n qubits one with 2<sup>n</sup>. The inner product is still the sum of conjugated entries times entries.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Is <span class="math">(3/5)|0⟩ + (4i/5)|1⟩</span> normalized?
+    <details class="answer"><summary>Answer</summary>Yes: (3/5)² + |4i/5|² = 9/25 + 16/25 = 1.</details></li>
+  <li>Normalize the vector <span class="math">|0⟩ + 2|1⟩</span>.
+    <details class="answer"><summary>Answer</summary>Its squared length is 1 + 4 = 5, so divide by √5: (|0⟩ + 2|1⟩)/√5.</details></li>
+  <li>Compute <span class="math">⟨+|0⟩</span>. What is the probability that a qubit in |0⟩ is found in |+⟩?
+    <details class="answer"><summary>Answer</summary>⟨+|0⟩ = 1/√2, so the probability is 1/2.</details></li>
+  <li>Compute ⟨ψ|φ⟩ for <span class="math">|ψ⟩ = (|0⟩ + i|1⟩)/√2</span> and <span class="math">|φ⟩ = (|0⟩ − i|1⟩)/√2</span>.
+    <details class="answer"><summary>Answer</summary>(1·1 + (i)*·(−i))/2 = (1 + (−i)(−i))/2 = (1 − 1)/2 = 0. They are orthogonal: do not forget to conjugate the bra.</details></li>
+</ol>

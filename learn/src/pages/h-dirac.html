@@ -1,0 +1,38 @@
+title: Dirac: relativity, spin and antimatter
+lead: Schrödinger's equation ignores relativity. In 1928 Paul Dirac found an equation that does not, and it predicted a particle nobody had seen.
+
+<h2>The problem</h2>
+<p>Schrödinger's equation treats time and space differently: first derivative in time, second in space. Einstein's relativity demands that they be treated alike. The obvious relativistic wave equation, now called the Klein–Gordon equation (1926), gave probabilities that could be negative and did not describe the electron's spin.</p>
+
+<h2>The Dirac equation</h2>
+<p>Paul Dirac, a famously silent and precise physicist in Cambridge, looked for an equation with only first derivatives in both time and space. He found that this is possible only if the wave function has four components and the coefficients are 4 × 4 matrices. The equation, published in January 1928, is</p>
+<div class="eq">(iħ γ<sup>μ</sup> ∂<sub>μ</sub> − mc) ψ = 0</div>
+<p>Two things came out without being put in. The electron has spin ½, with exactly the magnetic moment that experiments had measured: spin is a consequence of combining quantum mechanics with relativity. And the fine structure of hydrogen came out exactly, explaining what Sommerfeld had fitted by hand.</p>
+<p>The four components hide a qubit. Two of them describe spin up and spin down, the two states that make the electron's spin a natural qubit. The Pauli matrices X, Y and Z that you meet as gates in this book were introduced by Pauli in 1927 for exactly this spin, and they are the building blocks of Dirac's γ matrices.</p>
+
+<h2>Antimatter</h2>
+<p>The equation had a disturbing feature: for every solution with positive energy there is one with negative energy, and nothing stops an electron from falling into them. Dirac proposed in 1930 that all negative-energy states are already filled (the "Dirac sea"), and a missing electron in the sea, a hole, would look like a particle with positive charge. In 1931 he predicted an "anti-electron" with the electron's mass and opposite charge.</p>
+<p>In August 1932 Carl Anderson in Pasadena photographed cosmic-ray tracks in a cloud chamber in a magnetic field and found a particle that curved the wrong way: the <b>positron</b>. Dirac shared the Nobel Prize of 1933 with Schrödinger; Anderson received it in 1936. Every particle has an antiparticle; positrons are used every day in hospitals, in PET scanners.</p>
+
+<h2>The birth of quantum field theory</h2>
+<p>Already in 1927 Dirac had quantized the electromagnetic field itself: its waves become a collection of oscillators, each with energy levels hν apart, and a photon is one step up such a ladder. This explained Einstein's light quanta and how atoms emit and absorb them. Jordan, Wigner, Heisenberg and Pauli extended the idea to electrons in 1928–1929: particles are excitations of fields, and they can be created and destroyed. This is <b>quantum field theory</b> (Module 10).</p>
+<p>The early theory gave infinite answers for many quantities. The way out, <b>renormalization</b>, was found in 1946–1949 by Sin-Itiro Tomonaga, Julian Schwinger, Richard Feynman and Freeman Dyson, prompted by Willis Lamb's measurement of a tiny shift in the levels of hydrogen (1947). The resulting quantum electrodynamics predicts the magnetic moment of the electron to about one part in a trillion, the most precise agreement between theory and experiment in all of science.</p>
+
+<h2>Dirac's notation</h2>
+<p>Dirac also gave quantum mechanics its language. In 1939 he introduced the <b>bra-ket</b> notation: a state is a ket |ψ⟩, its dual a bra ⟨ψ|, and the inner product ⟨φ|ψ⟩ a bracket. John von Neumann had given the mathematics a rigorous form in 1932, as vectors in Hilbert space. Every qubit state in this book, |0⟩, |1⟩, |+⟩, (|00⟩ + |11⟩)/√2, is written in Dirac's notation (Module 1, <a href="vectors.html">Vectors and kets</a>).</p>
+
+<div class="quiz" data-id="dirac-1" data-answer="0">
+<p>What came out of the Dirac equation without being put in by hand?</p>
+<ol><li>The electron's spin ½ and its magnetic moment</li><li>The mass of the electron</li><li>The charge of the electron</li><li>Planck's constant</li></ol>
+<p class="quiz__why">Spin and the correct magnetic moment follow from the structure of the relativistic equation. Mass and charge are inputs.</p>
+</div>
+<div class="quiz" data-id="dirac-2" data-answer="2">
+<p>Who discovered the positron, and how?</p>
+<ol><li>Dirac, by calculation</li><li>Rutherford, with alpha particles</li><li>Anderson, in a cloud chamber with cosmic rays</li><li>Chadwick, with beryllium</li></ol>
+<p class="quiz__why">Anderson saw a positively charged particle of electron mass in 1932. Chadwick discovered the neutron the same year.</p>
+</div>
+<div class="quiz" data-id="dirac-3" data-answer="1">
+<p>In quantum field theory, what is a photon?</p>
+<ol><li>A small charged sphere</li><li>One quantum of excitation of the electromagnetic field</li><li>A wave packet of electrons</li></ol>
+<p class="quiz__why">Each mode of the field is an oscillator; a photon is one step up its energy ladder.</p>
+</div>

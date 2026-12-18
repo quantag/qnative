@@ -1,0 +1,44 @@
+title: Planck and the quantum of action
+lead: On 14 December 1900 Max Planck explained the glow of hot bodies with an assumption he himself called an act of desperation: energy is exchanged in packets.
+
+<h2>Black-body radiation</h2>
+<p>Heat a piece of iron and it glows: dull red, then orange, then white. The colour depends on the temperature, hardly on the material. An idealised body that absorbs all light that falls on it, a <b>black body</b>, emits a spectrum that depends only on its temperature. In practice it is a closed oven with a small hole: light that enters the hole is trapped, and the light coming out is the radiation in equilibrium with the walls.</p>
+<p>By the 1890s the spectrum had been measured precisely, especially at the Physikalisch-Technische Reichsanstalt in Berlin, where it mattered for the lighting industry. It rises from low frequencies, reaches a maximum and falls steeply. Wilhelm Wien had found in 1893 that the peak moves in proportion to the temperature (Wien's displacement law), and in 1896 proposed a formula that fitted the high frequencies well.</p>
+
+<h2>The classical prediction</h2>
+<p>Classical physics treats the radiation in the oven as standing waves, each with an average energy kT set by the temperature T (k is Boltzmann's constant). The number of possible waves grows with the square of the frequency, so the energy per frequency grows without limit. This is the Rayleigh–Jeans law (Rayleigh 1900, Jeans 1905). It fits at low frequencies but predicts infinite total energy. Paul Ehrenfest later called this the <b>ultraviolet catastrophe</b>.</p>
+
+<div class="planck-widget" data-title="Planck's law against the classical prediction"></div>
+
+<h2>Planck's formula</h2>
+<p>In October 1900 new measurements by Rubens and Kurlbaum showed that Wien's formula failed at low frequencies. Planck found a formula that interpolated between the two regimes and fitted all the data. To derive it, he presented on 14 December 1900 to the German Physical Society an assumption: the oscillators in the walls exchange energy with the radiation only in whole multiples of a basic amount,</p>
+<div class="eq">E = h ν</div>
+<p>where ν is the frequency and h a new constant of nature, now called <b>Planck's constant</b>. Since 2019 its value is fixed exactly by the definition of the kilogram:</p>
+<div class="eq">h = 6.62607015 × 10<sup>−34</sup> J·s</div>
+<p>With this assumption the average energy of a wave of frequency ν is not kT but</p>
+<div class="eq">⟨E⟩ = hν / (e<sup>hν/kT</sup> − 1)</div>
+<p>For low frequencies (hν ≪ kT) this is close to kT, the classical value. For high frequencies the packets are too expensive: the walls rarely have enough thermal energy to emit even one, and the spectrum falls exponentially. The catastrophe disappears.</p>
+
+<h2>A reluctant revolutionary</h2>
+<p>Planck did not believe he had discovered that light is made of particles. For years he thought of the quantum as a property of the emission process and hoped it could be explained away. Thirty years later he wrote that it had been "an act of desperation", made because "a theoretical interpretation had to be found at any price". He received the Nobel Prize in 1918.</p>
+<p>The constant h, or ħ = h/2π, appears in every formula of quantum mechanics. In this book you will meet it in the energy of a photon, in the uncertainty principle, and in the Schrödinger equation, which sets how fast the state of a qubit turns.</p>
+
+<div class="quiz" data-id="planck-1" data-answer="2">
+<p>Why did the classical Rayleigh–Jeans law fail?</p>
+<ol><li>It predicted too little energy at low frequencies</li><li>It ignored the temperature</li><li>It predicted energy growing without limit at high frequencies</li><li>It assumed light is made of particles</li></ol>
+<p class="quiz__why">Every wave gets energy kT, and there are ever more waves at higher frequency: the total diverges, the ultraviolet catastrophe.</p>
+</div>
+<div class="quiz" data-id="planck-2" data-type="number" data-answer="3.98e-19" data-tol="0.02" data-unit="J">
+<p>What is the energy of one quantum of green light with frequency 6.0 × 10<sup>14</sup> Hz? Use h = 6.63 × 10<sup>−34</sup> J·s.</p>
+<p class="quiz__why">E = hν = 6.63 × 10<sup>−34</sup> × 6.0 × 10<sup>14</sup> ≈ 3.98 × 10<sup>−19</sup> J, about 2.5 eV.</p>
+</div>
+<div class="quiz" data-id="planck-3" data-answer="0">
+<p>In Planck's law, what happens to the average energy of a wave when hν is much larger than kT?</p>
+<ol><li>It falls exponentially towards zero</li><li>It approaches kT</li><li>It grows like ν²</li></ol>
+<p class="quiz__why">⟨E⟩ ≈ hν e<sup>−hν/kT</sup>: one quantum costs far more than the thermal energy available.</p>
+</div>
+<div class="quiz" data-id="planck-4" data-answer="1">
+<p>On what date did Planck present the quantum hypothesis?</p>
+<ol><li>14 March 1879</li><li>14 December 1900</li><li>17 March 1905</li><li>7 March 1913</li></ol>
+<p class="quiz__why">At the meeting of the German Physical Society in Berlin on 14 December 1900, often called the birthday of quantum theory.</p>
+</div>

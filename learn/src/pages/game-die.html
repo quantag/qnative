@@ -1,0 +1,21 @@
+title: Quantum die
+lead: A die whose number does not exist until it is measured.
+
+<div class="game-die"></div>
+
+<h2>How it works</h2>
+<p>A Hadamard gate puts a qubit in the state (|0⟩ + |1⟩)/√2: measured, it gives 0 or 1 with probability ½ each. Three such qubits give a number from 0 to 7, each with probability ⅛. A die has six faces, so the results 6 and 7 are thrown away and the qubits are prepared and measured again. What is left is a fair die.</p>
+<p>The randomness here is different in kind from a computer's random numbers. A computer's generator is a formula: from the same starting value it gives the same sequence. Before a qubit in superposition is measured, quantum mechanics says there is no hidden value that decides the result. This is what the experiments on <a href="h-epr-bell.html">Bell's inequality</a> showed. On this page the dice are drawn by the simulator, which uses your browser's random numbers; on a quantum computer they come from the qubits.</p>
+
+<h2>The two-player version</h2>
+<p>On two Flipper Zero devices the die is thrown by one player and measured by the other. The three qubits of the die are <a href="teleportation.html">teleported</a> to three qubits on the other side: nine qubits in a line on one IBM chip, the circuit drawn under the die. One IBM job of 100 runs gives 100 throws. The first Flipper, with a WiFi board, runs the job; the measurement bits go to the second Flipper by radio.</p>
+
+<div class="quiz" data-id="gd-1" data-type="number" data-answer="0.75" data-tol="0.001">
+<p>Three qubits are measured and the results 6 and 7 are thrown away. What fraction of preparations gives a usable throw? Write it as a decimal.</p>
+<p class="quiz__why">6 of the 8 outcomes are kept: 6/8 = 0.75. On average a throw takes 8/6 ≈ 1.33 preparations.</p>
+</div>
+<div class="quiz" data-id="gd-2" data-answer="0">
+<p>Which gate puts a qubit in |0⟩ into an equal superposition of 0 and 1?</p>
+<ol><li>H</li><li>X</li><li>Z</li><li>CX</li></ol>
+<p class="quiz__why">H takes |0⟩ to (|0⟩ + |1⟩)/√2. X flips 0 and 1, Z changes a sign, and CX needs two qubits.</p>
+</div>

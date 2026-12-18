@@ -1,0 +1,53 @@
+title: The Fourier transform and phase estimation
+lead: The quantum Fourier transform turns a hidden period into something a measurement can see. Phase estimation uses it to read an eigenvalue of a unitary. These two are the engine of Shor's algorithm and of quantum chemistry on future machines.
+
+<h2>The transform</h2>
+<p>Take n qubits and read their basis states as the numbers x = 0 … N−1, with N = 2<sup>n</sup>. The quantum Fourier transform (QFT) is the unitary</p>
+<div class="eq">|x⟩  →  (1/√N) Σ<sub>y</sub> e<sup>2πi·xy/N</sup> |y⟩</div>
+<p>Every output has the same size of amplitude. The information about x is entirely in the phases: the amplitudes turn around the <a href="complex-numbers.html">unit circle</a> x times as y runs from 0 to N−1.</p>
+<p>For one qubit the QFT is the gate H. For n qubits it needs about n²/2 gates: an H on each qubit and controlled rotations by the angles π/2, π/4, π/8 … between them. A classical fast Fourier transform on the same 2<sup>n</sup> numbers needs about n·2<sup>n</sup> steps. The catch: the result is in the amplitudes, and a measurement gives only one y.</p>
+
+<h2>What it does to a period</h2>
+<p>So the QFT is not a faster way to compute a spectrum. It is useful when the state has a <b>period</b>, because then the transform is concentrated on a few values, and one sample tells a lot.</p>
+<p>The state <span class="math">(|0⟩ + |4⟩)/√2</span> on three qubits repeats with the period 4. After the QFT only multiples of N/4 = 2 remain:</p>
+<div class="qsim" data-circuit="h 2; qft 0-2" data-title="Run it here: a state with period 4 gives only even numbers"></div>
+<p>In general a state with the period r gives outcomes near multiples of N/r. Measure, and you learn something about r. This is the quantum step of <a href="shor.html">Shor's algorithm</a>.</p>
+
+<h2>Phase estimation</h2>
+<p>A unitary U has eigenvalues of size 1 (<a href="eigenvalues.html">lesson 1.4</a>):</p>
+<div class="eq">U|u⟩ = e<sup>2πiφ</sup> |u⟩,   0 ≤ φ &lt; 1</div>
+<p>Quantum phase estimation (QPE) finds φ, given the eigenstate |u⟩ and the ability to apply controlled versions of U.</p>
+<ol>
+  <li>Take t counting qubits, each in |+⟩, and the eigenstate |u⟩ on further qubits.</li>
+  <li>From counting qubit k apply a controlled U, repeated 2<sup>k</sup> times. By <a href="bernstein-vazirani.html">phase kickback</a>, qubit k gets the phase e<sup>2πiφ·2<sup>k</sup></sup> on its |1⟩ part.</li>
+  <li>The counting qubits are now exactly in the Fourier transform of the number 2<sup>t</sup>φ. Apply the inverse QFT and measure: the result is φ as a binary fraction with t bits.</li>
+</ol>
+
+<h3>Run it</h3>
+<p>Take U = T. Its eigenstate |1⟩ has the eigenvalue e<sup>iπ/4</sup>, so φ = 1/8. Qubit 3 holds |1⟩ and qubits 0 to 2 count. Because the target is an eigenstate, each controlled power of T only puts a phase on its control: T for qubit 0, T² = S for qubit 1, T⁴ = Z for qubit 2.</p>
+<div class="qsim" data-circuit="x 3; h 0-2; t 0; s 1; z 2; iqft 0-2" data-title="Run it here: the last three bits are 001, the number 1 out of 8"></div>
+<p>The counting qubits read 001, so φ = 1/8. With three counting bits the answer is exact here. For a φ that is not a multiple of 1/8 the outcomes cluster around the nearest values, and more counting qubits give more digits.</p>
+
+<h2>Why it matters</h2>
+<ul>
+  <li><b>Factoring.</b> In Shor's algorithm U is "multiply by a modulo N", and its phases reveal the period.</li>
+  <li><b>Chemistry.</b> With <span class="math">U = e<sup>−iHt</sup></span> the phase is an energy of the Hamiltonian H. This is the precise, fault-tolerant alternative to <a href="vqe.html">VQE</a>: the accuracy improves in proportion to the running time instead of its square root.</li>
+  <li><b>Linear systems, counting, amplitude estimation</b> all contain phase estimation.</li>
+</ul>
+<p>The price is depth: for t digits the circuit applies U about 2<sup>t</sup> times, all coherently. That is beyond today's noisy devices except for toy cases, and a main reason error correction is needed.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The statements <code>qft</code> and <code>iqft</code> take a range of qubits, with the first qubit of the range as the lowest bit:</p>
+<pre><code>=QCOUNTS("h 2; qft 0-2", 1000)
+=QCOUNTS("x 3; h 0-2; t 0; s 1; z 2; iqft 0-2", 1000)</code></pre>
+<p>See <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a>.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>What does the QFT do to |0⟩ on n qubits?
+    <details class="answer"><summary>Answer</summary>x = 0 gives all phases equal to 1: the equal superposition of all y, the same as H on every qubit.</details></li>
+  <li>In the phase estimation box, replace <code>t 0; s 1; z 2</code> by the phases for U = S (φ = 1/4). What should the counting qubits read?
+    <details class="answer"><summary>Answer</summary>S for qubit 0, S² = Z for qubit 1, S⁴ = I for qubit 2: <code>s 0; z 1</code>. They read 010, the number 2 out of 8, which is 1/4.</details></li>
+  <li>A state on 8 qubits (N = 256) has the period 16. Which outcomes can the QFT give?
+    <details class="answer"><summary>Answer</summary>Multiples of 256/16 = 16: 0, 16, 32, … 240.</details></li>
+</ol>

@@ -1,0 +1,40 @@
+title: Random numbers
+lead: The simplest useful quantum circuit is one gate. A qubit in an equal superposition, measured, is a coin that no one could have predicted, by the laws of physics and not for lack of knowledge.
+
+<h2>The circuit</h2>
+<p>Apply H to n qubits and measure. Each of the 2<sup>n</sup> outcomes has the same probability, and every measured bit is independent of the others.</p>
+<div class="qsim" data-circuit="h 0-2" data-title="Run it here: three random bits, eight equally likely outcomes"></div>
+<p><code>h 0-2</code> is short for H on the qubits 0, 1 and 2.</p>
+
+<h2>Why it is different from a computer's random numbers</h2>
+<p>The random numbers of an ordinary program are <b>pseudo-random</b>: produced by a formula from a starting value, the seed. Whoever knows the seed knows every number. That is fine for simulations and dangerous for cryptographic keys.</p>
+<p>A classical physical source, such as electronic noise, is unpredictable in practice. The outcome of measuring |+⟩ is unpredictable in principle: according to quantum mechanics there is nothing, anywhere, that determines it beforehand (<a href="superposition.html">lesson 2.2</a>). Commercial quantum random number generators use this, usually with photons.</p>
+<p>The box above is an honest example of the difference. It runs in your browser, so its "measurements" are pseudo-random numbers. Only the run on a device is the real thing.</p>
+
+<h2>What a real device adds</h2>
+<ul>
+  <li><b>Bias.</b> Readout errors and relaxation make 0 slightly more likely than 1. The raw bits are not perfectly fair.</li>
+  <li><b>Extraction.</b> Biased bits are turned into fewer, fair ones. The oldest method is von Neumann's: take the bits in pairs, output 0 for the pair 01, 1 for 10, and discard 00 and 11.</li>
+  <li><b>Trust.</b> How do you know the bits came from a quantum process and not from a recording? Certified randomness answers this with tests that only entangled qubits can pass, building on the Bell and <a href="ghz.html">GHZ</a> experiments.</li>
+</ul>
+
+<h2>Other distributions</h2>
+<p>A rotation instead of H gives a biased coin with any bias you want: after <code>ry</code> by the angle θ the probability of 1 is sin²(θ/2).</p>
+<div class="qsim" data-circuit="ry 0 pi/3" data-title="Run it here: a coin that shows 1 a quarter of the time"></div>
+<p>Circuits that entangle the qubits produce distributions over many bits that are hard to sample from classically. That observation is behind the "quantum supremacy" experiments, and it is the idea of sampling as a computational task.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qrand.html">QRAND</a> returns random numbers between 0 and 1. On the default backend they are pseudo-random. With the backend <code>ibm</code> the bits are measurements of qubits:</p>
+<pre><code>=QRAND()               one number
+=QRAND(5, 3)           5 rows and 3 columns of numbers
+=QRAND(1, 1, "ibm")    one number from measured qubits</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many qubits give a uniformly random number from 0 to 255?
+    <details class="answer"><summary>Answer</summary>Eight: 2⁸ = 256 outcomes.</details></li>
+  <li>A device gives 1 with probability 0.48. What is the probability that von Neumann's method outputs a bit from a pair, and is that bit fair?
+    <details class="answer"><summary>Answer</summary>The pairs 01 and 10 each have probability 0.52 · 0.48 ≈ 0.25, so a bit comes out of about half of the pairs. It is exactly fair, because the two pairs are equally likely.</details></li>
+  <li>Why is the result of <code>h 0</code> on a simulator not truly random?
+    <details class="answer"><summary>Answer</summary>The simulator computes the probabilities exactly and then draws the outcome with the computer's pseudo-random generator.</details></li>
+</ol>
