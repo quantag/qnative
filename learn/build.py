@@ -87,7 +87,7 @@ MODULES = [
     ]),
 ]
 GAMES = [("games", "All games"), ("game-teleport", "Teleport"), ("game-die", "Quantum die"), ("game-chsh", "Beat the classical limit")]
-TOOLS = [("progress", "My progress"), ("ibm", "Run on IBM Quantum")]
+TOOLS = [("progress", "My progress"), ("ibm", "Run on IBM Quantum"), ("basiq-language", "Program in BASIQ")]
 EXTRA = ["privacy"]                                  # outside menu and pager
 
 
@@ -166,6 +166,7 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
+    shutil.copytree(SRC / "basiq", OUT / "basiq")     # the BASIQ editor, built in cpu-qpu (bindings/basiq/web/build.py learn)
 
     sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES)]
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
@@ -222,7 +223,7 @@ def build():
         "window.LEARN_QUIZZES = " + json.dumps({p: q for p, q in quizzes.items() if q}) + ";\n"
         + "window.LEARN_MODULES = " + json.dumps([[n, t, [p for p, _ in ch]] for n, t, _, ch in MODULES]) + ";\n",
         encoding="utf-8")
-    urls = ["" if p == "index" else f"{p}.html" for p in order]
+    urls = ["" if p == "index" else f"{p}.html" for p in order] + ["basiq/"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

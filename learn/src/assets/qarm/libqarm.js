@@ -221,18 +221,36 @@ export class Library {
     });
   }
 
-  /** For a page that talks to IBM Quantum itself: the body of a Sampler job (POST /jobs) for the circuit on device,
+  /** For a page that talks to IBM Quantum itself: the body of a Sampler job (POST /jobs) for the circuit on device
+   *  (with clbits: a dynamic circuit, as dcircuit takes it),
    *  transpiled here for it (placed, routed, in cz, rz and sx) from IBM's JSON of GET /backends/{device}/configuration
    *  and /properties (objects or text). Returns { body, twoQubitGates }; the job's results go to ibmCounts. */
-  ibmJob(qubits, gates, { shots = 1000, device, configuration, properties } = {}) {
+  ibmJob(qubits, gates, { shots = 1000, device, configuration, properties, clbits = null } = {}) {
     return this._with((a) => {
       const text = (s) => { const b = new TextEncoder().encode((typeof s === "string" ? s : JSON.stringify(s)) + "\0"); const p = a(b.length); this._u8.set(b, p); return p; };
-      const [g, n] = this._gates(a, gates), c = a(12), tw = a(4), dv = this._dv;
-      dv.setUint32(c, qubits, true); dv.setUint32(c + 4, n, true); dv.setUint32(c + 8, g, true);
-      const p = this._call(this._x.qarm_rt_ibm_job, c, shots, text(device ?? ""), text(configuration ?? ""), text(properties ?? ""), tw);
+      const [g, n] = this._gates(a, gates), tw = a(4), dv = this._dv;
+      let c, p;
+      if (clbits != null) {                          // a dynamic circuit (QDCIRC): OpenQASM 3 with feed-forward
+        c = a(20);
+        dv.setUint32(c, qubits, true); dv.setUint32(c + 4, n, true); dv.setUint32(c + 8, clbits, true);
+        dv.setUint32(c + 12, 0, true); dv.setUint32(c + 16, g, true);
+        p = this._call(this._x.qarm_rt_ibm_djob, c, shots, text(device ?? ""), text(configuration ?? ""), text(properties ?? ""), tw);
+      } else {
+        c = a(12);
+        dv.setUint32(c, qubits, true); dv.setUint32(c + 4, n, true); dv.setUint32(c + 8, g, true);
+        p = this._call(this._x.qarm_rt_ibm_job, c, shots, text(device ?? ""), text(configuration ?? ""), text(properties ?? ""), tw);
+      }
       if (!p) throw this._fail();
       try { return { body: JSON.parse(this._cstr(p)), twoQubitGates: this._dv.getInt32(tw, true) }; } finally { this._x.free(p); }
     });
+  }
+
+  /** The shots of a job that ibmJob made, as BigInts: each shot's qubits (or, for a dynamic circuit, its classical
+   *  register; bit k = clbit k), from IBM's GET /jobs/{id}/results. */
+  static ibmShots(results) {
+    const samples = results?.results?.[0]?.data?.c?.samples;
+    if (!Array.isArray(samples)) throw new QarmError("not the results of a Sampler job: no results[0].data.c.samples");
+    return samples.map((h) => BigInt(h.startsWith("0x") ? h : "0x" + h));
   }
 
   /** The counts of a job that ibmJob made, from IBM's GET /jobs/{id}/results: { "bits": count }, qubit 0 last. */

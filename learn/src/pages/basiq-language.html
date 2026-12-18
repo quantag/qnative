@@ -1,0 +1,58 @@
+title: Program in BASIQ
+lead: BASIQ is a quantum BASIC: the PRINT, IF and GOTO of the first home computers, plus qubits. A program of a few lines runs here in your browser, or on a real IBM quantum computer.
+
+<div class="run">
+<h3>Open the editor</h3>
+<p><a href="basiq/"><b>BASIQ editor →</b></a> Examples, Run, Compile to QISA, open and save <code>.baq</code> files, Bloch spheres, and Run on IBM Quantum. Nothing is installed.</p>
+</div>
+
+<h2>A quantum coin</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> gives the program one qubit, in the state |0⟩. The <a href="gates.html">Hadamard gate</a> <code>H 0</code> puts it into an equal superposition. <code>MEASURE 0 INTO C</code> measures it and stores the result, 0 or 1, in the ordinary variable <code>C</code>. From there on it is classic BASIC. <code>RUN 100 TIMES</code> runs the whole program 100 times and prints how often each line came out, for example 52 times Tails and 48 times Heads.</p>
+
+<h2>The statements</h2>
+<p>Quantum: <code>QUBITS n</code>, the gates <code>H X Y Z S T</code>, the rotations <code>RX RY RZ</code> (angles in degrees), <code>CNOT</code> (or <code>CX</code>), <code>CZ</code>, <code>SWAP</code>, <code>MEASURE q INTO v</code>, <code>RESET</code>, <code>SHOW</code> (the qubits as Bloch vectors) and <code>RUN</code>. Classic: <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. Line numbers can be left out, except on lines that <code>GOTO</code> jumps to. The full list is in the <a href="https://docs.qnative.site/runtimes/basiq.html">documentation</a>.</p>
+
+<h2>Teleportation in twelve lines</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>This is the circuit of the chapter on <a href="teleportation.html">teleportation</a>. Lines 70 and 80 apply a gate depending on a measurement made earlier in the same run. On IBM Quantum this becomes a dynamic circuit: the chip measures, and the correction is applied while the qubits are still alive. On a simulator all 1000 runs print "arrived". On real hardware a few runs print "lost", because of noise.</p>
+
+<h2>On IBM Quantum</h2>
+<p>The first line of the program says where it runs:</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>The key and the instance (CRN) come from your free IBM Quantum account, see <a href="ibm.html">Run on IBM Quantum</a>. The editor sends them only to IBM. The result is labelled with the device and the job id, so it can always be told apart from a simulation. A quantum computer cannot stop in the middle of a run to wait for your program, so on a device a gate may depend on a measurement only as <code>IF A = 1 THEN</code>. An angle or a loop cannot depend on one. The editor names the line when a program breaks this rule.</p>
+
+<h2>On your computer</h2>
+<p>The QNative release has the same language as the program <code>basiq</code>: <code>basiq coin.baq</code> runs a program, <code>basiq -c coin.baq</code> compiles it to C with its quantum part as a table of QISA instructions. See the <a href="https://docs.qnative.site/runtimes/basiq.html">BASIQ documentation</a>.</p>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>The coin program runs with <code>RUN 1000 TIMES</code> on the simulator. What does it print?</p>
+<ol><li>1000 x Heads</li><li>About 500 x Heads and 500 x Tails</li><li>Heads and Tails alternately</li></ol>
+<p class="quiz__why">H gives |0⟩ and |1⟩ with probability ½ each, and every run measures afresh. The counts are close to 500 each but rarely exactly 500.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>Which line can run on IBM Quantum after <code>MEASURE 0 INTO A</code>?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">On a device a measurement can only switch a gate on or off. An angle or a number of repetitions computed from it would need the program to stop mid-run.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-type="number" data-answer="1000" data-tol="0">
+<p>The teleportation program runs on the simulator with <code>RUN 1000 TIMES</code>. In how many runs does it print "arrived"?</p>
+<p class="quiz__why">With both corrections, Bob's qubit is exactly Alice's state in every run, so undoing it with RY −60° always gives 0. Only noise on real hardware makes runs fail.</p>
+</div>
