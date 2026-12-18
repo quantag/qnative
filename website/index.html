@@ -200,6 +200,9 @@
     .stack i.w { flex: 1; text-align: center; }
     .stack i.q { background: linear-gradient(180deg, rgba(48,199,219,.28), rgba(78,97,246,.22)); border: 1px solid var(--glow); color: #fff; font-weight: 700; }
     .stack i.hw { font-weight: 700; padding: 10px; }
+    .dgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px 32px; }
+    .dg h3 { font-size: 15px; color: var(--dim); font-weight: 500; margin: 0 0 10px; }
+    .dg .links a { padding: 8px 14px; font-size: 14.5px; }
   </style>
 </head>
 <body>
@@ -261,7 +264,7 @@
 <span class="k">SELECT</span> * <span class="k">FROM</span> <span class="q">qcounts</span>(<span class="s">'h 0; cx 0 1'</span>);
 <span class="c">-- Python</span>
 qnative.<span class="q">counts</span>(<span class="s">"h 0; cx 0 1"</span>)</pre>
-        <a class="more" href="qisa.html#where">Where it runs →</a>
+        <a class="more" href="#docs">Docs for your platform →</a>
       </div>
       <div class="form">
         <div class="num">3</div>
@@ -278,8 +281,23 @@ qnative.<span class="q">counts</span>(<span class="s">"h 0; cx 0 1"</span>)</pre
   </div>
 </section>
 
+<!-- 2b. DOCS PER PLATFORM -->
+<section class="alt" id="docs">
+  <div class="wrap">
+    <h2>Start on your platform</h2>
+    <p class="sub">Each platform has its own page in the documentation: how to install, the functions, examples.</p>
+    <div class="dgs">
+      <div class="dg"><h3>Spreadsheets and databases</h3><div class="links"><a href="https://docs.qnative.site/runtimes/excel.html" target="_blank" rel="noopener">Excel</a><a href="https://docs.qnative.site/runtimes/postgres.html" target="_blank" rel="noopener">PostgreSQL</a><a href="https://docs.qnative.site/runtimes/duckdb.html" target="_blank" rel="noopener">DuckDB</a></div></div>
+      <div class="dg"><h3>Languages</h3><div class="links"><a href="https://docs.qnative.site/runtimes/libqarm.html" target="_blank" rel="noopener">C / C++</a><a href="https://docs.qnative.site/qarm/overview.html" target="_blank" rel="noopener">QISA in C</a><a href="https://docs.qnative.site/runtimes/python.html" target="_blank" rel="noopener">Python</a><a href="https://docs.qnative.site/runtimes/webassembly.html" target="_blank" rel="noopener">JavaScript</a><a href="https://docs.qnative.site/runtimes/dotnet.html" target="_blank" rel="noopener">C# / .NET</a><a href="https://docs.qnative.site/runtimes/java.html" target="_blank" rel="noopener">Java</a><a href="https://docs.qnative.site/runtimes/rust.html" target="_blank" rel="noopener">Rust</a><a href="https://docs.qnative.site/runtimes/go.html" target="_blank" rel="noopener">Go</a><a href="https://docs.qnative.site/runtimes/basiq.html" target="_blank" rel="noopener">BASIQ</a></div></div>
+      <div class="dg"><h3>Devices</h3><div class="links"><a href="https://docs.qnative.site/runtimes/flipper.html" target="_blank" rel="noopener">Flipper Zero</a><a href="https://docs.qnative.site/runtimes/esp32.html" target="_blank" rel="noopener">ESP32</a><a href="https://docs.qnative.site/runtimes/stm32.html" target="_blank" rel="noopener">STM32</a><a href="https://docs.qnative.site/runtimes/arduino.html" target="_blank" rel="noopener">Arduino</a></div></div>
+      <div class="dg"><h3>Phones and games</h3><div class="links"><a href="https://docs.qnative.site/runtimes/android.html" target="_blank" rel="noopener">Android</a><a href="https://docs.qnative.site/runtimes/ios.html" target="_blank" rel="noopener">iOS</a><a href="https://docs.qnative.site/runtimes/unity.html" target="_blank" rel="noopener">Unity</a><a href="https://docs.qnative.site/runtimes/godot.html" target="_blank" rel="noopener">Godot</a><a href="https://docs.qnative.site/runtimes/roblox.html" target="_blank" rel="noopener">Roblox</a></div></div>
+      <div class="dg"><h3>Science and computers</h3><div class="links"><a href="https://docs.qnative.site/runtimes/matlab.html" target="_blank" rel="noopener">MATLAB</a><a href="https://docs.qnative.site/runtimes/scientific.html" target="_blank" rel="noopener">Scientific tools</a><a href="https://docs.qnative.site/runtimes/hpc.html" target="_blank" rel="noopener">HPC clusters</a><a href="https://docs.qnative.site/runtimes/apt.html" target="_blank" rel="noopener">Linux (apt)</a><a href="https://docs.qnative.site/runtimes/macos.html" target="_blank" rel="noopener">macOS</a><a href="https://docs.qnative.site/runtimes/freebsd.html" target="_blank" rel="noopener">FreeBSD</a></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- 3. MORE -->
-<section class="alt">
+<section>
   <div class="wrap">
     <h2>Under the hood</h2>
     <p class="sub">The details live on their own page.</p>
