@@ -13,7 +13,7 @@
  * It needs only include/qarm_isa.h and include/qarm_sv.h. The conformance program passes its Core and Circuit
  * tests under it and skips the rest:
  *   cmake -S runtime/minimal -B build/minimal -DQEMU_PLUGIN_INCLUDE=<dir of qemu-plugin.h> && cmake --build build/minimal
- *   qemu-aarch64 -plugin build/minimal/libqarm-minimal.so ./conformance         (or qemu-x86_64) */
+ *   qemu-aarch64 -plugin build/minimal/libqarm-minimal.so ./conformance         (or qemu-x86_64, qemu-riscv64) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,7 +25,7 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_version = QEMU_PLUGIN_VERSION;
 
 /* ---------------------------------------------------------------- step 1: the registers of the ISA (3, 2.1) */
 static struct qemu_plugin_register *reg_x[6];   /* X0..X5 */
-static int x86;
+static int x86, rv;                      /* an x86-64 or an RV64 guest; else AArch64 */
 
 static uint64_t x(int n)
 {
@@ -162,7 +162,7 @@ static void tb_trans(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
         uint32_t word = 0;
         size_t n = qemu_plugin_insn_size(insn);
         int jump = x86 ? n == 2 && qemu_plugin_insn_data(insn, &word, 2) == 2 && word == (QARM_ISA_X64_JUMP & 0xFFFF)
-                       : n == 4 && qemu_plugin_insn_data(insn, &word, 4) == 4 && word == QARM_ISA_A64_BRANCH;
+                       : n == 4 && qemu_plugin_insn_data(insn, &word, 4) == 4 && word == (rv ? QARM_ISA_RV_JUMP : QARM_ISA_A64_BRANCH);
         if (jump)                                /* the packet's first instruction: run it before the jump */
             qemu_plugin_register_vcpu_insn_exec_cb(insn, packet, QEMU_PLUGIN_CB_RW_REGS,
                                                    (void *)(uintptr_t)qemu_plugin_insn_vaddr(insn));
@@ -172,8 +172,9 @@ static void tb_trans(qemu_plugin_id_t id, struct qemu_plugin_tb *tb)
 static void vcpu_init(qemu_plugin_id_t id, unsigned int vcpu)
 {
     (void)id; (void)vcpu;
-    static const char *a64[6] = {"x0", "x1", "x2", "x3", "x4", "x5"}, *amd64[6] = {"rax", "rdi", "rsi", "rdx", "rcx", "r8"};
-    const char **names = x86 ? amd64 : a64;
+    static const char *a64[6] = {"x0", "x1", "x2", "x3", "x4", "x5"}, *amd64[6] = {"rax", "rdi", "rsi", "rdx", "rcx", "r8"},
+                      *rv64[6] = {"a0", "a1", "a2", "a3", "a4", "a5"};
+    const char **names = x86 ? amd64 : rv ? rv64 : a64;
     g_autoptr(GArray) regs = qemu_plugin_get_registers();
     for (guint i = 0; i < regs->len; i++) {
         qemu_plugin_reg_descriptor *r = &g_array_index(regs, qemu_plugin_reg_descriptor, i);
@@ -188,7 +189,8 @@ QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id, const qemu_info_
 {
     (void)argc; (void)argv;
     x86 = !strcmp(info->target_name, "x86_64");
-    if (!x86 && strcmp(info->target_name, "aarch64")) return -1;
+    rv = !strcmp(info->target_name, "riscv64");
+    if (!x86 && !rv && strcmp(info->target_name, "aarch64")) return -1;
     qemu_plugin_register_vcpu_init_cb(id, vcpu_init);
     qemu_plugin_register_vcpu_tb_trans_cb(id, tb_trans);
     return 0;

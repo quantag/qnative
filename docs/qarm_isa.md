@@ -1,6 +1,6 @@
-# The Q-ARM instruction set, version 1.6
+# The Q-ARM instruction set, version 1.7
 
-**Status:** version 1.6, 2026-12-18. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
+**Status:** version 1.7, 2026-12-18. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
 in the Dynamics profile. Version 1.2 added `QLINDBLAD`, the same for open systems (Lindblad dynamics with Pauli
 jump operators), in the Open profile, and let `QEVOLVE`'s qDRIFT run on QPUs. Version 1.3 adds `QDCIRC`,
 dynamic circuits: measurements in the middle of a circuit, resets, and gates conditioned on what was measured,
@@ -10,8 +10,9 @@ in circuits, whose classical function is given by a table of its values, in the 
 the gates RZZ, CP, CRZ, MCX, MCZ and BARRIER (Gates profile); parameters and many parameter points per call, blocks
 applied by `CALL` with the modifiers `QCONTROL` and `QADJOINT`, `QPHASE` (a phase by a classical function) and
 negated conditions in dynamic circuits (Program profile); and up to 256 qubits and classical bits (Wide profile).
-QNative's runtimes (libqarm, the QEMU plugin, `qarm_exec.py`) implement 1.6 from release
-v1.20.0; v1.19.0 and earlier implement 1.5 and refuse 1.6's tables, as section 10 says. Version 1.0 was
+Version 1.7 adds RISC-V: the packet and the registers of RV64 programs (section 2.2); no opcode, layout or feature
+bit changes. QNative's runtimes (libqarm, the QEMU plugin, `qarm_exec.py`) implement 1.6 and the QEMU plugin runs
+RV64 programs from release v1.20.0; v1.19.0 and earlier implement 1.5 and refuse 1.6's tables, as section 10 says. Version 1.0 was
 published on
 2026-11-28 (release `isa-v1.0` of github.com/quantag/cpu-qpu). Quantag
 IT Solutions GmbH. The specification is under Apache-2.0 and published at https://github.com/quantag/qnative.
@@ -22,10 +23,10 @@ IT Solutions GmbH. The specification is under Apache-2.0 and published at https:
 - `docs/qarm_runtime_guide.md`: a guide to writing a runtime, with `runtime/minimal`, a conforming runtime
   of about 200 lines.
 
-Q-ARM is a vendor-neutral way to put quantum work into ordinary ARM64 and x86-64 programs. A program
+Q-ARM is a vendor-neutral way to put quantum work into ordinary ARM64, x86-64 and RISC-V (RV64) programs. A program
 compiled once runs everywhere:
 
-- on any AArch64 or x86-64 CPU, where every quantum instruction is skipped and the program computes the
+- on any AArch64, x86-64 or RV64 CPU, where every quantum instruction is skipped and the program computes the
   answer classically;
 - under a **Q-ARM runtime**, where the same instructions run on a quantum computer or a simulator.
 
@@ -42,7 +43,7 @@ The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119.
 
 | role | what it is | in this repository |
 |---|---|---|
-| **program** | an AArch64 (ARM64) or x86-64 executable or library that contains Q-ARM packets | `examples/qarm/*.c` |
+| **program** | an AArch64 (ARM64), x86-64 or RV64 executable or library that contains Q-ARM packets | `examples/qarm/*.c` |
 | **library** | the code that emits the packets and implements each instruction's classical path and checks | `include/qarm.h` (header-only C) |
 | **runtime** | anything that executes packets: an emulator, a binary translator, a CPU extension, a hypervisor | `qarm_exec.py` (Unicorn), `runtime/qemu` (QEMU TCG plugin) |
 | **backend** | where a runtime sends quantum work: a state vector, a noise model, a QPU | libqarm (`runtime/libqarm`): exact, simulator, IBM Quantum |
@@ -97,10 +98,39 @@ Function operands follow the System V convention (x in `EDI`, the result in `EAX
 this document applies unchanged, the layouts included (LP64, little-endian). `qoracle` builds oracles from
 x86-64 machine code, the QEMU plugin runs them in `qemu-x86_64`, and the conformance program passes there too.
 
+### 2.2 RISC-V (1.7)
+
+On RV64 the packet is the same eight words, with a different word 0:
+
+| word | value | meaning |
+|---|---|---|
+| 0 | `0x0200006f` | `J .+32` (`JAL x0, 32`): an unconditional jump over the packet |
+| 1–7 | as above | the magic, `V << 24 \| OP << 16`, five reserved words |
+
+The packet is 4-byte aligned, also in code with compressed (C extension) instructions: a program pads before it
+with `C.NOP`, as the assembler's `.balign 4` does. A runtime recognizes the packet where that `JAL` executes,
+followed by the magic. The jump is a 32-bit instruction on every RV64 processor, with or without the C extension.
+
+The ISA's registers map to RV64 as follows. As on AArch64, `X0` is the status and `X1` the first operand; all eight
+are argument registers of the standard calling convention (LP64D):
+
+| ISA | X0 (W0) | X1 | X2 | X3 (W3) | X4 (W4) | X5 | D0 | D1 |
+|---|---|---|---|---|---|---|---|---|
+| RV64 | a0 (x10) | a1 (x11) | a2 (x12) | a3 (x13) | a4 (x14) | a5 (x15) | fa0 (f10) | fa1 (f11) |
+
+`W0`, `W3`, `W4` are the low 32 bits of their registers; a runtime writes a 32-bit output sign-extended to 64 bits,
+as RV64's 32-bit operations do. `D0`, `D1` are `fa0`, `fa1` as doubles (the D extension). Everything else in this
+document applies unchanged, the layouts included (LP64, little-endian), except function operands (5.5): a
+runtime MAY decline the oracle instructions for RV64 code (QNative's runtimes do: their oracle builder reads
+AArch64 and x86-64 code), and a program gives its classical functions as table oracles (5.10) instead.
+
+RV32 is not covered: the operand layouts of section 5 hold 64-bit pointers (LP64). A library for RV32 emits no
+packets and takes the classical paths.
+
 ## 3. Execution model
 
 **Operands** are in general-purpose registers `X0`–`X5` and in `D0`, `D1` (the low 64 bits of `V0`, `V1`;
-of `Z0`, `Z1` when SVE is present; on x86-64 the registers of section 2.1). Memory operands are virtual addresses in the program's address space.
+of `Z0`, `Z1` when SVE is present; on x86-64 and RV64 the registers of sections 2.1 and 2.2). Memory operands are virtual addresses in the program's address space.
 All data is little-endian with LP64 layouts (section 5).
 
 **The status register.** The library MUST set `X0 = 0` before every packet. A runtime that executes the
@@ -166,7 +196,7 @@ answer has a cheap classical check, the library MUST run it (section 6) before i
 | `QARM_F_XCIRC` | 1048576 | `QDCIRC` programs: parameters and points, blocks (`CALL`, `QCONTROL`, `QADJOINT`), `QPHASE`, `QARM_IF_NOT` (1.6) |
 | `QARM_F_WIDE` | 2097152 | `QDCIRC` tables of up to 256 qubits and classical bits (1.6) |
 
-Bits 22–31 are reserved and MUST be 0 in 1.6 (bits 19–31 in 1.5, bits 18–31 in 1.4, bits 17–31 in 1.3, bits 16–31 in 1.2, bits 15–31 in 1.1, bits 14–31 in 1.0). A runtime that returns `W0 = 1` with `W1 = 0` is a runtime
+Bits 22–31 are reserved and MUST be 0 in 1.6 and 1.7 (bits 19–31 in 1.5, bits 18–31 in 1.4, bits 17–31 in 1.3, bits 16–31 in 1.2, bits 15–31 in 1.1, bits 14–31 in 1.0). A runtime that returns `W0 = 1` with `W1 = 0` is a runtime
 from before feature bits. Libraries treat it as `QARM_F_SEARCH` only.
 
 ## 5. Operands
@@ -779,18 +809,19 @@ simulators (state vectors), not on devices yet. Gates, Program and Wide run on d
 blocks, `QPHASE` and multi-controlled gates into the device's gates). `qarm_exec.py` completes
 every request at `QSUBMIT`. The QEMU plugin submits `QEXPECTN` to libqarm, which polls an IBM job while
 the program runs. Without its oracle helper, the plugin implements Core, Variational, Circuit, Async, Dynamics, Open,
-Dynamic, Parity, Table, Gates, Program and Wide.
+Dynamic, Parity, Table, Gates, Program and Wide; so does it for RV64 programs in `qemu-riscv64`, where
+it has no oracle helper.
 
 ## 9. Conformance
 
-`tests/conformance/qarm_conformance.c` is an AArch64 or x86-64 program that emits the raw packets. It
+`tests/conformance/qarm_conformance.c` is an AArch64, x86-64 or RV64 program that emits the raw packets. It
 does not use the library's fallbacks, so it tests the runtime alone. Build it at `-O1` and run it under
 the runtime:
 
 ```
 $ aarch64-linux-gnu-gcc -O1 -iquote include tests/conformance/qarm_conformance.c -o conformance -lm
 $ python3 qarm_exec.py -q conformance
-Q-ARM ISA 1.6 conformance (docs/qarm_isa.md, section 9)
+Q-ARM ISA 1.7 conformance (docs/qarm_isa.md, section 9)
 PASS QAVAIL
 PASS unassigned opcode
 ...
@@ -810,7 +841,8 @@ For each test it checks:
 
 - **the status protocol:** for example, an unassigned opcode MUST leave `W0 = 0`;
 - **the refusal cases** of 5.3, 5.4, 5.9, 5.10 and 5.11;
-- **side effects:** registers `X5` and `X9`–`X15` (on x86-64, `R8` and `RBX`, `R9`–`R14`) are unchanged after
+- **side effects:** registers `X5` and `X9`–`X15` (on x86-64, `R8` and `RBX`, `R9`–`R14`; on RV64, `a5` and
+  `a6`, `a7`, `t0`–`t2`, `s1`, `s2`) are unchanged after
   every packet, and guard bytes around every output buffer are intact;
 - **the answers:** exact ones where defined, otherwise within the stated bounds, with up to three tries
   for probabilistic instructions;
@@ -822,7 +854,8 @@ conformance.
 
 ## 10. Versions
 
-This is version 1.6, packet format 2, `QCAPS.version` 1. An older runtime leaves `QEVOLVE` (1.1), `QLINDBLAD`
+This is version 1.7, packet format 2, `QCAPS.version` 1. Version 1.7 changes nothing for AArch64 and x86-64
+programs and runtimes: a 1.6 runtime for those is a 1.7 runtime. An older runtime leaves `QEVOLVE` (1.1), `QLINDBLAD`
 (1.2) and `QDCIRC` (1.3) unexecuted (`W0 = 0`), so a newer program runs on it through the library's classical
 path. A 1.3 runtime refuses a `QDCIRC` table with `PARITY` (`W0 = 2`), so a program checks `QARM_F_PARITY`
 before it sends one. Likewise a 1.4 runtime refuses `ORACLE` and `PHASE` gates; a program checks `QARM_F_TABLE`.
@@ -842,6 +875,7 @@ of 1.5 means what it meant in 1.5.
 
 | version | date | changes |
 |---|---|---|
+| 1.7 | 2026-12-18 | RISC-V (2.2): RV64 programs, the packet behind `J .+32` (`0x0200006f`, `QARM_ISA_RV_JUMP`), 4-byte aligned; `X0`–`X5` in `a0`–`a5`, `D0`, `D1` in `fa0`, `fa1`; oracle instructions MAY be declined for RV64 code; RV32 not covered (LP64 layouts). The conformance program builds for RV64 (sentinels in `a6`, `a7`, `t0`–`t2`, `s1`, `s2`). No new opcode, layout or feature bit. |
 | 1.6 | 2026-12-18 | Gates, programs and wide circuits (5.11). Gates (feature bit 524288, Gates profile): `RZZ` (kind 22), `CP` (23), `CRZ` (24), `MCX` (25) and `MCZ` (26) with a control mask, `BARRIER` (28). Programs (1048576, Program profile), in `QDCIRC` with flags `QARM_DC_EXT`: the `qarm_xcircuit` table, parameters (`QARM_G_PARAM`, `QARM_PGATE`) with many points per call, blocks (`qarm_block`) applied by `CALL` (27) r times with the modifiers `QCONTROL` and `QADJOINT`, `QPHASE` (29) e^(iθf(x)) by a table, and `QARM_IF_NOT` (bit 30 of a condition). Wide circuits (2097152, Wide profile): flags `QARM_DC_WIDE`, up to 256 qubits and classical bits, outcomes of ⌈clbits/64⌉ words. Outcomes `out[(point · shots + shot) · words + word]`. The conformance program's Gates, Program and Wide tests; its `QDCIRC` test's unknown kind is now 30 and its bad flags 4. No new opcode. 25 instructions in thirteen profiles. |
 | 1.5 | 2026-12-12 | Table oracles (5.10): `ORACLE` (gate kind 20), \|x⟩\|y⟩ → \|x⟩\|y ⊕ f(x)⟩, and `PHASE` (kind 21), (−1)^f(x), in `QCIRC` and `QDCIRC` tables, f given by the values in a `qarm_table` whose address is in the gate's `angle`; `qarm_table_gate`, `qarm_gate_table`; feature bit 262144; the Table profile; the conformance program's table test, and its `QDCIRC` test's unknown kind is now 22. No new opcode. 25 instructions in ten profiles. |
 | 1.4 | 2026-11-30 | `PARITY` (gate kind 19) in `QDCIRC` tables: a classical bit set to the XOR of up to 53 others within the shot, the mask in `angle` (5.9); `QARM_PARITY`; feature bit 131072; the Parity profile; the conformance program's `QDCIRC PARITY` test, and its `QDCIRC` test's unknown kind is now 20. No new opcode. 25 instructions in nine profiles. |

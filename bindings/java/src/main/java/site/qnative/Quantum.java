@@ -285,7 +285,7 @@ public final class Quantum {
         return b.toString();
     }
 
-    /** The version of libqarm and of QISA that the jar's library has: "1.0.0 (QISA 1.6)". */
+    /** The version of libqarm and of QISA that the jar's library has: "1.0.0 (QISA 1.7)". */
     public static String runtime() {
         synchronized (GATE) {
             init();

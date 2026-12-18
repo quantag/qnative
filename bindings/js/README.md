@@ -82,8 +82,9 @@ The functions of the Python, C# and Rust bindings.
 | `q.circuit(qubits, gates, { shots })` | one BigInt per shot, bit q = qubit q (QCIRC) |
 | `q.dcircuit(qubits, clbits, gates, { shots })` | one BigInt per shot, the classical register (QDCIRC) |
 | `q.counts(qubits, gates, { shots, clbits })` | `{ bitstring: count }`, the last character qubit (or clbit) 0 |
-| `q.ibmJob(qubits, gates, { shots, device, configuration, properties })` | `{ body, twoQubitGates }`: the body of an IBM Quantum Sampler job (POST /jobs) for a Heron device, transpiled from the device's configuration and properties JSON; for a page that talks to IBM itself |
+| `q.ibmJob(qubits, gates, { shots, device, configuration, properties, clbits })` | `{ body, twoQubitGates }`: the body of an IBM Quantum Sampler job (POST /jobs) for a Heron device, transpiled from the device's configuration and properties JSON; for a page that talks to IBM itself. With `clbits`, a dynamic circuit (as `dcircuit`: mid-circuit measurements and conditions, OpenQASM 3) |
 | `Library.ibmCounts(results, qubits)` | `{ bitstring: count }` from that job's results |
+| `Library.ibmShots(results)` | each shot as a BigInt (a dynamic circuit's classical register) from that job's results |
 | `q.vqe(hamiltonian, ansatz)` | a `VQE`: `energies(thetas)`, `energy(theta)` → `[E, standard error]`; `gradient(theta)` → `[E, [dE/dθ]]`; `sample(theta, { shots })`; `close()` |
 | `q.evolve(h, observable, times, { init, eps, method, order, steps, shots })` | `{ values, bound, err, method, order, steps }` (QEVOLVE) |
 | `q.oracle(text)` | an `Oracle` from `tools/qarm_oracle.py`'s text: `search()`, `min()`, `count()`, `period()`, `simon()`, `bv()` |
