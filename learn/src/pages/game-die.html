@@ -10,6 +10,12 @@ lead: A die whose number does not exist until it is measured.
 <h2>The two-player version</h2>
 <p>On two Flipper Zero devices the die is thrown by one player and measured by the other. The three qubits of the die are <a href="teleportation.html">teleported</a> to three qubits on the other side: nine qubits in a line on one IBM chip, the circuit drawn under the die. One IBM job of 100 runs gives 100 throws. The first Flipper, with a WiFi board, runs the job; the measurement bits go to the second Flipper by radio.</p>
 
+<div class="run"><h3>Play it on other platforms</h3>
+<ul>
+  <li><b>Two Flipper Zeros:</b> the app <a href="https://github.com/quantag/qnative-releases/releases/latest/download/quantgames.fap">quantgames.fap</a>. One Flipper is Alice, the other Bob; Alice's bits go by the Flippers' radio, and with the WiFi board the die runs on an IBM quantum computer. Setup: <a href="https://docs.qnative.site/runtimes/quantgames.html#on-two-flipper-zeros">QuantGames on Flipper Zero</a>.</li>
+  <li><b>Browser, two screens as on the Flippers:</b> <a href="https://docs.qnative.site/quantgames/">QuantGames</a>, with Alice's and Bob's screens side by side and a button that jams the radio.</li>
+</ul></div>
+
 <div class="quiz" data-id="gd-1" data-type="number" data-answer="0.75" data-tol="0.001">
 <p>Three qubits are measured and the results 6 and 7 are thrown away. What fraction of preparations gives a usable throw? Write it as a decimal.</p>
 <p class="quiz__why">6 of the 8 outcomes are kept: 6/8 = 0.75. On average a throw takes 8/6 ≈ 1.33 preparations.</p>
