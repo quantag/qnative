@@ -220,7 +220,7 @@
           bar.appendChild(el('span', '', counts[i] + '  (' + (100 * p).toFixed(1) + '%)'));
           out.appendChild(bar);
         });
-        note.textContent = 'Bars: measured counts. Thin line and percent: the exact probability.' + (shown > 32 ? ' The first 32 outcomes are shown.' : '');
+        note.innerHTML = '<span class="badge badge--sim">Simulator</span> '; note.appendChild(document.createTextNode('Bars: measured counts. Thin line and percent: the exact probability.' + (shown > 32 ? ' The first 32 outcomes are shown.' : '')));
       } catch (e) { err.textContent = e.message; }
     }
     run.addEventListener('click', go);
@@ -575,6 +575,6 @@
     location.reload();
   });
 
-  window.QNativeLearn = { parse: parse, state: state, expectation: expectation, apply: apply, gates: FIXED, rot: rot,
+  window.QNativeLearn = { number: number, qubits: qubits, parse: parse, state: state, expectation: expectation, apply: apply, gates: FIXED, rot: rot,
     sample: sample, outcome: outcome, diagram: diagram, el: el, canvas2d: canvas2d, css: css };
 })();
