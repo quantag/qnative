@@ -115,6 +115,7 @@
       .then(function (res) { return { counts: L.Library.ibmCounts(res, circ.qubits), device: dev, job: id, qubits: circ.qubits }; });
   }
   window.QNativeIBM.run = runOnIBM;
+  window.QNativeIBM.gatesOf = gatesOf;
 
   document.querySelectorAll('.qsim').forEach(function (box) {
     var row = box.querySelector('.row'), ta = box.querySelector('textarea'), shotsIn = box.querySelector('input[type=number]');
