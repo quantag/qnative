@@ -1,0 +1,79 @@
+title: Your first program
+lead: A program is a list of instructions that a computer carries out one after the other. Here you write your first one, change it and run it, all in this page.
+
+<h2>What you need</h2>
+<p>Nothing but this page. Every dark box with a <b>Run</b> button below is a small editor: the program is on top, and Run carries it out. What the program prints appears under it. You can change the program as you like. <b>Reset</b> brings back the version from the book, and <b>Open in the editor</b> opens it in the full BASIQ editor, where you can save it as a file.</p>
+<p>You do not need to know anything about programming or about quantum physics. The first four chapters teach classic BASIC, the language in which millions of people wrote their first program on home computers in the 1980s. From chapter 5 on, the same language gets qubits.</p>
+
+<h2>Hello, world</h2>
+<p>By tradition, the first program in a new language prints a greeting. Press <b>Run</b>:</p>
+<pre class="baq">10 PRINT "Hello, world!"</pre>
+<p>The line has three parts:</p>
+<ul>
+<li><code>10</code> is the <b>line number</b>. It gives the line a name, so that other lines can refer to it later. In BASIQ line numbers are optional, but they make programs easy to talk about: "look at line 10".</li>
+<li><code>PRINT</code> is a <b>statement</b>, an instruction. PRINT writes something on the screen.</li>
+<li><code>"Hello, world!"</code> is a <b>text</b>. The quotes mark where it begins and ends. Everything between them is printed exactly as written.</li>
+</ul>
+<p>Change the text between the quotes to your name and press Run again. Then try a second line: add <code>20 PRINT "This is my first program."</code> on a new line.</p>
+
+<h2>Lines run in order</h2>
+<p>A program with several lines runs from top to bottom. Line numbers must grow from top to bottom too; they usually go in steps of 10, so that there is room to add a line in between later, such as 15 between 10 and 20.</p>
+<pre class="baq">10 PRINT "One"
+20 PRINT "Two"
+30 PRINT "Three"</pre>
+<p>Swap lines 20 and 30 in the editor and run it: BASIQ stops with "line numbers must grow from top to bottom". Lines without a number are fine anywhere, and many programs in this book leave the numbers out except where a <code>GOTO</code> needs them.</p>
+
+<h2>The computer as a calculator</h2>
+<p>Without quotes, PRINT calculates. <code>+</code> and <code>-</code> are as usual, <code>*</code> means multiply, <code>/</code> divide and <code>^</code> "to the power of".</p>
+<pre class="baq">10 PRINT 2 + 3
+20 PRINT 7 * 6
+30 PRINT 10 / 4
+40 PRINT 2 ^ 10
+50 PRINT (1 + 2) * 3</pre>
+<p>The program prints 5, 42, 2.5, 1024 and 9. Multiplication comes before addition, as in school, and brackets change the order.</p>
+
+<h2>Text and numbers on one line</h2>
+<p>A semicolon <code>;</code> joins things on one line. A comma <code>,</code> moves to the next column, which is handy for tables. A semicolon at the very end keeps the next PRINT on the same line.</p>
+<pre class="baq">10 PRINT "2 + 3 = "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT 1, 22, 333
+40 PRINT "same ";
+50 PRINT "line"</pre>
+<pre class="out">2 + 3 = 5
+A         B         C
+1         22        333
+same line</pre>
+
+<h2>Remarks</h2>
+<p>A line that starts with <code>REM</code> (for "remark") is a note for people. The computer skips it. An apostrophe <code>'</code> starts a remark at the end of a line.</p>
+<pre class="baq">10 REM My calculator
+20 PRINT 365 * 24    ' hours in a year</pre>
+
+<h2>When something is wrong</h2>
+<p>Computers are strict. A misspelled statement or a missing quote stops the program with an error that names the line:</p>
+<pre class="baq">10 PRINT "Fine"
+20 PRNT "Oops"</pre>
+<pre class="out">error: line 20: unknown statement: PRNT</pre>
+<p>Errors are normal, also for experienced programmers. Read the message, fix the line, run again. Fix line 20 above.</p>
+
+<h2>Your turn</h2>
+<p>Write a program that prints how many seconds there are in a day, with a sentence around the number, like <code>A day has 86400 seconds.</code></p>
+<details class="answer"><summary>One solution</summary>
+<pre class="baq">10 PRINT "A day has "; 24 * 60 * 60; " seconds."</pre>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq1-1" data-type="number" data-answer="14" data-tol="0">
+<p>What does <code>PRINT 2 + 3 * 4</code> print?</p>
+<p class="quiz__why">Multiplication comes first: 3 * 4 = 12, then 2 + 12 = 14. With brackets, <code>(2 + 3) * 4</code> gives 20.</p>
+</div>
+<div class="quiz" data-id="bq1-2" data-answer="1">
+<p>A program has the lines 10, 30 and 20, written in that order. What happens when it runs?</p>
+<ol><li>The lines run as 10, 20, 30</li><li>BASIQ stops: line numbers must grow from top to bottom</li><li>Only line 10 runs</li></ol>
+<p class="quiz__why">In BASIQ lines run as written, top to bottom, and line numbers must grow in that direction, so the mistake is reported before anything runs.</p>
+</div>
+<div class="quiz" data-id="bq1-3" data-answer="2">
+<p>What does <code>PRINT "2 + 2"</code> print?</p>
+<ol><li>4</li><li>2 + 2 = 4</li><li>2 + 2</li></ol>
+<p class="quiz__why">Between quotes is a text, printed exactly as written. Without quotes, <code>PRINT 2 + 2</code> calculates and prints 4.</p>
+</div>

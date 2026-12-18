@@ -1,0 +1,67 @@
+title: The qubit
+lead: A bit is 0 or 1. A qubit, the bit of a quantum computer, can be more than that, but whenever you look at it, it shows a 0 or a 1. This chapter gives a program its first qubits.
+
+<h2>Bits</h2>
+<p>Everything in an ordinary computer is made of bits. A bit is a switch with two positions, written 0 and 1. Eight bits store a letter, millions store a photo. A bit can be read as often as you like, and reading it does not change it.</p>
+
+<h2>Qubits</h2>
+<p>A quantum computer stores information in qubits: tiny physical systems that obey quantum mechanics. In IBM's quantum computers a qubit is a superconducting circuit on a chip cooled to a hundredth of a degree above absolute zero. A qubit has two basic states, also called 0 and 1. What makes it special is what happens between them, which is the subject of the next chapters. Here we start with what a qubit has in common with a bit.</p>
+
+<h2>QUBITS and MEASURE</h2>
+<pre class="baq">10 QUBITS 1
+20 MEASURE 0 INTO A
+30 PRINT "The qubit reads "; A</pre>
+<p><code>QUBITS 1</code> gives the program one qubit. Qubits are numbered from 0, so this one is qubit 0. A new qubit is in the state 0.</p>
+<p><code>MEASURE 0 INTO A</code> looks at qubit 0 and puts what it shows, 0 or 1, into the ordinary variable <code>A</code>. From there on, A is a number like any other: you can print it, compare it, compute with it.</p>
+
+<h2>X: the NOT gate</h2>
+<p>Operations on qubits are called <b>gates</b>. The simplest is <code>X</code>: it turns 0 into 1 and 1 into 0, like the NOT of ordinary logic.</p>
+<pre class="baq">10 QUBITS 1
+20 X 0
+30 MEASURE 0 INTO A
+40 PRINT "After X the qubit reads "; A</pre>
+<p>Try <code>X 0</code> twice, three times. Every X flips it once more.</p>
+
+<h2>Several qubits</h2>
+<p><code>QUBITS 3</code> gives qubits 0, 1 and 2. Each gate names the qubit it works on:</p>
+<pre class="baq">10 QUBITS 3
+20 X 0
+30 X 2
+40 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+50 PRINT A; B; C</pre>
+<p>The program prints 101. A loop can apply gates too, because a qubit number may be any expression:</p>
+<pre class="baq">10 QUBITS 4
+20 FOR Q = 0 TO 3
+30 X Q
+40 NEXT
+50 FOR Q = 0 TO 3
+60 MEASURE Q INTO M
+70 PRINT M;
+80 NEXT</pre>
+
+<h2>Looking inside: SHOW</h2>
+<p>A program can peek at its qubits without measuring them. That is impossible on a real quantum computer, which is exactly why a simulator is good for learning. <code>SHOW 0</code> draws qubit 0 as an arrow in a sphere, the <a href="bloch-sphere.html">Bloch sphere</a>. Up, at the north pole, is 0. Down, at the south pole, is 1.</p>
+<pre class="baq">10 QUBITS 1
+20 SHOW 0
+30 X 0
+40 SHOW 0</pre>
+<p>Under the spheres, the text says the same in numbers: P(1) is the probability that a measurement gives 1, and x, y, z are where the arrow points. <code>SHOW</code> without a number shows the probabilities of every combination of all qubits, as bars.</p>
+
+<h2>So far, nothing quantum</h2>
+<p>Everything in this chapter could be done with ordinary bits. A qubit that is only ever 0 or 1 is just a bit. The next chapter puts the arrow somewhere between the poles, and that is where quantum computing begins.</p>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq5-1" data-type="number" data-answer="1" data-tol="0">
+<p>A program applies <code>X 0</code> three times to a new qubit, then measures it. What does it read?</p>
+<p class="quiz__why">0, then 1, 0, 1: an odd number of flips gives 1.</p>
+</div>
+<div class="quiz" data-id="bq5-2" data-answer="2">
+<p>A program has <code>QUBITS 2</code>. Which line is an error?</p>
+<ol><li><code>X 0</code></li><li><code>X 1</code></li><li><code>X 2</code></li></ol>
+<p class="quiz__why">Two qubits are numbered 0 and 1. BASIQ stops with "qubits are numbered 0 to 1".</p>
+</div>
+<div class="quiz" data-id="bq5-3" data-answer="1">
+<p>Where does the arrow of SHOW point for a qubit in the state 1?</p>
+<ol><li>Up, to the north pole</li><li>Down, to the south pole</li><li>Sideways, to the equator</li></ol>
+<p class="quiz__why">0 is the north pole and 1 the south pole of the Bloch sphere.</p>
+</div>
