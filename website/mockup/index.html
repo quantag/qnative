@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>QNative — one small instruction set for every quantum computer</title>
+  <title>QNative — the simplest way to program quantum computers</title>
   <meta name="description" content="QNative puts one layer between your algorithm and the hardware: QISA, an open set of 25 quantum instructions. Write them in BASIQ, C, Excel, SQL or JavaScript. The same program runs on a simulator, on real quantum computers and on any ordinary CPU.">
   <meta name="keywords" content="QNative, QISA, quantum instruction set, quantum programming, quantum computing, BASIQ, quantum BASIC, quantum in Excel, quantum in SQL, PostgreSQL, DuckDB, WebAssembly, C, C++, AArch64, x86-64, Grover, VQE, QAOA, Quantag">
   <link rel="canonical" href="https://qnative.site/">
@@ -174,11 +174,29 @@
     .diff td.us { color: #fff; background: rgba(48,199,219,.07); }
     @media (max-width: 960px) { .cmp { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .diff { font-size: 13px; } }
     @media (max-width: 640px) { .cmp { grid-template-columns: minmax(0,1fr); } }
+    .forms { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .form { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; }
+    .form .num { font-family: var(--mono); color: var(--glow); font-size: 14px; margin-bottom: 10px; }
+    .form h3 { font-size: 22px; margin: 0 0 10px; line-height: 1.2; }
+    .form p { color: var(--muted); font-size: 15px; margin: 0 0 18px; flex: 1; }
+    .form pre { background: var(--deep); border-radius: 10px; font-size: 12.5px; margin: 0 0 18px; padding: 14px 16px; }
+    .form .more { color: var(--accent2); font-weight: 600; font-size: 15px; }
+    .hub { display: grid; grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+    .hub .core { border: 1.5px solid var(--glow); border-radius: 16px; padding: 26px 34px; text-align: center; background: linear-gradient(180deg, rgba(48,199,219,.12), rgba(78,97,246,.10)); }
+    .hub .core b { display: block; font-size: 34px; font-weight: 800; }
+    .hub .core span { color: var(--muted); font-size: 14px; }
+    .hub .legs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; width: 100%; }
+    .hub .legs div { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px; text-align: center; font-size: 14.5px; }
+    .hub .legs small { display: block; color: var(--dim); font-size: 12.5px; margin-top: 4px; }
+    .hub .down { color: var(--glow); font-size: 22px; letter-spacing: 60px; padding-left: 60px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .links a { border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 15px; color: #E6E8FF; }
+    .links a:hover { border-color: var(--accent2); }
+    @media (max-width: 960px) { .forms { grid-template-columns: minmax(0,1fr); } }
   </style>
 </head>
 <body>
-<div style="background:#F5C451;color:#222;text-align:center;font-size:13px;padding:6px;font-weight:600">MOCKUP: new section "Compare" — not published</div>
-
+<div style="background:#F5C451;color:#222;text-align:center;font-size:13px;padding:6px;font-weight:600">MOCKUP — not published</div>
 <header>
   <div class="wrap">
     <a href="/"><img src="../assets/images/logo-horizontal.svg" alt="QNative"></a>
@@ -193,346 +211,80 @@
   <div class="wrap">
     <div>
       <div class="tag">QISA 1.6 · open specification</div>
-      <h1>One small instruction set for <em>every quantum computer</em></h1>
-      <p class="lead">QNative puts one layer between your algorithm and the hardware: QISA, 25 quantum instructions.
-        Write them in the language you already use. The same program runs on a simulator, on real quantum computers,
-        and on any ordinary CPU.</p>
-      <a class="btn" href="#six">See one algorithm, six ways</a>
-      <a class="btn ghost" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Try it in the browser</a>
+      <h1>The simplest way to <em>program quantum computers</em></h1>
+      <p class="lead">QNative is a small set of quantum commands, QISA. Instead of thousands of gates, a few dozen commands that say what you want: search, find the minimum,
+        count, find a period, evolve in time, run a circuit. The same commands work in three ways.</p>
+      <a class="btn" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Try it in the browser</a>
+      <a class="btn ghost" href="qisa.html">How it compares</a>
     </div>
-    <div class="hero-card">
-      <div class="bar"><i></i><i></i><i></i><span>search.c</span></div>
-<pre><span class="k">#include</span> <span class="s">"qarm.h"</span>
-
-<span class="c">/* ordinary C: does the code fit every clue? */</span>
-<span class="k">static int</span> consistent(<span class="k">int</span> code) { ... }
-
-<span class="k">int</span> code;
-<span class="c">/* one QISA instruction: QSEARCH */</span>
-<span class="k">if</span> (<span class="q">qarm_search</span>(consistent, <span class="s">8</span>, &amp;code))
-    printf(<span class="s">"the secret code: %s\n"</span>, colours(code));</pre>
-      <div class="bar" style="border-top:1px solid var(--line)"><span>terminal</span></div>
-<pre><span class="c">$</span> ./search          <span class="c"># any CPU: classical</span>
-the secret code: BYRG
-<span class="c">$</span> qarm-run ./search <span class="c"># a QISA runtime</span>
-<span class="c">[QSEARCH: one command instead of thousands of gates]</span>
-<span class="o">the secret code: BYRG</span></pre>
+    <div class="hub">
+      <div class="core"><b>QISA</b><span>25 quantum commands</span></div>
+      <div class="down">↓↓↓</div>
+      <div class="legs">
+        <div>ARM extension<small>inside your binary</small></div>
+        <div>Library<small>ported everywhere</small></div>
+        <div>BASIQ<small>a language</small></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- 2. THE LAYER -->
-<section id="qisa">
+<!-- 2. THREE FORMS -->
+<section id="forms">
   <div class="wrap">
-    <div class="eyebrow">The idea</div>
-    <h2>Not a pile of gates. A small set of commands.</h2>
-    <p class="sub">A quantum program is usually thousands of gates written for one machine. QISA gives you a few dozen
-      commands that say what you want: search, find the minimum, count, find a period, evolve in time, run a circuit.
-      The runtime turns each command into the gates of the machine it runs on.</p>
-    <div class="layers">
-      <div class="langs">
-        <div class="box">BASIQ</div>
-        <div class="box">C / C++</div>
-        <div class="box">Excel</div>
-        <div class="box">SQL</div>
-        <div class="box">JavaScript · Python · …</div>
+    <div class="forms">
+      <div class="form">
+        <div class="num">1</div>
+        <h3>An extension of the ARM instruction set</h3>
+        <p>Quantum instructions inside ordinary ARM programs, and x86-64 too. Build once with your usual compiler. On a plain CPU the
+          program computes the answer classically; under a QNative runtime the same binary runs on a simulator or a quantum computer.</p>
+<pre><span class="k">static int</span> marked(<span class="k">int</span> x)
+{ <span class="k">return</span> x == 5; }
+
+<span class="c">/* one instruction: QSEARCH */</span>
+<span class="q">qarm_search</span>(marked, 3, &amp;x);</pre>
+        <a class="more" href="https://docs.qnative.site/qarm/overview.html" target="_blank" rel="noopener">More about the extension →</a>
       </div>
-      <div class="arrow">→</div>
-      <div class="box qisa">
-        <div class="eyebrow" style="margin:0 0 6px">one layer</div>
-        <div class="big">QISA 1.6</div>
-        <p>25 instructions · open specification · conformance suite</p>
-        <div class="chips">
-          <span class="chip">QSEARCH</span><span class="chip">QMIN</span><span class="chip">QCOUNT</span><span class="chip">QPERIOD</span>
-          <span class="chip">QEVOLVE</span><span class="chip">QEXPECT</span><span class="chip">QCIRC</span><span class="chip">QDCIRC</span>
-          <span class="chip">QRAND</span><span class="chip">…</span>
-        </div>
+      <div class="form">
+        <div class="num">2</div>
+        <h3>A library, ported everywhere</h3>
+        <p>The same commands as functions with the same names in spreadsheets, SQL databases, Python, JavaScript, C#, Java, Rust, Go,
+          on phones, in game engines and on microcontrollers.</p>
+<pre><span class="c">-- Excel</span>
+=<span class="q">QCOUNTS</span>(<span class="s">"h 0; cx 0 1"</span>)
+<span class="c">-- SQL</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> <span class="q">qcounts</span>(<span class="s">'h 0; cx 0 1'</span>);
+<span class="c">-- Python</span>
+qnative.<span class="q">counts</span>(<span class="s">"h 0; cx 0 1"</span>)</pre>
+        <a class="more" href="qisa.html#where">Where it runs →</a>
       </div>
-      <div class="arrow">→</div>
-      <div class="targets">
-        <div class="box"><h3>Any CPU</h3><p>No quantum hardware: the same file computes the answer classically.</p></div>
-        <div class="box"><h3>Simulator</h3><p>Exact or with a device's noise, on your computer or in the browser.</p></div>
-        <div class="box"><h3>Real quantum computers</h3><p>Compiled to the chip's own gates and sent as one job.</p></div>
+      <div class="form">
+        <div class="num">3</div>
+        <h3>A language: BASIQ</h3>
+        <p>Quantum BASIC. Write the commands as a short program and run it in the browser, on the command line or on a quantum computer.
+          Made for learning.</p>
+<pre><span class="k">QUBITS</span> 3
+<span class="q">H</span> 0 <span class="k">TO</span> 2
+<span class="q">PHASE</span> 0 <span class="k">TO</span> 2 <span class="k">WHERE</span> X = 5
+<span class="k">MEASURE</span> 0 <span class="k">TO</span> 2 <span class="k">INTO</span> N</pre>
+        <a class="more" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Open BASIQ →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. ONE ALGORITHM, SIX WAYS -->
-<section class="alt" id="six">
-  <div class="wrap">
-    <div class="eyebrow">The proof</div>
-    <h2>One algorithm. Six ways to write it. One answer.</h2>
-    <p class="sub">Grover's search over four items finds the marked one, <code>11</code>, in a single step. Here it is in
-      six places QNative lives. Each one runs the same QISA circuit through the same core.</p>
-    <div class="grid6">
-
-      <div class="way">
-        <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
-<pre><span class="k">QUBITS</span> 2
-<span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">H</span> 0 : <span class="q">H</span> 1 : <span class="q">X</span> 0 : <span class="q">X</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">X</span> 0 : <span class="q">X</span> 1 : <span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="k">MEASURE</span> 0 <span class="k">INTO</span> A : <span class="k">MEASURE</span> 1 <span class="k">INTO</span> B
-<span class="k">PRINT</span> <span class="s">"found: "</span>; B; A
-<span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
-        <div class="res">1000 x  found: 11</div>
-      </div>
-
-      <div class="way">
-        <div class="bar"><span class="name">Excel</span><span>Book1.xlsx</span></div>
-        <div class="fx"><b>fx</b>=QCOUNTS("h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1", 1000)</div>
-        <div style="padding:14px 16px;flex:1">
-          <table class="sheet">
-            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
-            <tr><th>1</th><td>outcome</td><td>count</td><td></td></tr>
-            <tr><th>2</th><td>11</td><td>1000</td><td></td></tr>
-            <tr><th>3</th><td></td><td></td><td></td></tr>
-          </table>
-        </div>
-        <div class="res">11 · 1000</div>
-      </div>
-
-      <div class="way">
-        <div class="bar"><span class="name">SQL</span><span>psql</span></div>
-<pre><span class="k">CREATE EXTENSION</span> qnative;
-
-<span class="k">SELECT</span> * <span class="k">FROM</span> <span class="q">qcounts</span>(
-  <span class="s">'h 0-1; cz 0 1; h 0-1;
-   x 0-1; cz 0 1; x 0-1; h 0-1'</span>,
-  1000);</pre>
-        <div class="res"> outcome | count<br> 11      |  1000</div>
-      </div>
-
-      <div class="way">
-        <div class="bar"><span class="name">JavaScript</span><span>app.js · browser or Node</span></div>
-<pre><span class="k">import</span> { Library } <span class="k">from</span> <span class="s">"qnative-js"</span>;
-<span class="k">const</span> q = <span class="k">await</span> Library.load();
-
-q.<span class="q">QCOUNTS</span>(
-  <span class="s">"h 0-1; cz 0 1; h 0-1; " +
-  "x 0-1; cz 0 1; x 0-1; h 0-1"</span>,
-  1000);</pre>
-        <div class="res">[["11", 1000]]</div>
-      </div>
-
-      <div class="way">
-        <div class="bar"><span class="name">Pocket device</span><span>menu → Examples → Grover</span></div>
-        <div class="lcd">
-          <div class="t">Grover search</div>
-          <table>
-            <tr><td>q0</td><td>H</td><td>●</td><td>H</td><td>Z</td><td>●</td><td>H</td></tr>
-            <tr><td>q1</td><td>H</td><td>Z</td><td>H</td><td>Z</td><td>Z</td><td>H</td></tr>
-          </table>
-          <div style="margin-top:6px">OK: Run &nbsp; ▸ 11: 100%</div>
-        </div>
-        <div class="res">11 · 100 of 100</div>
-      </div>
-
-      <div class="way">
-        <div class="bar"><span class="name">C — one instruction</span><span>find.c</span></div>
-<pre><span class="k">#include</span> <span class="s">"qarm.h"</span>
-
-<span class="c">/* the marked item, as ordinary C */</span>
-<span class="k">static int</span> marked(<span class="k">int</span> x) { <span class="k">return</span> x == 3; }
-
-<span class="k">int</span> x;
-<span class="q">qarm_search</span>(marked, 2, &amp;x);
-<span class="c">/* QSEARCH: no circuit at all */</span></pre>
-        <div class="res">x = 3  (binary 11)</div>
-      </div>
-
-    </div>
-    <p class="note"><b>Same circuit, same answer.</b> On the exact simulator every version returns <code>11</code> in every run.
-      On a real quantum computer most runs return <code>11</code> and a few do not: that is the device's noise, and QNative shows it as it is.</p>
-  </div>
-</section>
-
-<!-- 3b. COMPARE -->
-<section id="compare">
-  <div class="wrap">
-    <div class="eyebrow">Compare</div>
-    <h2>The same search, written the usual way and the QNative way</h2>
-    <p class="sub">Find item 5 among eight. Every program below is complete and was run: on a simulator each finds 5 in about 945 of 1000 runs, because Grover's search is probabilistic. The C version also checks the answer with your own function.</p>
-    <div class="cmp">
-      <div class="way">
-        <div class="bar"><span class="name">Python</span><span>a typical quantum SDK</span></div>
-<pre>from quantum_sdk import (QuantumCircuit,
-    transpile, Simulator)
-
-def ccz(qc):                    # phase flip of 111
-    qc.h(2); qc.ccx(0, 1, 2); qc.h(2)
-
-qc = QuantumCircuit(3, 3)
-qc.h([0, 1, 2])
-for _ in range(2):              # 2 Grover rounds
-    qc.x(1); ccz(qc); qc.x(1)   # oracle: marks 101 = 5
-    qc.h([0, 1, 2]); qc.x([0, 1, 2])
-    ccz(qc)                     # diffusion
-    qc.x([0, 1, 2]); qc.h([0, 1, 2])
-qc.measure([0, 1, 2], [0, 1, 2])
-
-backend = Simulator()
-job = backend.run(transpile(qc, backend), shots=1000)
-counts = job.result().get_counts()
-print(&quot;found:&quot;, int(max(counts, key=counts.get), 2))</pre>
-        <div class="lines"><b>16</b>lines, plus an SDK to install</div>
-      </div>
-      <div class="way">
-        <div class="bar"><span class="name">OpenQASM 3</span><span>grover.qasm</span></div>
-<pre>OPENQASM 3.0;
-include &quot;stdgates.inc&quot;;
-qubit[3] q;
-bit[3] c;
-h q;
-for int i in [0:1] {          // 2 Grover rounds
-  x q[1];                     // oracle: marks 101 = 5
-  h q[2]; ccx q[0], q[1], q[2]; h q[2];
-  x q[1];
-  h q; x q;                   // diffusion
-  h q[2]; ccx q[0], q[1], q[2]; h q[2];
-  x q; h q;
-}
-c = measure q;</pre>
-        <div class="lines"><b>14</b>lines, plus a tool to run it</div>
-      </div>
-      <div class="way">
-        <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
-<pre>10 QUBITS 3
-20 H 0 TO 2
-30 BLOCK GROVER
-40   PHASE 0 TO 2 WHERE X = 5
-50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2
-60 END BLOCK
-70 CALL GROVER 2 TIMES
-80 MEASURE 0 TO 2 INTO N
-90 PRINT &quot;Found: &quot;; N
-100 RUN 1000 TIMES</pre>
-        <div class="lines"><b>10</b>lines, runs in the browser</div>
-      </div>
-      <div class="way us">
-        <div class="bar"><span class="name">C with QNative</span><span>find.c</span></div>
-<pre>#include &lt;stdio.h&gt;
-#include &quot;qarm.h&quot;
-
-/* what we look for: plain C */
-static int marked(int x) { return x == 5; }
-
-int main(void)
-{
-    int x;
-    if (qarm_search(marked, 3, &amp;x))
-        printf(&quot;found: %d\n&quot;, x);
-}</pre>
-        <div class="lines"><b>1</b>quantum line, no gates</div>
-      </div>
-    </div>
-    <table class="diff">
-      <tr><th></th><th>Python SDK</th><th>OpenQASM</th><th>BASIQ</th><th>C with QNative</th></tr>
-      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>the condition and the Grover step</td><td class="us">only the condition, in C</td></tr>
-      <tr><td>Look for 3 instead of 5</td><td>change the oracle gates</td><td>change the oracle gates</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
-      <tr><td>Search 256 items instead of 8</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td><code>0 TO 7</code>, <code>12 TIMES</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
-      <tr><td>Number of rounds</td><td>you work it out</td><td>you work it out</td><td>you work it out</td><td class="us">the runtime chooses</td></tr>
-      <tr><td>No quantum computer at hand</td><td>needs the simulator package</td><td>needs a simulator</td><td>built-in simulator</td><td class="us">the same binary computes the answer classically</td></tr>
-      <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>by you</td><td class="us">by your own function, automatically</td></tr>
-    </table>
-    <p class="note">The Python code follows the common Python SDKs; the library name is left out. BASIQ shows the steps of the search on purpose: it is for learning how it works.</p>
-  </div>
-</section>
-
-<!-- 4. TWO FORMS -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Two forms, one set</div>
-    <h2>A language you write. An extension your CPU carries.</h2>
-    <p class="sub">QISA is the instruction set. BASIQ, C, Excel and SQL are only ways to write it.</p>
-    <div class="two">
-      <div class="box">
-        <h3>As a language</h3>
-        <p style="color:var(--muted)">Write quantum commands as text: a line of BASIQ, a formula in a cell, a query.
-          Nothing to compile, nothing to learn about the chip.</p>
-        <ul>
-          <li>BASIQ: a quantum BASIC for learning, in the browser or as one file</li>
-          <li>Functions with the same names in spreadsheets, SQL, JavaScript, Python, C#, Java, Rust, Go</li>
-          <li>Circuits as plain text: <code>h 0; cx 0 1</code></li>
-        </ul>
-      </div>
-      <div class="box">
-        <h3>As an ISA extension</h3>
-        <p style="color:var(--muted)">A QISA instruction is a 32-byte packet inside an ordinary AArch64 or x86-64 program.
-          One binary, built with your usual compiler.</p>
-        <ul>
-          <li>On a plain CPU the packet is skipped and the program computes the answer classically</li>
-          <li>Under a QISA runtime the same packet runs on a simulator or a quantum computer</li>
-          <li>Every answer is checked by the program's own code</li>
-        </ul>
-<pre><span class="c">B   .+32          ; a plain CPU jumps over the packet</span>
-<span class="q">"QARM"</span>  V=2  OP=<span class="s">0x11</span> <span class="c">; QSEARCH, for a QISA runtime</span></pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. WHAT IS IN QISA -->
+<!-- 3. MORE -->
 <section class="alt">
   <div class="wrap">
-    <div class="eyebrow">QISA 1.6</div>
-    <h2>Everything a quantum program needs, in 25 instructions</h2>
-    <p class="sub">An open specification (Apache-2.0) with headers, a conformance program, a minimal runtime and examples.</p>
-    <div class="stats">
-      <div class="stat"><b>25</b><span>quantum instructions</span></div>
-      <div class="stat"><b>1</b><span>binary for CPU and quantum runtime</span></div>
-      <div class="stat"><b>20+</b><span>languages and platforms</span></div>
+    <h2>For the curious</h2>
+    <p class="sub">The details live on their own page.</p>
+    <div class="links">
+      <a href="qisa.html#six">One algorithm, six ways</a>
+      <a href="qisa.html#compare">Compared with other ways to write it</a>
+      <a href="qisa.html#instructions">All 25 instructions</a>
+      <a href="qisa.html#where">Where it runs</a>
+      <a href="https://docs.qnative.site/reference/isa.html" target="_blank" rel="noopener">QISA 1.6 specification</a>
     </div>
-    <div class="fam">
-      <div class="box"><h3>Search and oracles</h3><p>Give an ordinary function, get the answer.</p>
-        <div class="chips"><span class="chip">QSEARCH</span><span class="chip">QMIN</span><span class="chip">QCOUNT</span><span class="chip">QAMPEST</span><span class="chip">QPERIOD</span><span class="chip">QSIMON</span><span class="chip">QBV</span><span class="chip">QCOLLISION</span></div></div>
-      <div class="box"><h3>Variational</h3><p>Energies and gradients for VQE and QAOA.</p>
-        <div class="chips"><span class="chip">QVLOAD</span><span class="chip">QEXPECT</span><span class="chip">QEXPECTN</span><span class="chip">QGRAD</span><span class="chip">QSESSION</span><span class="chip">QVSAMPLE</span><span class="chip">QVFREE</span></div></div>
-      <div class="box"><h3>Time evolution</h3><p>Closed and open quantum systems, with error bounds.</p>
-        <div class="chips"><span class="chip">QEVOLVE</span><span class="chip">QLINDBLAD</span></div></div>
-      <div class="box"><h3>Circuits</h3><p>When you do want gates: 1.6 adds parameters, blocks, controlled and inverse blocks.</p>
-        <div class="chips"><span class="chip">QCIRC</span><span class="chip">QDCIRC</span><span class="chip">QRAND</span><span class="chip">QCONTROL</span><span class="chip">QADJOINT</span><span class="chip">QPHASE</span></div></div>
-      <div class="box"><h3>Jobs</h3><p>Send work to a busy machine and carry on.</p>
-        <div class="chips"><span class="chip">QSUBMIT</span><span class="chip">QPOLL</span><span class="chip">QWAIT</span></div></div>
-      <div class="box"><h3>Discovery</h3><p>Ask what quantum hardware is there, if any.</p>
-        <div class="chips"><span class="chip">QAVAIL</span><span class="chip">QCAPS</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. WHERE IT RUNS -->
-<section id="where">
-  <div class="wrap">
-    <div class="eyebrow">Platforms</div>
-    <h2>Where it runs</h2>
-    <p class="sub">One core, the same instruction set, the same answers. On a simulator everywhere; on real quantum computers through the native libraries.</p>
-    <table class="where">
-      <tr><th>Platform</th><th>How you write QISA</th></tr>
-      <tr><td>Linux, macOS, Windows, FreeBSD<small>C and C++, AArch64 and x86-64</small></td><td>QISA instructions in C, one binary</td></tr>
-      <tr><td>Spreadsheets<small>Excel desktop and web add-in</small></td><td>Formulas: <code>=QCOUNTS</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td></tr>
-      <tr><td>Databases<small>PostgreSQL, DuckDB</small></td><td>SQL functions</td></tr>
-      <tr><td>BASIQ<small>browser and command line</small></td><td>Quantum BASIC</td></tr>
-      <tr><td>Python, C#, Java, Rust, Go<small>packages</small></td><td>The same functions</td></tr>
-      <tr><td>Browser and Node.js<small>WebAssembly</small></td><td>The same functions</td></tr>
-      <tr><td>Microcontrollers and a pocket device<small>Flipper Zero, ESP32, STM32, Arduino</small></td><td>Circuits on the device</td></tr>
-      <tr><td>Phones<small>Android, iOS</small></td><td>The same functions</td></tr>
-      <tr><td>Game engines<small>Unity, Godot</small></td><td>The same functions</td></tr>
-      <tr><td>Science and engineering<small>MATLAB, CFD codes</small></td><td>The same functions</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 8. CTA -->
-<section class="cta">
-  <div class="wrap">
-    <h2>Start with one command</h2>
-    <p class="sub" style="margin:0 auto 28px">Nothing to install: write BASIQ or call the functions in your browser. Free to try.</p>
-    <a class="btn" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Open BASIQ in the browser</a>
-    <a class="btn ghost" href="https://docs.qnative.site/reference/isa.html" target="_blank" rel="noopener">Read the QISA 1.6 specification</a>
-    <a class="btn ghost" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Download</a>
   </div>
 </section>
 
