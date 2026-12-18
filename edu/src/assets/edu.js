@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
    Copyright 2026 Quantag IT Solutions GmbH
 
-   QNative Learn: a small state-vector simulator and the widgets of the lessons. It reads circuits in the text
+   QNative Edu: a small state-vector simulator and the widgets of the lessons. It reads circuits in the text
    language of the QNative functions (h 0; cx 0 1; ry 1 pi/2), so a circuit copied from a lesson runs in QCOUNTS.
    Everything runs in the page: nothing is sent anywhere. */
 (function () {
