@@ -143,7 +143,7 @@ svg.circ { display: block; color: var(--fg); }
   .side ul { display: flex; flex-wrap: wrap; gap: 4px; }
   .side__title { margin-top: 10px; }
   .content { padding: 24px 20px 40px; }
-  .top__links a:not(:nth-child(2)) { display: none; }
+  .top__links a:not(.top__games) { display: none; }
   .bloch, .vqe { grid-template-columns: 1fr; }
   h1 { font-size: 28px; }
   .bar { grid-template-columns: 56px minmax(0, 1fr) 110px; }
