@@ -167,9 +167,8 @@ def build():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
 
-    sections = [("Start", [("index", "Welcome")] + TOOLS)]
+    sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES)]
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
-    sections += [("Games", GAMES)]
     module_of = {p: (n, book) for n, _, book, ch in MODULES for p, _ in ch}
     order = [p for _, items in sections for p, _ in items if exists(p)]
     loaded = {p: load(p) for p in order + EXTRA}
