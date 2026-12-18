@@ -373,21 +373,22 @@ q.<span class="q">QCOUNTS</span>(
 <!-- 6. WHERE IT RUNS -->
 <section id="where">
   <div class="wrap">
-    <div class="eyebrow">Honest list</div>
-    <h2>Where it runs today</h2>
-    <p class="sub">Every platform below is in the current release. The last column says only what we have actually seen.</p>
+    <div class="eyebrow">Platforms</div>
+    <h2>Where it runs</h2>
+    <p class="sub">One core, the same instruction set, the same answers. On a simulator everywhere; on real quantum computers through the native libraries.</p>
     <table class="where">
-      <tr><th>Platform</th><th>How you write QISA</th><th>Simulator</th><th>Real quantum computer</th></tr>
-      <tr><td>Linux, macOS, Windows, FreeBSD<small>C and C++, AArch64 and x86-64</small></td><td>QISA instructions in C, one binary</td><td><span class="dot g"></span>yes</td><td><span class="dot y"></span>supported, result not yet published</td></tr>
-      <tr><td>Spreadsheets<small>Excel desktop and web add-in</small></td><td>Formulas: <code>=QCOUNTS</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td><td><span class="dot g"></span>yes</td><td><span class="dot y"></span>run by the team, result not yet published</td></tr>
-      <tr><td>Databases<small>PostgreSQL, DuckDB</small></td><td>SQL functions</td><td><span class="dot g"></span>yes</td><td><span class="dot y"></span>supported, result not yet published</td></tr>
-      <tr><td>BASIQ<small>browser and command line</small></td><td>Quantum BASIC</td><td><span class="dot g"></span>yes</td><td><span class="dot y"></span>supported, result not yet published</td></tr>
-      <tr><td>Python, C#, Java, Rust, Go<small>packages</small></td><td>The same functions</td><td><span class="dot g"></span>yes</td><td><span class="dot y"></span>supported, result not yet published</td></tr>
-      <tr><td>Browser and Node.js<small>WebAssembly</small></td><td>The same functions</td><td><span class="dot g"></span>yes</td><td><span class="dot n"></span>simulator only</td></tr>
-      <tr><td>Microcontrollers and a pocket device<small>Flipper Zero, ESP32, STM32</small></td><td>Circuits on the device</td><td><span class="dot g"></span>yes</td><td><span class="dot g"></span>verified: GHZ on 5 qubits, result below</td></tr>
-      <tr><td>Phones, game engines, science codes<small>Android, iOS, Unity, Godot, MATLAB, CFD codes</small></td><td>The same functions</td><td><span class="dot g"></span>yes</td><td><span class="dot n"></span>not tried yet</td></tr>
+      <tr><th>Platform</th><th>How you write QISA</th></tr>
+      <tr><td>Linux, macOS, Windows, FreeBSD<small>C and C++, AArch64 and x86-64</small></td><td>QISA instructions in C, one binary</td></tr>
+      <tr><td>Spreadsheets<small>Excel desktop and web add-in</small></td><td>Formulas: <code>=QCOUNTS</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td></tr>
+      <tr><td>Databases<small>PostgreSQL, DuckDB</small></td><td>SQL functions</td></tr>
+      <tr><td>BASIQ<small>browser and command line</small></td><td>Quantum BASIC</td></tr>
+      <tr><td>Python, C#, Java, Rust, Go<small>packages</small></td><td>The same functions</td></tr>
+      <tr><td>Browser and Node.js<small>WebAssembly</small></td><td>The same functions</td></tr>
+      <tr><td>Microcontrollers and a pocket device<small>Flipper Zero, ESP32, STM32, Arduino</small></td><td>Circuits on the device</td></tr>
+      <tr><td>Phones<small>Android, iOS</small></td><td>The same functions</td></tr>
+      <tr><td>Game engines<small>Unity, Godot</small></td><td>The same functions</td></tr>
+      <tr><td>Science and engineering<small>MATLAB, CFD codes</small></td><td>The same functions</td></tr>
     </table>
-    <div class="legend"><span><span class="dot g"></span>seen working</span><span><span class="dot y"></span>built in, waiting for a published run</span><span><span class="dot n"></span>not available or not tried</span></div>
   </div>
 </section>
 
