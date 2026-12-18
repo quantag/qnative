@@ -21,15 +21,10 @@ lead: Alice sends you a qubit by teleportation. You hold one half of a Bell pair
 <h2>Quantum lock</h2>
 <p>Bob's lock is a quantum state. To check your key he must estimate the state of the qubit you teleported, and one copy is not enough: a measurement gives one bit and destroys the rest. He measures many copies in three bases and reconstructs the Bloch vector (quantum state tomography). The more copies, the finer the check. This is also how laboratories check that a teleportation worked.</p>
 
-<h2>On two Flipper Zeros</h2>
-<p>The same game is designed for two Flipper Zero devices. Alice's Flipper, with a WiFi board, sends the circuit to an IBM quantum computer; the two classical bits of every run go to Bob's Flipper by radio, and Bob's Flipper applies the correction and measures. All three qubits sit on the same IBM chip: what travels between the two devices is exactly what the protocol says must travel, two classical bits per qubit.</p>
-
-<div class="run"><h3>Play it on other platforms</h3>
-<ul>
-  <li><b>Flipper Zero:</b> the app <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a> has teleportation among its examples, on one device, on the simulator or, with the WiFi board, on an IBM quantum computer: <a href="https://docs.qnative.site/runtimes/flipper.html#the-examples">the examples</a>.</li>
-  <li><b>Two Flipper Zeros:</b> the quantum die teleports three qubits from one Flipper to the other by radio: <a href="game-die.html">Quantum die</a>.</li>
-  <li><b>Browser:</b> <a href="https://docs.qnative.site/quantgames/">QuantGames</a>, the die's teleportation drawn on two Flipper screens.</li>
-</ul></div>
+<div class="run">
+<h3>Play it on a Flipper Zero</h3>
+<p>The app QNative has Teleportation in its menu of examples: the circuit of this page on the Flipper's screen, run on the Flipper itself or, with a WiFi board, on IBM Quantum. Between two Flippers, with the bits going by radio, teleportation is played as the <a href="game-die.html">Quantum die</a>. The screens, the install steps and how to play are in the documentation: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a></p>
+</div>
 
 <div class="quiz" data-id="gt-1" data-answer="2">
 <p>Alice's bits are 1 and 0 (qubit 0 gave 1, qubit 1 gave 0). Which correction does Bob apply?</p>

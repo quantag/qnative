@@ -13,10 +13,10 @@ lead: The circuit you write and the circuit that runs are different. A compiler,
 <p>This is the main reason a circuit grows. A circuit in which every qubit talks to every other, such as the Fourier transform, can become several times deeper on a chip. On trapped ions, where any pair can interact, routing costs nothing.</p>
 
 <h2>See it in 3D, or in VR</h2>
-<p>The view below shows the same circuit twice. <b>As written</b>: your qubits on a line, time running upwards, one shape per gate. <b>Compiled for ibm_fez</b>: the 156 qubits of IBM's Heron processor on its heavy-hex lattice, with the circuit after QNative's compiler has placed it on well-calibrated neighbouring qubits, routed it and rewritten every gate into CZ, RZ, SX and X. The compiler is the one QNative uses for real runs, running in your browser. The qubits your circuit does not use are faded.</p>
+<p>The view below shows the same circuit twice. <b>As written</b>: your qubits on a line, time running upwards, one shape per gate. <b>Compiled for IBM Quantum</b>: the 156 qubits of an IBM Heron processor (here ibm_fez) on its heavy-hex lattice, with the circuit after QNative's compiler has placed it on well-calibrated neighbouring qubits, routed it and rewritten every gate into CZ, RZ, SX and X. The compiler is the one QNative uses for real runs, running in your browser. The qubits your circuit does not use are faded.</p>
 <p>Drag to turn the scene, scroll to zoom. With a VR headset (Meta Quest or any WebXR browser), press <b>Enter VR</b> and walk through the circuit. Try <code>cx 0 3</code> on four qubits, or a GHZ state of eight, and watch the gate count grow.</p>
 <div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
-<p>The calibration used here is a snapshot that ships with Qiskit's model of ibm_fez, not today's. With your own IBM account, <b>Run on IBM</b> compiles against today's calibration (<a href="ibm.html">Run on IBM Quantum</a>).</p>
+<p>The calibration used here is a snapshot that ships with Qiskit's model of that device, not today's. With your own IBM account, <b>Run on IBM</b> compiles against today's calibration (<a href="ibm.html">Run on IBM Quantum</a>).</p>
 
 <h2>Step 3: making it shorter</h2>
 <p>The compiler then simplifies: neighbouring gates that cancel are removed, runs of one-qubit gates are merged into one, two-qubit blocks are resynthesized with fewer gates. Higher optimization levels try harder and take longer.</p>
@@ -38,7 +38,7 @@ lead: The circuit you write and the circuit that runs are different. A compiler,
 <p>When you choose the backend of a device, QNative compiles the circuit for it: native gates, layout and routing on the device's coupling map. See <a href="https://docs.qnative.site/runtimes/transpiler.html">The device compiler</a> for the steps and their results.</p></div>
 
 <div class="quiz" data-id="comp-1" data-answer="2">
-<p>Which gates does a circuit become on ibm_fez?</p>
+<p>Which gates does a circuit become on IBM's Heron processors?</p>
 <ol><li>H, CX and T</li><li>Any gate the user writes</li><li>CZ, RZ, SX and X</li><li>Only SWAP and measurement</li></ol>
 <p class="quiz__why">These are the native gates of IBM's Heron processors. Everything else is rewritten into them.</p>
 </div>

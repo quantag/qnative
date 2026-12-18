@@ -162,7 +162,7 @@
     }
     var key = field('API key', 'apikey', 'password', 'IBM Cloud API key');
     var crn = field('Instance CRN', 'crn', 'text', 'crn:v1:bluemix:public:quantum-computing:...');
-    var device = field('Device for your runs (a Heron device of your instance)', 'device', 'text', 'ibm_fez');
+    var device = field('Device for your runs: any IBM Heron device of your instance, such as ibm_fez or ibm_marrakesh', 'device', 'text', 'ibm_fez');
     if (!device.value) device.value = 'ibm_fez';
     var rrow = el('div', 'row'), rlab = el('label', '', 'Region '), region = el('select');
     [['us-east', 'us-east (Washington DC)'], ['eu-de', 'eu-de (Frankfurt)']].forEach(function (o) {
