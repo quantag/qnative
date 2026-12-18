@@ -15,7 +15,8 @@ learn/
   src/figures/*.svg     pictures, themed by CSS classes
   src/assets/learn.js   simulator, circuit runner, Bloch sphere, VQE, black-body spectrum, questions and score
   src/assets/games.js   Teleport, Quantum die, CHSH game
-  src/assets/ibm.js     the reader's IBM Quantum connection (key kept in the browser, sent only to IBM)
+  src/assets/ibm.js     the reader's IBM Quantum connection and "Run on IBM" (key kept in the browser, sent only to IBM)
+  src/assets/qarm/      libqarm.js, wasi.js and libqarm.wasm, copied from cpu-qpu bindings/js: compiles circuits for the device
 ```
 
 ## Preview

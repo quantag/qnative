@@ -9,6 +9,10 @@ lead: Connect your own IBM Quantum account to run the circuits of the book on a 
 
 <div class="ibm-connect"></div>
 
+<h2>Running a circuit</h2>
+<p>Once your account is connected, every circuit in the book has a button <b>Run on IBM</b> next to <b>Run</b>. The page asks IBM for the layout and today's calibration of your device, compiles the circuit for it in your browser (it picks well-calibrated connected qubits and rewrites the gates into the device's own gates, CZ, RZ and SX), sends the job and shows the result under the simulation when it is done. Jobs can wait in IBM's queue for minutes; keep the page open. Up to 4000 shots per run. Each run uses some of your account's quantum computer time.</p>
+<p>Circuits with the <code>qft</code> and <code>iqft</code> shortcuts run on the simulator only for now.</p>
+
 <h2>Where your key goes</h2>
 <p>Your API key stays in this browser. It is sent only to IBM: to <code>iam.cloud.ibm.com</code> for an access token and, with the token, to <code>quantum.cloud.ibm.com</code> for your jobs. It is not sent to Quantag. Unless you tick "Remember on this device", it is forgotten when you close the tab. Use a key you can revoke, and revoke it in your IBM account if you lose the device.</p>
 
