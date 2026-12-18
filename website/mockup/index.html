@@ -355,88 +355,90 @@ q.<span class="q">QCOUNTS</span>(
   <div class="wrap">
     <div class="eyebrow">Compare</div>
     <h2>The same search, written the usual way and the QNative way</h2>
-    <p class="sub">Find the marked item among four. Every program below is complete and gives <code>11</code> (item 3) in 1000 of 1000 runs on a simulator.</p>
+    <p class="sub">Find item 5 among eight. Every program below is complete and was run: on a simulator each finds 5 in about 945 of 1000 runs, because Grover's search is probabilistic. The C version also checks the answer with your own function.</p>
     <div class="cmp">
       <div class="way">
         <div class="bar"><span class="name">Python</span><span>a typical quantum SDK</span></div>
-<pre><span class="k">from</span> quantum_sdk <span class="k">import</span> (QuantumCircuit,
+<pre>from quantum_sdk import (QuantumCircuit,
     transpile, Simulator)
 
-qc = QuantumCircuit(2, 2)
-qc.h([0, 1])
-qc.cz(0, 1)      <span class="c"># oracle: marks 11</span>
-qc.h([0, 1])
-qc.x([0, 1])
-qc.cz(0, 1)      <span class="c"># diffusion</span>
-qc.x([0, 1])
-qc.h([0, 1])
-qc.measure([0, 1], [0, 1])
+def ccz(qc):                    # phase flip of 111
+    qc.h(2); qc.ccx(0, 1, 2); qc.h(2)
+
+qc = QuantumCircuit(3, 3)
+qc.h([0, 1, 2])
+for _ in range(2):              # 2 Grover rounds
+    qc.x(1); ccz(qc); qc.x(1)   # oracle: marks 101 = 5
+    qc.h([0, 1, 2]); qc.x([0, 1, 2])
+    ccz(qc)                     # diffusion
+    qc.x([0, 1, 2]); qc.h([0, 1, 2])
+qc.measure([0, 1, 2], [0, 1, 2])
 
 backend = Simulator()
-job = backend.run(
-    transpile(qc, backend), shots=1000)
+job = backend.run(transpile(qc, backend), shots=1000)
 counts = job.result().get_counts()
-print(<span class="s">"found:"</span>,
-      max(counts, key=counts.get))</pre>
-        <div class="lines"><b>17</b>lines, plus an SDK to install</div>
+print(&quot;found:&quot;, int(max(counts, key=counts.get), 2))</pre>
+        <div class="lines"><b>16</b>lines, plus an SDK to install</div>
       </div>
       <div class="way">
         <div class="bar"><span class="name">OpenQASM 3</span><span>grover.qasm</span></div>
-<pre><span class="k">OPENQASM</span> 3.0;
-<span class="k">include</span> <span class="s">"stdgates.inc"</span>;
-<span class="k">qubit</span>[2] q;
-<span class="k">bit</span>[2] c;
+<pre>OPENQASM 3.0;
+include &quot;stdgates.inc&quot;;
+qubit[3] q;
+bit[3] c;
 h q;
-cz q[0], q[1];  <span class="c">// oracle: marks 11</span>
-h q;
-x q;
-cz q[0], q[1];  <span class="c">// diffusion</span>
-x q;
-h q;
-c = <span class="k">measure</span> q;</pre>
-        <div class="lines"><b>12</b>lines, plus a tool to run it</div>
+for int i in [0:1] {          // 2 Grover rounds
+  x q[1];                     // oracle: marks 101 = 5
+  h q[2]; ccx q[0], q[1], q[2]; h q[2];
+  x q[1];
+  h q; x q;                   // diffusion
+  h q[2]; ccx q[0], q[1], q[2]; h q[2];
+  x q; h q;
+}
+c = measure q;</pre>
+        <div class="lines"><b>14</b>lines, plus a tool to run it</div>
       </div>
       <div class="way">
         <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
-<pre><span class="k">QUBITS</span> 2
-<span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">H</span> 0 : <span class="q">H</span> 1 : <span class="q">X</span> 0 : <span class="q">X</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">X</span> 0 : <span class="q">X</span> 1 : <span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="k">MEASURE</span> 0 <span class="k">INTO</span> A
-<span class="k">MEASURE</span> 1 <span class="k">INTO</span> B
-<span class="k">PRINT</span> <span class="s">"found: "</span>; B; A
-<span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
+<pre>10 QUBITS 3
+20 H 0 TO 2
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N
+90 PRINT &quot;Found: &quot;; N
+100 RUN 1000 TIMES</pre>
         <div class="lines"><b>10</b>lines, runs in the browser</div>
       </div>
       <div class="way us">
         <div class="bar"><span class="name">C with QNative</span><span>find.c</span></div>
-<pre><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
-<span class="k">#include</span> <span class="s">"qarm.h"</span>
+<pre>#include &lt;stdio.h&gt;
+#include &quot;qarm.h&quot;
 
-<span class="c">/* what we look for: plain C */</span>
-<span class="k">static int</span> marked(<span class="k">int</span> x)
-{ <span class="k">return</span> x == 3; }
+/* what we look for: plain C */
+static int marked(int x) { return x == 5; }
 
-<span class="k">int</span> main(<span class="k">void</span>)
+int main(void)
 {
-    <span class="k">int</span> x;
-    <span class="k">if</span> (<span class="q">qarm_search</span>(marked, 2, &amp;x))
-        printf(<span class="s">"found: %d\n"</span>, x);
+    int x;
+    if (qarm_search(marked, 3, &amp;x))
+        printf(&quot;found: %d\n&quot;, x);
 }</pre>
         <div class="lines"><b>1</b>quantum line, no gates</div>
       </div>
     </div>
     <table class="diff">
       <tr><th></th><th>Python SDK</th><th>OpenQASM</th><th>BASIQ</th><th>C with QNative</th></tr>
-      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>gates, in BASIC</td><td class="us">only the condition, in C</td></tr>
-      <tr><td>Look for item 1 instead of 3</td><td>change the oracle gates</td><td>change the oracle gates</td><td>change the oracle gates</td><td class="us"><code>x == 1</code></td></tr>
-      <tr><td>Search 256 items instead of 4</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td>the same, by hand</td><td class="us">change <code>2</code> to <code>8</code></td></tr>
+      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>the condition and the Grover step</td><td class="us">only the condition, in C</td></tr>
+      <tr><td>Look for 3 instead of 5</td><td>change the oracle gates</td><td>change the oracle gates</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
+      <tr><td>Search 256 items instead of 8</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td><code>0 TO 7</code>, <code>12 TIMES</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
+      <tr><td>Number of rounds</td><td>you work it out</td><td>you work it out</td><td>you work it out</td><td class="us">the runtime chooses</td></tr>
       <tr><td>No quantum computer at hand</td><td>needs the simulator package</td><td>needs a simulator</td><td>built-in simulator</td><td class="us">the same binary computes the answer classically</td></tr>
       <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>by you</td><td class="us">by your own function, automatically</td></tr>
     </table>
-    <p class="note">The Python code follows the common Python SDKs; the library name is left out. BASIQ keeps the gates on purpose: it is for learning how the search works.</p>
+    <p class="note">The Python code follows the common Python SDKs; the library name is left out. BASIQ shows the steps of the search on purpose: it is for learning how it works.</p>
   </div>
 </section>
 
