@@ -1,0 +1,51 @@
+title: The surface code
+lead: The error-correcting code that most hardware roadmaps are built around. Qubits sit on a flat grid, every check involves only neighbours, and it tolerates error rates that real devices can reach.
+
+<h2>The layout</h2>
+<p>The data qubits sit on the corners of a chessboard. Each square is a <a href="stabilizers.html">stabilizer</a> of the qubits at its corners: the squares of one colour measure the product of Z, those of the other colour the product of X. Along the edges there are checks on two qubits.</p>
+{{fig:surface-code|The surface code of distance 3. Nine data qubits, four Z checks and four X checks. In hardware each check has a helper qubit of its own in the middle of its square: 17 qubits for one logical qubit.}}
+<p>A Z check and an X check that overlap always share two qubits, so they commute, and all the checks can be measured together. Each check needs four CX gates to its neighbours and one measurement, exactly as in the <a href="stabilizers.html">parity circuits</a> of the previous lesson. One such sweep over all checks is a <b>round</b>, and rounds are repeated without end while the computer runs.</p>
+
+<h2>How errors show up</h2>
+<p>An X error on a data qubit flips the Z checks next to it. A Z error flips the X checks. A chain of errors is silent along its length and flips only the checks at its two ends. So the syndrome is a set of points, and the task of the <b>decoder</b>, a classical program, is to guess which chains produced them. The standard method pairs the points up by the shortest total length (minimum-weight matching).</p>
+<p>The measurements of the checks are faulty too. That is why rounds are repeated: a check that changes from one round to the next marks an event, and the decoder matches events in space and in time.</p>
+
+<h2>Logical qubit and distance</h2>
+<p>With d × d data qubits there are d² − 1 checks, so exactly one logical qubit is left. Its logical X is a line of X operators from one edge to the opposite one, and its logical Z a line of Z in the other direction. Both touch d qubits: d is the <b>distance</b>.</p>
+<p>A chain of errors is harmless as long as the decoder pairs it correctly. It becomes a logical error when the errors together with the correction form a line across the whole patch. That takes about d/2 errors in the wrong places.</p>
+
+<h2>The threshold</h2>
+<p>If the physical error rate p is below a threshold of about 1%, a larger patch is exponentially better. Roughly,</p>
+<div class="eq">logical error per round ≈ 0.1 · (p / p<sub>th</sub>)<sup>(d+1)/2</sup></div>
+<table class="data">
+  <tr><th>p = 0.1%</th><th>physical qubits</th><th>logical error per round, roughly</th></tr>
+  <tr><td>d = 3</td><td>17</td><td>10⁻³</td></tr>
+  <tr><td>d = 11</td><td>241</td><td>10⁻⁷</td></tr>
+  <tr><td>d = 25</td><td>1,249</td><td>10⁻¹⁴</td></tr>
+</table>
+<p>The number of physical qubits is 2d² − 1. An algorithm with billions of operations needs something like the last line for each logical qubit, which is where estimates of a million physical qubits come from.</p>
+<p>In 2024 an experiment on a superconducting processor showed this scaling in practice: going from distance 3 to 5 to 7, the logical error rate fell by about a factor of two at each step, and the logical qubit lived longer than its best physical qubit.</p>
+
+<h2>Computing with it</h2>
+<ul>
+  <li><b>Lattice surgery.</b> Two patches are merged along an edge by measuring checks across the gap, then split again. This measures a joint logical operator and gives the logical CX.</li>
+  <li><b>Clifford gates</b> are comparatively cheap.</li>
+  <li><b>The T gate</b> cannot be done directly. It is applied by consuming a specially prepared <b>magic state</b>, and preparing good ones (distillation or cultivation) takes a large share of the machine.</li>
+</ul>
+<p>The surface code is not the only candidate. Codes with long-range connections, the quantum LDPC codes, store many logical qubits in one block with fewer physical qubits each, and platforms that can move qubits or connect distant ones are built to use them.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The function <a href="https://docs.qnative.site/functions/qec.html">QEC</a> runs a code with noise on the simulator, decodes it and returns the logical error rate. The surface code of distance 3 at p = 0.1%, and a repetition code at two distances to see the threshold at work:</p>
+<pre><code>=QEC("surface", 3, , 0.001, 100000)
+=QEC("repetition", 3, , 0.01)
+=QEC("repetition", 5, , 0.01)</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many physical qubits does a surface code patch of distance 7 use?
+    <details class="answer"><summary>Answer</summary>2 · 49 − 1 = 97.</details></li>
+  <li>Two X errors sit on neighbouring data qubits that share one Z check. What does that check show?
+    <details class="answer"><summary>Answer</summary>Nothing: it is flipped twice. Only the checks at the two ends of the chain fire.</details></li>
+  <li>The physical error rate is 2%, above the threshold. What happens when you enlarge the patch?
+    <details class="answer"><summary>Answer</summary>The logical qubit gets worse: more qubits bring more errors than the code can remove.</details></li>
+</ol>

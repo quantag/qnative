@@ -1,0 +1,40 @@
+title: The tensor product
+lead: One qubit is a vector with 2 entries. The tensor product is the rule that builds the vector of several qubits from those of each, and it is the reason the description grows as 2 to the power n.
+
+<h2>Combining two vectors</h2>
+<p>The tensor product of two vectors multiplies every entry of the first by the whole second vector:</p>
+<div class="eq">(( a; b )) ⊗ (( c; d )) = (( ac; ad; bc; bd ))</div>
+{{fig:tensor|Each entry of the first vector multiplies the whole second vector. The four results belong to the outcomes 00, 01, 10 and 11.}}
+<p>Two vectors with 2 entries give one with 4. The four entries belong to the four joint outcomes 00, 01, 10 and 11. In kets the sign ⊗ is usually dropped:</p>
+<div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (( 0; 1; 0; 0 ))</div>
+<p>With n qubits the vector has 2<sup>n</sup> entries: 8 for three qubits, about a thousand for ten, about 10<sup>15</sup> for fifty. A classical simulator has to store them all. A quantum computer does not store them: it is the state.</p>
+
+<h2>Combining two matrices</h2>
+<p>The same rule works for matrices: every entry of the first is multiplied by the whole second matrix. A gate A on one qubit and a gate B on the other act together as A ⊗ B:</p>
+<div class="eq">X ⊗ I = [[0 0 1 0; 0 0 0 1; 1 0 0 0; 0 1 0 0]]</div>
+<p>The rule that makes this useful: gates on different qubits act independently.</p>
+<div class="eq">(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩</div>
+<p>A gate on one qubit of many is that gate tensored with identities on all the others.</p>
+
+<h2>Which qubit is which</h2>
+<p>In this course and in QNative an outcome is written with qubit 0 last, as Qiskit writes it. So |01⟩ means qubit 1 is 0 and qubit 0 is 1, and a Pauli string such as <code>XI</code> is X on qubit 1 and the identity on qubit 0. Many textbooks number from the left. Check the convention before you compare formulas.</p>
+<div class="qsim" data-circuit="x 0" data-title="Run it here: add a second line 'h 1' and see which bit changes"></div>
+
+<h2>Vectors that are not products</h2>
+<p>Every product of two vectors is a vector with 4 entries, but not every vector with 4 entries is a product. From the rule above, a product (ac, ad, bc, bd) always has</p>
+<div class="eq">(first entry)(last entry) = (second entry)(third entry)</div>
+<p>because both sides are abcd. The vector <span class="math">(1, 0, 0, 1)/√2</span>, which is <span class="math">(|00⟩ + |11⟩)/√2</span>, fails the test: ½ on the left, 0 on the right.
+It cannot be split into a state of the first qubit and a state of the second. Such states are called <b>entangled</b>, and lesson <a href="entanglement.html">4.2</a> is about them.</p>
+<p>The same holds for matrices: CX is not a product A ⊗ B of two one-qubit gates. Gates that are not products are the ones that create entanglement.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Write <span class="math">|+⟩ ⊗ |0⟩</span> as a column with four entries.
+    <details class="answer"><summary>Answer</summary>(1, 0, 1, 0)/√2, which is (|00⟩ + |10⟩)/√2.</details></li>
+  <li>How many amplitudes describe 20 qubits?
+    <details class="answer"><summary>Answer</summary>2²⁰ = 1,048,576.</details></li>
+  <li>Is <span class="math">(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</span> a product state?
+    <details class="answer"><summary>Answer</summary>Yes. The test gives ¼ = ¼, and indeed it is |+⟩ ⊗ |+⟩.</details></li>
+  <li>Is <span class="math">(|01⟩ − |10⟩)/√2</span> a product state?
+    <details class="answer"><summary>Answer</summary>No: first times last is 0, second times third is −½. It is entangled.</details></li>
+</ol>

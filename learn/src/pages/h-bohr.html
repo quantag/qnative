@@ -1,0 +1,50 @@
+title: Bohr's atom
+lead: In 1913 Niels Bohr built an atom that should not work by classical rules, and it reproduced the spectrum of hydrogen to four digits.
+
+<h2>Rutherford's nucleus</h2>
+<p>In 1909 Hans Geiger and Ernest Marsden, working with Ernest Rutherford in Manchester, fired alpha particles at a thin gold foil. Most passed through, but about one in several thousand bounced back. "It was quite the most incredible event that has ever happened to me in my life," Rutherford said: "as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you." In 1911 he concluded that the positive charge and almost all the mass of an atom sit in a tiny <b>nucleus</b>, about 100 000 times smaller than the atom, with electrons around it.</p>
+<p>The model had a fatal flaw. An electron circling a nucleus is accelerated, and by Maxwell's theory an accelerated charge radiates. It would lose energy and spiral into the nucleus in about 10<sup>−11</sup> seconds.</p>
+
+<h2>Bohr's postulates</h2>
+<p>Niels Bohr, a 27-year-old Dane who had come to work with Rutherford, published his answer in 1913. He simply declared:</p>
+<ol>
+  <li>The electron moves only on certain allowed orbits, <b>stationary states</b>, on which it does not radiate. For a circular orbit the angular momentum is a whole multiple of ħ = h/2π: L = nħ, n = 1, 2, 3, …</li>
+  <li>Light is emitted or absorbed only when the electron jumps between two stationary states. The frequency of the light is set by the energy difference: hν = E<sub>m</sub> − E<sub>n</sub>.</li>
+</ol>
+<p>For hydrogen these rules give energy levels</p>
+<div class="eq">E<sub>n</sub> = −13.6 eV / n²</div>
+<p>and the radius of the lowest orbit, the <b>Bohr radius</b>, 0.0529 nm. Jumps that end on n = 2 give exactly the visible lines that Johann Balmer had fitted with an empirical formula in 1885, and the constant in Rydberg's formula came out of h, the electron's mass and charge. This was the decisive success.</p>
+
+<table class="data">
+  <tr><th>Jump</th><th>Energy</th><th>Wavelength</th><th>Colour</th></tr>
+  <tr><td>3 → 2</td><td>1.89 eV</td><td>656 nm</td><td>red (Hα)</td></tr>
+  <tr><td>4 → 2</td><td>2.55 eV</td><td>486 nm</td><td>blue-green (Hβ)</td></tr>
+  <tr><td>5 → 2</td><td>2.86 eV</td><td>434 nm</td><td>violet (Hγ)</td></tr>
+  <tr><td>2 → 1</td><td>10.2 eV</td><td>122 nm</td><td>ultraviolet (Lyman α)</td></tr>
+</table>
+
+<h2>Confirmation and limits</h2>
+<p>In 1914 James Franck and Gustav Hertz showed that electrons passing through mercury vapour lose energy only in fixed amounts: atoms really have discrete energy levels. Arnold Sommerfeld extended Bohr's model with elliptic orbits and relativity (1916) and explained the fine structure of the lines. Bohr received the Nobel Prize in 1922.</p>
+<p>But the "old quantum theory" was a patchwork: classical orbits with quantum rules glued on. It failed for helium, the next simplest atom, could not say how bright the lines are, and gave no reason why the rules should hold. A real theory was still missing.</p>
+
+<h2>From atoms to qubits</h2>
+<p>Bohr's picture of an atom as a ladder of energy levels is still how physicists think about qubits. Take two levels, call them |0⟩ and |1⟩, and drive jumps between them with light or microwaves of exactly the frequency (E<sub>1</sub> − E<sub>0</sub>)/h. Trapped-ion qubits use two levels of an ion; IBM's superconducting qubits use the two lowest levels of an electrical circuit that behaves like an artificial atom. The difference from Bohr is what happens in between: quantum mechanics allows the atom to be in both levels at once, and that is what a qubit is (Module 3, <a href="qubit.html">The qubit</a>).</p>
+
+<div class="quiz" data-id="bohr-1" data-type="number" data-answer="10.2" data-tol="0.02" data-unit="eV">
+<p>Using E<sub>n</sub> = −13.6 eV / n², what energy does a photon carry when hydrogen jumps from n = 2 to n = 1?</p>
+<p class="quiz__why">E<sub>2</sub> − E<sub>1</sub> = −3.4 − (−13.6) = 10.2 eV: the Lyman α line in the ultraviolet.</p>
+</div>
+<div class="quiz" data-id="bohr-2" data-answer="3">
+<p>What did the Geiger–Marsden experiment show?</p>
+<ol><li>Electrons have wave properties</li><li>Light is quantized</li><li>Atoms have discrete energy levels</li><li>The positive charge of an atom sits in a tiny nucleus</li></ol>
+<p class="quiz__why">The rare large-angle scattering of alpha particles needs a small, heavy, charged centre: Rutherford's nucleus (1911).</p>
+</div>
+<div class="quiz" data-id="bohr-3" data-answer="1">
+<p>Which experiment of 1914 confirmed that atoms have discrete energy levels?</p>
+<ol><li>Stern–Gerlach</li><li>Franck–Hertz</li><li>Compton</li><li>Michelson–Morley</li></ol>
+<p class="quiz__why">Electrons lose energy to mercury atoms only in steps of 4.9 eV.</p>
+</div>
+<div class="quiz" data-id="bohr-4" data-type="number" data-answer="13.6" data-tol="0.01" data-unit="eV">
+<p>How much energy does it take to ionize a hydrogen atom in its ground state (take the electron from n = 1 to n = ∞)?</p>
+<p class="quiz__why">From −13.6 eV to 0: 13.6 eV.</p>
+</div>

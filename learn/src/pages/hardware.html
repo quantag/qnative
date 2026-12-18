@@ -1,0 +1,76 @@
+title: Types of quantum computers
+lead: A qubit can be a superconducting circuit, a single atom, a particle of light or an electron in silicon. Each kind makes a different trade between speed, accuracy, size and connectivity. Nobody knows yet which will win.
+
+<p>The numbers in this lesson are orders of magnitude, to compare the kinds with each other. Record values change every few months: for those, look at what each maker publishes.</p>
+
+<h2>Superconducting circuits</h2>
+<p>A small circuit of superconducting metal on a chip behaves like an artificial atom. Its two lowest energy levels are the qubit, and the most common design is called the transmon. Gates are microwave pulses.</p>
+<ul>
+  <li><b>Conditions:</b> about 0.01 kelvin, in a dilution refrigerator.</li>
+  <li><b>Strengths:</b> fast gates, tens to hundreds of nanoseconds. Made with chip-industry methods. The largest general-purpose processors so far.</li>
+  <li><b>Weaknesses:</b> coherence of only about a tenth of a millisecond to a millisecond. Each qubit talks only to its neighbours on the chip. No two qubits are exactly alike. Wiring and cooling grow with the size.</li>
+  <li><b>Who builds them:</b> IBM, Google, Rigetti, IQM, Alice &amp; Bob and others.</li>
+</ul>
+
+<h2>Trapped ions</h2>
+<p>Single charged atoms, for example of ytterbium, barium or calcium, are held in a vacuum by electric fields. Two internal states of each atom are the qubit. Gates are laser or microwave pulses, and the ions interact through their shared motion.</p>
+<ul>
+  <li><b>Strengths:</b> all ions of a kind are identical. Coherence of seconds to minutes. The most accurate gates and readout of any platform. Any ion can interact with any other.</li>
+  <li><b>Weaknesses:</b> slow. A two-qubit gate takes from tens of microseconds to a millisecond, a thousand times longer than in a superconducting chip. Scaling past a few dozen ions needs ions to be shuttled or modules to be linked.</li>
+  <li><b>Who builds them:</b> Quantinuum, IonQ, Alpine Quantum Technologies and others.</li>
+</ul>
+
+<h2>Neutral atoms</h2>
+<p>Uncharged atoms, often rubidium, strontium or ytterbium, are held by focused laser beams called optical tweezers and arranged in any pattern. To interact, two atoms are excited to very large Rydberg states.</p>
+<ul>
+  <li><b>Strengths:</b> hundreds to thousands of identical qubits in one array. The arrangement can be changed during the computation by moving atoms. Long coherence.</li>
+  <li><b>Weaknesses:</b> slow readout and slow cycles. Atoms are sometimes lost and have to be replaced. Two-qubit gates are behind ions in accuracy.</li>
+  <li><b>Who builds them:</b> QuEra, Pasqal, Atom Computing, Infleqtion, planqc and others.</li>
+</ul>
+
+<h2>Photons</h2>
+<p>The qubit is carried by particles of light: by their path, their polarization or their time of arrival. Gates are optical elements on a chip.</p>
+<ul>
+  <li><b>Strengths:</b> light hardly interacts with anything, so the qubits do not decohere, and they travel through ordinary optical fibre. Most of the machine works at room temperature.</li>
+  <li><b>Weaknesses:</b> for the same reason two photons hardly interact with each other, so two-qubit gates only succeed some of the time. Lost photons are the main error. These machines compute by measurement (<a href="mbqc.html">lesson 8.2</a>) and need very large numbers of components.</li>
+  <li><b>Who builds them:</b> PsiQuantum, Xanadu, Quandela and others.</li>
+</ul>
+
+<h2>Spins in semiconductors</h2>
+<p>The spin of a single electron, trapped in a tiny structure in silicon called a quantum dot, is the qubit. It is the direct descendant of the Stern-Gerlach experiment. A related kind uses defects in diamond.</p>
+<ul>
+  <li><b>Strengths:</b> the qubits are a few tens of nanometres across, millions would fit on a chip, and they can be made in existing chip factories. Some designs work above 1 kelvin.</li>
+  <li><b>Weaknesses:</b> the youngest of the main platforms: processors have a handful to a few dozen qubits, and making them all alike is hard.</li>
+  <li><b>Who builds them:</b> Intel, Quantum Motion, Diraq and others. Diamond: Quantum Brilliance and others.</li>
+</ul>
+
+<h2>Two that are different in kind</h2>
+<p><b>Quantum annealers.</b> Machines such as those of D-Wave have thousands of superconducting qubits but no gates. They let the qubits settle towards a low-energy state of a problem you encode in their couplings. They are built for optimization problems and cannot run the circuits of this course.</p>
+<p><b>Topological qubits.</b> An approach, pursued above all by Microsoft, that would store a qubit in a collective state of matter that local noise cannot disturb. It promises qubits that need far less error correction. A working qubit of this kind has not been convincingly demonstrated yet (<a href="topological-qubits.html">lesson 8.4</a>).</p>
+
+<h2>Side by side</h2>
+<table class="data">
+  <tr><th>kind</th><th>two-qubit gate takes</th><th>state survives</th><th>connections</th></tr>
+  <tr><td>superconducting</td><td>10 to 500 ns</td><td>0.1 to 1 ms</td><td>neighbours on the chip</td></tr>
+  <tr><td>trapped ions</td><td>10 µs to 1 ms</td><td>seconds to minutes</td><td>any to any</td></tr>
+  <tr><td>neutral atoms</td><td>about 1 µs</td><td>seconds</td><td>neighbours, and atoms can be moved</td></tr>
+  <tr><td>photons</td><td>set by the optics</td><td>until the photon is lost</td><td>by wiring the light</td></tr>
+  <tr><td>spins in silicon</td><td>10 ns to 1 µs</td><td>milliseconds to seconds</td><td>neighbours</td></tr>
+</table>
+<p>What counts is not one column but the ratio: how many gates fit into the time the state survives, and how accurate each is. Fast and short-lived can equal slow and long-lived.</p>
+
+<h2>What it means for your program</h2>
+<p>A circuit is written without a machine in mind. A compiler then rewrites it for one device: into that device's own gates, and with extra swaps where two qubits are not connected (<a href="compiling.html">lesson 4.4</a>). The same circuit can be shallow on an ion trap, where everything is connected, and deep on a chip, and it will still finish sooner on the chip.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The backend <code>ibm</code> runs a circuit on IBM's superconducting processors, and <code>qdmi</code> on devices that offer the QDMI interface. The circuit text stays the same: see <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Platform A: gates of 100 ns, coherence 0.2 ms. Platform B: gates of 100 µs, coherence 10 s. Which fits more gates into its coherence time?
+    <details class="answer"><summary>Answer</summary>A: 0.2 ms / 100 ns = 2,000. B: 10 s / 100 µs = 100,000. B fits more, and A finishes its 2,000 gates five hundred times sooner.</details></li>
+  <li>Why can a D-Wave annealer not run Grover's algorithm?
+    <details class="answer"><summary>Answer</summary>It has no gates. It only relaxes towards a low-energy state of a programmed problem.</details></li>
+  <li>Your circuit has a <code>cx</code> between qubits that are far apart on a superconducting chip. What will the compiler do?
+    <details class="answer"><summary>Answer</summary>Insert swap gates to bring the two states next to each other, which makes the circuit deeper and noisier.</details></li>
+</ol>

@@ -1,0 +1,32 @@
+title: States and superposition
+lead: The first rule of quantum mechanics: the state of a system is a vector of length 1, and any combination of allowed states is again an allowed state.
+
+<h2>The rule</h2>
+<p>Take a system with two states that a measurement can tell apart: spin up and down, a photon polarized horizontally or vertically, an atom in its lowest or its next energy level. Call them |0⟩ and |1⟩. Then every vector</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1</div>
+<p>is also a possible state of the system. This is the <b>superposition principle</b>. The complex numbers α and β are the amplitudes, in the notation of <a href="vectors.html">lesson 1.2</a>.</p>
+
+<h2>What a superposition is not</h2>
+<p><b>It is not ignorance.</b> "The qubit is really 0 or 1 and we do not know which" describes a coin under a cup. A coin under a cup cannot show interference. The state |+⟩ = (|0⟩ + |1⟩)/√2 can: apply H and you get 0 every time. A coin that is secretly 0 or 1 would give 50/50 after H.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Run it here: a superposition goes back to a certain 0"></div>
+<p><b>It is not "0 and 1 at the same time"</b> in any sense you could use. One measurement gives one bit. What the superposition has is a definite value of something else. |+⟩ gives a random answer to the question "0 or 1?", and a certain answer to the question "+ or −?".</p>
+
+<h2>The relative phase</h2>
+<p>The states <span class="math">(|0⟩ + |1⟩)/√2</span> and <span class="math">(|0⟩ − |1⟩)/√2</span> have the same probabilities for 0 and 1. They differ in the <b>relative phase</b> between the two terms, and they are orthogonal: a measurement in the right basis tells them apart with certainty.</p>
+<p>A phase in front of the whole vector is different. <span class="math">|ψ⟩</span> and <span class="math">e<sup>iγ</sup>|ψ⟩</span> give the same probabilities for every possible measurement, so they are the same physical state. This <b>global phase</b> can always be dropped.</p>
+
+<h2>Many systems</h2>
+<p>For two systems the states that can be told apart are 00, 01, 10 and 11, and the rule is the same: any normalized combination of the four is a state. The combinations that are not <a href="tensor-product.html">products</a> are the entangled states. Nothing new had to be assumed for them. Entanglement is the superposition principle applied to more than one system.</p>
+
+<h2>Why we do not see it every day</h2>
+<p>A superposition survives only while the system does not leave a trace of "which one" in its surroundings. A stray photon or a collision with an air molecule is enough of a trace. For a large warm object this happens within a time far too short to notice. This process is called <b>decoherence</b>. Building a quantum computer is mostly the engineering of keeping it away.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Are <span class="math">|+⟩</span> and <span class="math">−|+⟩</span> different states?
+    <details class="answer"><summary>Answer</summary>No. They differ by the global phase −1.</details></li>
+  <li>Are <span class="math">(|0⟩ + i|1⟩)/√2</span> and <span class="math">(|0⟩ − i|1⟩)/√2</span> different states?
+    <details class="answer"><summary>Answer</summary>Yes. The relative phase differs, and their inner product is 0.</details></li>
+  <li>A source gives |0⟩ or |1⟩ at random, half each. Another gives |+⟩ every time. How do you tell the sources apart?
+    <details class="answer"><summary>Answer</summary>Apply H and measure. The second source always gives 0. The first still gives 0 and 1 half of the time each.</details></li>
+</ol>

@@ -1,0 +1,35 @@
+title: Uncertainty, Born's rule and Solvay 1927
+lead: The new theory worked. What it meant was another matter. In 1927 Heisenberg found a limit on what can be known, Bohr built an interpretation around it, and Einstein refused to accept it.
+
+<h2>The uncertainty principle</h2>
+<p>In March 1927 Heisenberg published the consequence of x p − p x = iħ that made him famous: position and momentum cannot both be sharp. In the form proved by Earle Kennard the same year,</p>
+<div class="eq">Δx · Δp ≥ ħ / 2</div>
+<p>where Δ is the standard deviation of many measurements on identically prepared systems. This is not a fault of instruments. A state with a sharp position is a superposition of all momenta, and the other way round. The same holds for any two observables whose operators do not commute.</p>
+<p>A qubit shows it in its simplest form. A qubit in |0⟩ gives 0 every time it is measured in the computational basis (the Z basis). Measured in the X basis (apply H, then measure) it gives 0 or 1 at random. No state of a qubit is sharp in both bases at once.</p>
+<div class="qsim" data-circuit="h 0" data-title="Measure |0⟩ in the X basis"></div>
+
+<h2>Complementarity and the Copenhagen view</h2>
+<p>In September 1927, at a conference in Como, Niels Bohr presented <b>complementarity</b>: wave and particle, position and momentum, are complementary descriptions. Each is needed, but an experiment that reveals one excludes the other. Together with Born's probabilities and Heisenberg's uncertainty this became the <b>Copenhagen interpretation</b>, named after Bohr's institute. Its working rules are the ones used in this book: the state gives the probabilities of the results of measurements, a measurement gives one definite result, and afterwards the system is in the state that corresponds to that result.</p>
+
+<h2>Solvay, October 1927</h2>
+<p>The fifth Solvay conference in Brussels, on "Electrons and photons", gathered almost everyone who had made quantum theory: Planck, Einstein, Bohr, Born, Heisenberg, Pauli, Dirac, Schrödinger, de Broglie, Marie Curie and others. Seventeen of the 29 participants received a Nobel Prize. The famous photograph is from this meeting.</p>
+<p>Einstein did not accept that physics should give only probabilities. He had written to Born in December 1926: "Quantum mechanics is certainly imposing. But an inner voice tells me that it is not yet the real thing. The theory says a lot, but does not really bring us any closer to the secret of the Old One. I, at any rate, am convinced that He does not throw dice." At breakfast in Brussels he would propose a thought experiment that seemed to beat the uncertainty principle; by dinner Bohr had found the flaw. At the next Solvay conference, in 1930, Einstein proposed a box of light with a clock that releases one photon; Bohr answered, after a sleepless night, with Einstein's own general relativity.</p>
+<p>Bohr won these debates. Einstein changed his attack: he stopped claiming quantum mechanics was inconsistent and argued instead that it was incomplete. That argument, in 1935, led to entanglement and, thirty years later, to Bell's theorem (<a href="h-epr-bell.html">EPR, Bell and the experiments</a>).</p>
+
+<h2>Schrödinger's cat</h2>
+<p>In 1935 Schrödinger sharpened the problem of measurement into a picture: a cat in a box with a radioactive atom, a detector and poison. If the atom is in a superposition of decayed and not decayed, the theory, applied to the whole box, puts the cat in a superposition of dead and alive until someone looks. He meant it as a reductio ad absurdum. Today physicists make "cat states" on purpose: a GHZ state of many qubits, (|00…0⟩ + |11…1⟩)/√2, is one, and you can make one in Module 5 (<a href="ghz.html">GHZ states</a>). Why we never see a cat in such a state is explained by decoherence: the larger the system, the faster its environment measures it.</p>
+
+<div class="quiz" data-id="cph-1" data-answer="1">
+<p>What does Δx · Δp ≥ ħ/2 limit?</p>
+<ol><li>The accuracy of our instruments</li><li>How sharp position and momentum can be in any state</li><li>The speed of the electron</li><li>The number of measurements</li></ol>
+<p class="quiz__why">The relation follows from the commutator and holds for every state, whatever the instruments.</p>
+</div>
+<div class="quiz" data-id="cph-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>A qubit in |0⟩ is measured in the X basis (H, then measure). What is the probability of the result 0?</p>
+<p class="quiz__why">H|0⟩ = (|0⟩ + |1⟩)/√2, so each result has probability ½.</p>
+</div>
+<div class="quiz" data-id="cph-3" data-answer="3">
+<p>What did Einstein mean by "He does not throw dice"?</p>
+<ol><li>That quantum mechanics is mathematically inconsistent</li><li>That the uncertainty principle is wrong for photons</li><li>That electrons have no wave properties</li><li>That a fundamental theory should not be only probabilistic</li></ol>
+<p class="quiz__why">Einstein accepted the predictions of quantum mechanics but believed a deeper, deterministic theory lay behind them.</p>
+</div>

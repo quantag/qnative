@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="The tensor product of two vectors with two entries has four entries">
+<rect x="20" y="70" width="54" height="30" rx="4" class="box"/><text x="47.0" y="90.0" text-anchor="middle">a</text>
+<rect x="20" y="104" width="54" height="30" rx="4" class="box"/><text x="47.0" y="124.0" text-anchor="middle">b</text>
+<text x="95.0" y="108.0" text-anchor="middle">⊗</text>
+<rect x="116" y="70" width="54" height="30" rx="4" class="box"/><text x="143.0" y="90.0" text-anchor="middle">c</text>
+<rect x="116" y="104" width="54" height="30" rx="4" class="box"/><text x="143.0" y="124.0" text-anchor="middle">d</text>
+<text x="196.0" y="108.0" text-anchor="middle">=</text>
+<rect x="220" y="36" width="70" height="30" rx="4" class="box"/><text x="255.0" y="56.0" text-anchor="middle">a·c</text>
+<rect x="220" y="70" width="70" height="30" rx="4" class="box"/><text x="255.0" y="90.0" text-anchor="middle">a·d</text>
+<rect x="220" y="104" width="70" height="30" rx="4" class="box"/><text x="255.0" y="124.0" text-anchor="middle">b·c</text>
+<rect x="220" y="138" width="70" height="30" rx="4" class="box"/><text x="255.0" y="158.0" text-anchor="middle">b·d</text>
+<text x="316.0" y="56.0" text-anchor="start" class="fmut">00</text>
+<text x="316.0" y="90.0" text-anchor="start" class="fmut">01</text>
+<text x="316.0" y="124.0" text-anchor="start" class="fmut">10</text>
+<text x="316.0" y="158.0" text-anchor="start" class="fmut">11</text>
+<text x="47.0" y="58.0" text-anchor="middle">first</text>
+<text x="143.0" y="58.0" text-anchor="middle">second</text>
+</svg>

@@ -1,0 +1,55 @@
+title: The UCCSD ansatz
+lead: To find a molecule's energy with VQE you need a circuit that can prepare its ground state. UCCSD builds that circuit from chemistry: start from Hartree-Fock and let electrons jump to empty orbitals.
+
+<h2>The idea</h2>
+<p>The <a href="hartree-fock.html">Hartree-Fock</a> state is a good first guess, and it is trivial to prepare: an X gate on each qubit of an occupied spin orbital. The true ground state adds to it small amounts of other configurations, in which electrons have been moved up:</p>
+<ul>
+  <li>a <b>single excitation</b> moves one electron from an occupied orbital i to an empty orbital a;</li>
+  <li>a <b>double excitation</b> moves two electrons at once, from i, j to a, b.</li>
+</ul>
+<p>Doubles carry most of the correlation, because the repulsion acts between pairs. Singles let the orbitals adjust.</p>
+
+<h2>Unitary coupled cluster</h2>
+<p>Collect all the excitations in one operator, each with its own amplitude θ:</p>
+<div class="eq">T = Σ θ<sub>ia</sub> a<sub>a</sub>†a<sub>i</sub> + Σ θ<sub>ijab</sub> a<sub>a</sub>†a<sub>b</sub>†a<sub>j</sub>a<sub>i</sub></div>
+<p>Classical coupled cluster applies e<sup>T</sup>, which is not unitary and so cannot be a circuit. The unitary version uses</p>
+<div class="eq">|ψ(θ)⟩ = e<sup>T − T†</sup> |Hartree-Fock⟩</div>
+<p>T − T† is anti-Hermitian, so its exponential is <a href="eigenvalues.html">unitary</a>. With singles and doubles this is <b>UCCSD</b>. With all θ at zero the circuit does nothing and the state is Hartree-Fock itself, which makes zero a natural starting point for the optimizer.</p>
+
+<h2>From the operator to gates</h2>
+<p>After the <a href="fermion-mappings.html">mapping to qubits</a> each excitation becomes a sum of Pauli strings: 2 for a single and 8 for a double in Jordan-Wigner. The exponential of the sum is approximated by the product of the exponentials of its parts, one step of the Trotter formula. Each part is a <b>Pauli rotation</b></p>
+<div class="eq">e<sup>−iθP/2</sup>,   P a Pauli string such as X₃X₂X₁Y₀</div>
+<p>and a Pauli rotation on k qubits compiles into one <code>rz</code> between two ladders of k − 1 CX gates, with one-qubit gates to turn X and Y into Z.</p>
+<p>For H₂ in STO-3G: 4 qubits, 2 singles and 1 double, so 3 parameters and 2 + 2 + 8 = 12 Pauli rotations. By symmetry the two singles turn out to be zero, and one number, the amplitude of the double, carries the whole correlation energy.</p>
+
+<h2>How it grows</h2>
+<table class="data">
+  <tr><th>molecule, STO-3G</th><th>qubits</th><th>UCCSD parameters</th></tr>
+  <tr><td>H₂</td><td>4</td><td>3</td></tr>
+  <tr><td>LiH</td><td>12</td><td>92</td></tr>
+  <tr><td>water, 4 electrons in 4 orbitals</td><td>8</td><td>26</td></tr>
+</table>
+<p>The number of doubles grows as (occupied)² × (empty)², and each is several multi-qubit rotations. Already for small molecules the circuit has thousands of two-qubit gates, more than today's devices can run with a useful signal. On simulators and for learning it is the standard.</p>
+
+<h2>Alternatives</h2>
+<ul>
+  <li><b>Hardware-efficient ansätze</b>: layers of rotations and native entangling gates with no chemistry in them. Shallow, but the optimizer can get lost and symmetries are not kept.</li>
+  <li><b>ADAPT-VQE</b>: grows the ansatz one excitation at a time, always adding the one that lowers the energy most. Much shorter circuits for the same accuracy, at the price of more measurements.</li>
+  <li><b>Phase estimation</b> (<a href="fourier.html">lesson 6.4</a>): no ansatz at all, but it needs a fault-tolerant machine.</li>
+</ul>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p><a href="https://docs.qnative.site/functions/quccsd.html">QUCCSD</a> returns the ansatz as rows: the X gates of the Hartree-Fock state, then the excitations as Pauli rotations with their parameters. Its arguments are the electrons and the orbitals, and the same mapping as the Hamiltonian's:</p>
+<pre><code>=QUCCSD(2, 2)                 hydrogen: 2 electrons in 2 orbitals
+=QUCCSD(2, 2, "parity")       for a Hamiltonian in the parity mapping
+=QUCCSD(4, 4, , , "d")        doubles only</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How do you prepare the Hartree-Fock state of H₂ on 4 qubits in Jordan-Wigner, with spin-up orbitals first?
+    <details class="answer"><summary>Answer</summary><code>x 0; x 2</code>.</details></li>
+  <li>Why e<sup>T − T†</sup> and not e<sup>T</sup>?
+    <details class="answer"><summary>Answer</summary>A circuit is a unitary. e<sup>T</sup> is not unitary; the exponential of an anti-Hermitian operator is.</details></li>
+  <li>A Pauli rotation acts on 4 qubits. How many CX gates does its standard circuit need?
+    <details class="answer"><summary>Answer</summary>Six: a ladder of 3 before the rz and 3 after.</details></li>
+</ol>

@@ -1,0 +1,49 @@
+title: Teleportation
+lead: Moving the state of a qubit to another qubit far away, using one shared Bell pair and two classical bits. Nothing travels faster than light and nothing is copied.
+
+<h2>The task</h2>
+<p>Alice has a qubit in a state <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span> that she does not know. She wants Bob to have it. She cannot measure it and phone the result: one measurement gives one bit and destroys the state. She cannot <a href="no-cloning.html">copy</a> it either.</p>
+<p>What they can do: share a <a href="bell.html">Bell pair</a> in advance, one qubit each, and talk over an ordinary channel.</p>
+
+<h2>The protocol</h2>
+<ol>
+  <li><b>Share.</b> Qubits 1 (Alice) and 2 (Bob) are prepared as a Bell pair: <code>h 1; cx 1 2</code>.</li>
+  <li><b>Alice's measurement.</b> She applies <code>cx 0 1; h 0</code> to her two qubits, the one to send and her half of the pair, and measures both. She gets two random bits.</li>
+  <li><b>The call.</b> She sends the two bits to Bob.</li>
+  <li><b>Bob's correction.</b> If the bit from qubit 1 is 1 he applies X. If the bit from qubit 0 is 1 he applies Z. His qubit is now in the state |ψ⟩.</li>
+</ol>
+
+<h2>Why it works</h2>
+<p>Write the three qubits before Alice's measurement and regroup the terms by her two qubits. With qubit 0 written first here, for readability:</p>
+<div class="eq">|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2  =  ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>after her gates <code>cx 0 1; h 0</code> have been applied. Each of her four results comes with probability ¼ and leaves Bob with |ψ⟩ up to a known error: nothing, an X, a Z, or both. Her two bits say which, and he undoes it.</p>
+<p>Three things to notice:</p>
+<ul>
+  <li>Alice's results are completely random. They carry no information about α and β.</li>
+  <li>Until the two bits arrive, Bob's qubit looks like pure noise to him. So nothing useful moves faster than the phone call.</li>
+  <li>Alice's qubit is left in |0⟩ or |1⟩. The original is gone, as no-cloning demands.</li>
+</ul>
+
+<h2>Run it</h2>
+<p>The circuit below prepares on qubit 0 a state with a 23% chance of 1 and teleports it to qubit 2. Bob's corrections are written as the controlled gates <code>cx 1 2</code> and <code>cz 0 2</code>: a gate controlled by a qubit that is then measured does the same as measuring first and applying the gate if the result was 1 (the principle of deferred measurement).</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2" data-title="Run it here: the first bit of each outcome is Bob's qubit"></div>
+<p>The outcomes are written q2 q1 q0. Add up the four that start with 1: about 23%, whatever Alice's two bits were. Change the angle in the first line and Bob's share follows.</p>
+
+<h2>On real hardware</h2>
+<p>A real teleportation measures Alice's qubits in the middle of the circuit and applies Bob's gates depending on the results. Circuits with such steps are called <b>dynamic circuits</b>. The same mechanism, a measurement followed by a conditional correction, is the heartbeat of <a href="noise.html">error correction</a>.</p>
+<p>Teleportation is not a curiosity. It is how quantum networks pass states between distant nodes, how some architectures move qubits around inside one machine, and how fault-tolerant computers apply their expensive gates.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The circuit of this page, as written, in Excel:</p>
+<pre><code>=QCOUNTS("ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2", 1000)</code></pre>
+<p>For the version with a real measurement in the middle and conditional gates, see <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a>, which has teleportation as its example.</p></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many classical bits and how many shared Bell pairs does it take to teleport one qubit?
+    <details class="answer"><summary>Answer</summary>Two bits and one pair. The pair is used up.</details></li>
+  <li>Bob forgets the corrections. What does he find if he measures his qubit many times, over many runs?
+    <details class="answer"><summary>Answer</summary>0 and 1 half of the time each, whatever |ψ⟩ was. Without Alice's bits his qubit carries no information.</details></li>
+  <li>Why does teleportation not copy the state?
+    <details class="answer"><summary>Answer</summary>Alice's measurement leaves her qubit in a basis state that has nothing to do with α and β. At no time do two copies exist.</details></li>
+</ol>

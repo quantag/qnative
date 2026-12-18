@@ -1,0 +1,51 @@
+title: Active spaces
+lead: Most electrons of a molecule do nothing interesting. An active space treats only the few that matter on the quantum computer and leaves the rest to Hartree-Fock. It is how a molecule is made to fit on the qubits you have.
+
+<h2>The idea</h2>
+<p>Take water. Two of its ten electrons sit in the 1s orbital of oxygen, deep below everything else, and are the same in water, in ice and in almost any molecule containing oxygen. Chemistry happens among the outer electrons, in the orbitals near the border between occupied and empty.</p>
+<p>So the orbitals are divided into three groups:</p>
+<table class="data">
+  <tr><th>group</th><th>treatment</th></tr>
+  <tr><td><b>Core</b> (lowest)</td><td>always doubly occupied, as in Hartree-Fock. No qubits.</td></tr>
+  <tr><td><b>Active</b> (around the border)</td><td>any occupation allowed. Two qubits for each orbital.</td></tr>
+  <tr><td><b>Virtual</b> (highest)</td><td>always empty. No qubits.</td></tr>
+</table>
+<p>An active space is named by two numbers: the active electrons and the active orbitals. "4 electrons in 4 orbitals" for water keeps the four highest electrons and the four orbitals around the border: 8 qubits instead of 14.</p>
+<p>The energy of the core electrons and their repulsion of the active ones are not thrown away. They go into the constant and the one-electron terms of the Hamiltonian, so the result is still the total energy of the molecule.</p>
+
+<h2>Frozen core</h2>
+<p>The mildest active space freezes only the inner shells of the atoms: 1s for Li to Ne, and 1s, 2s, 2p for Na to Ar. It costs almost nothing in accuracy for energy differences and is a standard option. For lithium hydride it removes one orbital, 2 qubits out of 12.</p>
+
+<h2>What you pay</h2>
+<p>The correlation of the electrons left outside is lost. That splits correlation in two kinds:</p>
+<ul>
+  <li><b>Static correlation</b>: a few configurations with large weights, as in stretched bonds. A well-chosen small active space captures it. This is the hard part classically, and the part the quantum computer is asked to do.</li>
+  <li><b>Dynamic correlation</b>: very many configurations with small weights, the electrons dodging each other. It needs many orbitals, and it is what classical methods do well. In practice it is added afterwards with classical corrections.</li>
+</ul>
+<p>Choosing the active space is a skill. Too small and the answer is wrong. Unbalanced, for example a bonding orbital without its antibonding partner, and it is wrong in a way that is hard to see. Chemists look at orbital energies and occupations, or use automatic selection schemes.</p>
+
+<h2>Sizes</h2>
+<table class="data">
+  <tr><th>active space</th><th>qubits</th><th>where it stands</th></tr>
+  <tr><td>2 electrons in 2 orbitals</td><td>4</td><td>H₂. Runs on any device.</td></tr>
+  <tr><td>4 in 4</td><td>8</td><td>an exact state-vector simulation takes milliseconds</td></tr>
+  <tr><td>about 16 in 16</td><td>32</td><td>near the limit of exact classical diagonalization on a workstation</td></tr>
+  <tr><td>50 in 50 and more</td><td>100+</td><td>beyond exact classical methods. The target of fault-tolerant machines.</td></tr>
+</table>
+<p>The interesting problems, such as the iron-molybdenum cofactor with which bacteria fix nitrogen, need active spaces of this last kind.</p>
+
+<div class="run"><h3>Run it with QNative</h3>
+<p>The last two arguments of <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> are the active electrons and orbitals, and <code>frozen-core</code> is an option word. With the atoms of water in the cells A1:D4:</p>
+<pre><code>=QMOLECULE(A1:D4, "info")                  the whole molecule: 14 qubits
+=QMOLECULE(A1:D4, "info", , , 4, 4)        4 electrons in 4 orbitals: 8 qubits
+=QMOLECULE(A1:D4, "frozen-core info")      without the 1s of oxygen</code></pre></div>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>How many qubits does an active space of 6 electrons in 6 orbitals need?
+    <details class="answer"><summary>Answer</summary>12.</details></li>
+  <li>Does the Hamiltonian of an active space give the energy of the active electrons only?
+    <details class="answer"><summary>Answer</summary>No. The energy of the frozen electrons and the repulsion of the nuclei are in its constant term, so its lowest eigenvalue is a total energy of the molecule.</details></li>
+  <li>For which of the two is a small active space a good approximation: breaking the triple bond of N₂, or the weak attraction between two argon atoms?
+    <details class="answer"><summary>Answer</summary>The bond breaking: static correlation among six electrons. The attraction between argon atoms is pure dynamic correlation spread over many orbitals.</details></li>
+</ol>

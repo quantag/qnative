@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" aria-label="A complex number as a point in the plane">
+<line x1="30" y1="210" x2="330" y2="210" class="ax"/><polygon points="330.0,210.0 323.6,212.7 323.6,207.3" class="fmut"/>
+<line x1="90" y1="250" x2="90" y2="30" class="ax"/><polygon points="90.0,30.0 92.7,36.4 87.3,36.4" class="fmut"/>
+<text x="325.0" y="228.0" text-anchor="middle">Re</text>
+<text x="74.0" y="38.0" text-anchor="middle">Im</text>
+<line x1="240" y1="110" x2="240" y2="210" class="dash"/><line x1="240" y1="110" x2="90" y2="110" class="dash"/>
+<path d="M130 210 A40 40 0 0 0 123.3 187.8" class="warm"/>
+<line x1="90.0" y1="210.0" x2="234.0" y2="114.0" class="acc"/><polygon points="240.0,110.0 234.9,117.4 231.2,111.9" class="facc"/>
+<circle cx="240" cy="110" r="4" class="facc"/>
+<text x="248.0" y="102.0" text-anchor="start">z = a + bi</text>
+<text x="240.0" y="228.0" text-anchor="middle">a</text>
+<text x="78.0" y="114.0" text-anchor="middle">b</text>
+<text x="146.0" y="198.0" text-anchor="middle">φ</text>
+<text x="152.0" y="148.0" text-anchor="middle">r = |z|</text>
+</svg>

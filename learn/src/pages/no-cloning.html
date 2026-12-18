@@ -1,0 +1,39 @@
+title: No cloning, and uncertainty
+lead: Two things that classical information allows and quantum states do not: making a copy, and knowing every property at once. Both follow from the linear algebra of module 1.
+
+<h2>No cloning</h2>
+<p>Copying a file is the most ordinary operation on a computer. For an unknown quantum state it is impossible: no device takes |ψ⟩ and a blank qubit and returns two copies of |ψ⟩, for every |ψ⟩.</p>
+<h3>Why</h3>
+<p>Suppose a unitary U copies the two basis states:</p>
+<div class="eq">U|0⟩|0⟩ = |0⟩|0⟩,    U|1⟩|0⟩ = |1⟩|1⟩</div>
+<p>Such a U exists: it is the gate CX. Now give it the superposition |+⟩. A matrix is <a href="matrices.html">linear</a>, so the result is already decided:</p>
+<div class="eq">U (|0⟩ + |1⟩)/√2 |0⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>But two copies of |+⟩ would be</p>
+<div class="eq">|+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</div>
+<p>These are different states. The machine that copies 0 and 1 turns a superposition into an entangled pair. Compare the two:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Run it here: 'copying' a superposition with CX"></div>
+<div class="qsim" data-circuit="h 0; h 1" data-title="Run it here: two real copies of the same state"></div>
+<h3>What follows</h3>
+<ul>
+  <li><b>You cannot learn an unknown state from one copy.</b> If you could, you would rebuild it as often as you like. One qubit gives one bit when measured.</li>
+  <li><b>No backup.</b> A quantum computer cannot save its state half way. Error correction has to work without ever copying or reading the data, and it does (<a href="stabilizers.html">module 8</a>).</li>
+  <li><b>Security.</b> An eavesdropper cannot copy qubits in transit and has to disturb them to learn anything. Quantum key distribution is built on this.</li>
+  <li><b>Teleportation moves, it does not copy.</b> The original is destroyed in the process (<a href="teleportation.html">lesson 5.3</a>).</li>
+</ul>
+
+<h2>Uncertainty</h2>
+<p>A state has a definite value of an observable only if it is one of its <a href="eigenvalues.html">eigenvectors</a>. For Z those are |0⟩ and |1⟩. For X they are |+⟩ and |−⟩. No vector is an eigenvector of both, because the two matrices do not commute: ZX = −XZ.</p>
+<p>So a qubit cannot have a definite Z and a definite X at once. The better one is known, the more random the other. In |0⟩ the value of Z is certain and X gives ±1 half of the time each. This is what the atoms of the <a href="experiments.html">Stern-Gerlach experiment</a> showed.</p>
+<p>The general statement is the <b>uncertainty relation</b>. For two observables A and B, with ΔA the spread of the results of A:</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨AB − BA⟩|</div>
+<p>For position and momentum the right side is ħ/2, which is Heisenberg's original form. It is not a statement about clumsy instruments. A state with sharp values of both does not exist.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>CX with the control in |1⟩ and the target in |0⟩ gives |11⟩. Why is this not cloning?
+    <details class="answer"><summary>Answer</summary>It copies the two basis states, which carry classical bits. The theorem is about one device that works for every state, superpositions included.</details></li>
+  <li>If you are told that a qubit is either |0⟩ or |1⟩, can you copy it?
+    <details class="answer"><summary>Answer</summary>Yes: measure it and prepare as many as you want, or use CX. Known or orthogonal states can be copied.</details></li>
+  <li>A qubit is in |+⟩. What are the spreads of X and of Z?
+    <details class="answer"><summary>Answer</summary>ΔX = 0: the result is always +1. Z gives ±1 with equal probability, so its average is 0 and ΔZ = 1, the largest possible.</details></li>
+</ol>

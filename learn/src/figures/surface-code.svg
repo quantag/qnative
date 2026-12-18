@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" width="500" height="250" role="img" aria-label="The surface code of distance 3: nine data qubits and eight checks">
+<rect x="80" y="60" width="70" height="70" class="facc" opacity="0.28"/>
+<text x="115.0" y="100.0" text-anchor="middle">Z</text>
+<rect x="80" y="130" width="70" height="70" class="fwarm" opacity="0.28"/>
+<text x="115.0" y="170.0" text-anchor="middle">X</text>
+<rect x="150" y="60" width="70" height="70" class="fwarm" opacity="0.28"/>
+<text x="185.0" y="100.0" text-anchor="middle">X</text>
+<rect x="150" y="130" width="70" height="70" class="facc" opacity="0.28"/>
+<text x="185.0" y="170.0" text-anchor="middle">Z</text>
+<path d="M150 60 Q185 30 220 60 Z" class="facc" opacity="0.28"/>
+<text x="185" y="50" text-anchor="middle">Z</text>
+<path d="M80 200 Q115 230 150 200 Z" class="facc" opacity="0.28"/>
+<text x="115" y="220" text-anchor="middle">Z</text>
+<path d="M80 60 Q50 95 80 130 Z" class="fwarm" opacity="0.28"/>
+<text x="66" y="100" text-anchor="middle">X</text>
+<path d="M220 130 Q250 165 220 200 Z" class="fwarm" opacity="0.28"/>
+<text x="234" y="170" text-anchor="middle">X</text>
+<circle cx="80" cy="60" r="9" class="ffg"/>
+<circle cx="80" cy="130" r="9" class="ffg"/>
+<circle cx="80" cy="200" r="9" class="ffg"/>
+<circle cx="150" cy="60" r="9" class="ffg"/>
+<circle cx="150" cy="130" r="9" class="ffg"/>
+<circle cx="150" cy="200" r="9" class="ffg"/>
+<circle cx="220" cy="60" r="9" class="ffg"/>
+<circle cx="220" cy="130" r="9" class="ffg"/>
+<circle cx="220" cy="200" r="9" class="ffg"/>
+<circle cx="300" cy="70" r="9" class="ffg"/><text x="318" y="75" text-anchor="start">data qubit</text>
+<rect x="290" y="100" width="20" height="20" class="facc" opacity="0.28"/><text x="318" y="115" text-anchor="start">Z check of its corners</text>
+<rect x="290" y="135" width="20" height="20" class="fwarm" opacity="0.28"/><text x="318" y="150" text-anchor="start">X check of its corners</text>
+</svg>

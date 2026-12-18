@@ -1,0 +1,48 @@
+title: EPR, Bell and the experiments
+lead: In 1935 Einstein used entanglement to argue that quantum mechanics is incomplete. In 1964 John Bell turned the argument into a test. The experiments, finished in 2015, proved Einstein's hope wrong.
+
+<h2>EPR, 1935</h2>
+<p>In May 1935 Albert Einstein, Boris Podolsky and Nathan Rosen published "Can quantum-mechanical description of physical reality be considered complete?" They considered two particles that interacted and flew apart, in a state where their positions are perfectly correlated and so are their momenta. Measure the position of particle A, and you know the position of B without touching it. Measure the momentum of A instead, and you know B's momentum. If nothing done to A can disturb B far away (locality), then B must have had both a definite position and a definite momentum all along, "elements of reality". Quantum mechanics does not contain them, so, they concluded, it is incomplete.</p>
+<p>Bohr replied in the same journal that the argument assumed a notion of reality that does not apply to quantum systems. Most physicists sided with Bohr and went back to work, since the predictions were the same either way. Schrödinger, in correspondence with Einstein, gave the phenomenon its name: <b>entanglement</b> (Verschränkung), "the characteristic trait of quantum mechanics".</p>
+
+<h2>The modern form</h2>
+<p>David Bohm rewrote the argument in 1951 with two spins instead of positions and momenta. In the language of qubits: a Bell pair (|00⟩ + |11⟩)/√2. Measure both qubits in the same basis and the results always agree, though each alone is a fair coin.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="A Bell pair: the two results always agree"></div>
+<p>A hidden-variable explanation seems easy: each pair is created with matching values written in, like two sealed envelopes with the same card. Einstein would have been satisfied.</p>
+
+<h2>Bell's theorem, 1964</h2>
+<p>John Bell, a physicist at CERN working on quantum foundations in his spare time, showed in 1964 that the envelope picture cannot work if the qubits are measured along <i>different</i> axes. Any theory with local hidden variables, values fixed in advance and no influence faster than light, must obey an inequality on the correlations; quantum mechanics violates it. In 1969 John Clauser, Michael Horne, Abner Shimony and Richard Holt put it in the form that experiments use, the <b>CHSH inequality</b>: a certain combination of four correlations is at most 2 for any local theory, while quantum mechanics reaches 2√2 ≈ 2.83.</p>
+<p>The same fact as a game: with the best classical plan, two players who cannot communicate win the CHSH game 75% of the time; with a shared Bell pair, 85%. You can play it in <a href="game-chsh.html">Beat the classical limit</a>.</p>
+
+<h2>The experiments</h2>
+<table class="data">
+  <tr><th>Year</th><th>Who</th><th>What</th></tr>
+  <tr><td>1972</td><td>Freedman and Clauser, Berkeley</td><td>First test with entangled photons from calcium atoms: the inequality is violated</td></tr>
+  <tr><td>1982</td><td>Aspect, Dalibard and Roger, Orsay</td><td>Analyser settings switched while the photons are in flight, closing the gap for slow signals between the stations</td></tr>
+  <tr><td>1998</td><td>Weihs, Zeilinger and others, Innsbruck</td><td>Settings chosen by fast random generators, stations 400 m apart</td></tr>
+  <tr><td>2015</td><td>Hensen, Hanson and others, Delft; groups in Vienna and at NIST</td><td>"Loophole-free" tests: settings, distances and detection efficiency good enough to close the main loopholes at once</td></tr>
+</table>
+<p>Every test agrees with quantum mechanics. Nature is not described by local hidden variables. Einstein's sealed envelopes are ruled out, though no signal travels faster than light either: each side alone still sees random results. In 2022 Alain Aspect, John Clauser and Anton Zeilinger received the Nobel Prize "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science".</p>
+
+<h2>From paradox to resource</h2>
+<p>What Einstein found unacceptable became a tool. In 1993 Charles Bennett and colleagues showed how to use an entangled pair and two classical bits to <a href="teleportation.html">teleport</a> a quantum state; Zeilinger's group in Innsbruck did it with photons in 1997. Artur Ekert proposed in 1991 a cryptographic key distribution whose security rests on a Bell test. Entanglement is now measured, produced on demand and counted as a resource, like energy. You can teleport a qubit yourself in the game <a href="game-teleport.html">Teleport</a>.</p>
+
+<div class="quiz" data-id="epr-1" data-answer="1">
+<p>What did EPR conclude in 1935?</p>
+<ol><li>Quantum mechanics is wrong</li><li>Quantum mechanics is incomplete</li><li>Signals can travel faster than light</li><li>Entanglement can be used for communication</li></ol>
+<p class="quiz__why">They accepted the predictions but argued that the theory leaves out elements of reality.</p>
+</div>
+<div class="quiz" data-id="epr-2" data-type="number" data-answer="2.83" data-tol="0.01">
+<p>The CHSH combination of correlations is at most 2 for local hidden variables. What is the largest value quantum mechanics allows? Give two decimals.</p>
+<p class="quiz__why">2√2 ≈ 2.83, Tsirelson's bound.</p>
+</div>
+<div class="quiz" data-id="epr-3" data-answer="3">
+<p>Can Alice use her half of a Bell pair to send Bob a message faster than light?</p>
+<ol><li>Yes, by choosing when to measure</li><li>Yes, by choosing the measurement basis</li><li>Only over short distances</li><li>No: Bob's results alone are random whatever Alice does</li></ol>
+<p class="quiz__why">The correlations appear only when the two lists of results are compared, which needs an ordinary channel.</p>
+</div>
+<div class="quiz" data-id="epr-4" data-answer="0">
+<p>Which year saw the first loophole-free Bell tests?</p>
+<ol><li>2015</li><li>1982</li><li>1972</li><li>2022</li></ol>
+<p class="quiz__why">Delft, Vienna and NIST in 2015. 1982 is Aspect's experiment; 2022 the Nobel Prize.</p>
+</div>

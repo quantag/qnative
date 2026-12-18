@@ -1,0 +1,48 @@
+title: Eigenvalues, Hermitian and unitary matrices
+lead: Two families of matrices run quantum mechanics. Unitary matrices are what you can do to a state. Hermitian matrices are what you can measure, and their eigenvalues are the results.
+
+<h2>Eigenvectors and eigenvalues</h2>
+<p>Most vectors change direction when a matrix acts on them. An <b>eigenvector</b> does not: the matrix only multiplies it by a number, its <b>eigenvalue</b> λ.</p>
+<div class="eq">A|v⟩ = λ|v⟩</div>
+<p>For Z the eigenvectors can be read off directly:</p>
+<div class="eq">Z|0⟩ = +1·|0⟩     Z|1⟩ = −1·|1⟩</div>
+<p>For X they are the vectors |+⟩ and |−⟩ of the previous lessons: <span class="math">X|+⟩ = |+⟩</span> and <span class="math">X|−⟩ = −|−⟩</span>.</p>
+{{fig:eigen|The matrix Z leaves |0⟩ where it is and turns |1⟩ around: both stay on their own line, so they are eigenvectors, with the eigenvalues +1 and −1. Any other vector v changes its direction.}}
+<p>To find eigenvalues in general, solve <span class="math">det(A − λI) = 0</span>. For a 2 by 2 matrix (a b; c d) the determinant is ad − bc, so for X:</p>
+<div class="eq">det [[−λ 1; 1 −λ]] = λ² − 1 = 0,   λ = ±1</div>
+
+<h2>Hermitian matrices: what can be measured</h2>
+<p>A matrix is <b>Hermitian</b> if it equals its own dagger: <span class="math">A† = A</span>. Hermitian matrices have two properties that make them the right objects for measurements:</p>
+<ul>
+  <li>their eigenvalues are real numbers, as the reading of an instrument must be;</li>
+  <li>eigenvectors with different eigenvalues are orthogonal, so they form a basis.</li>
+</ul>
+<p>A quantity that can be measured, an <b>observable</b>, is a Hermitian matrix. A measurement returns one of its eigenvalues and leaves the system in the matching eigenvector.
+The matrices X, Y and Z are Hermitian, each with the eigenvalues +1 and −1. The energy of a system is the observable called the <b>Hamiltonian</b>, and finding its smallest eigenvalue is the job of <a href="vqe.html">VQE</a>.</p>
+<p>The average result over many measurements of A in the state |ψ⟩ is the <b>expectation value</b>:</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩</div>
+<p>For Z in the state α|0⟩ + β|1⟩ this gives <span class="math">|α|² − |β|²</span>: plus one times the probability of 0, minus one times the probability of 1.</p>
+
+<h2>Unitary matrices: what can be done</h2>
+<p>A matrix is <b>unitary</b> if its dagger is its inverse:</p>
+<div class="eq">U†U = I</div>
+<p>A unitary matrix keeps inner products, and so it keeps lengths: if |ψ⟩ has length 1, so has U|ψ⟩. Probabilities still add up to one after the gate. That is why every quantum gate is a unitary matrix, and why every gate can be undone by applying U†.</p>
+<p>The eigenvalues of a unitary matrix are numbers of size 1, of the form <span class="math">e<sup>iφ</sup></span>. The algorithm that reads the angle φ, phase estimation, is the core of Shor's algorithm.</p>
+<p>X, Y, Z and H are both Hermitian and unitary, which is rare. S and T are unitary only:</p>
+<div class="eq">S†S = [[1 0; 0 −i]] [[1 0; 0 i]] = [[1 0; 0 1]]</div>
+<div class="qsim" data-circuit="h 0; s 0; sdg 0; h 0" data-title="Run it here: sdg is the dagger of s, so the circuit returns to 0"></div>
+
+<h2>From one to the other</h2>
+<p>The two families are connected. If H is Hermitian, then <span class="math">U = e<sup>−iHt</sup></span> is unitary. This is how a system with the Hamiltonian H changes in the time t, and it is where the rotation gates come from: <code>rz</code> by the angle θ is <span class="math">e<sup>−iθZ/2</sup></span>.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>Find the eigenvalues of <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Answer</summary>det(Y − λI) = λ² − (−i)(i) = λ² − 1 = 0, so λ = ±1.</details></li>
+  <li>Is <span class="math">S = (1 0; 0 i)</span> Hermitian?
+    <details class="answer"><summary>Answer</summary>No: S† has −i where S has i. Its eigenvalues 1 and i are not both real.</details></li>
+  <li>What is ⟨X⟩ in the state |0⟩, and in the state |+⟩?
+    <details class="answer"><summary>Answer</summary>⟨0|X|0⟩ = ⟨0|1⟩ = 0: the results +1 and −1 come equally often. ⟨+|X|+⟩ = 1: the result is always +1.</details></li>
+  <li>Why can the matrix (1 1; 0 1) not be a quantum gate?
+    <details class="answer"><summary>Answer</summary>It is not unitary: it sends |1⟩ to (1, 1), which has length √2, so probabilities would no longer add up to one.</details></li>
+</ol>

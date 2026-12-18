@@ -1,0 +1,38 @@
+title: Evolution and the Hamiltonian
+lead: Between measurements a quantum state changes smoothly, and the change is set by the energy of the system. This is the Schrödinger equation, and every gate is a short piece of it.
+
+<h2>The rule</h2>
+<p>The energy of a system is an observable, a <a href="eigenvalues.html">Hermitian matrix</a> called the Hamiltonian H. It decides how the state moves in time:</p>
+<div class="eq">iħ d/dt |ψ(t)⟩ = H |ψ(t)⟩</div>
+<p>Here ħ is Planck's constant divided by 2π. If H does not change with time, the solution is one matrix applied to the starting state:</p>
+<div class="eq">|ψ(t)⟩ = U(t) |ψ(0)⟩,   U(t) = e<sup>−iHt/ħ</sup></div>
+<p>Because H is Hermitian, U is <b>unitary</b>. So the evolution keeps the length of the state, it can be run backwards, and it never destroys information. The only step of quantum mechanics that is random and cannot be undone is measurement.</p>
+
+<h2>What an eigenstate of the energy does</h2>
+<p>If |E⟩ is an eigenvector of H with the energy E, the exponential only multiplies it by a number:</p>
+<div class="eq">U(t)|E⟩ = e<sup>−iEt/ħ</sup> |E⟩</div>
+<p>A phase in front of the whole state changes nothing, so a state of definite energy does not move. It is a <b>stationary state</b>. Everything that happens in the quantum world happens in superpositions of different energies, where the phases turn at different speeds.</p>
+
+<h2>Example: a spin in a magnetic field</h2>
+<p>A spin in a field along z has the Hamiltonian <span class="math">H = (ħω/2) Z</span>: the energies of |0⟩ and |1⟩ differ by ħω. Then</p>
+<div class="eq">U(t) = e<sup>−iωtZ/2</sup> = [[e^−iωt/2 0; 0 e^iωt/2]]</div>
+<p>This is exactly the gate <code>rz</code> with the angle θ = ωt. On the <a href="bloch-sphere.html">Bloch sphere</a> the arrow turns around the z axis at the frequency ω. Physicists call it precession.</p>
+<p>Start in |+⟩, let it turn by the angle θ, and ask "+ or −?" by applying H before the measurement. The probability of "−", read as 1, is sin²(θ/2). Change the angle and run it:</p>
+<div class="qsim" data-circuit="h 0; rz 0 1.0; h 0" data-title="Run it here: a spin precessing for the angle 1.0"></div>
+<p>At θ = 1.0 the exact value is sin²(0.5) = 23.0%. At θ = π the state has turned to |−⟩ and the answer is always 1.</p>
+
+<h2>Gates are controlled evolution</h2>
+<p>A quantum computer does not have gates in the way a chip has transistors. It has qubits with a Hamiltonian that the control electronics can switch: a microwave pulse, a laser pulse, a change of a magnetic flux. Switching a term on for the right time produces the wanted unitary. A pulse that turns the arrow by π around x is the gate X. A two-qubit gate is a coupling between two qubits that is on for a fixed time.</p>
+
+<h2>Simulating nature</h2>
+<p>The original idea for a quantum computer, from Richard Feynman in 1981, runs this in reverse. To predict a molecule or a magnet you need <span class="math">e<sup>−iHt</sup></span> for its Hamiltonian, and on a classical computer that matrix has 2<sup>n</sup> rows. A quantum computer can apply it directly, as a sequence of gates. In QNative this is the function <a href="https://docs.qnative.site/functions/qevolve.html">QEVOLVE</a>.</p>
+
+<h2>Check yourself</h2>
+<ol class="tasks">
+  <li>A qubit with <span class="math">H = (ħω/2) Z</span> starts in |0⟩. What is the probability of reading 1 after the time t?
+    <details class="answer"><summary>Answer</summary>Zero at all times. |0⟩ is an eigenstate of H and only gets a phase.</details></li>
+  <li>The same qubit starts in |+⟩. After what time is it in |−⟩ for the first time?
+    <details class="answer"><summary>Answer</summary>When the relative phase is π: ωt = π, so t = π/ω.</details></li>
+  <li>Why must U(t) be unitary?
+    <details class="answer"><summary>Answer</summary>The probabilities of all outcomes must still add up to one at every moment, so the length of the state has to stay 1. Matrices that keep lengths are the unitary ones.</details></li>
+</ol>
