@@ -24,6 +24,13 @@ lead: Alice sends you a qubit by teleportation. You hold one half of a Bell pair
 <h2>On two Flipper Zeros</h2>
 <p>The same game is designed for two Flipper Zero devices. Alice's Flipper, with a WiFi board, sends the circuit to an IBM quantum computer; the two classical bits of every run go to Bob's Flipper by radio, and Bob's Flipper applies the correction and measures. All three qubits sit on the same IBM chip: what travels between the two devices is exactly what the protocol says must travel, two classical bits per qubit.</p>
 
+<div class="run"><h3>Play it on other platforms</h3>
+<ul>
+  <li><b>Flipper Zero:</b> the app <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a> has teleportation among its examples, on one device, on the simulator or, with the WiFi board, on an IBM quantum computer: <a href="https://docs.qnative.site/runtimes/flipper.html#the-examples">the examples</a>.</li>
+  <li><b>Two Flipper Zeros:</b> the quantum die teleports three qubits from one Flipper to the other by radio: <a href="game-die.html">Quantum die</a>.</li>
+  <li><b>Browser:</b> <a href="https://docs.qnative.site/quantgames/">QuantGames</a>, the die's teleportation drawn on two Flipper screens.</li>
+</ul></div>
+
 <div class="quiz" data-id="gt-1" data-answer="2">
 <p>Alice's bits are 1 and 0 (qubit 0 gave 1, qubit 1 gave 0). Which correction does Bob apply?</p>
 <ol><li>Nothing</li><li>X</li><li>Z</li><li>X, then Z</li></ol>
