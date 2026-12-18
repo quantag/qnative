@@ -16,6 +16,8 @@ learn/
   src/assets/learn.js   simulator, circuit runner, Bloch sphere, VQE, black-body spectrum, questions and score
   src/assets/games.js   Teleport, Quantum die, CHSH game
   src/assets/ibm.js     the reader's IBM Quantum connection and "Run on IBM" (key kept in the browser, sent only to IBM)
+  src/assets/q3d/       3D and VR view of circuits (Quantag q3d viewer from quantag/quantum_web, three.js r160 with WebXR, a
+                        calibration snapshot of ibm_fez from qiskit-ibm-runtime's FakeFez); loaded only on pages with .q3d-widget
   src/assets/qarm/      libqarm.js, wasi.js and libqarm.wasm, copied from cpu-qpu bindings/js: compiles circuits for the device
 ```
 

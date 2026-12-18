@@ -455,6 +455,12 @@
     s.addEventListener('input', draw); document.addEventListener('edu-theme', draw); draw();
   });
 
+  /* ---------- the 3D and VR view (loaded only where a page has one) ---------- */
+  if (document.querySelector('.q3d-widget')) {
+    var sc = document.createElement('script'); sc.type = 'module'; sc.src = 'assets/q3d/q3d.js';
+    window.addEventListener('load', function () { document.body.appendChild(sc); });
+  }
+
   /* ---------- questions and the score ---------- */
   /* <div class="quiz" data-id="x" data-answer="1"><p>question</p><ol><li>..</li></ol><p class="quiz__why">..</p></div>
      or data-type="number" data-answer="6.63e-34" data-tol="0.02" (relative). Answers are kept in localStorage. */

@@ -12,6 +12,12 @@ lead: The circuit you write and the circuit that runs are different. A compiler,
 <p>The compiler first chooses which physical qubit holds each of your qubits (the <b>layout</b>). Then, wherever your circuit asks for a gate between qubits that are not neighbours, it inserts SWAP gates to bring them together (<b>routing</b>). Each SWAP is three two-qubit gates.</p>
 <p>This is the main reason a circuit grows. A circuit in which every qubit talks to every other, such as the Fourier transform, can become several times deeper on a chip. On trapped ions, where any pair can interact, routing costs nothing.</p>
 
+<h2>See it in 3D, or in VR</h2>
+<p>The view below shows the same circuit twice. <b>As written</b>: your qubits on a line, time running upwards, one shape per gate. <b>Compiled for ibm_fez</b>: the 156 qubits of IBM's Heron processor on its heavy-hex lattice, with the circuit after QNative's compiler has placed it on well-calibrated neighbouring qubits, routed it and rewritten every gate into CZ, RZ, SX and X. The compiler is the one QNative uses for real runs, running in your browser. The qubits your circuit does not use are faded.</p>
+<p>Drag to turn the scene, scroll to zoom. With a VR headset (Meta Quest or any WebXR browser), press <b>Enter VR</b> and walk through the circuit. Try <code>cx 0 3</code> on four qubits, or a GHZ state of eight, and watch the gate count grow.</p>
+<div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
+<p>The calibration used here is a snapshot that ships with Qiskit's model of ibm_fez, not today's. With your own IBM account, <b>Run on IBM</b> compiles against today's calibration (<a href="ibm.html">Run on IBM Quantum</a>).</p>
+
 <h2>Step 3: making it shorter</h2>
 <p>The compiler then simplifies: neighbouring gates that cancel are removed, runs of one-qubit gates are merged into one, two-qubit blocks are resynthesized with fewer gates. Higher optimization levels try harder and take longer.</p>
 <p>A good compiler also uses the <b>calibration data</b> of the day. Qubits on the same chip differ in quality by a factor of several, so placing the circuit on the best ones can matter more than any other step.</p>
@@ -30,6 +36,21 @@ lead: The circuit you write and the circuit that runs are different. A compiler,
 
 <div class="run"><h3>Run it with QNative</h3>
 <p>When you choose the backend of a device, QNative compiles the circuit for it: native gates, layout and routing on the device's coupling map. See <a href="https://docs.qnative.site/runtimes/transpiler.html">The device compiler</a> for the steps and their results.</p></div>
+
+<div class="quiz" data-id="comp-1" data-answer="2">
+<p>Which gates does a circuit become on ibm_fez?</p>
+<ol><li>H, CX and T</li><li>Any gate the user writes</li><li>CZ, RZ, SX and X</li><li>Only SWAP and measurement</li></ol>
+<p class="quiz__why">These are the native gates of IBM's Heron processors. Everything else is rewritten into them.</p>
+</div>
+<div class="quiz" data-id="comp-2" data-type="number" data-answer="3" data-tol="0">
+<p>How many CZ or CX gates does one SWAP cost?</p>
+<p class="quiz__why">Three: SWAP = CX CX CX with alternating directions.</p>
+</div>
+<div class="quiz" data-id="comp-3" data-answer="1">
+<p>Why does the compiler look at calibration data when it chooses the layout?</p>
+<ol><li>To find the qubits nearest the centre of the chip</li><li>Qubits and couplers differ in error rate, and the best ones give better results</li><li>Calibration data sets the number of shots</li></ol>
+<p class="quiz__why">Readout and two-qubit gate errors vary by several times across a chip; a good layout avoids the worst ones.</p>
+</div>
 
 <h2>Check yourself</h2>
 <ol class="tasks">
