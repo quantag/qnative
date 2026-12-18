@@ -192,6 +192,14 @@
     .links a { border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 15px; color: #E6E8FF; }
     .links a:hover { border-color: var(--accent2); }
     @media (max-width: 960px) { .forms { grid-template-columns: minmax(0,1fr); } }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .stack .lv { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 12px; }
+    .stack .lb { display: block; font-size: 12.5px; color: var(--dim); margin-bottom: 6px; }
+    .stack .row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stack i { font-style: normal; font-size: 13.5px; padding: 5px 10px; border-radius: 8px; background: rgba(255,255,255,.07); color: #E6E8FF; }
+    .stack i.w { flex: 1; text-align: center; }
+    .stack i.q { background: linear-gradient(180deg, rgba(48,199,219,.28), rgba(78,97,246,.22)); border: 1px solid var(--glow); color: #fff; font-weight: 700; }
+    .stack i.hw { font-weight: 700; padding: 10px; }
   </style>
 </head>
 <body>
@@ -216,14 +224,12 @@
       <a class="btn" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Try it in the browser</a>
       <a class="btn ghost" href="qisa.html">How it compares</a>
     </div>
-    <div class="hub">
-      <div class="core"><b>QISA</b><span>25 quantum commands</span></div>
-      <div class="down">↓↓↓</div>
-      <div class="legs">
-        <div>ARM extension<small>inside your binary</small></div>
-        <div>Library<small>ported everywhere</small></div>
-        <div>BASIQ<small>a language</small></div>
-      </div>
+    <div class="stack" aria-label="The QNative stack, from hardware up">
+      <div class="lv"><span class="lb">Applications</span><div class="row"><i>search</i><i>optimization</i><i>chemistry</i><i>physics</i><i>learning</i></div></div>
+      <div class="lv"><span class="lb">Languages and platforms</span><div class="row"><i>C / C++</i><i>Excel</i><i>SQL</i><i>Python</i><i>JavaScript</i><i class="q">BASIQ</i><i>microcontrollers</i></div></div>
+      <div class="lv"><span class="lb">QNative runtime</span><div class="row"><i class="w q">library · simulator · compiler to the chip's gates</i></div></div>
+      <div class="lv"><span class="lb">Instruction sets</span><div class="row"><i class="w">CPU ISA</i><i class="w q">QISA</i></div></div>
+      <div class="lv"><span class="lb">Hardware</span><div class="row"><i class="w hw">CPU</i><i class="w hw">QPU</i></div></div>
     </div>
   </div>
 </div>
@@ -234,8 +240,8 @@
     <div class="forms">
       <div class="form">
         <div class="num">1</div>
-        <h3>An extension of the ARM instruction set</h3>
-        <p>Quantum instructions inside ordinary ARM programs, and x86-64 too. Build once with your usual compiler. On a plain CPU the
+        <h3>Extends the CPU instruction set</h3>
+        <p>Quantum instructions inside ordinary programs. Build once with your usual compiler. On a plain CPU the
           program computes the answer classically; under a QNative runtime the same binary runs on a simulator or a quantum computer.</p>
 <pre><span class="k">static int</span> marked(<span class="k">int</span> x)
 { <span class="k">return</span> x == 5; }
@@ -275,7 +281,7 @@ qnative.<span class="q">counts</span>(<span class="s">"h 0; cx 0 1"</span>)</pre
 <!-- 3. MORE -->
 <section class="alt">
   <div class="wrap">
-    <h2>For the curious</h2>
+    <h2>Under the hood</h2>
     <p class="sub">The details live on their own page.</p>
     <div class="links">
       <a href="qisa.html#six">One algorithm, six ways</a>
