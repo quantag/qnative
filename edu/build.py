@@ -23,7 +23,7 @@ SITE_URL = "https://edu.qnative.site"   # where the portal is published
 
 # (section, [pages]) in reading order
 NAV = [
-    ("Course", ["index", "ran"]),
+    ("Course", ["index"]),
     ("1. Linear algebra", ["complex-numbers", "vectors", "matrices", "eigenvalues", "tensor-product"]),
     ("2. Quantum physics", ["experiments", "superposition", "measurement", "evolution", "no-cloning"]),
     ("3. The quantum computer", ["qubit", "bloch-sphere", "quantum-computer", "hardware", "noise"]),
