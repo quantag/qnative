@@ -1,0 +1,5 @@
+build-fprime-automatic-*
+build-artifacts
+lib/fprime
+logs
+*.dat

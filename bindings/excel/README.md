@@ -64,6 +64,7 @@ Arguments in brackets can be left out.
 | `QMOLECULE(geometry, [options], [charge], [multiplicity], [electrons], [orbitals])` | a molecule's Hamiltonian from its atoms: rows of a Pauli string and its coefficient (Hartree-Fock in STO-3G or 6-31G, H to Ar; `"info"` among the options: the facts) |
 | `QUCCSD(electrons, orbitals, [mapping], [multiplicity], [excitations])` | the UCCSD ansatz for that molecule, an operation in each row |
 | `QEC(code, distance, [rounds], [noise], [shots], [backend])` | a row: the logical error rate of a qubit kept in a code (`repetition` or `surface`) on the simulator with noise, and its standard error |
+| `QLATTICE(model, lattice, [parameters], [options])` | a table of two columns: the Hamiltonian of a lattice model (`ising`, `heisenberg`, `xy`, `hubbard`) on a chain (`8`), a rectangle (`"4x3"`) or a range of bonds; with the option `ansatz` a column of operations, the circuit for `QVQE`; with an observable's name (`magnetization`, `double`, ...) that operator |
 | `QNATIVE([backend])` | the add-in's version, and what the backend is; `QNATIVE("jobs")`: a table of the jobs sent to a quantum computer (when, the job's number, the device, the instruction, what it held) |
 
 A function that returns a table fills several cells. In Microsoft 365 it spills by itself. In older versions,

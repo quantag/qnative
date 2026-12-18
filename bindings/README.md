@@ -30,6 +30,7 @@ functions are exported.
 | `qarm_lib_version`, `qarm_lib_isa` | the library's version (1.0.0) and the QISA version it implements |
 | `qarm_lib_set`, `qarm_lib_get`, `qarm_lib_backend` | settings, by their environment variables' names: `QARM_BACKEND`, `QARM_CONFIG`, `QARM_SEED`, ... |
 | `qarm_lib_on_message`, `qarm_lib_last_message` | the runtime's reports (and the reasons it refuses a call) to your function instead of stderr |
+| `qarm_lib_debug_open`, `_step`, `_goto`, `_text`, `_state`, `_seed`, `_close`, `_break` | a circuit walked gate by gate on a state vector, for debuggers (`qarm-debug`) |
 
 The settings matter for a DLL. On Windows the library has its own C runtime, so a variable that a host sets in
 its environment after starting, such as `os.environ` in Python, does not reach it. `qarm_lib_set` does.
@@ -123,6 +124,26 @@ backends run on the chip; the most qubits is set when the program runs (`qnative
 14 with 512 KB). `qnative_stm32_check()` runs `core/check.c` and the chip's limits; `tests/test_stm32.py` links the
 zip's example with the zip's libraries and runs it in QEMU on each core. Details: the documentation's STM32 page.
 
+## Arduino
+
+`packaging/build_arduino.py` makes `qnative-arduino.zip`, the Arduino library QNative, of the two zips above: it
+compiles nothing, and puts their `libqnative.a` where the Arduino builder looks for a precompiled library
+(`src/<build.mcu>`), with `QNative.h`, `QNative.cpp` and the example GHZ of `packaging/arduino`. For boards of the
+cores esp32 (Espressif) and STM32 (STMicroelectronics). `tests/test_arduino.py` compiles the example with arduino-cli
+for a board of each folder and runs it in Espressif's QEMU on the ESP32 and the ESP32-C3. Details: the
+documentation's Arduino page.
+
+## F Prime: `fprime/`
+
+A component for NASA's flight software framework F Prime: `QNative.Quantum` (`fprime/QNative/Quantum`: the FPP model
+and C++), an active component that runs circuits and QAOA on the on-board simulator, with commands, events,
+telemetry and the parameter `MAX_QUBITS`. Users get `qnative-fprime.zip` (`packaging/build_fprime.py`): the folder as
+an F Prime library, `libqnative.a` for Linux x86-64 and AArch64 without sources (the same C files as STM32, with the
+settings of `fprime/library/qnative_config.h`: no HTTP client, nothing loaded at run time), and `fprime/example`, an
+F Prime project with the deployment `QNativeDemo`. `tests/test_fprime.py` builds the example with F Prime 4.4.2 and
+runs the example's test through the F Prime ground system. Run in simulation only: nothing here has flown.
+Details: the documentation's F Prime page.
+
 ## Flipper Zero: `flipper/`
 
 An app for the Flipper Zero (an STM32WB55): a circuit of up to 12 qubits and 32 columns on the screen (4 and 8 of them at a time), its gates placed with
@@ -157,6 +178,16 @@ must be on `PATH` at run time.
 QARM_LIB_DIR=build/libqarm cargo run --example demo
 ```
 
+## Python for PyPI: `python-qnative/`
+
+The Python package `qnative` (`pip install qnative`): the QNative functions for Python (`qnative.qaoa`,
+`qnative.vqe`, `qnative.molecule`, ...) on ctypes, with no dependencies, and `python/libqarm.py` in it as
+`qnative.libqarm`. `packaging/build_pypi.py` makes a wheel for each system with libqarm in it (built with
+`QARM_QNATIVE=ON` and `QARM_CURL_DLOPEN=ON`); `tests/test_pypi.py` installs one with pip and uses it. See
+`python-qnative/README.md`.
+
+The npm package `qnative` is `js/`: `packaging/build_npm.py`, `tests/test_npm.py`.
+
 ## Go: `go-qnative/`
 
 The Go module `github.com/quantag/qnative-go`: the QNative functions for Go (`qnative.QAOA`, `qnative.VQE`, ...), with
@@ -183,6 +214,11 @@ charts, and `examples/excel/QNative-usecases.xlsx` answers six business question
 An Office add-in with the same functions as custom functions, with the same formulas (`=QCOUNTS("h 0; cx 0 1", 1000)`), running
 libqarm in WebAssembly in the browser: for Excel on the web, on Mac, and on Windows without `qnative.xll`. Install it
 from its `manifest.xml` (Upload My Add-in). See [excel-web/README.md](excel-web/README.md).
+
+## DuckDB: `duckdb/`
+
+The same functions as an extension of DuckDB (1.3 and later), one file with libqarm in it: `FROM qcounts(...)`,
+`SELECT qvqe(...)`, `SELECT qaoa_agg(i, j, w) FROM cost`. See [duckdb/README.md](duckdb/README.md).
 
 ## PostgreSQL: `postgres/`
 

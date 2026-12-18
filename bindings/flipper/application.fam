@@ -16,3 +16,20 @@ App(
     fap_weburl="https://docs.qnative.site/runtimes/flipper.html",
     fap_description="A quantum circuit of up to 12 qubits: place gates, run it, see the outcomes",
 )
+
+# QuantGames: quantum games for two Flippers (docs/site/runtimes/quantgames.md)
+App(
+    appid="quantgames",
+    name="QuantGames",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="quantgames_app",
+    requires=["gui", "storage", "expansion", "subghz"],
+    sources=["qgames.c", "qg_play.c", "qg_draw.c", "quantgames.c", "qnative_ibm.c", "qflip_sim.c"],  # the last for qnative_ibm.c
+    stack_size=4 * 1024,
+    fap_category="Games",
+    fap_icon="qnative_10px.png",
+    fap_version="1.0",
+    fap_author="Quantag IT Solutions GmbH",
+    fap_weburl="https://docs.qnative.site/runtimes/quantgames.html",
+    fap_description="Quantum games for two Flippers: a die teleported from one to the other",
+)

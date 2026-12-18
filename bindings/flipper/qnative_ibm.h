@@ -23,6 +23,19 @@ void qibm_free(QIbm *ibm);
 void qibm_send_circuit(QIbm *ibm, const qf_circuit *circuit, int shots);
 void qibm_send_algorithm(QIbm *ibm, const char *name, int n, int shots);
 
+/* for a game (quantgames.c), which draws its own screens: sends a circuit in QNative's language of up to 16 qubits
+ * for so many runs, and keeps every run's outcome (bit k: qubit k) in the order IBM gave them. While it waits, call
+ * qibm_poll; then ask what came. */
+void qibm_send_runs(QIbm *ibm, const char *text, int shots);
+bool qibm_done(const QIbm *ibm);        /* the answer ended: the runs, or an error */
+bool qibm_connected(const QIbm *ibm);   /* IBM Quantum took the key: the board talks to it */
+const char *qibm_error(const QIbm *ibm);  /* "" when there is none */
+const char *qibm_status(const QIbm *ibm); /* what the board says it is doing */
+const char *qibm_job(const QIbm *ibm);
+const char *qibm_device(const QIbm *ibm);
+int qibm_runs(const QIbm *ibm, const uint16_t **run);
+void qibm_stop(QIbm *ibm);              /* stops waiting; the job goes on at IBM */
+
 /* reads what the board sent; call it a few times a second while the screen is shown */
 void qibm_poll(QIbm *ibm);
 

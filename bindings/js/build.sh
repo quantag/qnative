@@ -33,6 +33,6 @@ $cc -O2 -DQARM_RUNTIME -DQARM_NO_CURL -iquote "$root/include" -iquote "$root/qke
   "$root"/qkernel/libqarm/qarm_ibm.c "$root"/qkernel/libqarm/qarm_qdmi.c "$root"/qkernel/libqarm/qarm_qrmi.c "$root"/qkernel/libqarm/qarm_iqm.c "$root"/qkernel/libqarm/qarm_qbraid.c \
   "$root"/qkernel/libqarm/qarm_target.c \
   "$root"/qkernel/libqarm/qarm_resynth.c "$root"/qkernel/libqarm/qarm_search.c \
-  "$root"/qkernel/libqarm/qarm_embed.c "$root"/qkernel/libqarm/qarm_dwave.c "$root"/qkernel/libqarm/qarm_anneal.c "$root"/qkernel/core/qnative_core.c \
+  "$root"/qkernel/libqarm/qarm_embed.c "$root"/qkernel/libqarm/qarm_dwave.c "$root"/qkernel/libqarm/qarm_anneal.c "$root"/qkernel/libqarm/qarm_qir.c "$root"/qkernel/libqarm/qarm_debug.c "$root"/qkernel/core/qnative_core.c \
   -o "${OUT:-$here/libqarm.wasm}" -lm
 echo "${OUT:-bindings/js/libqarm.wasm}: $(wc -c < "${OUT:-$here/libqarm.wasm}") bytes"

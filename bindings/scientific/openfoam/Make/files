@@ -1,0 +1,4 @@
+qnativeSolver.C
+qnativeScientific.c
+
+LIB = $(FOAM_USER_LIBBIN)/libqnativeFoam

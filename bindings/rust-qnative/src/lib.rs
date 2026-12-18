@@ -348,8 +348,8 @@ pub struct Qec {
 }
 
 /// The QNative functions, in the core's order.
-pub const FUNCTIONS: [&str; 12] =
-    ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT"];
+pub const FUNCTIONS: [&str; 13] =
+    ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"];
 
 /// QNATIVE: the version, the backend and the config file in use.
 pub fn info() -> Result<String> {
@@ -553,7 +553,7 @@ pub fn hamiltonian(terms: &[(&str, f64)]) -> String {
     terms.iter().map(|(p, c)| format!("{p} {}", number(*c))).collect::<Vec<_>>().join("; ")
 }
 
-/// The version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.5)".
+/// The version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.6)".
 pub fn runtime() -> Result<String> {
     let lib = library()?;
     let _g = GATE.lock().unwrap_or_else(|e| e.into_inner());

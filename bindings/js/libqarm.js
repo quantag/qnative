@@ -221,6 +221,32 @@ export class Library {
     });
   }
 
+  /** For a page that talks to IBM Quantum itself: the body of a Sampler job (POST /jobs) for the circuit on device,
+   *  transpiled here for it (placed, routed, in cz, rz and sx) from IBM's JSON of GET /backends/{device}/configuration
+   *  and /properties (objects or text). Returns { body, twoQubitGates }; the job's results go to ibmCounts. */
+  ibmJob(qubits, gates, { shots = 1000, device, configuration, properties } = {}) {
+    return this._with((a) => {
+      const text = (s) => { const b = new TextEncoder().encode((typeof s === "string" ? s : JSON.stringify(s)) + "\0"); const p = a(b.length); this._u8.set(b, p); return p; };
+      const [g, n] = this._gates(a, gates), c = a(12), tw = a(4), dv = this._dv;
+      dv.setUint32(c, qubits, true); dv.setUint32(c + 4, n, true); dv.setUint32(c + 8, g, true);
+      const p = this._call(this._x.qarm_rt_ibm_job, c, shots, text(device ?? ""), text(configuration ?? ""), text(properties ?? ""), tw);
+      if (!p) throw this._fail();
+      try { return { body: JSON.parse(this._cstr(p)), twoQubitGates: this._dv.getInt32(tw, true) }; } finally { this._x.free(p); }
+    });
+  }
+
+  /** The counts of a job that ibmJob made, from IBM's GET /jobs/{id}/results: { "bits": count }, qubit 0 last. */
+  static ibmCounts(results, qubits) {
+    const samples = results?.results?.[0]?.data?.c?.samples;
+    if (!Array.isArray(samples)) throw new QarmError("not the results of a Sampler job: no results[0].data.c.samples");
+    const counts = {};
+    for (const h of samples) {
+      const k = BigInt(h.startsWith("0x") ? h : "0x" + h).toString(2).padStart(qubits, "0");
+      counts[k] = (counts[k] ?? 0) + 1;
+    }
+    return counts;
+  }
+
   /** QDCIRC: one BigInt per shot, the classical register (bit k = clbit k). */
   dcircuit(qubits, clbits, gates, { shots = 1000 } = {}) {
     return this._with((a) => {
@@ -349,10 +375,14 @@ export class Library {
   /** QRESULT: the result of a job that QCOUNTS sent to IBM with a ticket. The module has no ibm backend, so it has
    *  no tickets and the call is refused; it is here so that the module has every QNative function. */
   QRESULT(ticket, outcomes, again) { return this.call("QRESULT", ticket, outcomes, again); }
+  /** QLATTICE: a lattice model's Hamiltonian, [[pauli, coefficient], ...]. model: ising, heisenberg, xy or hubbard;
+   *  lattice: the sites of a chain, "4x3", or bonds [[0, 1], [1, 2], ...]; parameters: "J=1 h=0.5"; options: words
+   *  (periodic, info, "ansatz 2": the circuit for QVQE, an observable such as magnetization) */
+  QLATTICE(model, lattice, parameters, options) { return this.call("QLATTICE", model, lattice, parameters, options); }
 }
 
 /** The QNative functions, in the order of bindings/core's enum (QN_F_NATIVE, ...). */
-export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT"];
+export const QN_FUNCTIONS = ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"];
 
 /** A Hamiltonian and an ansatz loaded on the backend; close() frees it. */
 export class VQE {

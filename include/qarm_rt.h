@@ -65,7 +65,22 @@ QARM_API int qarm_rt_circuit_bits(const qarm_circuit *c, int shots, uint64_t *sa
  * qarm_rt_circuit_bits; free() them); 0 not yet, state says where it is ("queued", "running"); -1 failed or refused. */
 QARM_API int qarm_rt_circuit_send(const qarm_circuit *c, int shots, char *ticket, size_t len);
 QARM_API int qarm_rt_circuit_fetch(const char *ticket, uint64_t **samples, int *shots, int *qubits, char *state, size_t len);
+/* For a host that talks to IBM Quantum itself (a web page): the JSON body of a Sampler job (POST /jobs) for c on
+ * device, transpiled for it from IBM's JSON of GET /backends/{device}/configuration and /properties. The job's
+ * data.c.samples are shots in logical bits, as qarm_rt_circuit's. *twoq: two-qubit gates after transpiling.
+ * malloc'd (free() it), or NULL refused. */
+QARM_API char *qarm_rt_ibm_job(const qarm_circuit *c, int shots, const char *device, const char *configuration,
+                               const char *properties, int *twoq);
 QARM_API int qarm_rt_dcircuit(const qarm_dcircuit *c, int shots, uint64_t *out);    /* QDCIRC: the same */
+/* QCIRC and QDCIRC as QIR (the QIR Alliance's Quantum Intermediate Representation, LLVM IR text): a QCIRC in the
+ * Base Profile (the gates, then qubit q measured into result q), a QDCIRC in the Adaptive Profile (clbit k is
+ * result k). version 1: QIR 1.0, typed pointers (Azure Quantum's form); 2: QIR 2.0, opaque pointers; 0: the
+ * settings' (QARM_QIR_VERSION, config.json's "qir": {"version": ...}; 1 by default). The text goes into buf (len
+ * bytes, NUL-terminated, cut short when too small; buf NULL: only measured); returns its whole length, as snprintf,
+ * or -1 refused (the reason as a message). Table oracles (ORACLE, PHASE) are refused. With QARM_QIR_DIR (or "qir":
+ * {"dir": ...}) set, every QCIRC and QDCIRC the program runs is also written into that folder as a .ll file. */
+QARM_API int qarm_rt_circuit_qir(const qarm_circuit *c, int version, char *buf, size_t len);
+QARM_API int qarm_rt_dcircuit_qir(const qarm_dcircuit *c, int version, char *buf, size_t len);
 QARM_API int qarm_rt_rand(void *buf, int n);                                          /* 1 from ibm's measurements, 0 pseudo */
 QARM_API int qarm_rt_caps(qarm_capabilities *caps);
 /* QEVOLVE: out[i] = <O(t_i)> within *bound (*err: the standard error on a measured backend or of qDRIFT); *how =
@@ -120,6 +135,37 @@ QARM_API const char *qarm_lib_noise(void);
 typedef void (*qarm_lib_message_fn)(const char *message, void *user);
 QARM_API void qarm_lib_on_message(qarm_lib_message_fn fn, void *user);
 QARM_API const char *qarm_lib_last_message(void);           /* the last report ("" before any) */
+
+/* ---------------------------------------------------------------- the debugger's side
+ * For gdb, lldb and IDEs (qarm-debug and its commands qstate, qstep, ...), and for a debugger without scripts, by
+ * hand: call qarm_lib_debug_step(1), then print qarm_lib_debug_text(0, 0). A session walks one circuit on a state
+ * vector of its own, a gate at a time: the ideal state, whatever the backend. Up to 24 qubits.
+ * The library calls qarm_lib_debug_break before every run of a circuit (QCIRC, QDCIRC, and a VQE problem's ansatz
+ * at its first parameters): a breakpoint there stops the program at each run, and with no session open the
+ * functions below open one on that run's circuit, which ends when the run does. */
+enum { QARM_DEBUG_CIRCUIT, QARM_DEBUG_DCIRCUIT, QARM_DEBUG_ANSATZ };       /* a qarm_circuit, qarm_dcircuit, qarm_ansatz */
+enum { QARM_DEBUG_STATE, QARM_DEBUG_PROBABILITIES, QARM_DEBUG_QUBITS, QARM_DEBUG_GATES, QARM_DEBUG_WHERE,
+       QARM_DEBUG_LAST, QARM_DEBUG_ERROR, QARM_DEBUG_QASM };
+QARM_API void qarm_lib_debug_break(void);
+/* a session on a table of the program (copied; an ORACLE or PHASE gate's values stay the program's); theta: an
+ * ansatz's parameters. 0, or -1 (why: qarm_lib_debug_text(QARM_DEBUG_ERROR, 0)) */
+QARM_API int qarm_lib_debug_open(int kind, const void *table, const double *theta);
+QARM_API void qarm_lib_debug_close(void);
+/* apply the next n gates, or go back -n; to before gate `gate`. The gates applied so far, or -1 (no circuit) */
+QARM_API long qarm_lib_debug_step(long n);
+QARM_API long qarm_lib_debug_goto(long gate);
+/* what to show, as text that ends in a new line (valid until the next call): the amplitudes (the limit largest;
+ * 0: 16), the probabilities as bars, each qubit alone (P(1), its Bloch vector, entangled or not), the gates with
+ * the next one marked (0: all; else limit around it), one line on where the session is, what the last step did
+ * (a measurement's outcome, a condition that did not hold), the last error; and the circuit as OpenQASM 2.0, for an
+ * IDE that simulates it itself: registers q and c0, c1, ... of one bit each, every line ending in "// gate N", a
+ * first comment line with the addresses of the program's table and gates, a comment for a gate with no statement */
+QARM_API const char *qarm_lib_debug_text(int what, long limit);
+/* the amplitudes themselves, 2^qubits of each, and the classical bits of a dynamic circuit: the qubits, or -1 */
+QARM_API int qarm_lib_debug_state(const double **re, const double **im, uint64_t *clbits);
+/* the random numbers of a dynamic circuit's measurements: the same seed, the same outcomes; another, another
+ * trajectory (the session replays to where it is) */
+QARM_API void qarm_lib_debug_seed(uint64_t seed);
 
 #ifdef __cplusplus
 }

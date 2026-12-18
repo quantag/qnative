@@ -188,9 +188,37 @@ static int one_qubit(comp *c, const char *g, int q)
     return 1;
 }
 
-/* the gate g on the operands, or 0: not a gate, or not its operands (why) */
-static int gate(comp *c, const char *g, const int *q, int count, char *err, size_t errlen)
+static int is_rotation(const char *g)
 {
+    return g[0] == 'r' && (g[1] == 'x' || g[1] == 'y' || g[1] == 'z') && !g[2];
+}
+
+/* rx, ry or rz by an angle in radians. As IBM's devices take it: U(a, f, l) = rz(f + pi) sx rz(a + pi) sx rz(l),
+ * with ry(a) = U(a, 0, 0) and rx(a) = U(a, -pi/2, pi/2) */
+static void rotation(comp *c, char axis, int q, double a)
+{
+    char angle[32];
+    int p = c->at[q];
+    if (axis == 'z') {
+        snprintf(angle, sizeof angle, "%.7f", a);
+        phys_rz(c, p, angle);
+        return;
+    }
+    if (axis == 'x') phys_rz(c, p, "pi/2");
+    phys_gate(c, p, "sx");
+    snprintf(angle, sizeof angle, "%.7f", a + PI);
+    phys_rz(c, p, angle);
+    phys_gate(c, p, "sx");
+    phys_rz(c, p, axis == 'x' ? "pi/2" : "pi");
+}
+
+/* the gate g on the operands, or 0: not a gate, or not its operands (why) */
+static int gate(comp *c, const char *g, const int *q, int count, double angle, char *err, size_t errlen)
+{
+    if (is_rotation(g)) {
+        for (int i = 0; i < count; i++) rotation(c, g[1], q[i], angle);
+        return 1;
+    }
     int two = !strcmp(g, "cx") || !strcmp(g, "cnot") || !strcmp(g, "cz") || !strcmp(g, "swap");
     int three = !strcmp(g, "ccx") || !strcmp(g, "toffoli");
     if (two || three) {
@@ -222,9 +250,41 @@ static int gate(comp *c, const char *g, const int *q, int count, char *err, size
     return 1;
 }
 
-/* a statement's words: the gate's name in lower case and its qubits (a range a-b gives each); the qubits' count, or
- * -1 (err) */
-static int statement(const char *s, size_t len, char *name, size_t namelen, int *q, int max, char *err, size_t errlen)
+/* an angle as QNative writes numbers: 0.5, -2, 1e-3, or with pi: pi, -pi/2, 2*pi, 3*pi/4. 1 when the text is one */
+static int angle_of(const char *s, size_t len, double *angle)
+{
+    char text[40], *end;
+    if (!len || len >= sizeof text) return 0;
+    for (size_t i = 0; i < len; i++) text[i] = (char)tolower((unsigned char)s[i]);
+    text[len] = 0;
+    char *p = text, *pi = strstr(text, "pi");
+    double v = 1;
+    if (!pi) {
+        v = strtod(text, &end);
+        if (end == text || *end) return 0;
+    } else {
+        if (*p == '-') v = -1, p++;
+        else if (*p == '+') p++;
+        if (p != pi) { /* a factor: 2*pi or 2pi */
+            v *= strtod(p, &end);
+            if (end == p || (*end == '*' ? end + 1 : end) != pi) return 0;
+        }
+        v *= PI;
+        if (pi[2] == '/') {
+            double d = strtod(pi + 3, &end);
+            if (end == pi + 3 || *end || d == 0) return 0;
+            v /= d;
+        } else if (pi[2]) return 0;
+    }
+    if (v != v || v > 1000 || v < -1000) return 0;
+    *angle = v;
+    return 1;
+}
+
+/* a statement's words: the gate's name in lower case and its qubits (a range a-b gives each), and after the qubit
+ * of rx, ry and rz the angle; the qubits' count, or -1 (err) */
+static int statement(const char *s, size_t len, char *name, size_t namelen, int *q, int max, double *angle, char *err,
+                     size_t errlen)
 {
     size_t i = 0, k = 0;
     int count = 0;
@@ -235,6 +295,15 @@ static int statement(const char *s, size_t len, char *name, size_t namelen, int 
     while (i < len) {
         while (i < len && (isspace((unsigned char)s[i]) || s[i] == ',')) i++;
         if (i == len) break;
+        if (count && is_rotation(name)) { /* the rest is the angle */
+            size_t end = len;
+            while (end > i && isspace((unsigned char)s[end - 1])) end--;
+            if (!angle_of(s + i, end - i, angle)) {
+                snprintf(err, errlen, "%s: \"%.10s\" is not an angle", name, s + i);
+                return -1;
+            }
+            return -2 - count; /* the qubits, and an angle with them */
+        }
         if (!isdigit((unsigned char)s[i])) {
             snprintf(err, errlen, "%s: \"%.10s\" is not a qubit", name, s + i);
             return -1;
@@ -257,6 +326,10 @@ static int statement(const char *s, size_t len, char *name, size_t namelen, int 
             q[count++] = v;
         }
     }
+    if (is_rotation(name)) {
+        snprintf(err, errlen, "%s takes a qubit and an angle", name);
+        return -1;
+    }
     return count;
 }
 
@@ -275,8 +348,10 @@ char *qfw_compile(const char *text, const int *chain, int chain_len, int *qubits
     int n = 0, statements = 0;
     for (const char *s = text; *s;) {
         size_t len = strcspn(s, ";\n");
-        int count = statement(s, len, name, sizeof name, q, QFW_MAX_QUBITS, err, errlen);
-        if (count < 0) goto done;
+        double angle = 0;
+        int count = statement(s, len, name, sizeof name, q, QFW_MAX_QUBITS, &angle, err, errlen);
+        if (count == -1) goto done;
+        if (count < 0) count = -2 - count;
         for (int i = 0; i < count; i++)
             if (q[i] + 1 > n) n = q[i] + 1;
         statements += name[0] != 0;
@@ -295,8 +370,10 @@ char *qfw_compile(const char *text, const int *chain, int chain_len, int *qubits
     add(&c->out, "OPENQASM 3.0;\ninclude \"stdgates.inc\";\nbit[%d] c;\n", n);
     for (const char *s = text; *s;) {
         size_t len = strcspn(s, ";\n");
-        int count = statement(s, len, name, sizeof name, q, QFW_MAX_QUBITS, err, errlen);
-        if (name[0] && !gate(c, name, q, count, err, errlen)) goto done;
+        double angle = 0;
+        int count = statement(s, len, name, sizeof name, q, QFW_MAX_QUBITS, &angle, err, errlen);
+        if (count < 0) count = -2 - count;
+        if (name[0] && !gate(c, name, q, count, angle, err, errlen)) goto done;
         s += len + (s[len] != 0);
     }
     for (int p = 0; p < n; p++) flush(c, p);
@@ -478,6 +555,7 @@ int qfw_ibm_run(const qfw_ibm *ibm, const char *qasm, int qubits, int shots, uin
         snprintf(err, errlen, "out of memory");
         goto done;
     }
+    say(ibm, "IBM: connected"); /* IBM Cloud took the key: from here on the board talks to IBM Quantum */
     say(ibm, "IBM: sending the job");
     int st = api(ibm, tok, "POST", "/jobs", body.s, &resp, err, errlen);
     if (st < 0) goto done;
@@ -669,6 +747,10 @@ void qfw_run_line(const qfw_settings *s, const qfw_ibm *base, const char *line, 
         goto fail;
     }
     if (!(qasm = qfw_compile(text, chain, chain_len, &n, &twoq, err, sizeof err))) goto fail;
+    if (line[0] == 'T' && n > QFW_RUN_QUBITS) {
+        snprintf(err, sizeof err, "%d qubits: each run is sent for up to %d", n, QFW_RUN_QUBITS);
+        goto fail;
+    }
     send(&to, "N %d %d %d", n, shots, twoq);
 
     waiting w = {&to, base};
@@ -680,8 +762,23 @@ void qfw_run_line(const qfw_settings *s, const qfw_ibm *base, const char *line, 
     if (job[0]) send(&to, "J %s", job);
     if (got < 0) goto fail;
 
-    /* the outcomes and their counts: sort the rows, then count the runs of equal ones */
     int bytes = (n + 7) / 8;
+    if (line[0] == 'T') { /* every run in the order IBM gave them: T lines of hexadecimal digits */
+        char runs[QFW_RUN_LINE + 1];
+        int digits = (n + 3) / 4, k = 0;
+        for (int i = 0; i < got; i++) {
+            unsigned v = 0;
+            for (int b = bytes - 1; b >= 0; b--) v = v << 8 | samples[(size_t)i * (size_t)bytes + (size_t)b];
+            for (int d = digits - 1; d >= 0; d--) runs[k++] = "0123456789abcdef"[v >> (4 * d) & 15];
+            if (k + digits > QFW_RUN_LINE || i == got - 1) {
+                runs[k] = 0, k = 0;
+                send(&to, "T %s", runs);
+            }
+        }
+        send(&to, ".");
+        goto done;
+    }
+    /* the outcomes and their counts: sort the rows, then count the runs of equal ones */
     for (int i = 1; i < got; i++) { /* insertion sort: at most QFW_MAX_SHOTS rows */
         uint8_t row[(QFW_MAX_QUBITS + 7) / 8];
         memcpy(row, samples + (size_t)i * (size_t)bytes, (size_t)bytes);

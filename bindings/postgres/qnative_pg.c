@@ -15,6 +15,7 @@
  *   SELECT * FROM qec(code, distance, [rounds], [noise], [shots], [backend]);  rate, standard_error
  *   SELECT * FROM qanneal(cost, [reads], [backend]);                         as qaoa's, by annealing (dwave: D-Wave)
  *   SELECT * FROM qresult(ticket, [outcomes], [again]);                      the job of a ticket: as qcounts, or its state
+ *   SELECT qlattice(model, lattice, [parameters], [options]);                a lattice model's Hamiltonian, as text
  *
  * This file is the PostgreSQL adapter of the QNative functions (qkernel/core/qnative_core.c has the functions
  * themselves, the same for every host, Excel among them): it turns SQL values into the core's, a result into a
@@ -70,6 +71,8 @@ PGDLLEXPORT Datum qmolecule(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qmolecule_atom(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qmolecule_info(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum quccsd(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qlattice(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qlattice_info(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qec(PG_FUNCTION_ARGS);
 
 /* ---------------------------------------------------------------- settings */
@@ -276,6 +279,8 @@ PG_FUNCTION_INFO_V1(qmolecule);
 PG_FUNCTION_INFO_V1(qmolecule_info);
 PG_FUNCTION_INFO_V1(qmolecule_atom);
 PG_FUNCTION_INFO_V1(quccsd);
+PG_FUNCTION_INFO_V1(qlattice);
+PG_FUNCTION_INFO_V1(qlattice_info);
 PG_FUNCTION_INFO_V1(qec);
 
 /* qnative([backend]) -> text */
@@ -637,6 +642,51 @@ Datum quccsd(PG_FUNCTION_ARGS)
     for (int i = 0; i < r.rows; i++) appendStringInfo(&s, "%s%s", i ? "; " : "", r.c[i].text);
     qn_free(&r);
     PG_RETURN_TEXT_P(cstring_to_text_with_len(s.data, s.len));
+}
+
+/* qlattice(model, lattice, [parameters], [options]) -> text: a lattice model's Hamiltonian (or, by its options, an
+ * observable) as qenergy, qvqe and qevolve take it ("IIZZ -1; IIIX -1; ..."), or its circuit for qvqe (the option
+ * ansatz: "h 0; h 1; rot IIZZ p0 1; ..."). The lattice is text: '8', '4x3', or bonds '0 1; 1 2; 2 0' */
+Datum qlattice(PG_FUNCTION_ARGS)
+{
+    call c;
+    qn_result r;
+    StringInfoData s;
+    for (int i = 0; i < 4; i++) a_text(&c, i, fcinfo, i);
+    a_none(&c, 4);
+    a_none(&c, 5);
+    run(QN_F_LATTICE, &c, &r);
+    initStringInfo(&s);
+    for (int i = 0; i < r.rows; i++) {
+        if (r.cols == 2) appendStringInfo(&s, "%s%s %.17g", i ? "; " : "", r.c[2 * i].text, r.c[2 * i + 1].num);
+        else appendStringInfo(&s, "%s%s", i ? "; " : "", r.c[i].text);
+    }
+    qn_free(&r);
+    PG_RETURN_TEXT_P(cstring_to_text_with_len(s.data, s.len));
+}
+
+/* qlattice_info(model, lattice, [parameters], [options]) -> table(name text, value float8): the model's facts */
+Datum qlattice_info(PG_FUNCTION_ARGS)
+{
+    call c;
+    qn_result r;
+    TupleDesc desc;
+    Tuplestorestate *ts = rows_begin(fcinfo, InvalidOid, NULL, &desc);
+    char *options = psprintf("%s info", PG_ARGISNULL(3) ? "" : text_to_cstring(PG_GETARG_TEXT_PP(3)));
+    for (int i = 0; i < 3; i++) a_text(&c, i, fcinfo, i);
+    a_cstring(&c, 3, options);
+    a_none(&c, 4);
+    a_none(&c, 5);
+    run(QN_F_LATTICE, &c, &r);
+    for (int i = 0; i < r.rows; i++) {
+        Datum v[2];
+        bool nulls[2] = {false, false};
+        v[0] = CStringGetTextDatum(r.c[2 * i].text);
+        v[1] = Float8GetDatum(r.c[2 * i + 1].num);
+        tuplestore_putvalues(ts, desc, v, nulls);
+    }
+    qn_free(&r);
+    return (Datum)0;
 }
 
 /* qec(code, distance, [rounds], [noise], [shots], [backend]) -> (rate float8, standard_error float8) */

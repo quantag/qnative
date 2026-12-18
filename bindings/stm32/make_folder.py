@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 HERE = os.path.join(ROOT, "bindings", "stm32")
 LIB = os.path.join(ROOT, "qkernel", "libqarm")
 SOURCES = [os.path.join(LIB, f) for f in ("qarm_rt.c", "qarm_sim.c", "qarm_json.c", "qarm_ibm.c", "qarm_qdmi.c",
-                                          "qarm_qrmi.c", "qarm_iqm.c", "qarm_qbraid.c", "qarm_target.c", "qarm_resynth.c", "qarm_search.c", "qarm_embed.c", "qarm_dwave.c", "qarm_anneal.c")] + \
+                                          "qarm_qrmi.c", "qarm_iqm.c", "qarm_qbraid.c", "qarm_target.c", "qarm_resynth.c", "qarm_search.c", "qarm_embed.c", "qarm_dwave.c", "qarm_anneal.c", "qarm_qir.c")] + \
           [os.path.join(ROOT, "qkernel", "core", "qnative_core.c")]
 HEADERS = [os.path.join(ROOT, "include", h) for h in ("qarm.h", "qarm_isa.h", "qarm_rt.h", "qarm_sv.h", "qarm_opt.h",
                                                       "qarm_lib.h")] + \

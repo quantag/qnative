@@ -1,0 +1,24 @@
+#
+# QNative for Nek5000: two shear layers in a periodic box, set off by a perturbation made of numbers measured on
+# qubits (shear.usr)
+#
+[GENERAL]
+numSteps = 1500
+dt = 1e-03
+writeInterval = 250
+dealiasing = yes
+filtering = hpfrt
+filterWeight = 50
+filterCutOffRatio = 0.9
+
+[PROBLEMTYPE]
+equation = incompNS
+
+[PRESSURE]
+residualTol = 1e-08
+residualProj = yes
+
+[VELOCITY]
+residualTol = 1e-08
+density = 1.
+viscosity = -10000

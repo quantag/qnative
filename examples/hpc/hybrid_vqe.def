@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Quantag IT Solutions GmbH
+#
+# hybrid_vqe in an Apptainer image, with libqarm and Open MPI inside:
+#
+#   apptainer build hybrid_vqe.sif hybrid_vqe.def          in the folder with hybrid_vqe.c
+#   mpirun -n 8 apptainer exec hybrid_vqe.sif hybrid_vqe 16 2 40
+#
+# The MPI outside starts the ranks and the MPI inside talks to it, so the two must be compatible: build the image
+# from the distribution whose Open MPI matches the cluster's, or change the packages below to the cluster's MPI.
+Bootstrap: docker
+From: ubuntu:24.04
+
+%files
+    hybrid_vqe.c /opt/hybrid_vqe.c
+
+%post
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        ca-certificates curl gcc libc6-dev libopenmpi-dev openmpi-bin libcurl4 libgomp1
+    mkdir -p /opt/qarm
+    curl -fsSL "https://github.com/quantag/qnative-releases/releases/latest/download/qarm-linux-$(uname -m).tar.gz" \
+        | tar xz --strip-components=1 -C /opt/qarm
+    mpicc -O2 -DQARM_RUNTIME -I/opt/qarm/include/qarm /opt/hybrid_vqe.c -o /usr/local/bin/hybrid_vqe \
+        -L/opt/qarm/lib/qarm -lqarm -Wl,-rpath,/opt/qarm/lib/qarm -lm
+    rm -rf /var/lib/apt/lists/*
+
+%environment
+    export QARM=/opt/qarm
+
+%runscript
+    exec hybrid_vqe "$@"

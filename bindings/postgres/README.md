@@ -160,7 +160,7 @@ operating-system user only, since it holds the API key.
 | `qnative--1.0--1.1.sql` | what version 1.1 adds: `qaoa` (a database that has 1.0: `ALTER EXTENSION qnative UPDATE`) |
 | `qnative--1.2--1.3.sql` | what version 1.3 adds: `qmolecule`, `qmolecule_info`, `quccsd` |
 | `qnative--1.3--1.4.sql` | what version 1.4 adds: `qanneal` |
-| `qnative--1.4--1.5.sql` | what version 1.5 adds: `qresult`, a job's result by its ticket |
+| `qnative--1.4--1.5.sql` | what version 1.5 adds: `qresult`, a job's result by its ticket; `qlattice`, `qlattice_info` |
 | `qnative.control` | the extension's description for PostgreSQL |
 | `../core/qnative_core.c` | the functions themselves, the same for every host |
 

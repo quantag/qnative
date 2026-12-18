@@ -171,7 +171,7 @@ func cells(a any) ([][]Cell, int32, error) {
 	return nil, 0, fmt.Errorf("a %T cannot be an argument", a)
 }
 
-// Runtime is the version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.5)".
+// Runtime is the version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.6)".
 func Runtime() (string, error) {
 	lib, err := library()
 	if err != nil {

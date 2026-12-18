@@ -38,6 +38,9 @@ struct QIbm {
     int notes, qubits, shots, twoq;
     Outcome *outcome;
     int outcomes, top;
+    uint16_t *run;             /* every run's outcome, for a game (qibm_send_runs) */
+    int runs, run_max;
+    bool connected;            /* IBM took the key */
 };
 
 QIbm *qibm_alloc(void)
@@ -97,6 +100,7 @@ void qibm_free(QIbm *ibm)
 {
     serial_close(ibm);
     if (ibm->outcome) free(ibm->outcome);
+    if (ibm->run) free(ibm->run);
     free(ibm);
 }
 
@@ -167,7 +171,8 @@ static void reset(QIbm *ibm)
     serial_close(ibm);
     if (!ibm->outcome) ibm->outcome = malloc(sizeof(Outcome) * OUTCOMES);
     ibm->line_len = 0;
-    ibm->done = ibm->heard = false;
+    ibm->done = ibm->heard = ibm->connected = false;
+    ibm->runs = 0;
     ibm->waiting = true;
     ibm->error[0] = ibm->job[0] = 0;
     ibm->notes = ibm->outcomes = ibm->top = ibm->qubits = 0;
@@ -225,6 +230,64 @@ void qibm_send_algorithm(QIbm *ibm, const char *name, int n, int shots)
     tx(ibm, text);
 }
 
+void qibm_send_runs(QIbm *ibm, const char *text, int shots)
+{
+    char head[16];
+    reset(ibm);
+    if (ibm->run) free(ibm->run);
+    ibm->run = malloc(sizeof(uint16_t) * (size_t)shots);
+    ibm->run_max = shots;
+    if (!begin(ibm)) return;
+    snprintf(head, sizeof head, "T %d ", shots);
+    tx(ibm, head), tx(ibm, text), tx(ibm, "\n");
+}
+
+bool qibm_done(const QIbm *ibm)
+{
+    return ibm->done;
+}
+
+bool qibm_connected(const QIbm *ibm)
+{
+    return ibm->connected;
+}
+
+const char *qibm_error(const QIbm *ibm)
+{
+    return ibm->error;
+}
+
+const char *qibm_status(const QIbm *ibm)
+{
+    return ibm->status;
+}
+
+const char *qibm_job(const QIbm *ibm)
+{
+    return ibm->job;
+}
+
+const char *qibm_device(const QIbm *ibm)
+{
+    return ibm->device;
+}
+
+int qibm_runs(const QIbm *ibm, const uint16_t **run)
+{
+    *run = ibm->run;
+    return ibm->runs;
+}
+
+void qibm_stop(QIbm *ibm)
+{
+    if (ibm->serial && ibm->waiting) { /* the board stops waiting; the job goes on at IBM */
+        tx(ibm, "X\n");
+        furi_hal_serial_tx_wait_complete(ibm->serial);
+    }
+    serial_close(ibm);
+    ibm->waiting = false;
+}
+
 /* one line of the board (wifi/main/qfw.h) */
 static void on_line(QIbm *ibm, const char *line)
 {
@@ -237,7 +300,22 @@ static void on_line(QIbm *ibm, const char *line)
     const char *v = line + 2;
     ibm->heard = true;
     switch (line[0]) {
-    case 'S': snprintf(ibm->status, sizeof ibm->status, "%s", v); break;
+    case 'S':
+        snprintf(ibm->status, sizeof ibm->status, "%s", v);
+        if (!strcmp(v, "IBM: connected")) ibm->connected = true;
+        break;
+    case 'T': { /* runs, each (qubits + 3) / 4 hexadecimal digits */
+        int digits = (ibm->qubits + 3) / 4;
+        for (size_t at = 0; digits > 0 && digits <= 4 && strlen(v + at) >= (size_t)digits && ibm->runs < ibm->run_max; at += (size_t)digits) {
+            unsigned value = 0;
+            for (int d = 0; d < digits; d++) {
+                char c = v[at + (size_t)d];
+                value = value << 4 | (unsigned)(c >= 'a' ? c - 'a' + 10 : c >= 'A' ? c - 'A' + 10 : c - '0');
+            }
+            ibm->run[ibm->runs++] = (uint16_t)value;
+        }
+        break;
+    }
     case 'E': snprintf(ibm->error, sizeof ibm->error, "%s", v); break;
     case 'J': snprintf(ibm->job, sizeof ibm->job, "%s", v); break;
     case 'N': sscanf(v, "%d %d %d", &ibm->qubits, &ibm->shots, &ibm->twoq); break;
@@ -270,7 +348,7 @@ void qibm_poll(QIbm *ibm)
         } else if (ibm->line_len + 1 < sizeof ibm->line) ibm->line[ibm->line_len++] = (char)byte;
     }
     if (ibm->waiting && !ibm->heard && furi_get_tick() - ibm->started > furi_ms_to_ticks(SILENCE_MS))
-        fail(ibm, "No answer from the WiFi board. Is it plugged in, with QNative's firmware?");
+        fail(ibm, "No answer from the WiFi board. Is it plugged in, with QNative's latest firmware?");
     if (ibm->done && ibm->serial) serial_close(ibm);
 }
 
@@ -389,12 +467,7 @@ bool qibm_key(QIbm *ibm, const InputEvent *e)
 {
     bool press = e->type == InputTypeShort || e->type == InputTypeRepeat;
     if (e->key == InputKeyBack && e->type == InputTypeShort) {
-        if (ibm->serial && ibm->waiting) { /* the board stops waiting; the job goes on at IBM */
-            tx(ibm, "X\n");
-            furi_hal_serial_tx_wait_complete(ibm->serial);
-        }
-        serial_close(ibm);
-        ibm->waiting = false;
+        qibm_stop(ibm);
         return false;
     }
     if (press && e->key == InputKeyUp && ibm->top > 0) ibm->top--;

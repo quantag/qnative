@@ -1,20 +1,39 @@
-# libqarm for JavaScript
+# QNative for JavaScript
 
-libqarm, the QISA runtime of QNative, compiled to WebAssembly. One ES module for browsers and Node.js 18+, with
-nothing else to install: `libqarm.js`, `wasi.js` and the 260 KB `libqarm.wasm`.
+Quantum functions for JavaScript, in browsers and Node.js 18+, with nothing else to install: solve yes/no
+optimization problems with QAOA, find the lowest energy of a molecule from its atoms, evolve a quantum system in
+time, and run quantum circuits. The package is libqarm, QNative's runtime, compiled to WebAssembly: one ES module,
+`libqarm.js` with `wasi.js` and the 400 KB `libqarm.wasm`, and no dependencies.
 
-It has the QNative functions of the Excel add-in and the PostgreSQL extension (`q.QAOA(cost)`,
-`QRAND`, `QCOUNTS`, `QENERGY`, `QVQE`, `QEVOLVE`, `QAOA`, `QMOLECULE`, `QUCCSD`, `QNATIVE`), and under them libqarm's API: circuits, dynamic circuits, VQE with
-gradients, time evolution with proven error bounds, and the oracle instructions, on the **exact** and **simulator**
-backends, in the browser or in Node.js. The documentation's [WebAssembly page](https://docs.qnative.site/runtimes/webassembly.html)
-describes it all. IBM Quantum and QDMI devices
-need the native library (`libqarm.so`, `qarm.dll`; see `bindings/README.md`). Try it on the documentation's
-[playground](https://docs.qnative.site/playground.html).
+```
+npm install qnative-js
+```
+
+```js
+import { Library } from "qnative-js";
+
+const q = await Library.load();
+q.QCOUNTS("h 0; cx 0 1", 1000);                  // [["00", 507], ["11", 493]]: a Bell pair, measured 1000 times
+q.QAOA([[0, 1, 2], [0, 0, -1], [1, 1, -1]]);     // [["10", -1, 0.508, -1]]: the bits with the lowest cost
+const h2 = q.QMOLECULE("H 0 0 0; H 0 0 0.735");  // a molecule's Hamiltonian from its atoms
+q.QVQE(h2, q.QUCCSD(2, 2))[0][0];                // -1.137306: its lowest energy, in Hartree
+```
+
+It has the QNative functions of the Excel add-in and the PostgreSQL extension (`QNATIVE`, `QRAND`, `QCOUNTS`,
+`QENERGY`, `QVQE`, `QEVOLVE`, `QAOA`, `QANNEAL`, `QMOLECULE`, `QUCCSD`, `QEC`), and under them libqarm's API:
+circuits, dynamic circuits, VQE with gradients, time evolution with proven error bounds, and the oracle
+instructions. Everything runs on this computer, on the **exact** and **simulator** backends; IBM Quantum hardware
+needs one of QNative's native packages (Python: `pip install qnative`; C#, Java, Rust, Go). The documentation's
+[WebAssembly page](https://docs.qnative.site/runtimes/webassembly.html) describes it all, and the
+[playground](https://docs.qnative.site/playground.html) is this package running in a page.
+
+QNative is licensed under the QNative License (the file `LICENSE`): free for personal use, teaching, non-commercial
+research and a 90-day evaluation by companies. The JavaScript code of this package is under the Apache License 2.0.
 
 ## Use
 
 ```js
-import { Library, Hamiltonian, Ansatz } from "./libqarm.js";
+import { Library, Hamiltonian, Ansatz } from "qnative-js";        // or "./libqarm.js", for the files alone
 
 const q = await Library.load();                     // libqarm.wasm beside libqarm.js
 console.log(q.version, q.isa, q.backend);           // 1.0.0 1.4 exact
@@ -33,7 +52,8 @@ node examples/demo.mjs           # Node.js: a Bell pair and the H2 ground state
 node test.mjs                    # the binding's checks
 ```
 
-In a page, serve the three files from your site and import `libqarm.js` as a module (`<script type="module">`).
+A bundler (Vite, webpack 5, esbuild with a loader for `.wasm` files) takes `libqarm.wasm` with the package. Without
+one, serve the three files from your site and import `libqarm.js` as a module (`<script type="module">`).
 `Library.load(url)` takes another location of `libqarm.wasm`, a path in Node.js, or the module's bytes.
 
 ## The QNative functions
@@ -62,6 +82,8 @@ The functions of the Python, C# and Rust bindings.
 | `q.circuit(qubits, gates, { shots })` | one BigInt per shot, bit q = qubit q (QCIRC) |
 | `q.dcircuit(qubits, clbits, gates, { shots })` | one BigInt per shot, the classical register (QDCIRC) |
 | `q.counts(qubits, gates, { shots, clbits })` | `{ bitstring: count }`, the last character qubit (or clbit) 0 |
+| `q.ibmJob(qubits, gates, { shots, device, configuration, properties })` | `{ body, twoQubitGates }`: the body of an IBM Quantum Sampler job (POST /jobs) for a Heron device, transpiled from the device's configuration and properties JSON; for a page that talks to IBM itself |
+| `Library.ibmCounts(results, qubits)` | `{ bitstring: count }` from that job's results |
 | `q.vqe(hamiltonian, ansatz)` | a `VQE`: `energies(thetas)`, `energy(theta)` → `[E, standard error]`; `gradient(theta)` → `[E, [dE/dθ]]`; `sample(theta, { shots })`; `close()` |
 | `q.evolve(h, observable, times, { init, eps, method, order, steps, shots })` | `{ values, bound, err, method, order, steps }` (QEVOLVE) |
 | `q.oracle(text)` | an `Oracle` from `tools/qarm_oracle.py`'s text: `search()`, `min()`, `count()`, `period()`, `simon()`, `bv()` |

@@ -16,6 +16,7 @@
  *   QAOA(cost, [layers], [shots], [backend], [iterations])         the bits x with a small cost (a QUBO)
  *   QANNEAL(cost, [reads], [backend])                              the same cost, by annealing (D-Wave: "dwave")
  *   QRESULT(ticket, [outcomes], [again])                           the result of a job sent with run "ticket"
+ *   QLATTICE(model, lattice, [parameters], [options])              a lattice model's Hamiltonian (Ising, Heisenberg, XY, Hubbard)
  *
  * A circuit, a Hamiltonian and an ansatz are statements: text ("h 0; cx 0 1; ry 1 pi/2"), or a grid with one
  * statement in each row (gate, qubits, angle; Pauli string, coefficient). The last character of a Pauli string, and
@@ -72,7 +73,7 @@ typedef struct { int rows, cols; qn_cell *c; char error[592]; } qn_result;
 
 /* the functions, in the order of the enum: a host registers them from this table */
 enum { QN_F_NATIVE, QN_F_RAND, QN_F_COUNTS, QN_F_ENERGY, QN_F_VQE, QN_F_EVOLVE, QN_F_QAOA, QN_F_MOLECULE, QN_F_UCCSD, QN_F_QEC, QN_F_ANNEAL,
-       QN_F_RESULT };
+       QN_F_RESULT, QN_F_LATTICE };
 typedef struct {
     const char *name;                            /* "QCOUNTS" */
     int nargs;

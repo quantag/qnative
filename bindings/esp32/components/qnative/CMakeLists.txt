@@ -19,7 +19,7 @@ foreach(h qarm.h qarm_isa.h qarm_rt.h qarm_sv.h qarm_opt.h qarm_lib.h)
 endforeach()
 idf_component_register(
   SRCS ${lib}/qarm_rt.c ${lib}/qarm_sim.c ${lib}/qarm_json.c ${lib}/qarm_ibm.c ${lib}/qarm_qdmi.c ${lib}/qarm_qrmi.c ${lib}/qarm_iqm.c ${lib}/qarm_qbraid.c
-       ${lib}/qarm_target.c ${lib}/qarm_resynth.c ${lib}/qarm_search.c ${lib}/qarm_embed.c ${lib}/qarm_dwave.c ${lib}/qarm_anneal.c
+       ${lib}/qarm_target.c ${lib}/qarm_resynth.c ${lib}/qarm_search.c ${lib}/qarm_embed.c ${lib}/qarm_dwave.c ${lib}/qarm_anneal.c ${lib}/qarm_qir.c
        ${root}/qkernel/core/qnative_core.c
        ${root}/bindings/core/check.c qnative_esp32.c
   INCLUDE_DIRS ${inc}

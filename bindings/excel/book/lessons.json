@@ -1,0 +1,6044 @@
+{
+ "complex-numbers": {
+  "title": "Complex numbers",
+  "lead": "Quantum amplitudes are complex numbers. You need four things about them: how to add and multiply, the conjugate, the size, and the form with an angle.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Why they are needed",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A probability is a number between 0 and 1, and probabilities can only add up. Quantum mechanics works with amplitudes, which can also cancel each other. For that an amplitude needs a direction as well as a size. A number with a size and a direction in a plane is a complex number."
+   },
+   {
+    "t": "h",
+    "text": "The algebra",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A complex number is z = a + bi, where a and b are real and i² = −1. The number a is the real part and b the imaginary part."
+   },
+   {
+    "t": "eq",
+    "text": "(a + bi) + (c + di) = (a + c) + (b + d)i"
+   },
+   {
+    "t": "eq",
+    "text": "(a + bi)(c + di) = (ac − bd) + (ad + bc)i"
+   },
+   {
+    "t": "p",
+    "text": "Example: (1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i."
+   },
+   {
+    "t": "p",
+    "text": "The conjugate changes the sign of the imaginary part: z* = a − bi. The size (modulus) is |z| = √(a² + b²), and the two are tied together:"
+   },
+   {
+    "t": "eq",
+    "text": "z z* = a² + b² = |z|²"
+   },
+   {
+    "t": "p",
+    "text": "This is the formula quantum mechanics uses all the time: the probability of an outcome is |amplitude|², a real number that is never negative."
+   },
+   {
+    "t": "h",
+    "text": "The plane and the angle",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Draw z as the point (a, b) in a plane. Its distance from the origin is r = |z|, and its angle from the real axis is φ, the phase. Euler's formula connects the two pictures:"
+   },
+   {
+    "t": "eq",
+    "text": "e^(iφ) = cos φ + i sin φ, z = r e^(iφ)"
+   },
+   {
+    "t": "fig",
+    "name": "complex-plane",
+    "caption": "A complex number is a point in the plane: a and b are its coordinates, r its distance from the origin, φ its angle."
+   },
+   {
+    "t": "p",
+    "text": "In this form multiplication is simple: sizes multiply and angles add."
+   },
+   {
+    "t": "eq",
+    "text": "(r₁ e^(iφ₁))(r₂ e^(iφ₂)) = r₁r₂ e^(i(φ₁ + φ₂))"
+   },
+   {
+    "t": "p",
+    "text": "So multiplying by e^(iφ) is a rotation by φ that keeps the size. Useful values:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "φ",
+      "0",
+      "π/4",
+      "π/2",
+      "π",
+      "3π/2"
+     ],
+     [
+      "e^(iφ)",
+      "1",
+      "(1 + i)/√2",
+      "i",
+      "−1",
+      "−i"
+     ]
+    ]
+   },
+   {
+    "t": "fig",
+    "name": "unit-circle",
+    "caption": "The numbers of size 1 lie on a circle. Multiplying by one of them turns the plane by its angle."
+   },
+   {
+    "t": "p",
+    "text": "The value at π is the reason amplitudes can cancel: 1 + e^(iπ) = 0."
+   },
+   {
+    "t": "h",
+    "text": "Where you will meet this",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "The gates s and t multiply the amplitude of |1⟩ by i = e^(iπ/2) and by e^(iπ/4).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The gate z multiplies it by −1. That changes no probability, yet it changes what the next gate does (the qubit).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The Fourier transform of module 6 is built entirely from the numbers e^(2πik/N).",
+    "n": ""
+   }
+  ]
+ },
+ "vectors": {
+  "title": "Vectors and Dirac notation",
+  "lead": "A quantum state is a column of complex numbers. Dirac's bra-ket notation is a compact way to write such columns and the products between them.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Kets: column vectors",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A vector with two complex entries is written as a ket:"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ⟩ = (α; β)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "Vectors are added entry by entry and multiplied by numbers entry by entry. Two vectors get their own names, and together they are called the computational basis:"
+   },
+   {
+    "t": "eq",
+    "text": "|0⟩ = (1; 0)ᵀ |1⟩ = (0; 1)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "Every vector with two entries is a combination of them. Such a combination is called a superposition:"
+   },
+   {
+    "t": "eq",
+    "text": "(α; β)ᵀ = α|0⟩ + β|1⟩"
+   },
+   {
+    "t": "h",
+    "text": "Bras and the inner product",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The bra ⟨ψ| is the same vector turned into a row, with every entry conjugated:"
+   },
+   {
+    "t": "eq",
+    "text": "⟨ψ| = ( α* β* )"
+   },
+   {
+    "t": "p",
+    "text": "A bra times a ket is a single number, the inner product. For |φ⟩ = γ|0⟩ + δ|1⟩:"
+   },
+   {
+    "t": "eq",
+    "text": "⟨ψ|φ⟩ = α*γ + β*δ"
+   },
+   {
+    "t": "p",
+    "text": "Three facts carry most of the course:"
+   },
+   {
+    "t": "li",
+    "text": "Length. ⟨ψ|ψ⟩ = |α|² + |β|² is the squared length of the vector. A quantum state always has length 1: it is normalized.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Orthogonality. If ⟨ψ|φ⟩ = 0 the vectors are orthogonal. States that a measurement can tell apart with certainty are orthogonal: ⟨0|1⟩ = 0.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Overlap. |⟨φ|ψ⟩|² is the probability that a system in the state |ψ⟩ is found in the state |φ⟩ when you test for it. In particular α = ⟨0|ψ⟩, and |α|² is the probability of reading 0.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Bases",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A basis is a set of orthogonal vectors of length 1 that every vector can be built from. |0⟩ and |1⟩ are one basis. Another one that is used all the time:"
+   },
+   {
+    "t": "eq",
+    "text": "|+⟩ = 1/√2 (1; 1)ᵀ |−⟩ = 1/√2 (1; −1)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "Check: ⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0, and both have length 1. The same state has different coordinates in different bases: |0⟩ = (|+⟩ + |−⟩)/√2. Choosing the basis in which to measure is a large part of designing a quantum algorithm."
+   },
+   {
+    "t": "fig",
+    "name": "basis",
+    "caption": "A state with real amplitudes drawn as an arrow of length 1. Its components along |0⟩ and |1⟩ are α and β. The pair |+⟩, |−⟩ is the same pair of axes turned by 45°. With complex amplitudes the picture needs more dimensions, and the algebra stays the same."
+   },
+   {
+    "t": "h",
+    "text": "More entries",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Nothing changes for longer vectors. Two qubits are a vector with 4 entries, three qubits one with 8, n qubits one with 2ⁿ. The inner product is still the sum of conjugated entries times entries."
+   }
+  ]
+ },
+ "matrices": {
+  "title": "Matrices as transformations",
+  "lead": "A matrix turns one vector into another. In a quantum computer every gate is a matrix, and running a circuit is multiplying by matrices in order.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "A matrix acts on a vector",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A 2 by 2 matrix times a column gives a column. Each entry of the result is a row of the matrix times the column:"
+   },
+   {
+    "t": "eq",
+    "text": "(a b; c d) (x; y)ᵀ = (ax+by; cx+dy)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "The columns of a matrix tell you what it does to the basis: the first column is where |0⟩ goes, the second is where |1⟩ goes. For the gate X:"
+   },
+   {
+    "t": "eq",
+    "text": "X = (0 1; 1 0) X|0⟩ = |1⟩, X|1⟩ = |0⟩"
+   },
+   {
+    "t": "fig",
+    "name": "matrix-h",
+    "caption": "A matrix is known by what it does to the basis vectors. The gate H sends |0⟩ to |+⟩ and |1⟩ to |−⟩."
+   },
+   {
+    "t": "p",
+    "text": "The action is linear: A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩. Knowing what a gate does to the basis states is knowing what it does to every state."
+   },
+   {
+    "t": "h",
+    "text": "Multiplying matrices",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Applying A and then B is one matrix, the product BA. The entry in row r and column c of the product is row r of the left matrix times column c of the right one."
+   },
+   {
+    "t": "eq",
+    "text": "Z X = (1 0; 0 −1) (0 1; 1 0) = (0 1; −1 0)"
+   },
+   {
+    "t": "eq",
+    "text": "X Z = (0 1; 1 0) (1 0; 0 −1) = (0 −1; 1 0)"
+   },
+   {
+    "t": "p",
+    "text": "Two things to notice. The order matters: ZX = −XZ, the matrices do not commute. And the order of writing is reversed against the order of time: in BA|ψ⟩ the matrix A acts first. A circuit is read from left to right, its formula from right to left."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "z",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: H, then Z, then H is the matrix HZH = X"
+   },
+   {
+    "t": "h",
+    "text": "The identity and the inverse",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The identity matrix I changes nothing. The inverse of A undoes it: A⁻¹A = I. For the gates of this lesson, XX = I and ZZ = I: each is its own inverse."
+   },
+   {
+    "t": "h",
+    "text": "The conjugate transpose",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The dagger of a matrix, A†, is its transpose with every entry conjugated: rows become columns, and i becomes −i."
+   },
+   {
+    "t": "eq",
+    "text": "S = (1 0; 0 i) S† = (1 0; 0 −i)"
+   },
+   {
+    "t": "p",
+    "text": "It is the operation that turns a ket into a bra: (|ψ⟩)† = ⟨ψ|, and (A|ψ⟩)† = ⟨ψ|A†. The next lesson uses it to say which matrices are allowed as gates."
+   }
+  ]
+ },
+ "eigenvalues": {
+  "title": "Eigenvalues, Hermitian and unitary matrices",
+  "lead": "Two families of matrices run quantum mechanics. Unitary matrices are what you can do to a state. Hermitian matrices are what you can measure, and their eigenvalues are the results.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Eigenvectors and eigenvalues",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Most vectors change direction when a matrix acts on them. An eigenvector does not: the matrix only multiplies it by a number, its eigenvalue λ."
+   },
+   {
+    "t": "eq",
+    "text": "A|v⟩ = λ|v⟩"
+   },
+   {
+    "t": "p",
+    "text": "For Z the eigenvectors can be read off directly:"
+   },
+   {
+    "t": "eq",
+    "text": "Z|0⟩ = +1·|0⟩ Z|1⟩ = −1·|1⟩"
+   },
+   {
+    "t": "p",
+    "text": "For X they are the vectors |+⟩ and |−⟩ of the previous lessons: X|+⟩ = |+⟩ and X|−⟩ = −|−⟩."
+   },
+   {
+    "t": "fig",
+    "name": "eigen",
+    "caption": "The matrix Z leaves |0⟩ where it is and turns |1⟩ around: both stay on their own line, so they are eigenvectors, with the eigenvalues +1 and −1. Any other vector v changes its direction."
+   },
+   {
+    "t": "p",
+    "text": "To find eigenvalues in general, solve det(A − λI) = 0. For a 2 by 2 matrix (a b; c d) the determinant is ad − bc, so for X:"
+   },
+   {
+    "t": "eq",
+    "text": "det (−λ 1; 1 −λ) = λ² − 1 = 0, λ = ±1"
+   },
+   {
+    "t": "h",
+    "text": "Hermitian matrices: what can be measured",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A matrix is Hermitian if it equals its own dagger: A† = A. Hermitian matrices have two properties that make them the right objects for measurements:"
+   },
+   {
+    "t": "li",
+    "text": "their eigenvalues are real numbers, as the reading of an instrument must be;",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "eigenvectors with different eigenvalues are orthogonal, so they form a basis.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "A quantity that can be measured, an observable, is a Hermitian matrix. A measurement returns one of its eigenvalues and leaves the system in the matching eigenvector. The matrices X, Y and Z are Hermitian, each with the eigenvalues +1 and −1. The energy of a system is the observable called the Hamiltonian, and finding its smallest eigenvalue is the job of VQE."
+   },
+   {
+    "t": "p",
+    "text": "The average result over many measurements of A in the state |ψ⟩ is the expectation value:"
+   },
+   {
+    "t": "eq",
+    "text": "⟨A⟩ = ⟨ψ|A|ψ⟩"
+   },
+   {
+    "t": "p",
+    "text": "For Z in the state α|0⟩ + β|1⟩ this gives |α|² − |β|²: plus one times the probability of 0, minus one times the probability of 1."
+   },
+   {
+    "t": "h",
+    "text": "Unitary matrices: what can be done",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A matrix is unitary if its dagger is its inverse:"
+   },
+   {
+    "t": "eq",
+    "text": "U†U = I"
+   },
+   {
+    "t": "p",
+    "text": "A unitary matrix keeps inner products, and so it keeps lengths: if |ψ⟩ has length 1, so has U|ψ⟩. Probabilities still add up to one after the gate. That is why every quantum gate is a unitary matrix, and why every gate can be undone by applying U†."
+   },
+   {
+    "t": "p",
+    "text": "The eigenvalues of a unitary matrix are numbers of size 1, of the form e^(iφ). The algorithm that reads the angle φ, phase estimation, is the core of Shor's algorithm."
+   },
+   {
+    "t": "p",
+    "text": "X, Y, Z and H are both Hermitian and unitary, which is rare. S and T are unitary only:"
+   },
+   {
+    "t": "eq",
+    "text": "S†S = (1 0; 0 −i) (1 0; 0 i) = (1 0; 0 1)"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "s",
+      0,
+      null,
+      null
+     ],
+     [
+      "sdg",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: sdg is the dagger of s, so the circuit returns to 0"
+   },
+   {
+    "t": "h",
+    "text": "From one to the other",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The two families are connected. If H is Hermitian, then U = e^(−iHt) is unitary. This is how a system with the Hamiltonian H changes in the time t, and it is where the rotation gates come from: rz by the angle θ is e^(−iθZ/2)."
+   }
+  ]
+ },
+ "tensor-product": {
+  "title": "The tensor product",
+  "lead": "One qubit is a vector with 2 entries. The tensor product is the rule that builds the vector of several qubits from those of each, and it is the reason the description grows as 2 to the power n.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Combining two vectors",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The tensor product of two vectors multiplies every entry of the first by the whole second vector:"
+   },
+   {
+    "t": "eq",
+    "text": "(a; b)ᵀ ⊗ (c; d)ᵀ = (ac; ad; bc; bd)ᵀ"
+   },
+   {
+    "t": "fig",
+    "name": "tensor",
+    "caption": "Each entry of the first vector multiplies the whole second vector. The four results belong to the outcomes 00, 01, 10 and 11."
+   },
+   {
+    "t": "p",
+    "text": "Two vectors with 2 entries give one with 4. The four entries belong to the four joint outcomes 00, 01, 10 and 11. In kets the sign ⊗ is usually dropped:"
+   },
+   {
+    "t": "eq",
+    "text": "|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (0; 1; 0; 0)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "With n qubits the vector has 2ⁿ entries: 8 for three qubits, about a thousand for ten, about 10¹⁵ for fifty. A classical simulator has to store them all. A quantum computer does not store them: it is the state."
+   },
+   {
+    "t": "h",
+    "text": "Combining two matrices",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The same rule works for matrices: every entry of the first is multiplied by the whole second matrix. A gate A on one qubit and a gate B on the other act together as A ⊗ B:"
+   },
+   {
+    "t": "eq",
+    "text": "X ⊗ I = (0 0 1 0; 0 0 0 1; 1 0 0 0; 0 1 0 0)"
+   },
+   {
+    "t": "p",
+    "text": "The rule that makes this useful: gates on different qubits act independently."
+   },
+   {
+    "t": "eq",
+    "text": "(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩"
+   },
+   {
+    "t": "p",
+    "text": "A gate on one qubit of many is that gate tensored with identities on all the others."
+   },
+   {
+    "t": "h",
+    "text": "Which qubit is which",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "In this course and in QNative an outcome is written with qubit 0 last, as Qiskit writes it. So |01⟩ means qubit 1 is 0 and qubit 0 is 1, and a Pauli string such as XI is X on qubit 1 and the identity on qubit 0. Many textbooks number from the left. Check the convention before you compare formulas."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: add a second line 'h 1' and see which bit changes"
+   },
+   {
+    "t": "h",
+    "text": "Vectors that are not products",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Every product of two vectors is a vector with 4 entries, but not every vector with 4 entries is a product. From the rule above, a product (ac, ad, bc, bd) always has"
+   },
+   {
+    "t": "eq",
+    "text": "(first entry)(last entry) = (second entry)(third entry)"
+   },
+   {
+    "t": "p",
+    "text": "because both sides are abcd. The vector (1, 0, 0, 1)/√2, which is (|00⟩ + |11⟩)/√2, fails the test: ½ on the left, 0 on the right. It cannot be split into a state of the first qubit and a state of the second. Such states are called entangled, and lesson 4.2 is about them."
+   },
+   {
+    "t": "p",
+    "text": "The same holds for matrices: CX is not a product A ⊗ B of two one-qubit gates. Gates that are not products are the ones that create entanglement."
+   }
+  ]
+ },
+ "experiments": {
+  "title": "Three experiments",
+  "lead": "Quantum mechanics was not invented on paper. Three simple experiments show what any theory of nature has to explain, and each of them is a qubit in disguise.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "1. Two slits",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Send light, or electrons, at a wall with two narrow slits and record where they land on a screen behind it. With one slit open you get a smooth patch. With both open you get bright and dark stripes: an interference pattern, as with water waves."
+   },
+   {
+    "t": "fig",
+    "name": "two-slits",
+    "caption": "Waves from the two slits meet at the screen. Where they arrive in step, many particles land. Where they arrive out of step, none do."
+   },
+   {
+    "t": "p",
+    "text": "Now make the source so weak that one particle is in flight at a time. Each particle lands as a single dot, at a place nobody can predict. Yet after thousands of dots the stripes are there again. And there are places where particles arrive with either slit open alone, and do not arrive with both open."
+   },
+   {
+    "t": "p",
+    "text": "Opening a second door made some destinations impossible. Probabilities cannot do that, they only add. Something that can be negative is being added instead: the amplitudes of the two paths. If you add a detector that tells which slit each particle took, the stripes vanish."
+   },
+   {
+    "t": "card",
+    "text": "What it teaches. Each path has an amplitude. Amplitudes of paths you cannot tell apart are added, and the probability is the square of the size of the sum."
+   },
+   {
+    "t": "h",
+    "text": "2. Stern and Gerlach",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through a magnet whose field was stronger at one pole. Each atom is a tiny magnet, and such a field pushes it up or down depending on how it is oriented. Randomly oriented magnets should have spread into a smear. The beam split into exactly two spots."
+   },
+   {
+    "t": "p",
+    "text": "The property that was measured, the spin of the atom's outer electron along the vertical axis, has only two possible values. Call them up and down, or 0 and 1."
+   },
+   {
+    "t": "p",
+    "text": "The experiment becomes stranger in sequence. Take only the \"up\" atoms and send them through a second, identical magnet: all go up. Turn the second magnet on its side instead: half go left and half right. Take the \"left\" ones and measure vertically again: half up, half down. The first result has been forgotten."
+   },
+   {
+    "t": "fig",
+    "name": "stern-gerlach",
+    "caption": "Atoms that came out \"up\" are measured sideways, then vertically again. The last magnet gives up and down half of the time each."
+   },
+   {
+    "t": "card",
+    "text": "What it teaches. A measurement has a discrete set of outcomes. Measuring along one axis destroys what was known along another."
+   },
+   {
+    "t": "p",
+    "text": "In the language of this course: the vertical magnet measures Z, the one on its side measures X, and \"up\" is |0⟩. Here is the sequence, where the gate H before a measurement turns it into a measurement along x:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: an 'up' atom measured sideways"
+   },
+   {
+    "t": "h",
+    "text": "3. Three polarizers",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "This one you can do at home with three pairs of polarized sunglasses, or with films from an old display. A polarizer lets through light that vibrates along its axis. Put two of them in a row with their axes crossed at 90°: no light passes."
+   },
+   {
+    "t": "p",
+    "text": "Now slide a third polarizer between them, at 45°. Light comes through again. Adding an obstacle made the pair more transparent."
+   },
+   {
+    "t": "fig",
+    "name": "polarizers",
+    "caption": "Unpolarized light through three ideal polarizers. Each one after the first passes half of what reaches it."
+   },
+   {
+    "t": "p",
+    "text": "The middle filter does not merely remove light. A photon that passes it is now polarized at 45°, which is an equal superposition of horizontal and vertical, and so it has a one-half chance at the last filter. For ideal filters and unpolarized light the fractions are ½ after the first, ¼ after the second, ⅛ after the third, against zero without the middle one."
+   },
+   {
+    "t": "card",
+    "text": "What it teaches. A state that is definite in one basis is a superposition in another. A measurement leaves the system in the state it found."
+   },
+   {
+    "t": "h",
+    "text": "The same three rules",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "All three experiments follow from the rules of the next lessons:"
+   },
+   {
+    "t": "li",
+    "text": "the state of a system is a vector of amplitudes (states and superposition);",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "a measurement gives one of a discrete set of results, with probabilities from the squared amplitudes, and changes the state (measurement);",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "between measurements the state changes smoothly and reversibly (evolution).",
+    "n": ""
+   }
+  ]
+ },
+ "superposition": {
+  "title": "States and superposition",
+  "lead": "The first rule of quantum mechanics: the state of a system is a vector of length 1, and any combination of allowed states is again an allowed state.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The rule",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Take a system with two states that a measurement can tell apart: spin up and down, a photon polarized horizontally or vertically, an atom in its lowest or its next energy level. Call them |0⟩ and |1⟩. Then every vector"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ⟩ = α|0⟩ + β|1⟩, |α|² + |β|² = 1"
+   },
+   {
+    "t": "p",
+    "text": "is also a possible state of the system. This is the superposition principle. The complex numbers α and β are the amplitudes, in the notation of lesson 1.2."
+   },
+   {
+    "t": "h",
+    "text": "What a superposition is not",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "It is not ignorance. \"The qubit is really 0 or 1 and we do not know which\" describes a coin under a cup. A coin under a cup cannot show interference. The state |+⟩ = (|0⟩ + |1⟩)/√2 can: apply H and you get 0 every time. A coin that is secretly 0 or 1 would give 50/50 after H."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: a superposition goes back to a certain 0"
+   },
+   {
+    "t": "p",
+    "text": "It is not \"0 and 1 at the same time\" in any sense you could use. One measurement gives one bit. What the superposition has is a definite value of something else. |+⟩ gives a random answer to the question \"0 or 1?\", and a certain answer to the question \"+ or −?\"."
+   },
+   {
+    "t": "h",
+    "text": "The relative phase",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The states (|0⟩ + |1⟩)/√2 and (|0⟩ − |1⟩)/√2 have the same probabilities for 0 and 1. They differ in the relative phase between the two terms, and they are orthogonal: a measurement in the right basis tells them apart with certainty."
+   },
+   {
+    "t": "p",
+    "text": "A phase in front of the whole vector is different. |ψ⟩ and e^(iγ)|ψ⟩ give the same probabilities for every possible measurement, so they are the same physical state. This global phase can always be dropped."
+   },
+   {
+    "t": "h",
+    "text": "Many systems",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "For two systems the states that can be told apart are 00, 01, 10 and 11, and the rule is the same: any normalized combination of the four is a state. The combinations that are not products are the entangled states. Nothing new had to be assumed for them. Entanglement is the superposition principle applied to more than one system."
+   },
+   {
+    "t": "h",
+    "text": "Why we do not see it every day",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A superposition survives only while the system does not leave a trace of \"which one\" in its surroundings. A stray photon or a collision with an air molecule is enough of a trace. For a large warm object this happens within a time far too short to notice. This process is called decoherence. Building a quantum computer is mostly the engineering of keeping it away."
+   }
+  ]
+ },
+ "measurement": {
+  "title": "Measurement",
+  "lead": "A quantum computer does not show you the state. It gives one string of zeros and ones for each run, so you run the circuit many times and count.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Why you got counts",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "When you ran a circuit, the result was a table such as \"00: 507, 11: 493\". Each run of the circuit, called a shot, ends with a measurement, and a measurement gives a plain 0 or 1 for each qubit. The amplitudes decide the odds, and you only see them through the counts."
+   },
+   {
+    "t": "p",
+    "text": "Run this a few times with 20 shots, then with 10000. The exact probability does not change, but your estimate of it gets steadier."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "ry",
+      0,
+      "1.2",
+      null
+     ]
+    ],
+    "title": ""
+   },
+   {
+    "t": "h",
+    "text": "The Born rule and the error of counting",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "For a state with amplitudes a_k, outcome k appears with probability |a_k|². This is the Born rule. After the measurement the qubits are in the state that was read, so the amplitudes you had are gone: you cannot measure the same copy twice to learn more."
+   },
+   {
+    "t": "p",
+    "text": "With N shots, an outcome of probability p is counted about pN times, give or take"
+   },
+   {
+    "t": "eq",
+    "text": "σ = √( p (1 − p) N ) counts, or √( p (1 − p) / N ) as a share"
+   },
+   {
+    "t": "p",
+    "text": "At p = 0.5 and 1000 shots that is ±16 counts, or ±1.6%. To halve the error you need four times the shots. This 1/√N is the price list of every quantum result that is an average."
+   },
+   {
+    "t": "h",
+    "text": "Measuring something other than 0 and 1",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "A device measures along z only. To measure along x, turn the qubit first with H and then measure. The average of Z on a qubit is ⟨Z⟩ = P(0) − P(1), a number between −1 and 1. Energies are sums of such averages (VQE)."
+   },
+   {
+    "t": "h",
+    "text": "On hardware",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Readout errors. A device sometimes reads a 1 as a 0 and the other way round, typically around a percent per qubit, more for the 1. It can be measured and partly corrected (readout mitigation).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Shots are the budget. An average known to 0.001 needs about a million shots. An energy with many terms needs that for each group of terms that can be measured together.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Mid-circuit measurement. Devices can measure a qubit in the middle, and choose later gates by the result (dynamic circuits). Error correction is built on this.",
+    "n": ""
+   }
+  ]
+ },
+ "evolution": {
+  "title": "Evolution and the Hamiltonian",
+  "lead": "Between measurements a quantum state changes smoothly, and the change is set by the energy of the system. This is the Schrödinger equation, and every gate is a short piece of it.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The rule",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The energy of a system is an observable, a Hermitian matrix called the Hamiltonian H. It decides how the state moves in time:"
+   },
+   {
+    "t": "eq",
+    "text": "iħ d/dt |ψ(t)⟩ = H |ψ(t)⟩"
+   },
+   {
+    "t": "p",
+    "text": "Here ħ is Planck's constant divided by 2π. If H does not change with time, the solution is one matrix applied to the starting state:"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ(t)⟩ = U(t) |ψ(0)⟩, U(t) = e^(−iHt/ħ)"
+   },
+   {
+    "t": "p",
+    "text": "Because H is Hermitian, U is unitary. So the evolution keeps the length of the state, it can be run backwards, and it never destroys information. The only step of quantum mechanics that is random and cannot be undone is measurement."
+   },
+   {
+    "t": "h",
+    "text": "What an eigenstate of the energy does",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "If |E⟩ is an eigenvector of H with the energy E, the exponential only multiplies it by a number:"
+   },
+   {
+    "t": "eq",
+    "text": "U(t)|E⟩ = e^(−iEt/ħ) |E⟩"
+   },
+   {
+    "t": "p",
+    "text": "A phase in front of the whole state changes nothing, so a state of definite energy does not move. It is a stationary state. Everything that happens in the quantum world happens in superpositions of different energies, where the phases turn at different speeds."
+   },
+   {
+    "t": "h",
+    "text": "Example: a spin in a magnetic field",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A spin in a field along z has the Hamiltonian H = (ħω/2) Z: the energies of |0⟩ and |1⟩ differ by ħω. Then"
+   },
+   {
+    "t": "eq",
+    "text": "U(t) = e^(−iωtZ/2) = (e^−iωt/2 0; 0 e^iωt/2)"
+   },
+   {
+    "t": "p",
+    "text": "This is exactly the gate rz with the angle θ = ωt. On the Bloch sphere the arrow turns around the z axis at the frequency ω. Physicists call it precession."
+   },
+   {
+    "t": "p",
+    "text": "Start in |+⟩, let it turn by the angle θ, and ask \"+ or −?\" by applying H before the measurement. The probability of \"−\", read as 1, is sin²(θ/2). Change the angle and run it:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "rz",
+      0,
+      "1.0",
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: a spin precessing for the angle 1.0"
+   },
+   {
+    "t": "p",
+    "text": "At θ = 1.0 the exact value is sin²(0.5) = 23.0%. At θ = π the state has turned to |−⟩ and the answer is always 1."
+   },
+   {
+    "t": "h",
+    "text": "Gates are controlled evolution",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A quantum computer does not have gates in the way a chip has transistors. It has qubits with a Hamiltonian that the control electronics can switch: a microwave pulse, a laser pulse, a change of a magnetic flux. Switching a term on for the right time produces the wanted unitary. A pulse that turns the arrow by π around x is the gate X. A two-qubit gate is a coupling between two qubits that is on for a fixed time."
+   },
+   {
+    "t": "h",
+    "text": "Simulating nature",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The original idea for a quantum computer, from Richard Feynman in 1981, runs this in reverse. To predict a molecule or a magnet you need e^(−iHt) for its Hamiltonian, and on a classical computer that matrix has 2ⁿ rows. A quantum computer can apply it directly, as a sequence of gates. In QNative this is the function QEVOLVE."
+   }
+  ]
+ },
+ "no-cloning": {
+  "title": "No cloning, and uncertainty",
+  "lead": "Two things that classical information allows and quantum states do not: making a copy, and knowing every property at once. Both follow from the linear algebra of module 1.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "No cloning",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Copying a file is the most ordinary operation on a computer. For an unknown quantum state it is impossible: no device takes |ψ⟩ and a blank qubit and returns two copies of |ψ⟩, for every |ψ⟩."
+   },
+   {
+    "t": "h",
+    "text": "Why",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "Suppose a unitary U copies the two basis states:"
+   },
+   {
+    "t": "eq",
+    "text": "U|0⟩|0⟩ = |0⟩|0⟩, U|1⟩|0⟩ = |1⟩|1⟩"
+   },
+   {
+    "t": "p",
+    "text": "Such a U exists: it is the gate CX. Now give it the superposition |+⟩. A matrix is linear, so the result is already decided:"
+   },
+   {
+    "t": "eq",
+    "text": "U (|0⟩ + |1⟩)/√2 |0⟩ = (|00⟩ + |11⟩)/√2"
+   },
+   {
+    "t": "p",
+    "text": "But two copies of |+⟩ would be"
+   },
+   {
+    "t": "eq",
+    "text": "|+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2"
+   },
+   {
+    "t": "p",
+    "text": "These are different states. The machine that copies 0 and 1 turns a superposition into an entangled pair. Compare the two:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ]
+    ],
+    "title": "Run it here: 'copying' a superposition with CX"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: two real copies of the same state"
+   },
+   {
+    "t": "h",
+    "text": "What follows",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "li",
+    "text": "You cannot learn an unknown state from one copy. If you could, you would rebuild it as often as you like. One qubit gives one bit when measured.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "No backup. A quantum computer cannot save its state half way. Error correction has to work without ever copying or reading the data, and it does (module 8).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Security. An eavesdropper cannot copy qubits in transit and has to disturb them to learn anything. Quantum key distribution is built on this.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Teleportation moves, it does not copy. The original is destroyed in the process (lesson 5.3).",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Uncertainty",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A state has a definite value of an observable only if it is one of its eigenvectors. For Z those are |0⟩ and |1⟩. For X they are |+⟩ and |−⟩. No vector is an eigenvector of both, because the two matrices do not commute: ZX = −XZ."
+   },
+   {
+    "t": "p",
+    "text": "So a qubit cannot have a definite Z and a definite X at once. The better one is known, the more random the other. In |0⟩ the value of Z is certain and X gives ±1 half of the time each. This is what the atoms of the Stern-Gerlach experiment showed."
+   },
+   {
+    "t": "p",
+    "text": "The general statement is the uncertainty relation. For two observables A and B, with ΔA the spread of the results of A:"
+   },
+   {
+    "t": "eq",
+    "text": "ΔA · ΔB ≥ ½ |⟨AB − BA⟩|"
+   },
+   {
+    "t": "p",
+    "text": "For position and momentum the right side is ħ/2, which is Heisenberg's original form. It is not a statement about clumsy instruments. A state with sharp values of both does not exist."
+   }
+  ]
+ },
+ "qubit": {
+  "title": "The qubit",
+  "lead": "A bit is 0 or 1. A qubit is described by two numbers, and those two numbers decide how often you will read 0 and how often 1.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Two numbers, one answer",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A classical bit is like a coin lying on the table: heads or tails. A qubit is more like an arrow that can point in any direction. When you measure it, you still get only 0 or 1. The direction of the arrow decides the odds."
+   },
+   {
+    "t": "p",
+    "text": "Move the first slider. At the top the qubit always reads 0, at the bottom always 1, and in between it is a matter of chance."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "A qubit you can turn and measure"
+   },
+   {
+    "t": "p",
+    "text": "Two things are already visible here. First, the same state gives different answers on different tries. Second, after you measure, the arrow jumps to the answer you got: measuring changes the qubit."
+   },
+   {
+    "t": "h",
+    "text": "Amplitudes",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The state of a qubit is a vector of two complex numbers, called amplitudes:"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ⟩ = α|0⟩ + β|1⟩ = (α; β)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "Here |0⟩ = (1, 0) and |1⟩ = (0, 1) are the two states that read as 0 and as 1. The probabilities are the squared sizes of the amplitudes, and they add up to one:"
+   },
+   {
+    "t": "eq",
+    "text": "P(0) = |α|², P(1) = |β|², |α|² + |β|² = 1"
+   },
+   {
+    "t": "p",
+    "text": "For example α = β = 1/√2 ≈ 0.707 gives 0 and 1 half of the time each. This state is written |+⟩."
+   },
+   {
+    "t": "p",
+    "text": "Amplitudes are not probabilities. They can be negative or complex, and that is the whole point: two paths to the same answer can add up or cancel. |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2 give the same 50/50 counts, yet they are different states, and the gate H tells them apart: it turns the first into a certain 0 and the second into a certain 1."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: H twice is back at 0, because the paths to 1 cancel"
+   },
+   {
+    "t": "h",
+    "text": "What a physical qubit adds",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Global phase does not exist physically. Multiplying both amplitudes by the same e^(iγ) changes no measurement. That leaves two real numbers for a qubit, which is why it fits on a sphere (next lesson).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "A real qubit forgets. Energy relaxation (time T1) pulls it towards |0⟩, dephasing (time T2) scrambles the phase between α and β. On today's superconducting devices these times are of the order of a hundred microseconds, and a circuit has to finish well inside them.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "A noisy qubit is not a vector. It is described by a density matrix, and its arrow is shorter than 1. The vector picture of this lesson is the ideal case.",
+    "n": ""
+   }
+  ]
+ },
+ "bloch-sphere": {
+  "title": "The Bloch sphere",
+  "lead": "Every state of one qubit is a point on a sphere. Gates are rotations of that sphere. This picture is named after the physicist Felix Bloch.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "An arrow on a globe",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Put |0⟩ at the north pole and |1⟩ at the south pole. Every other state of one qubit is somewhere else on the globe. How far south the arrow points sets the odds of reading 1. The direction around the axis, the longitude, is the phase: it does not change the odds, but gates see it."
+   },
+   {
+    "t": "p",
+    "text": "Press the gates and watch the arrow. Drag the sphere to look at it from another side."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Gates turn the arrow"
+   },
+   {
+    "t": "p",
+    "text": "Things to try: H takes the north pole to the point x on the equator. Z then turns it half way round the equator. H again brings it down to the south pole. You have just built an X out of H, Z, H."
+   },
+   {
+    "t": "h",
+    "text": "Two angles",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Because the global phase does not matter and the probabilities add up to one, a qubit needs just two real numbers, the angles θ and φ:"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ⟩ = cos(θ/2) |0⟩ + e^(iφ) sin(θ/2) |1⟩"
+   },
+   {
+    "t": "p",
+    "text": "The point on the sphere is (sin θ cos φ, sin θ sin φ, cos θ). Note the half angle: |0⟩ and |1⟩ are perpendicular as vectors, and opposite on the sphere."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "state",
+      "θ, φ",
+      "where"
+     ],
+     [
+      "|0⟩",
+      "0°",
+      "north pole"
+     ],
+     [
+      "|1⟩",
+      "180°",
+      "south pole"
+     ],
+     [
+      "|+⟩ = (|0⟩ + |1⟩)/√2",
+      "90°, 0°",
+      "+x on the equator"
+     ],
+     [
+      "|−⟩ = (|0⟩ − |1⟩)/√2",
+      "90°, 180°",
+      "−x on the equator"
+     ],
+     [
+      "(|0⟩ + i|1⟩)/√2",
+      "90°, 90°",
+      "+y on the equator"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The gates X, Y and Z are half turns about the axes x, y and z. S is a quarter turn about z and T an eighth. rx, ry and rz turn by any angle you give. H is a half turn about the axis half way between x and z."
+   },
+   {
+    "t": "h",
+    "text": "Where the picture stops",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "One qubit only. Two qubits are not two spheres: an entangled pair has no arrow for each qubit (entanglement). A state of n qubits has 2ⁿ amplitudes, and that growth is where quantum computing gets its room.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Inside the sphere. A noisy state is a point inside the ball. Dephasing pulls the point towards the z axis, relaxation pulls it to the north pole.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Hardware gates. On many devices a rotation about z costs nothing: it is done by shifting the phase of later control pulses. Compilers therefore rewrite circuits into z rotations plus a small set of physical pulses, such as √X.",
+    "n": ""
+   }
+  ]
+ },
+ "quantum-computer": {
+  "title": "What makes a quantum computer",
+  "lead": "A quantum computer is a set of qubits that can be prepared, changed by gates and measured, kept quiet long enough to finish a computation. This lesson says what that requires and what such a machine is good for.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The model",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Almost all quantum computers follow the circuit model, and so does the rest of this course:"
+   },
+   {
+    "t": "li",
+    "text": "start with n qubits, all in |0⟩;",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "apply a sequence of gates, each a unitary matrix acting on one or two qubits;",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "measure the qubits and get n classical bits;",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "repeat many times, because one run gives one random sample.",
+    "n": "4"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ]
+    ],
+    "title": "Run it here: a whole quantum program in three gates"
+   },
+   {
+    "t": "p",
+    "text": "Between the first and the third step the state is a vector with 2ⁿ amplitudes (the tensor product). The computer never shows this vector. An algorithm has to arrange the amplitudes so that the few bits you do get are the ones you want."
+   },
+   {
+    "t": "h",
+    "text": "Five requirements",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "In 2000 the physicist David DiVincenzo listed what a physical system needs to serve as a quantum computer. The list still frames the field:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "",
+      "requirement",
+      "what it means in practice"
+     ],
+     [
+      "1",
+      "Qubits that scale",
+      "well-defined two-state systems, and a way to make many of them"
+     ],
+     [
+      "2",
+      "Initialization",
+      "all qubits can be put into |0⟩ before a run"
+     ],
+     [
+      "3",
+      "Long coherence",
+      "the state survives much longer than a gate takes"
+     ],
+     [
+      "4",
+      "A universal set of gates",
+      "one-qubit rotations and at least one entangling two-qubit gate"
+     ],
+     [
+      "5",
+      "Measurement",
+      "each qubit can be read out individually"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Requirements 3 and 4 pull against each other. A qubit that is easy to control is coupled to the outside world, and the outside world is also what destroys its state. Every kind of hardware in the next lesson is a different compromise between the two."
+   },
+   {
+    "t": "h",
+    "text": "What it is good for",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A quantum computer is not a faster computer. For most everyday tasks it gives no gain at all. It is a different kind of machine that is faster for some problems with the right structure:"
+   },
+   {
+    "t": "li",
+    "text": "Simulating quantum systems: molecules, materials, magnets. This is the original purpose and the most likely first use (modules 6 and 7).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Factoring and discrete logarithms: Shor's algorithm, exponentially faster than the best known classical methods, and the reason cryptography is being changed.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Search and optimization: Grover's algorithm gives a quadratic gain. Whether heuristic methods give more is an open question.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "The widespread picture \"it tries all answers at once\" is wrong. A superposition over all answers gives one random answer when measured. The gain comes from interference, and only problems with exploitable structure allow it."
+   },
+   {
+    "t": "h",
+    "text": "The classical computer around it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "No quantum computer works alone. A classical computer compiles the circuit to the gates of the device, sends the control pulses, collects the results and often decides what to run next. Programs such as VQE are loops between the two. A quantum processor is therefore best seen as an accelerator next to an ordinary processor, in the way a graphics card is."
+   },
+   {
+    "t": "h",
+    "text": "Two eras",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Noisy devices. Today's machines have from tens to a few thousand physical qubits, and each gate fails with a probability between about one in a hundred and one in ten thousand. A circuit of a few thousand gates is at the edge of what gives a signal."
+   },
+   {
+    "t": "p",
+    "text": "Fault-tolerant devices. With error correction, many physical qubits form one logical qubit whose errors can be made as rare as needed. The known algorithms with a proven advantage, Shor's among them, need this. The first logical qubits that beat their physical parts have been shown in laboratories, and large machines of this kind are what the hardware roadmaps aim at."
+   }
+  ]
+ },
+ "hardware": {
+  "title": "Types of quantum computers",
+  "lead": "A qubit can be a superconducting circuit, a single atom, a particle of light or an electron in silicon. Each kind makes a different trade between speed, accuracy, size and connectivity. Nobody knows yet which will win.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "The numbers in this lesson are orders of magnitude, to compare the kinds with each other. Record values change every few months: for those, look at what each maker publishes."
+   },
+   {
+    "t": "h",
+    "text": "Superconducting circuits",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A small circuit of superconducting metal on a chip behaves like an artificial atom. Its two lowest energy levels are the qubit, and the most common design is called the transmon. Gates are microwave pulses."
+   },
+   {
+    "t": "li",
+    "text": "Conditions: about 0.01 kelvin, in a dilution refrigerator.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Strengths: fast gates, tens to hundreds of nanoseconds. Made with chip-industry methods. The largest general-purpose processors so far.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Weaknesses: coherence of only about a tenth of a millisecond to a millisecond. Each qubit talks only to its neighbours on the chip. No two qubits are exactly alike. Wiring and cooling grow with the size.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Who builds them: IBM, Google, Rigetti, IQM, Alice & Bob and others.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Trapped ions",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Single charged atoms, for example of ytterbium, barium or calcium, are held in a vacuum by electric fields. Two internal states of each atom are the qubit. Gates are laser or microwave pulses, and the ions interact through their shared motion."
+   },
+   {
+    "t": "li",
+    "text": "Strengths: all ions of a kind are identical. Coherence of seconds to minutes. The most accurate gates and readout of any platform. Any ion can interact with any other.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Weaknesses: slow. A two-qubit gate takes from tens of microseconds to a millisecond, a thousand times longer than in a superconducting chip. Scaling past a few dozen ions needs ions to be shuttled or modules to be linked.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Who builds them: Quantinuum, IonQ, Alpine Quantum Technologies and others.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Neutral atoms",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Uncharged atoms, often rubidium, strontium or ytterbium, are held by focused laser beams called optical tweezers and arranged in any pattern. To interact, two atoms are excited to very large Rydberg states."
+   },
+   {
+    "t": "li",
+    "text": "Strengths: hundreds to thousands of identical qubits in one array. The arrangement can be changed during the computation by moving atoms. Long coherence.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Weaknesses: slow readout and slow cycles. Atoms are sometimes lost and have to be replaced. Two-qubit gates are behind ions in accuracy.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Who builds them: QuEra, Pasqal, Atom Computing, Infleqtion, planqc and others.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Photons",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The qubit is carried by particles of light: by their path, their polarization or their time of arrival. Gates are optical elements on a chip."
+   },
+   {
+    "t": "li",
+    "text": "Strengths: light hardly interacts with anything, so the qubits do not decohere, and they travel through ordinary optical fibre. Most of the machine works at room temperature.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Weaknesses: for the same reason two photons hardly interact with each other, so two-qubit gates only succeed some of the time. Lost photons are the main error. These machines compute by measurement (lesson 8.2) and need very large numbers of components.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Who builds them: PsiQuantum, Xanadu, Quandela and others.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Spins in semiconductors",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The spin of a single electron, trapped in a tiny structure in silicon called a quantum dot, is the qubit. It is the direct descendant of the Stern-Gerlach experiment. A related kind uses defects in diamond."
+   },
+   {
+    "t": "li",
+    "text": "Strengths: the qubits are a few tens of nanometres across, millions would fit on a chip, and they can be made in existing chip factories. Some designs work above 1 kelvin.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Weaknesses: the youngest of the main platforms: processors have a handful to a few dozen qubits, and making them all alike is hard.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Who builds them: Intel, Quantum Motion, Diraq and others. Diamond: Quantum Brilliance and others.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Two that are different in kind",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Quantum annealers. Machines such as those of D-Wave have thousands of superconducting qubits but no gates. They let the qubits settle towards a low-energy state of a problem you encode in their couplings. They are built for optimization problems and cannot run the circuits of this course."
+   },
+   {
+    "t": "p",
+    "text": "Topological qubits. An approach, pursued above all by Microsoft, that would store a qubit in a collective state of matter that local noise cannot disturb. It promises qubits that need far less error correction. A working qubit of this kind has not been convincingly demonstrated yet (lesson 8.4)."
+   },
+   {
+    "t": "h",
+    "text": "Side by side",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "kind",
+      "two-qubit gate takes",
+      "state survives",
+      "connections"
+     ],
+     [
+      "superconducting",
+      "10 to 500 ns",
+      "0.1 to 1 ms",
+      "neighbours on the chip"
+     ],
+     [
+      "trapped ions",
+      "10 µs to 1 ms",
+      "seconds to minutes",
+      "any to any"
+     ],
+     [
+      "neutral atoms",
+      "about 1 µs",
+      "seconds",
+      "neighbours, and atoms can be moved"
+     ],
+     [
+      "photons",
+      "set by the optics",
+      "until the photon is lost",
+      "by wiring the light"
+     ],
+     [
+      "spins in silicon",
+      "10 ns to 1 µs",
+      "milliseconds to seconds",
+      "neighbours"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "What counts is not one column but the ratio: how many gates fit into the time the state survives, and how accurate each is. Fast and short-lived can equal slow and long-lived."
+   },
+   {
+    "t": "h",
+    "text": "What it means for your program",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A circuit is written without a machine in mind. A compiler then rewrites it for one device: into that device's own gates, and with extra swaps where two qubits are not connected (lesson 4.4). The same circuit can be shallow on an ion trap, where everything is connected, and deep on a chip, and it will still finish sooner on the chip."
+   }
+  ]
+ },
+ "noise": {
+  "title": "Noise and error correction",
+  "lead": "Real qubits make errors, millions of times more often than transistors. This lesson names the errors, shows how they limit a circuit, and gives the idea that makes large quantum computers possible anyway.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Where the errors come from",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "error",
+      "what happens",
+      "measured by"
+     ],
+     [
+      "Relaxation",
+      "a qubit in |1⟩ loses its energy and falls to |0⟩",
+      "the time T1"
+     ],
+     [
+      "Dephasing",
+      "the relative phase of a superposition drifts randomly",
+      "the time T2"
+     ],
+     [
+      "Gate error",
+      "a pulse turns the state a little too far, or disturbs a neighbour",
+      "error per gate"
+     ],
+     [
+      "Readout error",
+      "a 1 is reported as 0, or the reverse",
+      "error per measurement"
+     ],
+     [
+      "Crosstalk, leakage, loss",
+      "qubits disturb each other, leave the two levels, or disappear",
+      "depends on the platform"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The first two are decoherence: the surroundings learn something about the qubit. On the Bloch sphere the arrow shrinks towards the axis and then drifts to the north pole."
+   },
+   {
+    "t": "h",
+    "text": "How errors add up",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "If each gate fails with probability p, a circuit of N gates runs without any failure with probability"
+   },
+   {
+    "t": "eq",
+    "text": "(1 − p)^N ≈ e^(−pN)"
+   },
+   {
+    "t": "p",
+    "text": "With p = 0.001, a thousand gates succeed 37% of the time and ten thousand almost never. Useful algorithms need millions to billions of gates. Better qubits alone will not close that gap."
+   },
+   {
+    "t": "p",
+    "text": "Error mitigation helps a little: one runs variations of the circuit and corrects the averages afterwards. It costs many more shots and does not scale to long circuits. The real answer is error correction."
+   },
+   {
+    "t": "h",
+    "text": "The idea of error correction",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Classically you protect a bit by repeating it, 0 as 000 and 1 as 111, and taking the majority. Three obstacles seem to forbid this for qubits: a state cannot be copied, measuring it destroys it, and errors are continuous instead of plain flips. All three can be avoided."
+   },
+   {
+    "t": "p",
+    "text": "The bit-flip code stores one qubit in three. Two CX gates turn α|0⟩ + β|1⟩ into the entangled state"
+   },
+   {
+    "t": "eq",
+    "text": "α|000⟩ + β|111⟩"
+   },
+   {
+    "t": "p",
+    "text": "This is not three copies. Now suppose an X error hits one of the three. One can find out which, without learning α or β, by asking only whether neighbouring qubits agree. These yes-or-no questions are called the syndrome. The answer names the flipped qubit, and it is flipped back."
+   },
+   {
+    "t": "p",
+    "text": "In the circuit below, qubit 0 holds a state with a 23% chance of 1. Lines 2 and 3 encode it, line 4 is the error, lines 5 and 6 decode, and the last gate repairs qubit 0 when both helpers say it was hit. The 23% survives. Move the error to another qubit, or remove it."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "ry",
+      0,
+      "1.0",
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      0,
+      2,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      0,
+      2,
+      null
+     ],
+     [
+      "ccx",
+      1,
+      2,
+      0
+     ]
+    ],
+    "title": "Run it here: the last bit of each outcome is qubit 0"
+   },
+   {
+    "t": "p",
+    "text": "A code against phase errors is the same construction in the basis |+⟩, |−⟩. Combining the two protects against every error on one qubit, because any error is a combination of a bit flip, a phase flip and both. Measuring the syndrome is what turns a small continuous error into one of these or none."
+   },
+   {
+    "t": "h",
+    "text": "The threshold",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Error correction adds qubits and gates, which are themselves faulty. It only helps if the physical error rate is below a threshold, around one percent for the best known code, the surface code. Below it, enlarging the code makes the logical qubit better and better, exponentially."
+   },
+   {
+    "t": "p",
+    "text": "The price is size. Depending on the error rates and the code, one good logical qubit takes from about a hundred to a few thousand physical qubits, and a large algorithm needs hundreds or thousands of logical qubits."
+   },
+   {
+    "t": "p",
+    "text": "Experiments have crossed the line: logical qubits whose error falls as the code grows have been demonstrated on several platforms. Turning that into machines with many logical qubits is the main engineering task of the field. Module 8 goes into the codes."
+   }
+  ]
+ },
+ "gates": {
+  "title": "Gates and matrices",
+  "lead": "A gate is a small matrix. Applying a gate is multiplying the state by that matrix. That is all the mathematics a circuit needs.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Gates are the instructions",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A quantum program is a list of gates, applied one after another to qubits that all start at 0. In QNative each gate is a short statement:"
+   },
+   {
+    "t": "code",
+    "text": "x 0        flip qubit 0\nh 0        put qubit 0 into an equal mix of 0 and 1\nry 0 0.5   turn qubit 0 by 0.5 radians\ncx 0 1     flip qubit 1 if qubit 0 is 1"
+   },
+   {
+    "t": "p",
+    "text": "Unlike the gates of an ordinary processor, every quantum gate can be undone: no information is lost until you measure."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: change the gates and run again"
+   },
+   {
+    "t": "p",
+    "text": "The outcome is written with qubit 0 last, so 01 means qubit 0 gave 1 and qubit 1 gave 0."
+   },
+   {
+    "t": "h",
+    "text": "Multiply",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The state of a qubit is a column of two amplitudes, and a gate on one qubit is a 2 by 2 matrix:"
+   },
+   {
+    "t": "eq",
+    "text": "X = (0 1; 1 0) Z = (1 0; 0 −1) H = 1/√2 (1 1; 1 −1)"
+   },
+   {
+    "t": "p",
+    "text": "X swaps the two amplitudes. Z changes the sign of the second one. H on |0⟩:"
+   },
+   {
+    "t": "eq",
+    "text": "H|0⟩ = 1/√2 (1 1; 1 −1) (1; 0)ᵀ = 1/√2 (1; 1)ᵀ = |+⟩"
+   },
+   {
+    "t": "p",
+    "text": "Applying H again multiplies by H once more. In the second row 1 − 1 = 0: the two ways to reach |1⟩ cancel, and the qubit is back at |0⟩. This cancelling is interference, and every quantum algorithm is a way to arrange it so that wrong answers cancel."
+   },
+   {
+    "t": "p",
+    "text": "Gates are unitary: the matrix times its conjugate transpose is the identity. That keeps the probabilities adding up to one, and it is why a gate can always be undone."
+   },
+   {
+    "t": "h",
+    "text": "Two qubits",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "Two qubits have four amplitudes, for 00, 01, 10 and 11, so a gate on two qubits is a 4 by 4 matrix. With the outcomes in that order and the control on qubit 0, CX is:"
+   },
+   {
+    "t": "eq",
+    "text": "CX = (1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0)"
+   },
+   {
+    "t": "p",
+    "text": "It swaps the amplitudes of 01 and 11: the two outcomes where qubit 0 is 1."
+   },
+   {
+    "t": "h",
+    "text": "From your gates to the device's gates",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "A device has a few native gates. IBM's Heron processors, for example, run CZ, √X, X and rotations about z. Everything else is rewritten into them by a compiler (transpiler).",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Two-qubit gates are the expensive ones. They are roughly ten times less accurate than one-qubit gates, and they work only between neighbouring qubits. A cx between distant qubits costs extra swaps. The count and the depth of two-qubit gates is the number to watch.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "A universal set is small. H, T and CX can approximate any circuit. Circuits made only of H, S, CX and the Pauli gates (Clifford circuits) can be simulated fast on a laptop, so the power is in the rest.",
+    "n": ""
+   }
+  ]
+ },
+ "entanglement": {
+  "title": "Two qubits and entanglement",
+  "lead": "Two qubits are more than two arrows. Together they can be in a state where neither has a state of its own, and their results still always match.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Coins that agree",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Take two qubits. Turn the first into a 50/50 mix with H. Then apply CX, which flips the second if the first is 1. Now measure both."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ]
+    ],
+    "title": ""
+   },
+   {
+    "t": "p",
+    "text": "You get 00 or 11, never 01 or 10. Each qubit alone is a fair coin, and yet they always agree. They would agree just as well a thousand kilometres apart. Nothing travels between them: the agreement was made when the CX acted. It cannot send a message, because each side alone sees only random bits."
+   },
+   {
+    "t": "h",
+    "text": "A state that does not factor",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Two qubits have four amplitudes, for 00, 01, 10 and 11. If the qubits are independent, the four are products of the two pairs:"
+   },
+   {
+    "t": "eq",
+    "text": "(a|0⟩ + b|1⟩)(c|0⟩ + d|1⟩) = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩"
+   },
+   {
+    "t": "p",
+    "text": "The circuit above makes the Bell state"
+   },
+   {
+    "t": "eq",
+    "text": "|Φ⁺⟩ = (|00⟩ + |11⟩)/√2"
+   },
+   {
+    "t": "p",
+    "text": "Try to write it as a product: you need ad = 0 and bc = 0, yet ac ≠ 0 and bd ≠ 0. That is impossible. A state that is not a product is called entangled."
+   },
+   {
+    "t": "p",
+    "text": "Step by step, with the outcomes written with qubit 0 last:"
+   },
+   {
+    "t": "eq",
+    "text": "|00⟩ → h 0 → (|00⟩ + |01⟩)/√2 → cx 0 1 → (|00⟩ + |11⟩)/√2"
+   },
+   {
+    "t": "h",
+    "text": "Why this is not just two matching coins",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "Two coins prepared in secret as \"both 0\" or \"both 1\" would also agree. The difference shows when you measure in another direction. Apply H to both qubits before measuring: the Bell pair still agrees every time, and the secret coins would agree only half of the time."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: the Bell pair measured along x still agrees"
+   },
+   {
+    "t": "h",
+    "text": "Entanglement as a resource and as a cost",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Bell inequality. No assignment of hidden values to the two qubits reproduces the correlations at intermediate angles. The CHSH test puts a number on it: hidden values give at most 2, a Bell pair gives 2√2.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Why simulators run out. A state of n qubits without entanglement needs 2n numbers. With entanglement it needs up to 2ⁿ: 30 qubits take 16 GB as a full state vector, and each further qubit doubles that.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "GHZ as a benchmark. The same circuit continued with more CX gates gives (|00…0⟩ + |11…1⟩)/√2. It is fragile: one lost qubit destroys it. That makes the share of the two right outcomes a quick honest measure of a device, and it falls as the chain grows.",
+    "n": ""
+   }
+  ]
+ },
+ "multi-qubit-gates": {
+  "title": "Gates on many qubits and universal sets",
+  "lead": "A handful of gates is enough to build every quantum computation. This lesson adds the gates with more than one control, shows how gates are built from each other, and says which sets are complete.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Controlled gates",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A controlled gate applies a one-qubit gate U to the target only in the part of the state where the control is 1. CX is the controlled X, CZ the controlled Z. As a matrix, with the control as the first qubit:"
+   },
+   {
+    "t": "eq",
+    "text": "controlled-U = (I 0; 0 U)"
+   },
+   {
+    "t": "p",
+    "text": "The control is not measured. If it is in a superposition, both things happen in superposition, and the two qubits become entangled."
+   },
+   {
+    "t": "p",
+    "text": "CZ has a pleasant property: it only changes the sign of |11⟩, so it does not matter which qubit is called the control."
+   },
+   {
+    "t": "h",
+    "text": "Building gates from gates",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Because HZH = X, a CZ between two H gates on the target is a CX. Devices whose native two-qubit gate is CZ make every CX this way:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "cz",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: H, CZ, H acts as cx 0 1"
+   },
+   {
+    "t": "p",
+    "text": "Three CX gates in alternating directions exchange the states of two qubits. This is the SWAP gate, and it is what a compiler inserts when two qubits are not neighbours:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      1,
+      0,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ]
+    ],
+    "title": "Run it here: the 1 moves from qubit 0 to qubit 1"
+   },
+   {
+    "t": "h",
+    "text": "The Toffoli gate",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "ccx, the Toffoli gate, flips the target only if both controls are 1. On basis states it computes the AND of two bits into a third. With it, and X for NOT, any classical logic circuit can be run on a quantum computer, reversibly. This is how the arithmetic inside Shor's algorithm and the oracles of Grover's algorithm are built."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "ccx",
+      0,
+      1,
+      2
+     ]
+    ],
+    "title": "Run it here: remove one of the X gates and the target stays 0"
+   },
+   {
+    "t": "p",
+    "text": "No device has a native Toffoli. It is compiled into one- and two-qubit gates: the standard form uses 6 CX gates and 7 T gates. Gates with more controls cost more still, which is why the count of controls matters in every estimate."
+   },
+   {
+    "t": "h",
+    "text": "Universal sets",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A set of gates is universal if every unitary on any number of qubits can be built from it, to any accuracy you ask for."
+   },
+   {
+    "t": "li",
+    "text": "All one-qubit rotations plus CX is universal, exactly. This is the set in which circuits are usually written.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "H, T and CX is universal too, although it is finite. Rotations by arbitrary angles are approximated by long words of H and T, and the length grows only slowly with the accuracy (the Solovay-Kitaev theorem).",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "Entangling gates are indispensable: without them n qubits are n separate arrows, which is easy to simulate."
+   },
+   {
+    "t": "h",
+    "text": "Clifford gates, and why T is special",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The gates H, S and CX generate the Clifford group. Circuits made only of them can produce large entangled states, yet they can be simulated efficiently on a classical computer (the Gottesman-Knill theorem). All the quantum power comes from adding one gate outside the group, such as T."
+   },
+   {
+    "t": "p",
+    "text": "This matters in practice. In error-corrected machines Clifford gates are cheap and T gates are expensive, so the cost of a large algorithm is quoted as its T count."
+   }
+  ]
+ },
+ "compiling": {
+  "title": "From a circuit to a device",
+  "lead": "The circuit you write and the circuit that runs are different. A compiler, often called a transpiler, rewrites yours for one particular machine. Knowing its steps explains most of what you see in real results.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Step 1: the device's own gates",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Each machine has a small set of native gates, the operations its control pulses implement directly. A typical superconducting processor has a rotation about z, the gate √X, X, and one two-qubit gate such as CZ. Everything else is rewritten."
+   },
+   {
+    "t": "p",
+    "text": "A rotation about z is special: on most devices it is done by shifting the phase of all later pulses, so it takes no time and adds no error. Any one-qubit gate can be written with two √X gates and three z rotations at most. The gate H, for instance, is"
+   },
+   {
+    "t": "eq",
+    "text": "H = rz(π/2) · √X · rz(π/2) up to a global phase"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "rz",
+      0,
+      "pi/2",
+      null
+     ],
+     [
+      "sx",
+      0,
+      null,
+      null
+     ],
+     [
+      "rz",
+      0,
+      "pi/2",
+      null
+     ],
+     [
+      "rz",
+      0,
+      "pi/2",
+      null
+     ],
+     [
+      "sx",
+      0,
+      null,
+      null
+     ],
+     [
+      "rz",
+      0,
+      "pi/2",
+      null
+     ]
+    ],
+    "title": "Run it here: H written in native gates, applied twice, returns to 0"
+   },
+   {
+    "t": "h",
+    "text": "Step 2: which qubit goes where",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "On a chip a two-qubit gate works only between neighbours. The pattern of neighbours is the coupling map. IBM's processors, for example, use a pattern called heavy-hex, in which each qubit has two or three neighbours."
+   },
+   {
+    "t": "p",
+    "text": "The compiler first chooses which physical qubit holds each of your qubits (the layout). Then, wherever your circuit asks for a gate between qubits that are not neighbours, it inserts SWAP gates to bring them together (routing). Each SWAP is three two-qubit gates."
+   },
+   {
+    "t": "p",
+    "text": "This is the main reason a circuit grows. A circuit in which every qubit talks to every other, such as the Fourier transform, can become several times deeper on a chip. On trapped ions, where any pair can interact, routing costs nothing."
+   },
+   {
+    "t": "h",
+    "text": "Step 3: making it shorter",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The compiler then simplifies: neighbouring gates that cancel are removed, runs of one-qubit gates are merged into one, two-qubit blocks are resynthesized with fewer gates. Higher optimization levels try harder and take longer."
+   },
+   {
+    "t": "p",
+    "text": "A good compiler also uses the calibration data of the day. Qubits on the same chip differ in quality by a factor of several, so placing the circuit on the best ones can matter more than any other step."
+   },
+   {
+    "t": "h",
+    "text": "The numbers to watch",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "number",
+      "why it matters"
+     ],
+     [
+      "Two-qubit gate count",
+      "these are the least accurate gates, so their number sets the error"
+     ],
+     [
+      "Depth",
+      "the number of layers of gates. It sets how long the qubits have to stay coherent"
+     ],
+     [
+      "Width",
+      "how many qubits are used, helpers included"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "A rough forecast of the success of a run, from lesson 3.5, is (1 − p)^N with N the count of two-qubit gates and p their error. Compare circuits by these numbers after compiling, not before."
+   },
+   {
+    "t": "h",
+    "text": "After the gates",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Below the gates there is one more level. Each native gate becomes a shaped microwave or laser pulse, scheduled in time, with idle qubits sometimes given extra pulses that protect them (dynamical decoupling). Most users never work at this level, but it is where the gate errors are decided."
+   }
+  ]
+ },
+ "bell": {
+  "title": "A Bell pair",
+  "lead": "You ran h 0; cx 0 1 and got only 00 and 11. This is the smallest entangling circuit, and the first thing to run on any quantum computer.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "What happened",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The gate H made qubit 0 an equal mix of 0 and 1. The gate CX then copied that undecided value onto qubit 1: flip qubit 1 if qubit 0 is 1. The two qubits are now one object. Each alone is random, and together they always match."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ]
+    ],
+    "title": ""
+   },
+   {
+    "t": "p",
+    "text": "On a simulator you get only 00 and 11, about half each. On a real device a few percent of 01 and 10 appear as well. Those are errors of the device, and their share is a simple measure of its quality."
+   },
+   {
+    "t": "h",
+    "text": "The state, gate by gate",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "eq",
+    "text": "|00⟩ → h 0 → (|00⟩ + |01⟩)/√2 → cx 0 1 → (|00⟩ + |11⟩)/√2"
+   },
+   {
+    "t": "p",
+    "text": "Outcomes are written with qubit 0 last. As matrices, with the amplitudes in the order 00, 01, 10, 11:"
+   },
+   {
+    "t": "eq",
+    "text": "(1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0) · 1/√2 (1; 1; 0; 0)ᵀ = 1/√2 (1; 0; 0; 1)ᵀ"
+   },
+   {
+    "t": "p",
+    "text": "The probabilities are the squares: 1/2 for 00, 1/2 for 11, and zero for the rest. With N shots the count of 00 is N/2 give or take √N/2: at 1000 shots, 500 ± 16."
+   },
+   {
+    "t": "p",
+    "text": "There are four Bell states. Add x 1 to get 01 and 10 instead, add z 0 to change the sign between the two parts. A sign does not show in these counts. It shows when you measure along x (entanglement)."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: another Bell state"
+   },
+   {
+    "t": "h",
+    "text": "What the counts tell you about a device",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Where the wrong outcomes come from. Mostly readout errors and the error of the one two-qubit gate. A rough budget for a current superconducting device: around 1% for readout of each qubit and a few tenths of a percent for the gate.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Counts are not the fidelity. A state can give perfect 00 and 11 and have lost its phase. To bound the fidelity you also need the measurement along x, the second circuit of the entanglement lesson.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Which qubits. On a device the two qubits have to be neighbours, or the compiler adds swaps. Picking a good pair from the calibration data changes the result more than anything in the circuit.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "What it is used for. Bell pairs are the unit of quantum communication and teleportation, and the building block of error-correcting codes.",
+    "n": ""
+   }
+  ]
+ },
+ "ghz": {
+  "title": "GHZ states",
+  "lead": "The Bell pair extended to many qubits: all zeros and all ones in superposition. It is named after Greenberger, Horne and Zeilinger, and it is the standard first test of a multi-qubit device.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The circuit",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "One H, then a chain of CX gates that passes the superposition along:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "cx",
+      2,
+      3,
+      null
+     ]
+    ],
+    "title": "Run it here: a GHZ state of 4 qubits"
+   },
+   {
+    "t": "p",
+    "text": "Only two outcomes appear, 0000 and 1111. The state is"
+   },
+   {
+    "t": "eq",
+    "text": "|GHZ⟩ = (|00…0⟩ + |11…1⟩)/√2"
+   },
+   {
+    "t": "p",
+    "text": "Step by step for three qubits, with qubit 0 written last:"
+   },
+   {
+    "t": "eq",
+    "text": "|000⟩ → (|000⟩ + |001⟩)/√2 → (|000⟩ + |011⟩)/√2 → (|000⟩ + |111⟩)/√2"
+   },
+   {
+    "t": "h",
+    "text": "Stronger than pairs",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Measure any one qubit of a GHZ state and all the others are fixed at once. Lose one qubit and the rest are left with no entanglement at all: just a classical mixture of all zeros and all ones. The entanglement belongs to the whole and to no pair inside it."
+   },
+   {
+    "t": "p",
+    "text": "The GHZ state also gives the sharpest conflict with the idea that outcomes are fixed in advance. Measure all three qubits along x, which means applying H to each first. Quantum mechanics says the number of ones is always even:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: only 000, 011, 101 and 110 appear"
+   },
+   {
+    "t": "p",
+    "text": "Any assignment of predetermined values that reproduces the other measurements of this state (two qubits along y and one along x) predicts an odd number here, every single time. For a Bell pair the conflict shows only in statistics. Here one run is enough in principle."
+   },
+   {
+    "t": "h",
+    "text": "Shallower circuits",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The chain above has a depth that grows with the number of qubits. Spreading from the middle outwards, or as a tree, reaches n qubits in about log n layers on a device where the needed pairs are connected:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      0,
+      2,
+      null
+     ],
+     [
+      "cx",
+      1,
+      3,
+      null
+     ]
+    ],
+    "title": "Run it here: the same state in fewer layers"
+   },
+   {
+    "t": "h",
+    "text": "As a benchmark",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "On a real device, wrong outcomes appear next to the two right ones, and the share of all-zeros plus all-ones falls as the chain grows. One flipped qubit anywhere spoils the outcome, so this share roughly follows the product of all the gate and readout fidelities."
+   },
+   {
+    "t": "p",
+    "text": "Counts alone do not prove the state: a device that had lost the phase between the two parts would give the same counts. The full test also measures the parity along x, as above. The largest GHZ state a machine can prepare with a fidelity above one half is a common way to say how many qubits it can really entangle."
+   }
+  ]
+ },
+ "teleportation": {
+  "title": "Teleportation",
+  "lead": "Moving the state of a qubit to another qubit far away, using one shared Bell pair and two classical bits. Nothing travels faster than light and nothing is copied.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The task",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Alice has a qubit in a state |ψ⟩ = α|0⟩ + β|1⟩ that she does not know. She wants Bob to have it. She cannot measure it and phone the result: one measurement gives one bit and destroys the state. She cannot copy it either."
+   },
+   {
+    "t": "p",
+    "text": "What they can do: share a Bell pair in advance, one qubit each, and talk over an ordinary channel."
+   },
+   {
+    "t": "h",
+    "text": "The protocol",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Share. Qubits 1 (Alice) and 2 (Bob) are prepared as a Bell pair: h 1; cx 1 2.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Alice's measurement. She applies cx 0 1; h 0 to her two qubits, the one to send and her half of the pair, and measures both. She gets two random bits.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "The call. She sends the two bits to Bob.",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "Bob's correction. If the bit from qubit 1 is 1 he applies X. If the bit from qubit 0 is 1 he applies Z. His qubit is now in the state |ψ⟩.",
+    "n": "4"
+   },
+   {
+    "t": "h",
+    "text": "Why it works",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Write the three qubits before Alice's measurement and regroup the terms by her two qubits. With qubit 0 written first here, for readability:"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2 = ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]"
+   },
+   {
+    "t": "p",
+    "text": "after her gates cx 0 1; h 0 have been applied. Each of her four results comes with probability ¼ and leaves Bob with |ψ⟩ up to a known error: nothing, an X, a Z, or both. Her two bits say which, and he undoes it."
+   },
+   {
+    "t": "p",
+    "text": "Three things to notice:"
+   },
+   {
+    "t": "li",
+    "text": "Alice's results are completely random. They carry no information about α and β.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Until the two bits arrive, Bob's qubit looks like pure noise to him. So nothing useful moves faster than the phone call.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Alice's qubit is left in |0⟩ or |1⟩. The original is gone, as no-cloning demands.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Run it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The circuit below prepares on qubit 0 a state with a 23% chance of 1 and teleports it to qubit 2. Bob's corrections are written as the controlled gates cx 1 2 and cz 0 2: a gate controlled by a qubit that is then measured does the same as measuring first and applying the gate if the result was 1 (the principle of deferred measurement)."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "ry",
+      0,
+      "1.0",
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "cz",
+      0,
+      2,
+      null
+     ]
+    ],
+    "title": "Run it here: the first bit of each outcome is Bob's qubit"
+   },
+   {
+    "t": "p",
+    "text": "The outcomes are written q2 q1 q0. Add up the four that start with 1: about 23%, whatever Alice's two bits were. Change the angle in the first line and Bob's share follows."
+   },
+   {
+    "t": "h",
+    "text": "On real hardware",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A real teleportation measures Alice's qubits in the middle of the circuit and applies Bob's gates depending on the results. Circuits with such steps are called dynamic circuits. The same mechanism, a measurement followed by a conditional correction, is the heartbeat of error correction."
+   },
+   {
+    "t": "p",
+    "text": "Teleportation is not a curiosity. It is how quantum networks pass states between distant nodes, how some architectures move qubits around inside one machine, and how fault-tolerant computers apply their expensive gates."
+   }
+  ]
+ },
+ "superdense-coding": {
+  "title": "Superdense coding",
+  "lead": "The mirror image of teleportation: with a shared Bell pair, one qubit carries two classical bits.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The task",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Measuring one qubit gives one bit, so it seems one qubit can carry one bit and no more. That is true for a qubit on its own. If Alice and Bob share a Bell pair beforehand, Alice can send Bob two bits by sending him a single qubit."
+   },
+   {
+    "t": "h",
+    "text": "The protocol",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Share. h 0; cx 0 1. Alice keeps qubit 0, Bob qubit 1.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Encode. Alice applies one of four operations to her qubit, depending on the two bits she wants to send:",
+    "n": "2"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "message",
+      "00",
+      "01",
+      "10",
+      "11"
+     ],
+     [
+      "Alice applies",
+      "nothing",
+      "z 0",
+      "x 0",
+      "x 0; z 0"
+     ]
+    ]
+   },
+   {
+    "t": "li",
+    "text": "Send. She sends her qubit to Bob. He now holds both.",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "Decode. Bob undoes the Bell circuit, cx 0 1; h 0, and measures. The outcome is the message.",
+    "n": "4"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: Alice sends 10. Replace 'x 0' by 'z 0', by both, or delete it"
+   },
+   {
+    "t": "h",
+    "text": "Why it works",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Alice's four operations turn the shared pair into the four Bell states:"
+   },
+   {
+    "t": "eq",
+    "text": "(|00⟩ + |11⟩)/√2, (|00⟩ − |11⟩)/√2, (|01⟩ + |10⟩)/√2, (|01⟩ − |10⟩)/√2"
+   },
+   {
+    "t": "p",
+    "text": "These four are orthogonal to each other, so a measurement can tell them apart with certainty. But it has to be a measurement on both qubits together. That is what Bob's two gates do: they map the four Bell states onto 00, 01, 10 and 11."
+   },
+   {
+    "t": "p",
+    "text": "The remarkable part is that Alice touched only her own qubit and still moved the pair between four fully distinguishable states. Someone who intercepts her qubit alone learns nothing: on its own it is a random bit in all four cases."
+   },
+   {
+    "t": "h",
+    "text": "What it shows",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Entanglement is a resource that can be stored and spent. One shared pair plus one sent qubit buys two bits. In teleportation one shared pair plus two sent bits buys one qubit. Neither sends information faster than light, because something always has to travel."
+   }
+  ]
+ },
+ "random-numbers": {
+  "title": "Random numbers",
+  "lead": "The simplest useful quantum circuit is one gate. A qubit in an equal superposition, measured, is a coin that no one could have predicted, by the laws of physics and not for lack of knowledge.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The circuit",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Apply H to n qubits and measure. Each of the 2ⁿ outcomes has the same probability, and every measured bit is independent of the others."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: three random bits, eight equally likely outcomes"
+   },
+   {
+    "t": "p",
+    "text": "h 0-2 is short for H on the qubits 0, 1 and 2."
+   },
+   {
+    "t": "h",
+    "text": "Why it is different from a computer's random numbers",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The random numbers of an ordinary program are pseudo-random: produced by a formula from a starting value, the seed. Whoever knows the seed knows every number. That is fine for simulations and dangerous for cryptographic keys."
+   },
+   {
+    "t": "p",
+    "text": "A classical physical source, such as electronic noise, is unpredictable in practice. The outcome of measuring |+⟩ is unpredictable in principle: according to quantum mechanics there is nothing, anywhere, that determines it beforehand (lesson 2.2). Commercial quantum random number generators use this, usually with photons."
+   },
+   {
+    "t": "p",
+    "text": "The box above is an honest example of the difference. It runs in your browser, so its \"measurements\" are pseudo-random numbers. Only the run on a device is the real thing."
+   },
+   {
+    "t": "h",
+    "text": "What a real device adds",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Bias. Readout errors and relaxation make 0 slightly more likely than 1. The raw bits are not perfectly fair.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Extraction. Biased bits are turned into fewer, fair ones. The oldest method is von Neumann's: take the bits in pairs, output 0 for the pair 01, 1 for 10, and discard 00 and 11.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Trust. How do you know the bits came from a quantum process and not from a recording? Certified randomness answers this with tests that only entangled qubits can pass, building on the Bell and GHZ experiments.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "Other distributions",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A rotation instead of H gives a biased coin with any bias you want: after ry by the angle θ the probability of 1 is sin²(θ/2)."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "ry",
+      0,
+      "pi/3",
+      null
+     ]
+    ],
+    "title": "Run it here: a coin that shows 1 a quarter of the time"
+   },
+   {
+    "t": "p",
+    "text": "Circuits that entangle the qubits produce distributions over many bits that are hard to sample from classically. That observation is behind the \"quantum supremacy\" experiments, and it is the idea of sampling as a computational task."
+   }
+  ]
+ },
+ "deutsch-jozsa": {
+  "title": "The Deutsch-Jozsa algorithm",
+  "lead": "The first algorithm in which a quantum computer provably needs fewer questions than a classical one. The problem is artificial. The two tricks inside it, asking about all inputs at once and phase kickback, are in every algorithm that follows.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The problem",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Someone gives you a function f that takes n bits and returns one bit, as a black box, also called an oracle: you can ask for f(x) and nothing else. You are promised that f is one of two kinds:"
+   },
+   {
+    "t": "li",
+    "text": "constant: the same answer for every input, or",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "balanced: 0 for exactly half of the inputs and 1 for the other half.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "Which kind is it? Classically, to be certain, you may have to ask more than half of all inputs: 2ⁿ⁻¹ + 1 questions in the worst case. The quantum algorithm asks once."
+   },
+   {
+    "t": "h",
+    "text": "The phase oracle",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A quantum oracle has to be a unitary, so it cannot simply output f(x). One convenient form puts the answer into the sign of the amplitude:"
+   },
+   {
+    "t": "eq",
+    "text": "|x⟩ → (−1)^(f(x)) |x⟩"
+   },
+   {
+    "t": "p",
+    "text": "On a single basis state this is a global phase and does nothing visible. On a superposition of all inputs it marks every x with its own sign, in one application."
+   },
+   {
+    "t": "h",
+    "text": "The algorithm",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Apply H to all n qubits: an equal superposition of all 2ⁿ inputs.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Apply the oracle once.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Apply H to all qubits again and measure.",
+    "n": "3"
+   },
+   {
+    "t": "p",
+    "text": "If the result is all zeros, f is constant. Anything else means balanced."
+   },
+   {
+    "t": "p",
+    "text": "Why. The final H gates bring the amplitude of the outcome 00…0 to the average of all the signs:"
+   },
+   {
+    "t": "eq",
+    "text": "amplitude of |00…0⟩ = (1/2ⁿ) Σ_x (−1)^(f(x))"
+   },
+   {
+    "t": "p",
+    "text": "For a constant f every sign is the same and the sum is ±1: the outcome is certain. For a balanced f the plus and minus signs cancel exactly: the outcome 00…0 never appears. This is interference doing a computation."
+   },
+   {
+    "t": "h",
+    "text": "Run it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A balanced function on three bits: f(x) = x₀ XOR x₂. Its phase oracle is a Z on qubit 0 and a Z on qubit 2."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "z",
+      0,
+      null,
+      null
+     ],
+     [
+      "z",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: balanced, so the outcome is not 000"
+   },
+   {
+    "t": "p",
+    "text": "A constant function has an oracle that does nothing (f = 0), or flips every sign (f = 1), which is a global phase. Delete the two Z gates and run again: the outcome becomes 000."
+   },
+   {
+    "t": "h",
+    "text": "What it is worth",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The speed-up is from exponentially many questions to one, but only if you demand certainty. A classical computer that asks a few random inputs gets the right answer with high probability. So this algorithm has no practical use. Its value is historical and educational: it was the first proof, in 1992, that the quantum model can beat the classical one, and it led directly to Simon's and then Shor's algorithm."
+   }
+  ]
+ },
+ "bernstein-vazirani": {
+  "title": "The Bernstein-Vazirani algorithm",
+  "lead": "A hidden string of n bits is found with one question instead of n. It is the Deutsch-Jozsa circuit, read differently, and the cleanest example of phase kickback.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The problem",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A black box holds a secret string s of n bits. Given x, it returns the parity of the bits of x at the positions where s has a 1:"
+   },
+   {
+    "t": "eq",
+    "text": "f(x) = s·x = s₀x₀ XOR s₁x₁ XOR … XOR s_(n−1)x_(n−1)"
+   },
+   {
+    "t": "p",
+    "text": "Classically you find s by asking n times: the inputs 100…0, 010…0 and so on reveal one bit each, and no strategy does better. The quantum algorithm asks once."
+   },
+   {
+    "t": "h",
+    "text": "Phase kickback",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Oracles are usually built as \"add f(x) to a helper qubit\": |x⟩|y⟩ → |x⟩|y XOR f(x)⟩. For this f that is a CX from every qubit where s has a 1 to the helper."
+   },
+   {
+    "t": "p",
+    "text": "Prepare the helper in |−⟩ = (|0⟩ − |1⟩)/√2. Flipping it turns |−⟩ into −|−⟩. So whenever f(x) = 1 the state picks up a minus sign, and the helper itself does not change:"
+   },
+   {
+    "t": "eq",
+    "text": "|x⟩|−⟩ → (−1)^(f(x)) |x⟩|−⟩"
+   },
+   {
+    "t": "p",
+    "text": "The sign has been \"kicked back\" onto the input. A CX seems to act on its target, and here it changed only its control. This is how the bit oracle becomes the phase oracle of the previous lesson."
+   },
+   {
+    "t": "h",
+    "text": "The algorithm",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Put the helper into |−⟩: X, then H. Apply H to the n input qubits.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Apply the oracle once.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Apply H to the input qubits and measure them. The result is s.",
+    "n": "3"
+   },
+   {
+    "t": "p",
+    "text": "Why. After the oracle each input qubit i is in (|0⟩ + (−1)^(s_i)|1⟩)/√2: it is |+⟩ where s has a 0 and |−⟩ where s has a 1. The final H turns |+⟩ into 0 and |−⟩ into 1. The qubits are never entangled with each other, and each simply reads out its own bit of s."
+   },
+   {
+    "t": "h",
+    "text": "Run it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The secret is s = 101, with qubit 0 last. Qubits 0 to 2 are the input and qubit 3 is the helper. The oracle is the two CX gates in the middle."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      3,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      3,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      3,
+      null
+     ],
+     [
+      "cx",
+      2,
+      3,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      3,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: the last three bits of the outcome are the secret"
+   },
+   {
+    "t": "p",
+    "text": "The outcome is 1101: the helper, back at 1, and then 101. Change the oracle, for example to cx 1 3 alone, and the outcome follows."
+   },
+   {
+    "t": "h",
+    "text": "On real devices",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "This circuit is a popular benchmark. The right answer is a single known string, so the share of shots that give it is a direct score, and the circuit can be made as wide as the device. Its CX gates all meet at one helper qubit, so on a chip the compiler has to route them, and the score drops with the number of ones in s."
+   }
+  ]
+ },
+ "grover": {
+  "title": "Grover's search",
+  "lead": "You have N boxes and one holds the prize. Opening them one by one takes about N/2 tries. Grover's algorithm finds it in about √N steps.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Turn up the right answer",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The algorithm starts with all answers equally likely. Then it repeats two moves. The first, the oracle, marks the right answer by flipping the sign of its amplitude: nothing you could see in the counts. The second, the diffusion, turns that hidden sign into a bigger amplitude for the marked answer and smaller ones for the rest."
+   },
+   {
+    "t": "p",
+    "text": "With 2 qubits there are 4 answers, and one round is enough to find the marked one, here 11, every time:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "cz",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "cz",
+      0,
+      1,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: 4 boxes, the prize in 11"
+   },
+   {
+    "t": "p",
+    "text": "The first line makes the equal mix. The second is the oracle for 11. The last five are the diffusion."
+   },
+   {
+    "t": "h",
+    "text": "A rotation towards the answer",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "After h on all n qubits each of the N = 2ⁿ answers has the amplitude 1/√N. Call the marked answer w."
+   },
+   {
+    "t": "li",
+    "text": "Oracle: the amplitude of w changes sign. For w = 11 that is exactly the gate cz.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Diffusion: every amplitude is mirrored about the average of all of them, a → 2·average − a.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "For N = 4: the amplitudes start as (½, ½, ½, ½). After the oracle they are (½, ½, ½, −½), with the average ¼. Mirroring gives (0, 0, 0, 1). The answer is certain."
+   },
+   {
+    "t": "p",
+    "text": "In general the state stays in a plane and each round turns it by the angle 2θ towards w, where sin θ = 1/√N. After k rounds"
+   },
+   {
+    "t": "eq",
+    "text": "P(w) = sin²( (2k + 1) θ ), best at k ≈ (π/4) √N"
+   },
+   {
+    "t": "p",
+    "text": "Going on after that turns the state past the answer and the probability falls again. With 3 qubits (N = 8) two rounds give 94.5%, and a third would bring it down to 33%:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "ccx",
+      0,
+      1,
+      2
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "x",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "ccx",
+      0,
+      1,
+      2
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "x",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "ccx",
+      0,
+      1,
+      2
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "x",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "ccx",
+      0,
+      1,
+      2
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "x",
+      1,
+      null,
+      null
+     ],
+     [
+      "x",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: 8 boxes, the prize in 111, two rounds"
+   },
+   {
+    "t": "p",
+    "text": "Here h 2; ccx 0 1 2; h 2 flips the sign of 111: it is the oracle, and it is also the middle of the diffusion."
+   },
+   {
+    "t": "h",
+    "text": "What the speedup is worth",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "It is quadratic, not exponential. √N instead of N. For a million items that is about 800 rounds instead of 500,000 looks. It does not make hard problems easy, and it is proven that no quantum algorithm searches an unstructured list faster.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The oracle is the real program. It is a circuit that checks an answer, not one that knows it. Its cost is paid in every round, in gates and in depth.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Depth meets noise. Each round needs gates controlled by many qubits, and those break into many two-qubit gates. On current devices the result is good for a handful of qubits and fades after that. A practical gain from Grover is expected only with error correction.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Unknown number of answers. With M marked items the best round count is about (π/4)√(N/M). If M is unknown, one estimates it first (quantum counting) or tries growing numbers of rounds.",
+    "n": ""
+   }
+  ]
+ },
+ "fourier": {
+  "title": "The Fourier transform and phase estimation",
+  "lead": "The quantum Fourier transform turns a hidden period into something a measurement can see. Phase estimation uses it to read an eigenvalue of a unitary. These two are the engine of Shor's algorithm and of quantum chemistry on future machines.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The transform",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Take n qubits and read their basis states as the numbers x = 0 … N−1, with N = 2ⁿ. The quantum Fourier transform (QFT) is the unitary"
+   },
+   {
+    "t": "eq",
+    "text": "|x⟩ → (1/√N) Σ_y e^(2πi·xy/N) |y⟩"
+   },
+   {
+    "t": "p",
+    "text": "Every output has the same size of amplitude. The information about x is entirely in the phases: the amplitudes turn around the unit circle x times as y runs from 0 to N−1."
+   },
+   {
+    "t": "p",
+    "text": "For one qubit the QFT is the gate H. For n qubits it needs about n²/2 gates: an H on each qubit and controlled rotations by the angles π/2, π/4, π/8 … between them. A classical fast Fourier transform on the same 2ⁿ numbers needs about n·2ⁿ steps. The catch: the result is in the amplitudes, and a measurement gives only one y."
+   },
+   {
+    "t": "h",
+    "text": "What it does to a period",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "So the QFT is not a faster way to compute a spectrum. It is useful when the state has a period, because then the transform is concentrated on a few values, and one sample tells a lot."
+   },
+   {
+    "t": "p",
+    "text": "The state (|0⟩ + |4⟩)/√2 on three qubits repeats with the period 4. After the QFT only multiples of N/4 = 2 remain:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "qft",
+      "0-2",
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: a state with period 4 gives only even numbers"
+   },
+   {
+    "t": "p",
+    "text": "In general a state with the period r gives outcomes near multiples of N/r. Measure, and you learn something about r. This is the quantum step of Shor's algorithm."
+   },
+   {
+    "t": "h",
+    "text": "Phase estimation",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A unitary U has eigenvalues of size 1 (lesson 1.4):"
+   },
+   {
+    "t": "eq",
+    "text": "U|u⟩ = e^(2πiφ) |u⟩, 0 ≤ φ < 1"
+   },
+   {
+    "t": "p",
+    "text": "Quantum phase estimation (QPE) finds φ, given the eigenstate |u⟩ and the ability to apply controlled versions of U."
+   },
+   {
+    "t": "li",
+    "text": "Take t counting qubits, each in |+⟩, and the eigenstate |u⟩ on further qubits.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "From counting qubit k apply a controlled U, repeated 2^k times. By phase kickback, qubit k gets the phase e^(2πiφ·2^k) on its |1⟩ part.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "The counting qubits are now exactly in the Fourier transform of the number 2ᵗφ. Apply the inverse QFT and measure: the result is φ as a binary fraction with t bits.",
+    "n": "3"
+   },
+   {
+    "t": "h",
+    "text": "Run it",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "Take U = T. Its eigenstate |1⟩ has the eigenvalue e^(iπ/4), so φ = 1/8. Qubit 3 holds |1⟩ and qubits 0 to 2 count. Because the target is an eigenstate, each controlled power of T only puts a phase on its control: T for qubit 0, T² = S for qubit 1, T⁴ = Z for qubit 2."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      3,
+      null,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "t",
+      0,
+      null,
+      null
+     ],
+     [
+      "s",
+      1,
+      null,
+      null
+     ],
+     [
+      "z",
+      2,
+      null,
+      null
+     ],
+     [
+      "iqft",
+      "0-2",
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: the last three bits are 001, the number 1 out of 8"
+   },
+   {
+    "t": "p",
+    "text": "The counting qubits read 001, so φ = 1/8. With three counting bits the answer is exact here. For a φ that is not a multiple of 1/8 the outcomes cluster around the nearest values, and more counting qubits give more digits."
+   },
+   {
+    "t": "h",
+    "text": "Why it matters",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Factoring. In Shor's algorithm U is \"multiply by a modulo N\", and its phases reveal the period.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Chemistry. With U = e^(−iHt) the phase is an energy of the Hamiltonian H. This is the precise, fault-tolerant alternative to VQE: the accuracy improves in proportion to the running time instead of its square root.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Linear systems, counting, amplitude estimation all contain phase estimation.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "The price is depth: for t digits the circuit applies U about 2ᵗ times, all coherently. That is beyond today's noisy devices except for toy cases, and a main reason error correction is needed."
+   }
+  ]
+ },
+ "shor": {
+  "title": "Shor's algorithm",
+  "lead": "Factoring a large number into primes takes classical computers longer than the age of the universe, and much of today's cryptography relies on that. In 1994 Peter Shor showed that a quantum computer can do it efficiently.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Why factoring matters",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Multiplying two primes of a thousand digits takes a computer no time. Finding them again from the product is, as far as anyone knows, hopeless: the best classical method needs a time that grows almost exponentially with the number of digits. The RSA cryptosystem is built on this gap. Shor's algorithm needs a time that grows only as a small power of the number of digits."
+   },
+   {
+    "t": "h",
+    "text": "From factoring to a period",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The quantum computer does one specific job inside a classical procedure. To factor N:"
+   },
+   {
+    "t": "li",
+    "text": "Pick a number a between 1 and N that shares no factor with N.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Look at the sequence a⁰, a¹, a², … modulo N. It repeats. Find its period r, the smallest r with a^r = 1 modulo N. This is the quantum step.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "If r is even, then a^r − 1 = (a^(r/2) − 1)(a^(r/2) + 1) is a multiple of N. The greatest common divisors of N with the two brackets are, most of the time, the factors. If not, pick another a.",
+    "n": "3"
+   },
+   {
+    "t": "p",
+    "text": "Example. N = 15, a = 7. The powers of 7 modulo 15 are 1, 7, 4, 13, 1, 7, 4, 13 …, so r = 4. Then 7² = 49, and"
+   },
+   {
+    "t": "eq",
+    "text": "gcd(49 − 1, 15) = 3, gcd(49 + 1, 15) = 5"
+   },
+   {
+    "t": "p",
+    "text": "Steps 1 and 3 are easy classically: Euclid's algorithm for the gcd is over two thousand years old. Only the period is hard."
+   },
+   {
+    "t": "h",
+    "text": "Finding the period",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Use two registers: a counting register and a work register."
+   },
+   {
+    "t": "li",
+    "text": "Put the counting register into a superposition of all x.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Compute a^x mod N into the work register. Now every x is paired with its value.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "All x that share one value differ by multiples of r, so the counting register is periodic with the period r.",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "Apply the inverse Fourier transform to the counting register and measure. The result is close to a multiple of 2ᵗ/r.",
+    "n": "4"
+   },
+   {
+    "t": "li",
+    "text": "From a few such results, classical arithmetic (continued fractions) gives r.",
+    "n": "5"
+   },
+   {
+    "t": "p",
+    "text": "This is phase estimation for the unitary \"multiply by a modulo N\"."
+   },
+   {
+    "t": "h",
+    "text": "Run a small one",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "The modular exponentiation for N = 15 needs more gates than a page should hold, so this box uses a stand-in with the same period: f(x) = x mod 4, which simply copies the two lowest bits of x into qubits 4 and 5. The period is 4, as for 7^x mod 15."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      3,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      4,
+      null
+     ],
+     [
+      "cx",
+      1,
+      5,
+      null
+     ],
+     [
+      "iqft",
+      "0-3",
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: look at the last four bits of each outcome"
+   },
+   {
+    "t": "p",
+    "text": "The counting register is the last four bits. It reads only 0000, 0100, 1000 or 1100: the numbers 0, 4, 8 and 12, the multiples of 16/r. From 4 or 12 one gets 16/4 = 4, so r = 4."
+   },
+   {
+    "t": "h",
+    "text": "What it takes for real",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The expensive part is step 2, the arithmetic. For an N of 2048 bits, the size used in practice, the circuit has thousands of logical qubits and billions of gates, all of which must work. That needs error correction."
+   },
+   {
+    "t": "p",
+    "text": "Published estimates of the hardware needed have fallen steadily and now stand at around a million physical qubits or fewer, running for days. No such machine exists. On today's devices Shor's algorithm has factored only numbers like 15 and 21, with circuits simplified by knowing the answer."
+   },
+   {
+    "t": "p",
+    "text": "The response does not wait: data encrypted today can be stored and decrypted later. New public-key schemes that Shor's algorithm does not break, post-quantum cryptography, have been standardized and are being rolled out. Symmetric ciphers such as AES are only weakened by Grover's search, and longer keys repair that."
+   }
+  ]
+ },
+ "vqe": {
+  "title": "VQE: the lowest energy",
+  "lead": "You ran QVQE and got a number and a few parameters. The number is an energy, the lowest one the method could find. This is how it found it, and how far to trust it.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "A loop between two computers",
+    "level": "1 minute",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Molecules and materials settle in their state of lowest energy, and that energy decides what they do: whether a bond forms, how fast a reaction goes. Computing it exactly gets out of reach of ordinary computers quickly as the molecule grows."
+   },
+   {
+    "t": "p",
+    "text": "VQE, the variational quantum eigensolver, splits the work. A quantum circuit with a few adjustable angles prepares a trial state, and the device measures its energy. An ordinary optimizer looks at the number, changes the angles, and asks again. The loop ends when the energy stops going down."
+   },
+   {
+    "t": "p",
+    "text": "Below is that loop for a small model with two angles. Move the sliders and try to get the energy as low as you can. Then let the optimizer do it."
+   },
+   {
+    "t": "vqe",
+    "hamiltonian": "ZZ 1; XI 0.5; IX 0.5",
+    "ansatz": "ry 0 p0; ry 1 p1; cx 0 1",
+    "ground": "-1.414214"
+   },
+   {
+    "t": "h",
+    "text": "Hamiltonian, ansatz, variational principle",
+    "level": "The math",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The Hamiltonian H is the matrix whose smallest eigenvalue is the energy we want. It is written as a sum of Pauli strings with coefficients. The model above is"
+   },
+   {
+    "t": "eq",
+    "text": "H = Z⊗Z + 0.5 X⊗I + 0.5 I⊗X"
+   },
+   {
+    "t": "p",
+    "text": "which QNative writes as ZZ 1; XI 0.5; IX 0.5: two spins that prefer to be opposite, in a field that pulls each sideways."
+   },
+   {
+    "t": "p",
+    "text": "The ansatz is the circuit with free parameters, here ry 0 p0; ry 1 p1; cx 0 1. It prepares the state |ψ(p)⟩."
+   },
+   {
+    "t": "p",
+    "text": "The energy of that state is the average of H:"
+   },
+   {
+    "t": "eq",
+    "text": "E(p) = ⟨ψ(p)| H |ψ(p)⟩ = ⟨ZZ⟩ + 0.5 ⟨XI⟩ + 0.5 ⟨IX⟩"
+   },
+   {
+    "t": "p",
+    "text": "Each average is measured from counts. For ZZ, measure both qubits and average +1 for 00 and 11, −1 for 01 and 10. For a term with X, apply H to that qubit first (measurement)."
+   },
+   {
+    "t": "p",
+    "text": "The variational principle is what makes the loop safe: no state has an energy below the true lowest one, so"
+   },
+   {
+    "t": "eq",
+    "text": "E(p) ≥ E₀ for every p"
+   },
+   {
+    "t": "p",
+    "text": "Lower is always better, and the result is an upper bound. For this model the bound is reached: E₀ = −√2 ≈ −1.414214."
+   },
+   {
+    "t": "p",
+    "text": "The gradient comes from the device as well. For a rotation gate the derivative is exactly half the difference of two energies, with that angle shifted by ±π/2 (the parameter-shift rule). The optimizer in the box above uses it."
+   },
+   {
+    "t": "h",
+    "text": "What decides whether a VQE works",
+    "level": "Pro",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "The ansatz is the ceiling. The best energy of an ansatz is at most as good as the best state it can prepare. Chemistry uses ansätze built from the physics, such as UCCSD, which are accurate and deep. Hardware-efficient ansätze are shallow and can miss the state.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Local minima and flat landscapes. The optimizer finds a minimum near its start: press \"Random start\" a few times above. With many qubits and random deep circuits the gradient becomes exponentially small (barren plateaus), and no optimizer helps.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Shots. Chemical accuracy is 1.6 mHa. Reaching it by counting takes of the order of millions of shots for each energy, times the groups of terms, times the steps of the optimizer. This is the main cost.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Noise breaks the bound. On a device the measured energy is not that of the state you meant to prepare. The result can lie above or, after error mitigation, even below the true value. Compare with an exact simulation while the problem is still small enough.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Where it stands. VQE has been run on hardware for small molecules. Nobody has shown an advantage over classical chemistry methods with it. It is a way to learn the whole stack, and a baseline for the methods that follow.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "A real molecule: H₂",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "Hydrogen at a bond length of 0.735 Å in the STO-3G basis takes 4 qubits and a Hamiltonian of 14 Pauli terms. A UCCSD ansatz has 3 parameters. The Hartree-Fock energy is −1.116999 Ha, and the exact energy in this basis, which VQE should reach, is −1.137306 Ha. The difference, 20 mHa, is the correlation energy. The program is an open example: h2_vqe.c."
+   }
+  ]
+ },
+ "qaoa": {
+  "title": "QAOA",
+  "lead": "The quantum approximate optimization algorithm looks for good solutions of yes-or-no problems, such as splitting a network into two groups. Like VQE it is a loop between a short quantum circuit and a classical optimizer.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The kind of problem",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Many planning problems come down to choosing n bits so that a cost is as small as possible. The standard example is MaxCut: colour each node of a graph black or white so that as many edges as possible join two different colours."
+   },
+   {
+    "t": "p",
+    "text": "Take a square: four nodes 0, 1, 2, 3 and the edges 0-1, 1-2, 2-3, 3-0. Colouring the nodes alternately, 0101, cuts all four edges. For four nodes you can see this. For hundreds of nodes with a tangled graph no efficient exact method is known."
+   },
+   {
+    "t": "h",
+    "text": "The cost as a Hamiltonian",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Give each node a qubit. An edge between i and j is cut when the two bits differ, which the operator Z_iZ_j detects: it is −1 for different bits and +1 for equal ones. So the cost"
+   },
+   {
+    "t": "eq",
+    "text": "C = Σ_(edges) Z_iZ_j"
+   },
+   {
+    "t": "p",
+    "text": "is lowest for the best cut, and the problem has become \"find the lowest energy state of C\", as in VQE. The answer is a plain bit string, so measuring gives it directly."
+   },
+   {
+    "t": "h",
+    "text": "The circuit",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Start in the equal superposition of all bit strings: H on every qubit.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Cost layer. Apply e^(−iγC): every bit string gets a phase proportional to its cost. For one edge this is cx i j; rz j 2γ; cx i j.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Mixer layer. Apply rx by the angle 2β to every qubit. This lets amplitude flow between bit strings, and the phases from the cost layer decide where it flows.",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "Repeat the two layers p times, each with its own γ and β, then measure.",
+    "n": "4"
+   },
+   {
+    "t": "p",
+    "text": "A classical optimizer adjusts the 2p angles so that the measured cost is as low as possible. With good angles, interference raises the probability of low-cost strings."
+   },
+   {
+    "t": "h",
+    "text": "Run it",
+    "level": "",
+    "sub": true
+   },
+   {
+    "t": "p",
+    "text": "The square with one layer, at its best angles γ = 7π/8 and β = π/8. A random guess cuts 2 edges on average. This circuit cuts 3 on average, and the two perfect colourings 0101 and 1010 are the most likely outcomes."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "h",
+      3,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "rz",
+      1,
+      "7*pi/4",
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "rz",
+      2,
+      "7*pi/4",
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ],
+     [
+      "cx",
+      2,
+      3,
+      null
+     ],
+     [
+      "rz",
+      3,
+      "7*pi/4",
+      null
+     ],
+     [
+      "cx",
+      2,
+      3,
+      null
+     ],
+     [
+      "cx",
+      3,
+      0,
+      null
+     ],
+     [
+      "rz",
+      0,
+      "7*pi/4",
+      null
+     ],
+     [
+      "cx",
+      3,
+      0,
+      null
+     ],
+     [
+      "rx",
+      0,
+      "pi/4",
+      null
+     ],
+     [
+      "rx",
+      1,
+      "pi/4",
+      null
+     ],
+     [
+      "rx",
+      2,
+      "pi/4",
+      null
+     ],
+     [
+      "rx",
+      3,
+      "pi/4",
+      null
+     ]
+    ],
+    "title": "Run it here: MaxCut on a square, one layer"
+   },
+   {
+    "t": "h",
+    "text": "How good is it?",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "More layers, better answers. As p grows the circuit can approach the exact optimum: QAOA is a discretized form of slow, adiabatic evolution. But each layer adds depth, and noise takes back what depth gives.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "It is a heuristic. There is no proof of an advantage over the best classical algorithms for a problem of practical interest, and classical heuristics for MaxCut are very good. Whether QAOA wins at some size on some problem class is an open research question.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The hardware graph matters. Each edge of the problem needs a two-qubit interaction. If the problem graph does not match the device's connections, routing multiplies the depth.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Constraints. Real problems have rules such as \"choose exactly k items\". They enter as penalty terms in the cost, which makes the landscape harder.",
+    "n": ""
+   }
+  ]
+ },
+ "molecular-hamiltonian": {
+  "title": "The molecular Hamiltonian",
+  "lead": "Chemistry is the quantum mechanics of electrons moving around nuclei. This lesson states the problem that quantum computers are expected to help with first: the energy of the electrons of a molecule.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "What chemists want to know",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Will these two molecules react? How fast? Which shape does this molecule take, what colour is it, how strongly does it bind to that protein? Nearly all such questions reduce to energies: of the molecule in its lowest state, in excited states, and along the path of a reaction. An energy difference of a few thousandths of a hartree decides whether a reaction runs in a second or in a year."
+   },
+   {
+    "t": "h",
+    "text": "The Hamiltonian",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Nuclei are thousands of times heavier than electrons and move slowly. In the Born-Oppenheimer approximation they are held still at chosen positions, and one solves for the electrons alone. Their energy is the observable"
+   },
+   {
+    "t": "eq",
+    "text": "H = (kinetic energy of the electrons) + (attraction to the nuclei) + (repulsion between electrons) + (repulsion between nuclei)"
+   },
+   {
+    "t": "p",
+    "text": "The last term is a constant for fixed nuclei. The lowest eigenvalue of H is the ground-state energy of the molecule in that geometry (lesson 1.4). Repeat it for many geometries and you get the energy surface on which chemistry happens."
+   },
+   {
+    "t": "fig",
+    "name": "energy-curve",
+    "caption": "The energy of a molecule of two atoms against the distance between them. The minimum is the bond length and its depth the bond energy. The Hartree-Fock approximation of the next lesson is good near the minimum and fails when the bond is stretched."
+   },
+   {
+    "t": "h",
+    "text": "Why it is hard",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Without the repulsion between electrons the problem would split into one small problem for each electron. With it, every electron's motion depends on where all the others are. The state of N electrons spread over M orbitals lives in a space whose size grows like the number of ways to place them, which is exponential:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "system",
+      "spin orbitals",
+      "size of the space"
+     ],
+     [
+      "H₂, smallest basis",
+      "4",
+      "6 states with two electrons"
+     ],
+     [
+      "water, smallest basis",
+      "14",
+      "about 1,000"
+     ],
+     [
+      "50 electrons in 100 spin orbitals",
+      "100",
+      "about 10²⁹"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Classical chemistry has clever approximations: Hartree-Fock, density functional theory, coupled cluster. They work very well for most molecules. They struggle where many electrons are strongly entangled with each other: stretched bonds, transition metals, the active centres of some enzymes and catalysts. These strongly correlated systems are where a quantum computer is expected to matter."
+   },
+   {
+    "t": "h",
+    "text": "Why a quantum computer fits",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The difficulty is that the state has exponentially many amplitudes. A quantum computer holds such a state naturally: n qubits carry 2ⁿ amplitudes (lesson 1.5). One qubit for each spin orbital is enough to represent any state of the electrons. This is Feynman's argument from lesson 2.4, applied to molecules."
+   },
+   {
+    "t": "h",
+    "text": "Units and accuracy",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Energies are given in hartree (Ha). One hartree is 27.2 electronvolts, or 627.5 kcal/mol.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Chemical accuracy is 1 kcal/mol, about 1.6 mHa. Reaction rates at room temperature change by a factor of five for each kcal/mol, so results worse than this are of limited use.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The total energy of water is about −75 Ha. Chemical accuracy is therefore a relative error of two parts in a hundred thousand.",
+    "n": ""
+   },
+   {
+    "t": "h",
+    "text": "The path of this module",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Choose orbitals and find the best single-configuration state: Hartree-Fock.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Write H in terms of those orbitals and map it to qubits.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Prepare a trial state with an ansatz and minimize its energy with VQE.",
+    "n": "3"
+   },
+   {
+    "t": "li",
+    "text": "Keep it small with an active space.",
+    "n": "4"
+   },
+   {
+    "t": "li",
+    "text": "Three molecules, step by step.",
+    "n": "5"
+   }
+  ]
+ },
+ "hartree-fock": {
+  "title": "Orbitals and Hartree-Fock",
+  "lead": "Before any quantum computer is involved, a classical calculation chooses the orbitals and finds the best simple state of the electrons. It is the starting point of every method in this module.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Basis sets",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The orbital of an electron is a function in space. A computer cannot store a function, so orbitals are built as combinations of a fixed set of simple functions centred on the atoms: the basis set."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "basis",
+      "what it has",
+      "functions for water"
+     ],
+     [
+      "STO-3G",
+      "one function for each orbital of the free atom: the minimum",
+      "7"
+     ],
+     [
+      "6-31G",
+      "two functions for each valence orbital",
+      "13"
+     ],
+     [
+      "cc-pVDZ, cc-pVTZ, …",
+      "more functions, with higher angular shapes",
+      "24, 58, …"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "A larger basis gets closer to the true answer and costs more: each basis function becomes two qubits. Results in a small basis such as STO-3G are exercises, not predictions. The gap to the limit of an infinite basis is usually far larger than chemical accuracy."
+   },
+   {
+    "t": "h",
+    "text": "Spin orbitals and the Pauli principle",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "An electron also has a spin, up or down. A spin orbital is a spatial orbital together with a spin, so M spatial orbitals give 2M spin orbitals."
+   },
+   {
+    "t": "p",
+    "text": "Electrons are fermions: the state changes sign when two of them are exchanged. One consequence is the Pauli exclusion principle: a spin orbital holds one electron or none. That yes-or-no is what will become a qubit."
+   },
+   {
+    "t": "h",
+    "text": "The Hartree-Fock idea",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Hartree-Fock assumes the simplest state that respects the sign rule: each electron sits in its own spin orbital, and the N lowest ones are filled. Such a state is called a Slater determinant. Each electron feels the nuclei and the average cloud of the others, not their positions at each moment."
+   },
+   {
+    "t": "p",
+    "text": "The orbitals depend on the average cloud, and the cloud depends on the orbitals. So the equations are solved in a loop until nothing changes: the self-consistent field method."
+   },
+   {
+    "t": "li",
+    "text": "Compute the integrals of the Hamiltonian over the basis functions.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Guess orbitals. Build the average field of the electrons.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Solve for the orbitals in that field. Repeat from step 2 until the energy is stable.",
+    "n": "3"
+   },
+   {
+    "t": "p",
+    "text": "The result is a set of molecular orbitals ordered by energy, some occupied and some empty, and the Hartree-Fock energy. By the variational principle of lesson 6.6 it lies above the true energy."
+   },
+   {
+    "t": "h",
+    "text": "What is missing: correlation",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Electrons avoid each other at every instant, which the average field cannot describe. The difference"
+   },
+   {
+    "t": "eq",
+    "text": "E_(correlation) = E_(exact) − E_(Hartree-Fock)"
+   },
+   {
+    "t": "p",
+    "text": "is called the correlation energy. It is about one percent of the total energy, and it is the part that decides chemistry. For H₂ at its bond length in STO-3G:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "Hartree-Fock",
+      "−1.116999 Ha"
+     ],
+     [
+      "exact in this basis",
+      "−1.137306 Ha"
+     ],
+     [
+      "correlation energy",
+      "−0.020307 Ha = 12.7 kcal/mol"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Twelve times chemical accuracy, in the simplest molecule there is. When a bond is stretched it gets worse: Hartree-Fock keeps both electrons in one shared orbital even when the atoms are far apart, and the error grows to hundreds of mHa."
+   },
+   {
+    "t": "p",
+    "text": "The exact state is a superposition of many Slater determinants. In the language of this course: Hartree-Fock is a single basis state of the qubits, a product state, and correlation is entanglement between the orbitals."
+   }
+  ]
+ },
+ "fermion-mappings": {
+  "title": "From electrons to qubits",
+  "lead": "Electrons obey a sign rule that qubits do not. A mapping translates the electronic Hamiltonian into Pauli strings while keeping that rule. Jordan-Wigner is the simplest, and parity and Bravyi-Kitaev are variations with different costs.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Occupation numbers",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "With the orbitals fixed, a state of the electrons is described by saying which spin orbitals are occupied. That is one bit for each spin orbital, so one qubit for each: 1 for occupied, 0 for empty."
+   },
+   {
+    "t": "fig",
+    "name": "occupation",
+    "caption": "The Hartree-Fock state of H₂ in the smallest basis: both electrons in the lowest orbital, one with each spin. In the order QNative uses, spin-up orbitals first, the qubits 0 and 2 are 1."
+   },
+   {
+    "t": "h",
+    "text": "Creating and removing electrons",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The Hamiltonian is written with two kinds of operators for each spin orbital p: a_p† puts an electron into it and a_p takes one out. In this language"
+   },
+   {
+    "t": "eq",
+    "text": "H = Σ h_(pq) a_p†a_q + ½ Σ h_(pqrs) a_p†a_q†a_ra_s + constant"
+   },
+   {
+    "t": "p",
+    "text": "The numbers h are the integrals from the previous lesson. The first sum moves one electron from orbital q to p, the second moves two at once: that is the repulsion."
+   },
+   {
+    "t": "p",
+    "text": "The fermionic sign rule is in how these operators combine: exchanging two of them on different orbitals gives a minus sign, a_pa_q = −a_qa_p. Operators on different qubits simply commute. The mapping has to repair that."
+   },
+   {
+    "t": "h",
+    "text": "Jordan-Wigner",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "On one qubit, the matrix that turns |1⟩ into |0⟩ is (X + iY)/2. The Jordan-Wigner mapping uses it and adds a string of Z gates on all the qubits before it:"
+   },
+   {
+    "t": "eq",
+    "text": "a_p = Z₀ Z₁ … Z_(p−1) · (X_p + iY_p)/2"
+   },
+   {
+    "t": "p",
+    "text": "The Z string counts the electrons in the orbitals before p and gives −1 if their number is odd. That is exactly the sign an electron collects when it is moved past the others."
+   },
+   {
+    "t": "p",
+    "text": "Substituting into H turns every term into a sum of Pauli strings with real coefficients. For H₂ in STO-3G the result has 4 qubits and 14 strings besides the constant, for example"
+   },
+   {
+    "t": "eq",
+    "text": "H = −0.0906 + 0.1722 Z₀ − 0.2258 Z₁ + 0.1209 Z₁Z₀ + … + 0.0452 X₃X₂X₁X₀ + …"
+   },
+   {
+    "t": "p",
+    "text": "The cost. Jordan-Wigner is simple, and the occupation of an orbital is one qubit. But the Z strings can be as long as the whole register, which means long chains of two-qubit gates."
+   },
+   {
+    "t": "h",
+    "text": "Parity and Bravyi-Kitaev",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Parity mapping. Qubit p stores the parity of the number of electrons in the orbitals 0 to p instead of the occupation of p. The Z strings disappear, and updating becomes the long part. Its practical benefit: the number of electrons of each spin is fixed, so two qubits always hold known values and can be removed. H₂ needs 2 qubits instead of 4.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Bravyi-Kitaev. Stores a mix of occupations and parities in a tree arrangement, so that every operator touches only about log₂ n qubits instead of n.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "All three describe the same physics and give the same energies. They differ in how many gates the circuits need."
+   },
+   {
+    "t": "h",
+    "text": "Tapering",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Molecules have symmetries: the number of electrons, their spin, mirror planes of the geometry. Each symmetry fixes the value of some combination of qubits in the ground state, and each such qubit can be removed. This is tapering. H₂ shrinks to a single qubit:"
+   },
+   {
+    "t": "eq",
+    "text": "H = −0.3211 + 0.7959 Z + 0.1809 X"
+   },
+   {
+    "t": "p",
+    "text": "You can now solve the hydrogen molecule with the tools of module 1. The state |1⟩ gives −0.3211 − 0.7959 = −1.1170 Ha, the Hartree-Fock energy. The lowest eigenvalue is"
+   },
+   {
+    "t": "eq",
+    "text": "−0.3211 − √(0.7959² + 0.1809²) = −1.1373 Ha"
+   },
+   {
+    "t": "p",
+    "text": "the exact energy. Try to reach it with one rotation:"
+   },
+   {
+    "t": "vqe",
+    "hamiltonian": "I -0.32112415; Z 0.79587485; X 0.1809312",
+    "ansatz": "ry 0 p0; rz 0 p1",
+    "ground": "-1.137306"
+   }
+  ]
+ },
+ "uccsd": {
+  "title": "The UCCSD ansatz",
+  "lead": "To find a molecule's energy with VQE you need a circuit that can prepare its ground state. UCCSD builds that circuit from chemistry: start from Hartree-Fock and let electrons jump to empty orbitals.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The idea",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The Hartree-Fock state is a good first guess, and it is trivial to prepare: an X gate on each qubit of an occupied spin orbital. The true ground state adds to it small amounts of other configurations, in which electrons have been moved up:"
+   },
+   {
+    "t": "li",
+    "text": "a single excitation moves one electron from an occupied orbital i to an empty orbital a;",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "a double excitation moves two electrons at once, from i, j to a, b.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "Doubles carry most of the correlation, because the repulsion acts between pairs. Singles let the orbitals adjust."
+   },
+   {
+    "t": "h",
+    "text": "Unitary coupled cluster",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Collect all the excitations in one operator, each with its own amplitude θ:"
+   },
+   {
+    "t": "eq",
+    "text": "T = Σ θ_(ia) a_a†a_i + Σ θ_(ijab) a_a†a_b†a_ja_i"
+   },
+   {
+    "t": "p",
+    "text": "Classical coupled cluster applies eᵀ, which is not unitary and so cannot be a circuit. The unitary version uses"
+   },
+   {
+    "t": "eq",
+    "text": "|ψ(θ)⟩ = e^(T − T†) |Hartree-Fock⟩"
+   },
+   {
+    "t": "p",
+    "text": "T − T† is anti-Hermitian, so its exponential is unitary. With singles and doubles this is UCCSD. With all θ at zero the circuit does nothing and the state is Hartree-Fock itself, which makes zero a natural starting point for the optimizer."
+   },
+   {
+    "t": "h",
+    "text": "From the operator to gates",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "After the mapping to qubits each excitation becomes a sum of Pauli strings: 2 for a single and 8 for a double in Jordan-Wigner. The exponential of the sum is approximated by the product of the exponentials of its parts, one step of the Trotter formula. Each part is a Pauli rotation"
+   },
+   {
+    "t": "eq",
+    "text": "e^(−iθP/2), P a Pauli string such as X₃X₂X₁Y₀"
+   },
+   {
+    "t": "p",
+    "text": "and a Pauli rotation on k qubits compiles into one rz between two ladders of k − 1 CX gates, with one-qubit gates to turn X and Y into Z."
+   },
+   {
+    "t": "p",
+    "text": "For H₂ in STO-3G: 4 qubits, 2 singles and 1 double, so 3 parameters and 2 + 2 + 8 = 12 Pauli rotations. By symmetry the two singles turn out to be zero, and one number, the amplitude of the double, carries the whole correlation energy."
+   },
+   {
+    "t": "h",
+    "text": "How it grows",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "molecule, STO-3G",
+      "qubits",
+      "UCCSD parameters"
+     ],
+     [
+      "H₂",
+      "4",
+      "3"
+     ],
+     [
+      "LiH",
+      "12",
+      "92"
+     ],
+     [
+      "water, 4 electrons in 4 orbitals",
+      "8",
+      "26"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The number of doubles grows as (occupied)² × (empty)², and each is several multi-qubit rotations. Already for small molecules the circuit has thousands of two-qubit gates, more than today's devices can run with a useful signal. On simulators and for learning it is the standard."
+   },
+   {
+    "t": "h",
+    "text": "Alternatives",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Hardware-efficient ansätze: layers of rotations and native entangling gates with no chemistry in them. Shallow, but the optimizer can get lost and symmetries are not kept.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "ADAPT-VQE: grows the ansatz one excitation at a time, always adding the one that lowers the energy most. Much shorter circuits for the same accuracy, at the price of more measurements.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Phase estimation (lesson 6.4): no ansatz at all, but it needs a fault-tolerant machine.",
+    "n": ""
+   }
+  ]
+ },
+ "active-space": {
+  "title": "Active spaces",
+  "lead": "Most electrons of a molecule do nothing interesting. An active space treats only the few that matter on the quantum computer and leaves the rest to Hartree-Fock. It is how a molecule is made to fit on the qubits you have.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The idea",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Take water. Two of its ten electrons sit in the 1s orbital of oxygen, deep below everything else, and are the same in water, in ice and in almost any molecule containing oxygen. Chemistry happens among the outer electrons, in the orbitals near the border between occupied and empty."
+   },
+   {
+    "t": "p",
+    "text": "So the orbitals are divided into three groups:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "group",
+      "treatment"
+     ],
+     [
+      "Core (lowest)",
+      "always doubly occupied, as in Hartree-Fock. No qubits."
+     ],
+     [
+      "Active (around the border)",
+      "any occupation allowed. Two qubits for each orbital."
+     ],
+     [
+      "Virtual (highest)",
+      "always empty. No qubits."
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "An active space is named by two numbers: the active electrons and the active orbitals. \"4 electrons in 4 orbitals\" for water keeps the four highest electrons and the four orbitals around the border: 8 qubits instead of 14."
+   },
+   {
+    "t": "p",
+    "text": "The energy of the core electrons and their repulsion of the active ones are not thrown away. They go into the constant and the one-electron terms of the Hamiltonian, so the result is still the total energy of the molecule."
+   },
+   {
+    "t": "h",
+    "text": "Frozen core",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The mildest active space freezes only the inner shells of the atoms: 1s for Li to Ne, and 1s, 2s, 2p for Na to Ar. It costs almost nothing in accuracy for energy differences and is a standard option. For lithium hydride it removes one orbital, 2 qubits out of 12."
+   },
+   {
+    "t": "h",
+    "text": "What you pay",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The correlation of the electrons left outside is lost. That splits correlation in two kinds:"
+   },
+   {
+    "t": "li",
+    "text": "Static correlation: a few configurations with large weights, as in stretched bonds. A well-chosen small active space captures it. This is the hard part classically, and the part the quantum computer is asked to do.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Dynamic correlation: very many configurations with small weights, the electrons dodging each other. It needs many orbitals, and it is what classical methods do well. In practice it is added afterwards with classical corrections.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "Choosing the active space is a skill. Too small and the answer is wrong. Unbalanced, for example a bonding orbital without its antibonding partner, and it is wrong in a way that is hard to see. Chemists look at orbital energies and occupations, or use automatic selection schemes."
+   },
+   {
+    "t": "h",
+    "text": "Sizes",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "active space",
+      "qubits",
+      "where it stands"
+     ],
+     [
+      "2 electrons in 2 orbitals",
+      "4",
+      "H₂. Runs on any device."
+     ],
+     [
+      "4 in 4",
+      "8",
+      "an exact state-vector simulation takes milliseconds"
+     ],
+     [
+      "about 16 in 16",
+      "32",
+      "near the limit of exact classical diagonalization on a workstation"
+     ],
+     [
+      "50 in 50 and more",
+      "100+",
+      "beyond exact classical methods. The target of fault-tolerant machines."
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The interesting problems, such as the iron-molybdenum cofactor with which bacteria fix nitrogen, need active spaces of this last kind."
+   }
+  ]
+ },
+ "molecules": {
+  "title": "H₂, LiH and H₂O step by step",
+  "lead": "Three molecules from their atoms to their energy, with every intermediate result. They are the standard first three of quantum chemistry on quantum computers, and each one teaches something different.",
+  "blocks": [
+   {
+    "t": "p",
+    "text": "All three use the same path: atoms, Hartree-Fock, an active space, a Hamiltonian on qubits, the UCCSD ansatz, and VQE. The basis is STO-3G throughout, so the numbers are exercises and not predictions. The formulas are for Excel with the QNative add-in. The results quoted are from exact simulation."
+   },
+   {
+    "t": "h",
+    "text": "Hydrogen, H₂",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Two electrons, two orbitals, a bond length of 0.735 Å."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "qubits (Jordan-Wigner)",
+      "4"
+     ],
+     [
+      "Pauli terms",
+      "14 and a constant"
+     ],
+     [
+      "UCCSD parameters",
+      "3"
+     ],
+     [
+      "Hartree-Fock energy",
+      "−1.116999 Ha"
+     ],
+     [
+      "VQE with UCCSD = exact",
+      "−1.137306 Ha"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "text": "=QMOLECULE(\"H 0 0 0; H 0 0 0.735\", \"info\")\n=QVQE(QMOLECULE(\"H 0 0 0; H 0 0 0.735\"), QUCCSD(2, 2))"
+   },
+   {
+    "t": "p",
+    "text": "What it teaches. With two electrons, singles and doubles are all the excitations there are, so UCCSD is exact. The whole correlation, 20 mHa, comes from mixing in one other configuration: both electrons in the upper orbital. With tapering the problem is a single qubit, small enough to run on real hardware."
+   },
+   {
+    "t": "code",
+    "text": "=QVQE(QMOLECULE(\"H 0 0 0; H 0 0 0.735\", \"taper\"), QMOLECULE(\"H 0 0 0; H 0 0 0.735\", \"taper uccsd\"))"
+   },
+   {
+    "t": "h",
+    "text": "Lithium hydride, LiH",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Four electrons, six orbitals, a bond length of 1.5949 Å."
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "qubits (Jordan-Wigner)",
+      "12"
+     ],
+     [
+      "UCCSD parameters",
+      "92"
+     ],
+     [
+      "with tapering",
+      "8 qubits, 34 parameters"
+     ],
+     [
+      "frozen core: 2 electrons in 5 orbitals",
+      "10 qubits"
+     ],
+     [
+      "VQE with UCCSD, frozen core",
+      "−7.882176 Ha"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "text": "=QVQE(QMOLECULE(\"Li 0 0 0; H 0 0 1.5949\", \"frozen-core\"), QUCCSD(2, 5))"
+   },
+   {
+    "t": "p",
+    "text": "What it teaches. How to make a problem smaller. The two electrons in the 1s orbital of lithium take no part in the bond, and freezing them removes two qubits and most of the parameters at almost no cost in accuracy. LiH is also the usual molecule for drawing an energy curve: repeat the calculation at ten distances and plot Hartree-Fock against VQE. Near the minimum the two run in parallel. As the bond stretches, Hartree-Fock climbs away."
+   },
+   {
+    "t": "h",
+    "text": "Water, H₂O",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Ten electrons, seven orbitals. The atoms, in ångström, go into the cells A1:D4:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "Atom",
+      "X",
+      "Y",
+      "Z"
+     ],
+     [
+      "O",
+      "0",
+      "0",
+      "0.1173"
+     ],
+     [
+      "H",
+      "0",
+      "0.7572",
+      "−0.4692"
+     ],
+     [
+      "H",
+      "0",
+      "−0.7572",
+      "−0.4692"
+     ]
+    ]
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "qubits, whole molecule",
+      "14, or 10 with tapering"
+     ],
+     [
+      "active space 4 electrons in 4 orbitals",
+      "8 qubits, 105 Pauli terms, 26 parameters"
+     ],
+     [
+      "VQE with UCCSD in that active space",
+      "−74.970454 Ha"
+     ]
+    ]
+   },
+   {
+    "t": "code",
+    "text": "=QMOLECULE(A1:D4, \"info\", , , 4, 4)\n=QVQE(QMOLECULE(A1:D4, , , , 4, 4), QUCCSD(4, 4))"
+   },
+   {
+    "t": "p",
+    "text": "What it teaches. The first molecule with a shape. It has lone pairs, two bonds and an angle, and an active space has to be chosen, not just frozen. It also has a property worth computing besides the energy: the dipole moment, which is the average of another observable in the same state."
+   },
+   {
+    "t": "code",
+    "text": "=QENERGY(QMOLECULE(A1:D4, \"dipole-z\", , , 4, 4), QUCCSD(4, 4), G2:AF2)"
+   },
+   {
+    "t": "p",
+    "text": "Here G2:AF2 holds the 26 parameters that QVQE returned after the energy."
+   },
+   {
+    "t": "h",
+    "text": "From here",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "On hardware. These circuits, run exactly on a simulator, reach their energies. On a device the UCCSD circuit of LiH or water is far too deep today. H₂ on one or two qubits is what runs, and each step of the optimizer is a job.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Bigger basis. 6-31G roughly doubles the qubits. Other basis sets come in as integrals from a chemistry program.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Other properties. The number of electrons, the spin, the dipole moment: each is an observable measured in the state VQE found.",
+    "n": ""
+   }
+  ]
+ },
+ "stabilizers": {
+  "title": "Stabilizers",
+  "lead": "A compact way to describe entangled states and error-correcting codes: instead of listing amplitudes, list the Pauli operators that leave the state unchanged. Everything in this module is written in this language.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Describing a state by what does not change it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "An operator S stabilizes a state if the state is its eigenvector with the eigenvalue +1: S|ψ⟩ = |ψ⟩."
+   },
+   {
+    "t": "li",
+    "text": "|0⟩ is stabilized by Z, and |+⟩ by X.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The Bell state (|00⟩ + |11⟩)/√2 is stabilized by ZZ, because both of its parts have equal bits, and by XX, because flipping both qubits swaps the two parts.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "The two operators ZZ and XX determine the Bell state completely: it is the only state that both leave unchanged. In general, n independent Pauli strings that commute with each other fix one state of n qubits. So n strings of n letters describe a state that would need 2ⁿ amplitudes: for the GHZ state of three qubits they are XXX, ZZI and IZZ."
+   },
+   {
+    "t": "p",
+    "text": "States of this kind are stabilizer states. They are exactly the states that Clifford circuits (H, S, CX) can make from |00…0⟩, and this short description is why such circuits can be simulated efficiently."
+   },
+   {
+    "t": "h",
+    "text": "Measuring a stabilizer",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "A Pauli string has the eigenvalues +1 and −1, so it can be measured, and the result is one bit. The circuit uses a helper qubit: CX gates from the data qubits to the helper measure a product of Z operators, the parity of those qubits."
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "x",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      2,
+      null
+     ],
+     [
+      "cx",
+      1,
+      2,
+      null
+     ]
+    ],
+    "title": "Run it here: qubit 2 reads the parity of qubits 0 and 1"
+   },
+   {
+    "t": "p",
+    "text": "The first bit of the outcome is the helper. It is 1 because the two data qubits differ. The measurement reveals only whether they agree, not what they are. For a product of X operators the helper is put into |+⟩ and controls the CX gates:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ],
+     [
+      "cx",
+      2,
+      0,
+      null
+     ],
+     [
+      "cx",
+      2,
+      1,
+      null
+     ],
+     [
+      "h",
+      2,
+      null,
+      null
+     ]
+    ],
+    "title": "Run it here: measuring XX on a Bell pair always gives 0, the eigenvalue +1"
+   },
+   {
+    "t": "h",
+    "text": "Stabilizer codes",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Now use fewer stabilizers than qubits. With n qubits and n − k stabilizers, a space of 2^k dimensions is left unchanged by all of them: room for k logical qubits. This space is the code."
+   },
+   {
+    "t": "p",
+    "text": "The bit-flip code of lesson 3.5 is the simplest example: three qubits, the two stabilizers Z₁Z₀ and Z₂Z₁, and one logical qubit spanned by |000⟩ and |111⟩."
+   },
+   {
+    "t": "p",
+    "text": "Detecting errors. An error that anticommutes with a stabilizer flips its measured value from +1 to −1. The list of measured values is the syndrome:"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "error",
+      "Z₁Z₀",
+      "Z₂Z₁"
+     ],
+     [
+      "none",
+      "+1",
+      "+1"
+     ],
+     [
+      "X on qubit 0",
+      "−1",
+      "+1"
+     ],
+     [
+      "X on qubit 1",
+      "−1",
+      "−1"
+     ],
+     [
+      "X on qubit 2",
+      "+1",
+      "−1"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "Each single error has its own syndrome, so it can be undone. Measuring the stabilizers tells nothing about the logical state, because both |000⟩ and |111⟩ give +1 for every check."
+   },
+   {
+    "t": "p",
+    "text": "Logical operators are the Pauli strings that commute with every stabilizer but are not stabilizers themselves. They act on the encoded qubit: here XXX flips |000⟩ and |111⟩. The distance d of a code is the smallest number of qubits a logical operator touches. A code of distance d corrects any (d − 1)/2 errors."
+   },
+   {
+    "t": "h",
+    "text": "Why this language",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Stabilizers turn error correction into bookkeeping with signs. An error is a Pauli string, a check is a Pauli string, and whether the check fires depends only on whether the two commute. No amplitudes are needed. The codes that matter in practice, the surface code among them, are defined by listing their stabilizers, and cluster states are stabilizer states."
+   }
+  ]
+ },
+ "mbqc": {
+  "title": "Cluster states and measurement-based computing",
+  "lead": "A quantum computation can be done with no gates at all after the start. Prepare one large entangled state, then measure its qubits one by one. The choice of measurements is the program. This is measurement-based quantum computing, MBQC, also called the one-way quantum computer.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Cluster states",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Take qubits on the points of a grid. Put each into |+⟩ and apply a CZ between every pair of neighbours. The result is a cluster state. For any graph in place of the grid it is called a graph state."
+   },
+   {
+    "t": "fig",
+    "name": "cluster-state",
+    "caption": "A cluster state. Each line is one CZ gate. The computation proceeds by measuring the qubits column by column."
+   },
+   {
+    "t": "p",
+    "text": "All the CZ gates commute, so they can be applied at once: the state is made in a circuit of constant depth however large it is. It is a stabilizer state with one stabilizer for each qubit, an X on that qubit and a Z on each of its neighbours."
+   },
+   {
+    "t": "p",
+    "text": "The cluster state itself knows nothing about the algorithm. It is a universal resource, the same for every computation of a given size."
+   },
+   {
+    "t": "h",
+    "text": "A gate by measurement",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The building block has two qubits. Qubit 0 holds some state |ψ⟩, qubit 1 is in |+⟩, and a CZ joins them. Now measure qubit 0 along a direction in the equator of the Bloch sphere at the angle θ. Qubit 0 is destroyed, and qubit 1 is left in"
+   },
+   {
+    "t": "eq",
+    "text": "X^m · H · rz(−θ) |ψ⟩"
+   },
+   {
+    "t": "p",
+    "text": "where m is the measured bit. The state has moved one step along the chain, and on the way a rotation by an angle you chose has been applied to it. The factor X^m is a known by-product of the random outcome, as in teleportation."
+   },
+   {
+    "t": "p",
+    "text": "The box runs this with θ = 0, so the gate is H. The by-product is undone by a CX, as in the teleportation lesson. Qubit 1 ends with a 7.9% chance of 1, exactly what applying H to the starting state gives:"
+   },
+   {
+    "t": "circuit",
+    "gates": [
+     [
+      "ry",
+      0,
+      "1.0",
+      null
+     ],
+     [
+      "h",
+      1,
+      null,
+      null
+     ],
+     [
+      "cz",
+      0,
+      1,
+      null
+     ],
+     [
+      "h",
+      0,
+      null,
+      null
+     ],
+     [
+      "cx",
+      0,
+      1,
+      null
+     ]
+    ],
+    "title": "Run it here: the first bit is qubit 1, the state after the gate"
+   },
+   {
+    "t": "p",
+    "text": "Compare with the same gate done directly: ry 0 1.0; h 0."
+   },
+   {
+    "t": "h",
+    "text": "A whole computation",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "A row of the cluster is one logical qubit travelling from left to right. Three measurements in a row with chosen angles make any one-qubit rotation.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The links between rows give two-qubit gates. A grid in two dimensions is enough for universal computing.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Feed-forward. The by-products are not corrected one by one. They are tracked classically, and they change the sign of the angle of later measurements. So the measurements have an order, and a classical computer steers them.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Clifford gates are free in time. For the measurements that implement H, S and CX the angles need no adaptation, so all of them can be made at the very beginning, at once.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "The model was proposed by Robert Raussendorf and Hans Briegel in 2001. It computes exactly what the circuit model computes: each can simulate the other with small overhead. What changes is what the hardware has to be good at."
+   },
+   {
+    "t": "h",
+    "text": "Who needs it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Photons. Two photons do not interact, so a gate between them succeeds only sometimes (lesson 3.4). But entangled states of photons can be produced in advance, with failed attempts discarded, and measuring a photon is easy. Photonic quantum computers are therefore designed as measurement-based machines, usually in a variant where small entangled states are fused together as the computation runs."
+   },
+   {
+    "t": "p",
+    "text": "Error correction. Cluster states in three dimensions carry a version of the surface code, with one dimension playing the role of time. Lattice surgery, the usual way to compute with surface codes, is also computation by measurement. In fault-tolerant machines of every kind, most of what happens is measurement."
+   }
+  ]
+ },
+ "surface-code": {
+  "title": "The surface code",
+  "lead": "The error-correcting code that most hardware roadmaps are built around. Qubits sit on a flat grid, every check involves only neighbours, and it tolerates error rates that real devices can reach.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "The layout",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The data qubits sit on the corners of a chessboard. Each square is a stabilizer of the qubits at its corners: the squares of one colour measure the product of Z, those of the other colour the product of X. Along the edges there are checks on two qubits."
+   },
+   {
+    "t": "fig",
+    "name": "surface-code",
+    "caption": "The surface code of distance 3. Nine data qubits, four Z checks and four X checks. In hardware each check has a helper qubit of its own in the middle of its square: 17 qubits for one logical qubit."
+   },
+   {
+    "t": "p",
+    "text": "A Z check and an X check that overlap always share two qubits, so they commute, and all the checks can be measured together. Each check needs four CX gates to its neighbours and one measurement, exactly as in the parity circuits of the previous lesson. One such sweep over all checks is a round, and rounds are repeated without end while the computer runs."
+   },
+   {
+    "t": "h",
+    "text": "How errors show up",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "An X error on a data qubit flips the Z checks next to it. A Z error flips the X checks. A chain of errors is silent along its length and flips only the checks at its two ends. So the syndrome is a set of points, and the task of the decoder, a classical program, is to guess which chains produced them. The standard method pairs the points up by the shortest total length (minimum-weight matching)."
+   },
+   {
+    "t": "p",
+    "text": "The measurements of the checks are faulty too. That is why rounds are repeated: a check that changes from one round to the next marks an event, and the decoder matches events in space and in time."
+   },
+   {
+    "t": "h",
+    "text": "Logical qubit and distance",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "With d × d data qubits there are d² − 1 checks, so exactly one logical qubit is left. Its logical X is a line of X operators from one edge to the opposite one, and its logical Z a line of Z in the other direction. Both touch d qubits: d is the distance."
+   },
+   {
+    "t": "p",
+    "text": "A chain of errors is harmless as long as the decoder pairs it correctly. It becomes a logical error when the errors together with the correction form a line across the whole patch. That takes about d/2 errors in the wrong places."
+   },
+   {
+    "t": "h",
+    "text": "The threshold",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "If the physical error rate p is below a threshold of about 1%, a larger patch is exponentially better. Roughly,"
+   },
+   {
+    "t": "eq",
+    "text": "logical error per round ≈ 0.1 · (p / p_(th))^((d+1)/2)"
+   },
+   {
+    "t": "table",
+    "rows": [
+     [
+      "p = 0.1%",
+      "physical qubits",
+      "logical error per round, roughly"
+     ],
+     [
+      "d = 3",
+      "17",
+      "10⁻³"
+     ],
+     [
+      "d = 11",
+      "241",
+      "10⁻⁷"
+     ],
+     [
+      "d = 25",
+      "1,249",
+      "10⁻¹⁴"
+     ]
+    ]
+   },
+   {
+    "t": "p",
+    "text": "The number of physical qubits is 2d² − 1. An algorithm with billions of operations needs something like the last line for each logical qubit, which is where estimates of a million physical qubits come from."
+   },
+   {
+    "t": "p",
+    "text": "In 2024 an experiment on a superconducting processor showed this scaling in practice: going from distance 3 to 5 to 7, the logical error rate fell by about a factor of two at each step, and the logical qubit lived longer than its best physical qubit."
+   },
+   {
+    "t": "h",
+    "text": "Computing with it",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Lattice surgery. Two patches are merged along an edge by measuring checks across the gap, then split again. This measures a joint logical operator and gives the logical CX.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "Clifford gates are comparatively cheap.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "The T gate cannot be done directly. It is applied by consuming a specially prepared magic state, and preparing good ones (distillation or cultivation) takes a large share of the machine.",
+    "n": ""
+   },
+   {
+    "t": "p",
+    "text": "The surface code is not the only candidate. Codes with long-range connections, the quantum LDPC codes, store many logical qubits in one block with fewer physical qubits each, and platforms that can move qubits or connect distant ones are built to use them."
+   }
+  ]
+ },
+ "topological-qubits": {
+  "title": "Anyons and topological qubits",
+  "lead": "The most ambitious idea for building a quantum computer: store information in a property of matter that no local disturbance can change, and compute by moving particles around each other. It is also the least proven.",
+  "blocks": [
+   {
+    "t": "h",
+    "text": "Topology",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "Topology is the part of geometry that does not change under stretching and bending. A knot stays a knot however the rope is pulled. The number of times one loop winds around another is a whole number, and a small push cannot change it."
+   },
+   {
+    "t": "p",
+    "text": "The idea of topological quantum computing is to store quantum information in such properties. Noise acts locally and by small amounts. Information that no local action can read or change is protected by physics, before any error correction."
+   },
+   {
+    "t": "h",
+    "text": "Anyons",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "In three dimensions every particle is a boson or a fermion: exchanging two identical particles multiplies the state by +1 or by −1. In a flat, two-dimensional system a third kind is possible. The paths of two particles going around each other cannot be untangled in a plane, and the state can remember how they went."
+   },
+   {
+    "t": "li",
+    "text": "For abelian anyons an exchange multiplies the state by a phase e^(iφ) that is neither +1 nor −1.",
+    "n": ""
+   },
+   {
+    "t": "li",
+    "text": "For non-abelian anyons a set of particles at fixed positions has several states of the same energy, and an exchange applies a unitary matrix to that space. Different orders of exchanges give different matrices.",
+    "n": ""
+   },
+   {
+    "t": "fig",
+    "name": "braiding",
+    "caption": "The paths of four anyons in time. Exchanging two of them twists their paths into a braid. The gate depends only on the pattern of the braid, not on the exact paths."
+   },
+   {
+    "t": "p",
+    "text": "Anyons are not elementary particles. They are collective excitations of many electrons, in systems such as the fractional quantum Hall effect."
+   },
+   {
+    "t": "h",
+    "text": "Computing by braiding",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "li",
+    "text": "Qubits are stored in the shared state of several non-abelian anyons. The information is in no single place, so no local measurement reveals it.",
+    "n": "1"
+   },
+   {
+    "t": "li",
+    "text": "Gates are exchanges. Moving the anyons around each other draws a braid in space and time, and the braid is the gate. Wobbles in the paths do not matter.",
+    "n": "2"
+   },
+   {
+    "t": "li",
+    "text": "Measurement is done by bringing two anyons together and seeing what they combine into.",
+    "n": "3"
+   },
+   {
+    "t": "p",
+    "text": "Which gates are possible depends on the kind of anyon. The simplest non-abelian kind, related to Majorana zero modes, gives only Clifford gates by braiding, and has to be completed with magic states. A richer kind, the Fibonacci anyons, would be universal by braiding alone."
+   },
+   {
+    "t": "h",
+    "text": "The connection to the surface code",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The surface code is the same idea made from ordinary qubits. Its codewords form a topologically ordered state, first described by Alexei Kitaev as the toric code. The ends of error chains in it behave as abelian anyons, and a logical error is such an anyon travelling across the whole patch. In the surface code the protection is maintained actively, by measuring checks. A topological material would provide it passively, through an energy gap."
+   },
+   {
+    "t": "p",
+    "text": "This also allows anyons to be simulated. Processors with superconducting qubits and with trapped ions have prepared states with non-abelian topological order and braided their excitations. These experiments demonstrate the mathematics. They do not provide the passive protection, since the qubits underneath are ordinary noisy ones."
+   },
+   {
+    "t": "h",
+    "text": "Where it stands",
+    "level": "",
+    "sub": false
+   },
+   {
+    "t": "p",
+    "text": "The main hardware effort is on Majorana zero modes at the ends of superconducting nanowires, pursued above all by Microsoft. It has a difficult history: an influential 2018 paper reporting their signature was retracted, and later announcements of a topological qubit, including a processor presented in 2025, have been disputed by other physicists. A qubit with demonstrated topological protection, in the sense of this lesson, does not yet exist."
+   },
+   {
+    "t": "p",
+    "text": "If it can be built, the reward is large: qubits with very low error rates from the start, and so far less overhead for error correction. Until then, this approach is a bet with a long horizon, and the machines of the next years will be built from the platforms of lesson 3.4 with codes like the surface code."
+   }
+  ]
+ }
+}

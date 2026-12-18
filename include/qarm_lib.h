@@ -20,6 +20,9 @@
  *                 _ampest, _period, _simon, _bv, _collision
  *   the library   qarm_lib_version, qarm_lib_isa, qarm_lib_set / _get (settings: QARM_CONFIG, QARM_BACKEND, ...),
  *                 qarm_lib_backend, qarm_lib_noise, qarm_lib_on_message, qarm_lib_last_message
+ *   debugging     qarm_lib_debug_open a circuit or an ansatz, then qarm_lib_debug_step / _goto through its gates and
+ *                 qarm_lib_debug_text / _state for the state vector there; qarm_lib_debug_break, which the library
+ *                 calls before each run: for debuggers (qarm-debug)
  *
  * The backend is the configuration's, as for any libqarm program: exact by default; simulator; ibm (IBM Quantum);
  * qdmi (a device behind QDMI). qarm_rt_load copies its tables; the others are read during the call. Memory the
