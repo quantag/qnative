@@ -228,7 +228,7 @@
       <div class="lv"><span class="lb">Applications</span><div class="row"><i>search</i><i>optimization</i><i>chemistry</i><i>physics</i><i>learning</i></div></div>
       <div class="lv"><span class="lb">Languages and platforms</span><div class="row"><i>C / C++</i><i>Excel</i><i>SQL</i><i>Python</i><i>JavaScript</i><i class="q">BASIQ</i><i>microcontrollers</i></div></div>
       <div class="lv"><span class="lb">QNative runtime</span><div class="row"><i class="w q">library · simulator · compiler to the chip's gates</i></div></div>
-      <div class="lv"><span class="lb">Instruction sets</span><div class="row"><i class="w">ARM · x86-64</i><i class="w q">QISA</i></div></div>
+      <div class="lv"><span class="lb">Instruction sets</span><div class="row"><i class="w">CPU ISA <small style="color:var(--dim)">ARM · x86-64</small></i><i class="w q">QISA</i></div></div>
       <div class="lv"><span class="lb">Hardware</span><div class="row"><i class="w hw">CPU</i><i class="w hw">QPU</i></div></div>
     </div>
   </div>
@@ -240,8 +240,8 @@
     <div class="forms">
       <div class="form">
         <div class="num">1</div>
-        <h3>An extension of the ARM instruction set</h3>
-        <p>Quantum instructions inside ordinary ARM programs, and x86-64 too. Build once with your usual compiler. On a plain CPU the
+        <h3>Extends the CPU instruction set</h3>
+        <p>Quantum instructions inside ordinary programs, on ARM and x86-64 processors. Build once with your usual compiler. On a plain CPU the
           program computes the answer classically; under a QNative runtime the same binary runs on a simulator or a quantum computer.</p>
 <pre><span class="k">static int</span> marked(<span class="k">int</span> x)
 { <span class="k">return</span> x == 5; }
@@ -281,7 +281,7 @@ qnative.<span class="q">counts</span>(<span class="s">"h 0; cx 0 1"</span>)</pre
 <!-- 3. MORE -->
 <section class="alt">
   <div class="wrap">
-    <h2>For the curious</h2>
+    <h2>Under the hood</h2>
     <p class="sub">The details live on their own page.</p>
     <div class="links">
       <a href="qisa.html#six">One algorithm, six ways</a>
