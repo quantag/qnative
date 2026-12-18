@@ -1,0 +1,88 @@
+title: Angles and phases
+lead: H puts a qubit halfway between 0 and 1. Rotations put it anywhere on the Bloch sphere: closer to 0, closer to 1, or around the equator, where the difference only shows through interference.
+
+<h2>RY: turning the arrow</h2>
+<p><code>RY 0, 60</code> turns the arrow of qubit 0 by 60 degrees from the north pole towards the south pole. The further it turns, the more likely a measurement gives 1:</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C
+60 RUN 1000 TIMES</pre>
+<p>About a quarter of the shots give 1. The rule: after turning by an angle θ, the probability of 1 is sin²(θ/2). For 60 degrees that is sin²(30°) = 0.25. Some values to remember:</p>
+<table class="tbl">
+<tr><th>Angle</th><th>0</th><th>60</th><th>90</th><th>120</th><th>180</th></tr>
+<tr><td>P(1)</td><td>0</td><td>0.25</td><td>0.5</td><td>0.75</td><td>1</td></tr>
+</table>
+<p>RY 0, 180 is the same as X: the arrow is upside down. Angles in BASIQ are always in degrees, and may be negative: <code>RY 0, -60</code> turns back.</p>
+
+<h2>A loop over angles</h2>
+<p>A loop can try many angles. <code>SIN</code> computes the expected value, so the program checks quantum mechanics against the formula:</p>
+<pre class="baq">10 QUBITS 1
+20 FOR T = 0 TO 180 STEP 30
+40 ONES = 0
+50 FOR I = 1 TO 200
+60 RESET 0 : RY 0, T
+70 MEASURE 0 INTO C
+80 ONES = ONES + C
+90 NEXT I
+100 PRINT T; " degrees: "; ONES / 200; ", expected "; SIN(T / 2) ^ 2
+110 NEXT T</pre>
+<p><code>RESET 0</code> puts qubit 0 back into 0, so each pass of the inner loop prepares a fresh qubit. The measured fraction comes close to the formula, never exactly, because 200 shots are a sample.</p>
+
+<h2>RX: another axis</h2>
+<p><code>RX</code> turns the arrow about a different axis, the x axis. The probabilities are the same as with RY, but the arrow ends up on a different side of the sphere:</p>
+<pre class="baq">10 QUBITS 2
+20 RY 0, 90
+30 RX 1, 90
+40 SHOW 0
+50 SHOW 1</pre>
+<p>Both qubits have P(1) = 0.5, yet their arrows point in different directions. That difference is called the <b>phase</b>.</p>
+
+<h2>Phase gates: Z, S, T and RZ</h2>
+<p><code>RZ q, angle</code> turns the arrow around the vertical axis, like a spinning top. It does not move the arrow up or down, so it never changes the probabilities of 0 and 1. <code>Z</code> is RZ by 180 degrees, <code>S</code> by 90 and <code>T</code> by 45.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 S 0
+50 SHOW 0
+60 S 0
+70 SHOW 0</pre>
+<p>The arrow walks around the equator in steps of 90 degrees. A measurement would give 0 or 1 with probability one half each time.</p>
+
+<h2>Making the phase visible</h2>
+<p>If a phase never changes what a measurement shows, why care? Because H turns phase into probability. H, then a phase gate, then H again:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 Z 0
+40 H 0
+50 MEASURE 0 INTO C
+60 PRINT C
+70 RUN 1000 TIMES</pre>
+<p>Without line 30 every shot gives 0, as you saw in the last chapter. With <code>Z</code> every shot gives 1. Replace Z with S: now it is half and half. The phase changes how the two paths interfere. Quantum algorithms work by steering phases so that wrong answers cancel and right answers add up.</p>
+
+<h2>Your turn</h2>
+<p>Find an angle for RY so that a qubit gives 1 in about 90% of the shots. Then check your guess with RUN 1000 TIMES.</p>
+<details class="answer"><summary>One solution</summary>
+<p>sin²(θ/2) = 0.9 gives θ/2 ≈ 71.6 degrees, so θ ≈ 143 degrees.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 143
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq7-1" data-type="number" data-answer="0.75" data-tol="0.001">
+<p>What is the probability of measuring 1 after <code>RY 0, 120</code> on a new qubit?</p>
+<p class="quiz__why">sin²(60°) = (√3/2)² = 0.75.</p>
+</div>
+<div class="quiz" data-id="bq7-2" data-answer="2">
+<p>Which gate never changes the probabilities of 0 and 1 when the qubit is measured right after it?</p>
+<ol><li>X</li><li>H</li><li>T</li></ol>
+<p class="quiz__why">T is a phase gate: it turns the arrow around the vertical axis and leaves its height, and so the probabilities, unchanged.</p>
+</div>
+<div class="quiz" data-id="bq7-3" data-type="number" data-answer="1000" data-tol="0">
+<p>The program "Making the phase visible", with Z in line 30, runs 1000 times. How many shots give 1?</p>
+<p class="quiz__why">H Z H is the same as X: every shot gives 1.</p>
+</div>

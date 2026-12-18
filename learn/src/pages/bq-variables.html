@@ -1,0 +1,64 @@
+title: Variables and questions
+lead: A variable is a box with a name that holds a number. With variables a program remembers things, and with INPUT it asks you for them.
+
+<h2>A box with a name</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> puts the number 5 into a box called <code>APPLES</code>. Wherever the program later writes <code>APPLES</code>, the computer uses the number inside. The word <code>LET</code> may be left out: <code>APPLES = 5</code> does the same.</p>
+<p>Names are made of letters and digits and start with a letter: <code>A</code>, <code>SCORE</code>, <code>M1</code>. Upper and lower case are the same, so <code>score</code> and <code>SCORE</code> are one box. A variable that was never given a value holds 0.</p>
+
+<h2>Changing a variable</h2>
+<p>The <code>=</code> of LET is not the <code>=</code> of mathematics. It means "compute the right side, then put the result into the box on the left". So this line makes sense, although in mathematics it would not:</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>Line 20 takes the 10 out of the box, adds 1 and puts 11 back. Counting like this is one of the most common things in programs.</p>
+
+<h2>Asking with INPUT</h2>
+<p><code>INPUT</code> stops the program, shows a question and waits for you to type a number. The number goes into a variable.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>Run it: a field appears under the output. Type a number and press Enter. The text in quotes is the question; BASIQ adds a question mark. In BASIQ, variables hold numbers only, so INPUT asks for a number.</p>
+
+<h2>A small calculator</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>Try it with 7 and 2. What happens if the second number is 0?</p>
+
+<h2>More arithmetic</h2>
+<p>Some useful functions:</p>
+<ul>
+<li><code>INT(x)</code>: the whole part, <code>INT(3.7)</code> is 3.</li>
+<li><code>ABS(x)</code>: without a sign, <code>ABS(-2)</code> is 2.</li>
+<li><code>SQR(x)</code>: the square root, <code>SQR(16)</code> is 4.</li>
+<li><code>a MOD b</code>: the remainder of a division, <code>17 MOD 5</code> is 2.</li>
+<li><code>SIN(x)</code> and <code>COS(x)</code> of an angle in degrees, and <code>PI</code>. You will meet them again with qubits.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+
+<h2>Your turn</h2>
+<p>Write a program that asks for the side of a square and prints its area and its perimeter.</p>
+<details class="answer"><summary>One solution</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq2-1" data-type="number" data-answer="8" data-tol="0">
+<p>What does this program print? <code>10 N = 3</code>, <code>20 N = N + 5</code>, <code>30 PRINT N</code></p>
+<p class="quiz__why">Line 20 takes 3 out of N, adds 5 and puts 8 back.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-type="number" data-answer="0" data-tol="0">
+<p>A program's only line is <code>10 PRINT TOTAL</code>. What does it print?</p>
+<p class="quiz__why">A variable that was never given a value holds 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-type="number" data-answer="3" data-tol="0">
+<p>What is <code>23 MOD 4</code>?</p>
+<p class="quiz__why">23 = 5 * 4 + 3: the remainder is 3.</p>
+</div>

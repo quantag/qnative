@@ -1,0 +1,81 @@
+title: Loops and chance
+lead: Computers are good at doing the same thing many times. FOR repeats a block of lines, GOTO jumps, and RND brings chance into a program.
+
+<h2>FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> sets I to 1 and runs the lines down to <code>NEXT</code>. At NEXT, I grows by 1 and the lines run again, until I has been 5. The variable after NEXT may be left out.</p>
+<p><code>STEP</code> changes how much I grows, also backwards:</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p>A <code>PRINT</code> with nothing after it ends the line.</p>
+
+<h2>Adding up</h2>
+<p>A loop and a variable together add things up. This program adds the numbers from 1 to 100, the sum that the young Carl Friedrich Gauss is said to have found in his head:</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+
+<h2>GOTO and END</h2>
+<p><code>GOTO 20</code> jumps to line 20 and goes on from there. This is why line numbers exist. With an IF, GOTO makes a loop that runs until something happens:</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> stops the program. <code>IF N &lt; 100 THEN 20</code> is a short form of <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>A GOTO back without a way out runs forever: <code>10 GOTO 10</code>. In the editor, <b>Stop</b> ends such a program.</p>
+
+<h2>Chance: RND</h2>
+<p><code>RND(6)</code> is a whole number from 1 to 6, like a die. <code>RND</code> alone is a number between 0 and 1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>Run it several times: the numbers change. They are not truly random. The computer computes them with a formula from a starting value, so the same start would give the same numbers again. In chapter 6 you will meet randomness of a different kind.</p>
+
+<h2>A game: guess the number</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>Everything from the first four chapters is in it: variables, INPUT, IF, GOTO and RND. With a clever strategy, halving what is left each time, you never need more than 7 tries.</p>
+
+<h2>Your turn</h2>
+<p>Write a program that throws two dice 10 times and prints each pair and its sum. Then make it count how many times the sum was 7.</p>
+<details class="answer"><summary>One solution</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq4-1" data-type="number" data-answer="4" data-tol="0">
+<p>How many numbers does <code>FOR K = 1 TO 10 STEP 3</code> go through?</p>
+<p class="quiz__why">K is 1, 4, 7 and 10: four numbers. The next, 13, is past 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-type="number" data-answer="5050" data-tol="0">
+<p>What does the program "Adding up" print as the sum?</p>
+<p class="quiz__why">1 + 100, 2 + 99, ... make 50 pairs of 101: 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>Why is RND not truly random?</p>
+<ol><li>It is computed by a formula from a starting value</li><li>It only gives whole numbers</li><li>It is the same in every program</li></ol>
+<p class="quiz__why">A computer's random numbers come from a formula: from the same start, the same sequence. They look random, which is enough for games.</p>
+</div>

@@ -1,0 +1,63 @@
+title: Measure, then decide: teleportation
+lead: A program can measure a qubit in the middle, and choose its next gates from the result. With this, Alice can send the state of a qubit to Bob with two ordinary bits and one entangled pair.
+
+<h2>IF on a measurement</h2>
+<p>A measured value is an ordinary variable, so an IF can decide which gate comes next:</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 MEASURE 0 INTO A
+40 IF A = 1 THEN X 1
+50 MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+<p>Qubit 1 copies the coin of qubit 0: the result is 00 or 11. The difference from the twins of the chapter on <a href="bq-entanglement.html">entanglement</a> is that here qubit 0 is measured first and the gate on qubit 1 is chosen afterwards. On a quantum computer this is called <b>feed-forward</b> or a dynamic circuit: the chip measures, an electronic controller reads the bit, and decides within microseconds whether to apply the gate, while the other qubits wait.</p>
+
+<h2>Teleportation</h2>
+<p>Alice has a qubit in some state, here made with <code>RY 0, 60</code>. She wants Bob to have that state. She cannot measure it and send the result: a measurement gives only 0 or 1 and destroys the rest. Quantum teleportation, found in 1993, does it with an entangled pair:</p>
+<pre class="baq">10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</pre>
+<p>Step by step:</p>
+<ol>
+<li><b>Line 30.</b> Qubit 0 is Alice's state. Nobody needs to know it; 60 degrees is only so that we can check the result.</li>
+<li><b>Line 40.</b> Qubits 1 and 2 become an entangled pair. Qubit 1 is Alice's half, qubit 2 is Bob's, who may be far away.</li>
+<li><b>Lines 50 and 60.</b> Alice entangles her state with her half of the pair and measures both her qubits. She gets two bits, M1 and M2, each 0 or 1 at random. Her qubit's state is now gone from her side.</li>
+<li><b>Lines 70 and 80.</b> Alice sends the two bits to Bob by an ordinary channel, a phone call or a radio. Depending on them, Bob applies X, Z, both or nothing. After that his qubit is exactly in Alice's state.</li>
+<li><b>Lines 90 to 110.</b> A check: turning Bob's qubit back by -60 degrees must give 0 if the state arrived.</li>
+</ol>
+<p>On the simulator every one of the 1000 shots prints "arrived". Delete line 70 or 80 and see how many get lost.</p>
+
+<h2>What teleportation is not</h2>
+<p>Nothing travels faster than light. Bob's qubit is useless until the two bits arrive, and they travel no faster than any message. Alice's original is destroyed by her measurement, so the state is moved, not copied: the <a href="no-cloning.html">no-cloning theorem</a> forbids copies. And only a state is sent, never matter. Teleportation is used in quantum networks and inside quantum computers to move states between qubits that are not neighbours.</p>
+<p>The <a href="game-teleport.html">Teleport game</a> lets you play Bob, choosing the corrections yourself.</p>
+
+<h2>Your turn</h2>
+<p>Teleport a different state: replace both 60 in lines 30 and 90 with 140 (and -140). Does it still arrive in all shots? Now change only line 30 to 140 and leave line 90 at -60. Roughly what fraction arrives now?</p>
+<details class="answer"><summary>Answer</summary>
+<p>With matching angles every shot arrives, for any angle. With 140 and -60 Bob's qubit is turned by 80 degrees from 0, so it reads 0 with probability cos²(40°) ≈ 0.59: about 590 shots print "arrived".</p>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq10-1" data-type="number" data-answer="2" data-tol="0">
+<p>How many ordinary bits does Alice send to Bob in teleportation?</p>
+<p class="quiz__why">M1 and M2: two bits, whatever the state.</p>
+</div>
+<div class="quiz" data-id="bq10-2" data-answer="2">
+<p>Why can teleportation not send a message faster than light?</p>
+<ol><li>Because the qubits are too slow</li><li>Because entanglement breaks over long distances</li><li>Because Bob needs Alice's two bits, which travel as an ordinary message</li></ol>
+<p class="quiz__why">Without the corrections, Bob's qubit is random. The bits that tell him the corrections travel no faster than light.</p>
+</div>
+<div class="quiz" data-id="bq10-3" data-answer="0">
+<p>After teleportation, what is left of Alice's original state on her side?</p>
+<ol><li>Nothing: her measurement destroyed it</li><li>A copy</li><li>Half of it</li></ol>
+<p class="quiz__why">The state is moved, not copied. Quantum mechanics forbids copying an unknown state.</p>
+</div>

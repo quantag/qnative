@@ -187,3 +187,7 @@ ul.downloads { padding-left: 20px; } ul.downloads li { margin: 4px 0; }
 .q3d__canvas { position: relative; margin: 10px 0; border-radius: 10px; overflow: hidden; background: #0b0d10; }
 .q3d__canvas canvas { display: block; width: 100%; }
 .q3d__vr { position: absolute !important; bottom: 12px !important; left: auto !important; right: 12px; width: auto !important; padding: 8px 14px !important; font: 600 13px Inter, sans-serif !important; }
+/* a BASIQ program, live in the page: the editor of basiq/ in embed mode, which tells its height */
+.baq-live { margin: 10px 0 18px; }
+.baq-live iframe { width: 100%; border: 1px solid var(--card-border); border-radius: 12px; display: block; background: #101318; }
+pre.out { color: var(--fg-muted); font-size: 14.5px; }

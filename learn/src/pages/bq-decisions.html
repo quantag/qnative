@@ -1,0 +1,64 @@
+title: Decisions with IF
+lead: A program becomes interesting when it does different things in different situations. IF ... THEN ... ELSE is how it decides.
+
+<h2>IF ... THEN</h2>
+<pre class="baq">10 INPUT "What is the temperature outside"; T
+20 IF T &lt; 0 THEN PRINT "It is freezing. Take gloves."
+30 IF T &gt;= 25 THEN PRINT "Summer! Take water."
+40 PRINT "Have a nice day."</pre>
+<p>After <code>IF</code> comes a <b>condition</b>, something that is either true or false. When it is true, the statements after <code>THEN</code> run. When it is false, the program goes on with the next line. Line 40 runs either way.</p>
+<p>The comparisons are:</p>
+<table class="tbl">
+<tr><th>Write</th><th>Means</th></tr>
+<tr><td><code>=</code></td><td>equal</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>not equal</td></tr>
+<tr><td><code>&lt;</code> and <code>&gt;</code></td><td>less than, greater than</td></tr>
+<tr><td><code>&lt;=</code> and <code>&gt;=</code></td><td>less or equal, greater or equal</td></tr>
+</table>
+
+<h2>ELSE: one or the other</h2>
+<pre class="baq">10 INPUT "Give me a whole number"; N
+20 IF N MOD 2 = 0 THEN PRINT N; " is even" ELSE PRINT N; " is odd"</pre>
+<p>With <code>ELSE</code>, exactly one of the two parts runs. The whole IF, with THEN and ELSE, is written on one line.</p>
+
+<h2>Several statements after THEN</h2>
+<p>A colon <code>:</code> puts several statements on one line. After THEN they all run, or none of them:</p>
+<pre class="baq">10 INPUT "Password (a number)"; P
+20 IF P = 1234 THEN PRINT "Welcome!" : PRINT "You have 3 new messages." ELSE PRINT "Wrong password."</pre>
+
+<h2>AND, OR, NOT</h2>
+<p>Conditions can be combined. <code>AND</code> is true when both parts are true, <code>OR</code> when at least one is, and <code>NOT</code> turns true into false and back.</p>
+<pre class="baq">10 INPUT "Your age"; AGE
+20 IF AGE &gt;= 13 AND AGE &lt;= 19 THEN PRINT "You are a teenager."
+30 IF AGE &lt; 6 OR AGE &gt;= 65 THEN PRINT "Free entry to the museum."
+40 IF NOT (AGE = 18) THEN PRINT "Not eighteen."</pre>
+
+<h2>A secret: true is 1</h2>
+<p>For the computer, a condition is a number: 1 for true and 0 for false. You can print it:</p>
+<pre class="baq">10 PRINT 5 &gt; 3
+20 PRINT 5 &lt; 3</pre>
+<p>This will be useful later, when measured qubits give 0 and 1.</p>
+
+<h2>Your turn</h2>
+<p>Write a program that asks for a test score from 0 to 100 and prints "passed" when it is 50 or more, and "try again" otherwise. Then add: when the score is 90 or more, it also prints "excellent".</p>
+<details class="answer"><summary>One solution</summary>
+<pre class="baq">10 INPUT "Score"; S
+20 IF S &gt;= 50 THEN PRINT "passed" ELSE PRINT "try again"
+30 IF S &gt;= 90 THEN PRINT "excellent"</pre>
+</details>
+
+<h2>Questions</h2>
+<div class="quiz" data-id="bq3-1" data-answer="1">
+<p>N is 7. Which line prints something?</p>
+<ol><li><code>IF N &gt; 7 THEN PRINT "yes"</code></li><li><code>IF N &gt;= 7 THEN PRINT "yes"</code></li><li><code>IF N &lt;&gt; 7 THEN PRINT "yes"</code></li></ol>
+<p class="quiz__why">7 is not greater than 7, but it is greater than or equal to 7. <code>&lt;&gt;</code> means "not equal", which is false for 7.</p>
+</div>
+<div class="quiz" data-id="bq3-2" data-type="number" data-answer="0" data-tol="0">
+<p>What does <code>PRINT 2 &gt; 3 OR 1 &gt; 2</code> print?</p>
+<p class="quiz__why">Both comparisons are false, so OR is false too, and false is printed as 0.</p>
+</div>
+<div class="quiz" data-id="bq3-3" data-answer="2">
+<p>A is 1 and B is 0. Which condition is true?</p>
+<ol><li><code>A = 1 AND B = 1</code></li><li><code>A = 0 OR B = 1</code></li><li><code>A = 1 AND NOT (B = 1)</code></li></ol>
+<p class="quiz__why">A = 1 is true and B = 1 is false, so NOT (B = 1) is true, and true AND true is true.</p>
+</div>

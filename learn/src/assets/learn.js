@@ -584,3 +584,11 @@
   window.QNativeLearn = { number: number, qubits: qubits, parse: parse, state: state, expectation: expectation, apply: apply, gates: FIXED, rot: rot,
     sample: sample, outcome: outcome, diagram: diagram, el: el, canvas2d: canvas2d, css: css };
 })();
+
+// BASIQ programs live in the page (iframes of basiq/?embed): each tells its height
+window.addEventListener('message', function (e) {
+  if (e.origin !== location.origin || !e.data || typeof e.data.basiqHeight !== 'number') return;
+  document.querySelectorAll('.baq-live iframe').forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.basiqHeight) + 2 + 'px';
+  });
+});

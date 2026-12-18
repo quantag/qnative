@@ -14,6 +14,7 @@ In the HTML, [[1 0; 0 1]] is a matrix, (( a; b )) a column vector, {{fig:name|ca
 learn/src/figures/name.svg, and a <div class="quiz"> block a question (see README.md).
 A chapter listed in MODULES whose file does not exist yet is shown in the menu as coming, without a link.
 """
+import base64
 import html
 import json
 import re
@@ -87,7 +88,13 @@ MODULES = [
     ]),
 ]
 GAMES = [("games", "All games"), ("game-teleport", "Teleport"), ("game-die", "Quantum die"), ("game-chsh", "Beat the classical limit")]
-TOOLS = [("progress", "My progress"), ("ibm", "Run on IBM Quantum"), ("basiq-language", "Program in BASIQ")]
+TOOLS = [("progress", "My progress"), ("ibm", "Run on IBM Quantum")]
+BASIQ = [("basiq-language", "What BASIQ is"), ("bq-first", "1. Your first program"), ("bq-variables", "2. Variables and questions"),
+         ("bq-decisions", "3. Decisions with IF"), ("bq-loops", "4. Loops and chance"), ("bq-qubit", "5. The qubit"),
+         ("bq-superposition", "6. Superposition and RUN"), ("bq-angles", "7. Angles and phases"),
+         ("bq-entanglement", "8. Entanglement"), ("bq-algorithms", "9. A game and a search"),
+         ("bq-teleport", "10. Teleportation"), ("bq-ibm", "11. On a real quantum computer"),
+         ("bq-reference", "BASIQ reference")]
 EXTRA = ["privacy"]                                  # outside menu and pager
 
 
@@ -111,6 +118,15 @@ def figure(m):
     return f'<figure class="fig">{svg}<figcaption>{m.group(2).strip()}</figcaption></figure>'
 
 
+def baq(m):
+    """<pre class="baq">program</pre>: the program in the BASIQ editor, live in the page (basiq/?embed#p=...)"""
+    code = html.unescape(m.group(1)).strip("\n") + "\n"
+    key = base64.urlsafe_b64encode(code.encode("utf-8")).decode().rstrip("=")
+    height = 150 + 24 * min(code.count("\n"), 24)
+    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="BASIQ program" loading="lazy" '
+            f'style="height:{height}px"></iframe></div>')
+
+
 def exists(name):
     return (SRC / "pages" / f"{name}.html").exists()
 
@@ -122,6 +138,7 @@ def load(name):
     body = re.sub(r"\{\{fig:([a-z0-9-]+)\|(.+?)\}\}", figure, body, flags=re.S)
     body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
     body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
+    body = re.sub(r'<pre class="baq">(.*?)</pre>', baq, body, flags=re.S)
     ids = re.findall(r'<div class="quiz" data-id="([a-z0-9-]+)"', body)
     assert len(ids) == len(set(ids)), f"{name}: two questions with the same data-id"
     assert body.count('class="quiz"') == len(ids), f"{name}: a question without data-id"
@@ -166,9 +183,9 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
-    shutil.copytree(SRC / "basiq", OUT / "basiq")     # the BASIQ editor, built in cpu-qpu (bindings/basiq/web/build.py learn)
+    shutil.copytree(SRC / "basiq", OUT / "basiq")     # the BASIQ editor, built in quantag/basiq (web/build.py learn)
 
-    sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES)]
+    sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES), ("BASIQ: program in quantum BASIC", BASIQ)]
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
     module_of = {p: (n, book) for n, _, book, ch in MODULES for p, _ in ch}
     order = [p for _, items in sections for p, _ in items if exists(p)]
