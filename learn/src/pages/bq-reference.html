@@ -1,71 +1,154 @@
 title: BASIQ reference
 lead: Every statement, operator and function of BASIQ, with its syntax, what it does and an example you can run. For a first introduction, start with the tutorial at <a href="bq-first.html">Your first program</a>.
 
-<p>Contents: <a href="#program">A program</a> · <a href="#values">Numbers, texts and variables</a> · <a href="#expressions">Expressions</a> · <a href="#functions">Functions</a> · <a href="#classic">Classic statements</a> · <a href="#quantum">Quantum statements</a> · <a href="#run">RUN</a> · <a href="#config">CONFIG</a> · <a href="#device">Rules of a device</a> · <a href="#compile">Compiling to QISA</a> · <a href="#errors">Errors</a> · <a href="#limits">Limits</a></p>
-<p>In the syntax lines, words in capitals are written as shown, <i>italic</i> words stand for something you choose, and parts in [brackets] may be left out.</p>
-
-<h2 id="program">A program</h2>
+<p>Contents: <a href="#a-program">A program</a> · <a href="#numbers-texts-and-variables">Numbers, texts and variables</a> · <a href="#expressions">Expressions</a> · <a href="#functions">Functions</a> · <a href="#classic-statements">Classic statements</a> · <a href="#quantum-statements">Quantum statements</a> · <a href="#run">RUN</a> · <a href="#config">CONFIG</a> · <a href="#rules-of-a-device">Rules of a device</a> · <a href="#compiling-to-qisa">Compiling to QISA</a> · <a href="#errors">Errors</a> · <a href="#limits">Limits</a></p>
+<p>In the syntax lines, words in capitals are written as shown, <em>italic</em> words stand for something you choose, and parts in [brackets] may be left out.</p>
+<h2 id="a-program">A program</h2>
 <p>A BASIQ program is a text, kept as one file with the extension <code>.baq</code>. Each line holds one or more statements.</p>
 <ul>
-<li><b>Line numbers</b> are optional. A line may start with a whole number, which names it for <code>GOTO</code> and in error messages. Numbered lines must grow from top to bottom, and a number may be used once. Lines run in the order they are written.</li>
-<li><b>Several statements on one line</b> are separated by a colon <code>:</code>.</li>
-<li><b>Remarks:</b> <code>REM</code> as a statement, or an apostrophe <code>'</code>, starts a remark that runs to the end of the line.</li>
-<li><b>Case:</b> keywords and variable names may be written in any case. <code>print</code>, <code>Print</code> and <code>PRINT</code> are the same.</li>
+<li><strong>Line numbers</strong> are optional. A line may start with a whole number, which names it for <code>GOTO</code> and in error messages. Numbered lines must grow from top to bottom, and a number may be used once. Lines run in the order they are written.</li>
+<li><strong>Several statements on one line</strong> are separated by a colon <code>:</code>.</li>
+<li><strong>Remarks:</strong> <code>REM</code> as a statement, or an apostrophe <code>'</code>, starts a remark that runs to the end of the line.</li>
+<li><strong>Case:</strong> keywords and variable names may be written in any case. <code>print</code>, <code>Print</code> and <code>PRINT</code> are the same.</li>
 <li>A program ends after its last line, at <code>END</code>, or after <code>RUN</code> and the lines that follow it.</li>
 </ul>
 <pre class="baq">10 REM Lines, colons and remarks
 PRINT "no number needed"
 20 PRINT "one" : PRINT "two"      ' two statements on one line
 30 print "any case"</pre>
-
-<h2 id="values">Numbers, texts and variables</h2>
-<p><b>Numbers</b> are written as <code>42</code>, <code>-3.5</code>, <code>.25</code> or <code>1.5E3</code> (1500). BASIQ computes with double-precision floating point and prints up to 6 significant digits: <code>2/3</code> prints as 0.666667, and very large or small numbers in the E form, like 1.234E-06.</p>
-<p><b>Texts</b> are written in double quotes, <code>"Hello"</code>, and appear only in <code>PRINT</code> and in the question of <code>INPUT</code>. A text cannot contain a double quote and must end on the same line.</p>
-<p><b>Variables</b> hold numbers. A name starts with a letter, is made of letters and digits, and has at most 15 characters: <code>A</code>, <code>M1</code>, <code>SCORE</code>. A variable that was never set is 0. Names of gates are allowed as variables too: <code>X = 1</code> sets a variable, <code>X 0</code> is the gate. Keywords such as <code>PRINT</code> or <code>RND</code> cannot be names.</p>
-
+<h2 id="numbers-texts-and-variables">Numbers, texts and variables</h2>
+<p><strong>Numbers</strong> are written as <code>42</code>, <code>-3.5</code>, <code>.25</code> or <code>1.5E3</code> (1500). BASIQ computes with double-precision floating point and prints up to 6 significant digits: <code>2/3</code> prints as 0.666667, and very large or small numbers in the E form, like 1.234E-06.</p>
+<p><strong>Texts</strong> are written in double quotes, <code>"Hello"</code>, and appear only in <code>PRINT</code> and in the question of <code>INPUT</code>. A text cannot contain a double quote and must end on the same line.</p>
+<p><strong>Variables</strong> hold numbers. A name starts with a letter, is made of letters and digits, and has at most 15 characters: <code>A</code>, <code>M1</code>, <code>SCORE</code>. A variable that was never set is 0. Names of gates are allowed as variables too: <code>X = 1</code> sets a variable, <code>X 0</code> is the gate. Keywords such as <code>PRINT</code> or <code>RND</code> cannot be names.</p>
 <h2 id="expressions">Expressions</h2>
 <p>An expression computes a number. From the strongest binding to the weakest:</p>
 <table class="tbl">
-<tr><th>Operators</th><th>Meaning</th><th>Example</th><th>Value</th></tr>
-<tr><td><code>( )</code></td><td>brackets</td><td><code>(1 + 2) * 3</code></td><td>9</td></tr>
-<tr><td><code>^</code></td><td>power, right to left</td><td><code>2 ^ 3 ^ 2</code></td><td>512</td></tr>
-<tr><td><code>-</code> (in front)</td><td>negative</td><td><code>-2 ^ 2</code></td><td>-4</td></tr>
-<tr><td><code>* / MOD</code></td><td>multiply, divide, remainder (left to right)</td><td><code>17 MOD 5</code></td><td>2</td></tr>
-<tr><td><code>+ -</code></td><td>add, subtract</td><td><code>5 - -2</code></td><td>7</td></tr>
-<tr><td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td><td>compare: 1 if true, 0 if false</td><td><code>3 &gt; 2</code></td><td>1</td></tr>
-<tr><td><code>NOT</code></td><td>1 for 0, 0 for anything else</td><td><code>NOT 1 = 2</code></td><td>1</td></tr>
-<tr><td><code>AND</code></td><td>1 if both are not 0</td><td><code>1 &lt; 2 AND 3 &lt; 4</code></td><td>1</td></tr>
-<tr><td><code>OR</code></td><td>1 if either is not 0</td><td><code>0 OR 7</code></td><td>1</td></tr>
+<thead>
+<tr>
+<th>Operators</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>( )</code></td>
+<td>brackets</td>
+<td><code>(1 + 2) * 3</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>power, right to left</td>
+<td><code>2 ^ 3 ^ 2</code></td>
+<td>512</td>
+</tr>
+<tr>
+<td><code>-</code> (in front)</td>
+<td>negative</td>
+<td><code>-2 ^ 2</code></td>
+<td>-4</td>
+</tr>
+<tr>
+<td><code>* / MOD</code></td>
+<td>multiply, divide, remainder (left to right)</td>
+<td><code>17 MOD 5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>+ -</code></td>
+<td>add, subtract</td>
+<td><code>5 - -2</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td>
+<td>compare: 1 if true, 0 if false</td>
+<td><code>3 &gt; 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>NOT</code></td>
+<td>1 for 0, 0 for anything else</td>
+<td><code>NOT 1 = 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td>1 if both are not 0</td>
+<td><code>1 &lt; 2 AND 3 &lt; 4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>1 if either is not 0</td>
+<td><code>0 OR 7</code></td>
+<td>1</td>
+</tr>
+</tbody>
 </table>
 <p><code>a MOD b</code> has the sign of b: <code>-3 MOD 2</code> is 1, <code>3 MOD -2</code> is -1. Division by 0 stops the program with an error.</p>
 <pre class="baq">10 PRINT 1 + 2 * 3; " "; (1 + 2) * 3; " "; 2 ^ 10; " "; 17 MOD 5
 20 PRINT 3 &gt; 2; " "; 3 = 2; " "; NOT 0; " "; 1 = 1 AND 2 = 3</pre>
-
 <h2 id="functions">Functions</h2>
 <table class="tbl">
-<tr><th>Function</th><th>Value</th><th>Example</th></tr>
-<tr><td><code>RND</code></td><td>a random number from 0 to 1 (less than 1)</td><td><code>RND</code> → 0.342275</td></tr>
-<tr><td><code>RND(<i>n</i>)</code></td><td>for n of 2 or more, a whole number from 1 to n</td><td><code>RND(6)</code> → 4</td></tr>
-<tr><td><code>INT(<i>x</i>)</code></td><td>the largest whole number not above x</td><td><code>INT(3.7)</code> → 3, <code>INT(-3.7)</code> → -4</td></tr>
-<tr><td><code>ABS(<i>x</i>)</code></td><td>x without its sign</td><td><code>ABS(-2)</code> → 2</td></tr>
-<tr><td><code>SQR(<i>x</i>)</code></td><td>the square root; x must not be negative</td><td><code>SQR(16)</code> → 4</td></tr>
-<tr><td><code>SIN(<i>a</i>)</code>, <code>COS(<i>a</i>)</code></td><td>sine and cosine of an angle in degrees</td><td><code>SIN(30)</code> → 0.5</td></tr>
-<tr><td><code>PI</code></td><td>3.14159...</td><td><code>PI</code></td></tr>
+<thead>
+<tr>
+<th>Function</th>
+<th>Value</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RND</code></td>
+<td>a random number from 0 to 1 (less than 1)</td>
+<td><code>RND</code> → 0.342275</td>
+</tr>
+<tr>
+<td><code>RND(n)</code></td>
+<td>for n of 2 or more, a whole number from 1 to n</td>
+<td><code>RND(6)</code> → 4</td>
+</tr>
+<tr>
+<td><code>INT(x)</code></td>
+<td>the largest whole number not above x</td>
+<td><code>INT(3.7)</code> → 3, <code>INT(-3.7)</code> → -4</td>
+</tr>
+<tr>
+<td><code>ABS(x)</code></td>
+<td>x without its sign</td>
+<td><code>ABS(-2)</code> → 2</td>
+</tr>
+<tr>
+<td><code>SQR(x)</code></td>
+<td>the square root; x must not be negative</td>
+<td><code>SQR(16)</code> → 4</td>
+</tr>
+<tr>
+<td><code>SIN(a)</code>, <code>COS(a)</code></td>
+<td>sine and cosine of an angle in degrees</td>
+<td><code>SIN(30)</code> → 0.5</td>
+</tr>
+<tr>
+<td><code>PI</code></td>
+<td>3.14159...</td>
+<td><code>PI</code></td>
+</tr>
+</tbody>
 </table>
-<p>RND uses the simulator's random numbers, which a program run with <code>basiq --seed <i>n</i></code> repeats exactly.</p>
-
-<h2 id="classic">Classic statements</h2>
-
+<p>RND uses the simulator's random numbers, which a program run with <code>basiq --seed n</code> repeats exactly.</p>
+<h2 id="classic-statements">Classic statements</h2>
 <h3 id="let">LET</h3>
-<p><code>[LET] <i>variable</i> = <i>expression</i></code></p>
+<p><code>[LET] variable = expression</code></p>
 <p>Computes the expression and stores the result in the variable. The word LET may be left out.</p>
 <pre class="baq">10 LET A = 5
 20 B = A * 2
 30 B = B + 1
 40 PRINT A; " "; B</pre>
-
 <h3 id="print">PRINT</h3>
-<p><code>PRINT [<i>item</i> [; | , <i>item</i>] ... [; | ,]]</code></p>
+<p><code>PRINT [item [; | , item] ... [; | ,]]</code></p>
 <p>Prints texts and values of expressions. Between items, <code>;</code> joins them directly and <code>,</code> moves to the next column (columns are 10 characters wide). A <code>;</code> or <code>,</code> at the end keeps the next PRINT on the same line. PRINT alone ends the line.</p>
 <pre class="baq">10 PRINT "Sum: "; 2 + 3
 20 PRINT "A", "B", "C"
@@ -73,15 +156,13 @@ PRINT "no number needed"
 40 PRINT "line"
 50 PRINT
 60 PRINT "after an empty line"</pre>
-
 <h3 id="input">INPUT</h3>
-<p><code>INPUT ["<i>question</i>";] <i>variable</i></code></p>
+<p><code>INPUT ["question";] variable</code></p>
 <p>Shows the question with a question mark, waits for a number and stores it in the variable. In the browser a field appears under the output. Inside a program with <code>RUN</code>, INPUT asks in the first shot only and every other shot uses the same answer. A program with INPUT cannot be compiled (<code>basiq -c</code>), because the compiled circuit needs every value in advance.</p>
 <pre class="baq">10 INPUT "How many qubits"; N
 20 PRINT "A register of "; N; " qubits has "; 2 ^ N; " basis states"</pre>
-
-<h3 id="if">IF ... THEN ... ELSE</h3>
-<p><code>IF <i>condition</i> THEN <i>statements</i> [ELSE <i>statements</i>]</code><br><code>IF <i>condition</i> THEN <i>line</i></code></p>
+<h3 id="if--then--else">IF ... THEN ... ELSE</h3>
+<p><code>IF condition THEN statements [ELSE statements]</code><br><code>IF condition THEN line</code></p>
 <p>When the condition is not 0, runs the statements after THEN; otherwise those after ELSE, if any. Statements are separated by <code>:</code> and all belong to the IF. Everything is written on one line. <code>THEN 100</code> is short for <code>THEN GOTO 100</code>.</p>
 <pre class="baq">10 N = 7
 20 IF N MOD 2 = 0 THEN PRINT "even" ELSE PRINT "odd" : PRINT "(really odd)"
@@ -89,9 +170,8 @@ PRINT "no number needed"
 40 IF N = 7 THEN 60
 50 PRINT "skipped"
 60 PRINT "done"</pre>
-
-<h3 id="for">FOR ... NEXT</h3>
-<p><code>FOR <i>variable</i> = <i>start</i> TO <i>end</i> [STEP <i>step</i>]</code> ... <code>NEXT [<i>variable</i>]</code></p>
+<h3 id="for--next">FOR ... NEXT</h3>
+<p><code>FOR variable = start TO end [STEP step]</code> ... <code>NEXT [variable]</code></p>
 <p>Runs the lines between FOR and NEXT for each value of the variable from start to end, growing by step (1 if left out; may be negative). If start is already past end, the lines do not run at all. Loops may be nested 16 deep.</p>
 <pre class="baq">10 FOR I = 1 TO 3
 20 FOR J = 10 TO 30 STEP 10
@@ -100,75 +180,62 @@ PRINT "no number needed"
 50 NEXT J
 60 PRINT
 70 NEXT I</pre>
-
 <h3 id="goto">GOTO</h3>
-<p><code>GOTO <i>line</i></code></p>
+<p><code>GOTO line</code></p>
 <p>Continues the program at the line with that number. A GOTO to a missing line stops the program with an error when it is reached.</p>
 <pre class="baq">10 N = 1
 20 PRINT N;
 30 N = N * 3
 40 IF N &lt; 1000 THEN GOTO 20</pre>
-
 <h3 id="end">END</h3>
 <p><code>END</code></p>
 <p>Stops the program. Lines after it run only if a GOTO jumps there.</p>
-
-<h3 id="rem">REM and '</h3>
-<p><code>REM <i>any text</i></code> · <code><i>statement</i> ' <i>any text</i></code></p>
+<h3 id="rem-and-">REM and '</h3>
+<p><code>REM any text</code> · <code>statement ' any text</code></p>
 <p>A remark for people; the program ignores it.</p>
-
-<h2 id="quantum">Quantum statements</h2>
+<h2 id="quantum-statements">Quantum statements</h2>
 <p>Qubits are numbered from 0. Wherever a qubit number or an angle is expected, any expression may stand, such as <code>Q + 1</code> or <code>T / 2</code>. Angles are in degrees.</p>
-
 <h3 id="qubits">QUBITS</h3>
-<p><code>QUBITS <i>n</i></code></p>
+<p><code>QUBITS n</code></p>
 <p>Makes a new register of n qubits, numbered 0 to n-1, all in the state 0. It must come before the first gate. The simulator takes 1 to 12 qubits, a device up to 64. QUBITS again starts a new register.</p>
-
 <h3 id="h">H</h3>
-<p><code>H <i>q</i></code></p>
+<p><code>H q</code></p>
 <p>The Hadamard gate: 0 becomes an equal superposition of 0 and 1, and so does 1 (with the opposite phase). H twice is nothing at all.</p>
 <pre class="baq">10 QUBITS 1
 20 H 0
 30 SHOW 0</pre>
-
-<h3 id="pauli">X, Y, Z</h3>
-<p><code>X <i>q</i></code> · <code>Y <i>q</i></code> · <code>Z <i>q</i></code></p>
+<h3 id="x-y-z">X, Y, Z</h3>
+<p><code>X q</code> · <code>Y q</code> · <code>Z q</code></p>
 <p>Half-turns of the Bloch sphere about the x, y and z axes. X flips 0 and 1 (the NOT gate). Z flips the phase of 1 and leaves the probabilities alone. Y flips 0 and 1 and also changes the phase.</p>
 <pre class="baq">10 QUBITS 3
 20 X 0 : Y 1 : H 2 : Z 2
 30 SHOW 0 : SHOW 1 : SHOW 2</pre>
-
-<h3 id="phase">S, T</h3>
-<p><code>S <i>q</i></code> · <code>T <i>q</i></code></p>
+<h3 id="s-t">S, T</h3>
+<p><code>S q</code> · <code>T q</code></p>
 <p>Phase gates: a quarter turn (90 degrees) and an eighth of a turn (45 degrees) about the z axis. S twice is Z; T twice is S.</p>
-
-<h3 id="rotations">RX, RY, RZ</h3>
-<p><code>RX <i>q</i>, <i>angle</i></code> · <code>RY <i>q</i>, <i>angle</i></code> · <code>RZ <i>q</i>, <i>angle</i></code></p>
+<h3 id="rx-ry-rz">RX, RY, RZ</h3>
+<p><code>RX q, angle</code> · <code>RY q, angle</code> · <code>RZ q, angle</code></p>
 <p>Turn qubit q about the x, y or z axis by the angle in degrees. From 0, RX and RY by an angle θ give 1 with probability sin²(θ/2). RZ changes only the phase.</p>
 <pre class="baq">10 QUBITS 1
 20 RY 0, 60
 30 MEASURE 0 INTO C
 40 PRINT C
 50 RUN 1000 TIMES</pre>
-
-<h3 id="cnot">CNOT, CX</h3>
-<p><code>CNOT <i>control</i>, <i>target</i></code> · <code>CX <i>control</i>, <i>target</i></code></p>
+<h3 id="cnot-cx">CNOT, CX</h3>
+<p><code>CNOT control, target</code> · <code>CX control, target</code></p>
 <p>Controlled NOT: flips the target where the control is 1. With the control in superposition it entangles the two qubits. The two qubits must be different.</p>
 <pre class="baq">10 QUBITS 2
 20 H 0
 30 CNOT 0, 1
 40 SHOW</pre>
-
 <h3 id="cz">CZ</h3>
-<p><code>CZ <i>a</i>, <i>b</i></code></p>
+<p><code>CZ a, b</code></p>
 <p>Controlled Z: flips the phase where both qubits are 1. It is symmetric in a and b. <code>H b : CZ a, b : H b</code> is the same as <code>CNOT a, b</code>.</p>
-
 <h3 id="swap">SWAP</h3>
-<p><code>SWAP <i>a</i>, <i>b</i></code></p>
+<p><code>SWAP a, b</code></p>
 <p>Exchanges the states of two different qubits.</p>
-
 <h3 id="measure">MEASURE</h3>
-<p><code>MEASURE <i>q</i> INTO <i>variable</i></code></p>
+<p><code>MEASURE q INTO variable</code></p>
 <p>Measures qubit q: the variable becomes 0 or 1, with the probabilities of the qubit's state, and the qubit is left in the state that was measured. Measuring it again without a gate in between gives the same value.</p>
 <pre class="baq">10 QUBITS 1
 20 H 0
@@ -176,22 +243,19 @@ PRINT "no number needed"
 40 MEASURE 0 INTO B
 50 IF A = B THEN PRINT "same" ELSE PRINT "different"
 60 RUN 1000 TIMES</pre>
-
 <h3 id="reset">RESET</h3>
-<p><code>RESET <i>q</i></code></p>
+<p><code>RESET q</code></p>
 <p>Puts qubit q back into 0, whatever its state was. If q was entangled, the other qubits are left as if q had been measured.</p>
-
 <h3 id="show">SHOW</h3>
-<p><code>SHOW <i>q</i></code> · <code>SHOW</code></p>
+<p><code>SHOW q</code> · <code>SHOW</code></p>
 <p><code>SHOW q</code> shows qubit q on the Bloch sphere: in the browser as a drawing, everywhere as a line of text with P(1), the probability of measuring 1, and the arrow's coordinates x, y, z. An arrow shorter than 1 means the qubit is entangled with others. <code>SHOW</code> alone shows the probability of every basis state of the register as bars; in a label such as <code>01</code> the rightmost digit is qubit 0. SHOW does not disturb the qubits. Real quantum computers cannot do this; on a device SHOW is left out. Inside a program with RUN, SHOW draws in the first shot only.</p>
 <pre class="baq">10 QUBITS 2
 20 X 0
 30 SHOW
 40 SHOW 0</pre>
-
 <h2 id="run">RUN</h2>
-<p><code>RUN [<i>n</i> [TIMES]] [ON IBM | ON SIM | ON "<i>device</i>"]</code></p>
-<p>Runs all lines before RUN n times, each time (each <b>shot</b>) from the start with a new register and every variable 0. It then prints a table: how often each different output of a shot came, the most frequent first. A shot that printed several lines appears as one entry with the lines joined by " / "; a shot that printed nothing appears as "(nothing printed)". After the table, the lines after RUN run once, with the variables as the last shot left them.</p>
+<p><code>RUN [n [TIMES]] [ON IBM | ON SIM | ON "device"]</code></p>
+<p>Runs all lines before RUN n times, each time (each <strong>shot</strong>) from the start with a new register and every variable 0. It then prints a table: how often each different output of a shot came, the most frequent first. A shot that printed several lines appears as one entry with the lines joined by " / "; a shot that printed nothing appears as "(nothing printed)". After the table, the lines after RUN run once, with the variables as the last shot left them.</p>
 <ul>
 <li>RUN stands alone on its line and may come once in a program.</li>
 <li>Without n, RUN makes 1000 shots, or as many as <code>CONFIG SHOTS=n</code> says.</li>
@@ -206,66 +270,166 @@ PRINT "no number needed"
 50 IF C = 1 THEN PRINT "one"
 60 RUN 100 TIMES
 70 PRINT "finished"</pre>
-
 <h2 id="config">CONFIG</h2>
-<p><code>CONFIG [(]<i>name</i>=<i>value</i>, ...[)]</code></p>
+<p><code>CONFIG [(]name=value, ...[)]</code></p>
 <p>Settings for RUN, usually on the first line. Values are names, numbers or texts in quotes.</p>
 <table class="tbl">
-<tr><th>Setting</th><th>Meaning</th></tr>
-<tr><td><code>QPU</code></td><td><code>IBM</code> for IBM Quantum, <code>SIM</code> or <code>SIMULATOR</code> for the simulator (the default)</td></tr>
-<tr><td><code>KEY</code></td><td>your IBM Cloud API key</td></tr>
-<tr><td><code>CRN</code></td><td>the CRN of your IBM Quantum instance; it also names the region</td></tr>
-<tr><td><code>DEVICE</code></td><td>the device, such as <code>"ibm_marrakesh"</code>; <code>"ibm_fez"</code> if left out</td></tr>
-<tr><td><code>SHOTS</code></td><td>shots for a RUN without a number</td></tr>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QPU</code></td>
+<td><code>IBM</code> for IBM Quantum, <code>SIM</code> or <code>SIMULATOR</code> for the simulator (the default)</td>
+</tr>
+<tr>
+<td><code>KEY</code></td>
+<td>your IBM Cloud API key</td>
+</tr>
+<tr>
+<td><code>CRN</code></td>
+<td>the CRN of your IBM Quantum instance; it also names the region</td>
+</tr>
+<tr>
+<td><code>DEVICE</code></td>
+<td>the device, such as <code>"ibm_marrakesh"</code>; <code>"ibm_fez"</code> if left out</td>
+</tr>
+<tr>
+<td><code>SHOTS</code></td>
+<td>shots for a RUN without a number</td>
+</tr>
+</tbody>
 </table>
 <pre><code>10 CONFIG (QPU=IBM, KEY="...", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::", SHOTS=4000)</code></pre>
 <p>The key goes only to IBM. See <a href="bq-ibm.html">On a real quantum computer</a>.</p>
-
-<h2 id="device">Rules of a device</h2>
+<h2 id="rules-of-a-device">Rules of a device</h2>
 <p>On IBM Quantum the lines before RUN become one dynamic circuit: the gates, the measurements in the middle and the gates chosen by IF on a measurement run on the chip, and what the program prints is computed afterwards for each shot from the measured bits. So that this is possible, BASIQ checks three rules before anything is sent, and names the line that breaks one:</p>
 <ol>
-<li><b>A gate depends on measurements only through IF:</b> <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, or <code>IF A = 1 AND B = 0 THEN ...</code> on variables measured one after the other. The THEN part then holds gates only; ELSE with gates is allowed for a condition on one variable.</li>
-<li><b>An IF on measurements chooses gates or prints, not both, and does not jump.</b> PRINT and calculations with measured values are free.</li>
-<li><b>Qubit numbers, angles, FOR and GOTO do not depend on measurements,</b> and MEASURE does not stand inside an IF on a measurement.</li>
+<li><strong>A gate depends on measurements only through IF:</strong> <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, or <code>IF A = 1 AND B = 0 THEN ...</code> on variables measured one after the other. The THEN part then holds gates only; ELSE with gates is allowed for a condition on one variable.</li>
+<li><strong>An IF on measurements chooses gates or prints, not both, and does not jump.</strong> PRINT and calculations with measured values are free.</li>
+<li><strong>Qubit numbers, angles, FOR and GOTO do not depend on measurements,</strong> and MEASURE does not stand inside an IF on a measurement.</li>
 </ol>
 <p>Something must be measured before RUN. Everything else of BASIC works on a device as on the simulator, INPUT and FOR loops of gates included. Programs that break a rule still run on the simulator.</p>
-
-<h2 id="compile">Compiling to QISA</h2>
-<p>The <b>Compile to QISA</b> button of the <a href="basiq/">editor</a>, and <code>basiq -c prog.baq -o prog.c</code> on a computer, translate the lines before RUN into one QISA dynamic circuit (QDCIRC), the instruction set of QNative. Each statement becomes instructions:</p>
+<h2 id="compiling-to-qisa">Compiling to QISA</h2>
+<p>The <strong>Compile to QISA</strong> button of the <a href="basiq/">editor</a>, and <code>basiq -c prog.baq -o prog.c</code> on a computer, translate the lines before RUN into one QISA dynamic circuit (QDCIRC), the instruction set of QNative. Each statement becomes instructions:</p>
 <table class="tbl">
-<tr><th>BASIQ</th><th>QISA</th></tr>
-<tr><td><code>X Y Z H S T</code></td><td>QARM_G_X, QARM_G_Y, QARM_G_Z, QARM_G_H, QARM_G_S, QARM_G_T (kinds 1 to 7)</td></tr>
-<tr><td><code>RX RY RZ</code></td><td>QARM_G_RX, QARM_G_RY, QARM_G_RZ, the angle in radians</td></tr>
-<tr><td><code>CNOT</code>/<code>CX</code>, <code>CZ</code>, <code>SWAP</code></td><td>QARM_G_CX, QARM_G_CZ, QARM_G_SWAP</td></tr>
-<tr><td><code>MEASURE q INTO A</code></td><td>QARM_G_MEASURE into the next classical bit, named A</td></tr>
-<tr><td><code>RESET</code></td><td>QARM_G_RESET</td></tr>
-<tr><td><code>IF A = 1 THEN X 2</code></td><td>QARM_G_X with the condition QARM_IF(bit of A, 1, 1)</td></tr>
+<thead>
+<tr>
+<th>BASIQ</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X Y Z H S T</code></td>
+<td>QARM_G_X, QARM_G_Y, QARM_G_Z, QARM_G_H, QARM_G_S, QARM_G_T (kinds 1 to 7)</td>
+</tr>
+<tr>
+<td><code>RX RY RZ</code></td>
+<td>QARM_G_RX, QARM_G_RY, QARM_G_RZ, the angle in radians</td>
+</tr>
+<tr>
+<td><code>CNOT</code>/<code>CX</code>, <code>CZ</code>, <code>SWAP</code></td>
+<td>QARM_G_CX, QARM_G_CZ, QARM_G_SWAP</td>
+</tr>
+<tr>
+<td><code>MEASURE q INTO A</code></td>
+<td>QARM_G_MEASURE into the next classical bit, named A</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>QARM_G_RESET</td>
+</tr>
+<tr>
+<td><code>IF A = 1 THEN X 2</code></td>
+<td>QARM_G_X with the condition QARM_IF(bit of A, 1, 1)</td>
+</tr>
+</tbody>
 </table>
 <p>Loops are unrolled and expressions computed, so the circuit has numbers only. The compiled C program runs the circuit and counts what the measured variables read. Programs with INPUT cannot be compiled.</p>
-
 <h2 id="errors">Errors</h2>
 <p>An error stops the program and names its line: the line number if the line has one, otherwise its position in the file. The most common:</p>
 <table class="tbl">
-<tr><th>Message</th><th>Cause</th></tr>
-<tr><td>unknown statement: PRNT</td><td>a misspelled statement</td></tr>
-<tr><td>a text in quotes has no closing "</td><td>a missing quote</td></tr>
-<tr><td>PRINT: put ; or , between the parts</td><td>two items in PRINT without a separator</td></tr>
-<tr><td>there is no line 99</td><td>GOTO to a missing line</td></tr>
-<tr><td>this line number is used twice</td><td>two lines with one number</td></tr>
-<tr><td>line numbers must grow from top to bottom</td><td>a smaller number below a larger one</td></tr>
-<tr><td>NEXT without FOR</td><td>a NEXT with no FOR open</td></tr>
-<tr><td>division by zero</td><td>dividing by 0</td></tr>
-<tr><td>SQR of a negative number</td><td>SQR(x) with x below 0</td></tr>
-<tr><td>a name is longer than 15 letters</td><td>a long variable name</td></tr>
-<tr><td>QUBITS n is needed before the first gate</td><td>a gate before QUBITS</td></tr>
-<tr><td>qubits are numbered 0 to 1</td><td>a qubit number outside the register</td></tr>
-<tr><td>the simulator takes 1 to 12 qubits</td><td>QUBITS with too many qubits</td></tr>
-<tr><td>CNOT needs two different qubits</td><td>the same qubit twice in a two-qubit gate</td></tr>
-<tr><td>only one RUN in a program</td><td>a second RUN</td></tr>
-<tr><td>CONFIG: QPU is IBM or SIM</td><td>an unknown QPU</td></tr>
-<tr><td>on a device, ...</td><td>a rule of a device is broken, see <a href="#device">above</a></td></tr>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknown statement: PRNT</td>
+<td>a misspelled statement</td>
+</tr>
+<tr>
+<td>a text in quotes has no closing "</td>
+<td>a missing quote</td>
+</tr>
+<tr>
+<td>PRINT: put ; or , between the parts</td>
+<td>two items in PRINT without a separator</td>
+</tr>
+<tr>
+<td>there is no line 99</td>
+<td>GOTO to a missing line</td>
+</tr>
+<tr>
+<td>this line number is used twice</td>
+<td>two lines with one number</td>
+</tr>
+<tr>
+<td>line numbers must grow from top to bottom</td>
+<td>a smaller number below a larger one</td>
+</tr>
+<tr>
+<td>NEXT without FOR</td>
+<td>a NEXT with no FOR open</td>
+</tr>
+<tr>
+<td>division by zero</td>
+<td>dividing by 0</td>
+</tr>
+<tr>
+<td>SQR of a negative number</td>
+<td>SQR(x) with x below 0</td>
+</tr>
+<tr>
+<td>a name is longer than 15 letters</td>
+<td>a long variable name</td>
+</tr>
+<tr>
+<td>QUBITS n is needed before the first gate</td>
+<td>a gate before QUBITS</td>
+</tr>
+<tr>
+<td>qubits are numbered 0 to 1</td>
+<td>a qubit number outside the register</td>
+</tr>
+<tr>
+<td>the simulator takes 1 to 12 qubits</td>
+<td>QUBITS with too many qubits</td>
+</tr>
+<tr>
+<td>CNOT needs two different qubits</td>
+<td>the same qubit twice in a two-qubit gate</td>
+</tr>
+<tr>
+<td>only one RUN in a program</td>
+<td>a second RUN</td>
+</tr>
+<tr>
+<td>CONFIG: QPU is IBM or SIM</td>
+<td>an unknown QPU</td>
+</tr>
+<tr>
+<td>on a device, ...</td>
+<td>a rule of a device is broken, see <a href="#rules-of-a-device">above</a></td>
+</tr>
+</tbody>
 </table>
-
 <h2 id="limits">Limits</h2>
 <ul>
 <li>Up to 1000 lines and 32 KB of text.</li>
