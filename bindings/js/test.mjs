@@ -147,7 +147,7 @@ assert.throws(() => q.QANNEAL("0 1 1", 5, "dwave"), (e) => e instanceof QarmErro
 assert.throws(() => q.QRESULT("ibm job x on ibm_fez, 2 qubits, 10 shots"), QarmError);
 assert.throws(() => q.QCOUNTS("h 0", 10, "ibm ticket"), QarmError);
 // QLATTICE: the Ising chain's rows, the Heisenberg ring of four by QVQE with QLATTICE's circuit, a Hubbard model's facts
-assert.deepEqual(q.QLATTICE("ising", 3, "J=1 h=0.5"), [["III", 0], ["IZZ", -1], ["ZZI", -1], ["IIX", -0.5], ["IXI", -0.5], ["XII", -0.5]]);
+assert.deepEqual(q.QLATTICE("ising", 3, "J=1 h=0.5"), [["III", 0], ["IIX", -0.5], ["IXI", -0.5], ["XII", -0.5], ["IZZ", -1], ["ZZI", -1]]);
 const ring = q.QVQE(q.QLATTICE("heisenberg", 4, null, "periodic"), q.QLATTICE("heisenberg", 4, null, "periodic ansatz"))[0][0];
 assert.ok(Math.abs(ring + 2) < 1e-6, `Heisenberg ring ${ring}`);
 assert.deepEqual(q.QLATTICE("hubbard", [[0, 1], [1, 2], [2, 3], [3, 0]], "U=8", "parity info").slice(0, 3), [["sites", 4], ["bonds", 4], ["qubits", 6]]);

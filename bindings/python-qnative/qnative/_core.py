@@ -168,7 +168,7 @@ def call(name, *args):
 
 
 def runtime():
-    """The version of libqarm and of QISA in the package: "1.0.0 (QISA 1.6)"."""
+    """The version of libqarm and of QISA in the package: "1.0.0 (QISA 1.7)"."""
     lib = _library()
     with _gate:
         v, i = lib.qarm_lib_version(), lib.qarm_lib_isa()

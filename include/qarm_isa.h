@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  * Copyright 2026 Quantag IT Solutions GmbH
  *
- * The Q-ARM instruction set, version 1.6 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
+ * The Q-ARM instruction set, version 1.7 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
  * A runtime, a library or a tool includes this header to speak the ISA; include/qarm.h (the library) includes it.
  * Every value here is normative: the section of the specification is named beside it. C99; LP64, little-endian. */
 #ifndef QARM_ISA_H
@@ -11,13 +11,14 @@
 
 /* ---------------------------------------------------------------- 10. Versions */
 #define QARM_ISA_VERSION_MAJOR 1
-#define QARM_ISA_VERSION_MINOR 6
+#define QARM_ISA_VERSION_MINOR 7
 #define QARM_ISA_PACKET_FORMAT 2                 /* the V of word 2 */
 #define QARM_ISA_CAPS_VERSION 1                  /* qarm_capabilities.version */
 
 /* ---------------------------------------------------------------- 2. The packet: eight 32-bit words */
 #define QARM_ISA_A64_BRANCH 0x14000008u          /* word 0 on AArch64: B .+32 */
 #define QARM_ISA_X64_JUMP 0x00001eebu            /* word 0 on x86-64: bytes eb 1e 00 00, JMP .+32 (2.1) */
+#define QARM_ISA_RV_JUMP 0x0200006fu             /* word 0 on RV64 (1.7): J .+32, JAL x0 with offset 32 (2.2) */
 #define QARM_ISA_MAGIC 0x4d524151u               /* word 1: "QARM" */
 #define QARM_ISA_WORD2(op) ((uint32_t)QARM_ISA_PACKET_FORMAT << 24 | (uint32_t)(op) << 16)   /* words 3-7: 0 */
 

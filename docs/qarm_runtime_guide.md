@@ -98,8 +98,8 @@ qemu-aarch64 -L /usr/aarch64-linux-gnu -plugin build/minimal/libqarm-minimal.so 
 On `runtime/minimal` the result is:
 
 ```
-profiles: Core passed; Oracle not claimed; Variational not claimed; Circuit passed; Async not claimed; Dynamics not claimed; Open not claimed; Dynamic not claimed; Parity not claimed; Table not claimed
-conformance: 5 passed, 0 failed, 15 skipped (features 0x700)
+profiles: Core passed; Oracle not claimed; Variational not claimed; Circuit passed; Async not claimed; Dynamics not claimed; Open not claimed; Dynamic not claimed; Parity not claimed; Table not claimed; Gates not claimed; Program not claimed; Wide not claimed
+conformance: 5 passed, 0 failed, 18 skipped (features 0x700)
 ```
 
 So that runtime conforms to Core and Circuit. Any program built with `include/qarm.h` runs on it:

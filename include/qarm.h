@@ -362,7 +362,8 @@ static int qarm__vqe_classical(const qarm_hamiltonian *h, const qarm_ansatz *a, 
     return 0;
 }
 
-#if (defined(__aarch64__) || defined(__x86_64__)) && (defined(__GNUC__) || defined(__clang__))
+#if (defined(__aarch64__) || defined(__x86_64__) || (defined(__riscv) && __riscv_xlen == 64 && defined(__riscv_float_abi_double))) \
+    && (defined(__GNUC__) || defined(__clang__))
 #if defined(__aarch64__)
 #define QARM_PACKET(op) \
     ".inst 0x14000008\n\t"            /* B .+32: a plain CPU continues after the packet */ \
@@ -378,6 +379,22 @@ static int qarm__vqe_classical(const qarm_hamiltonian *h, const qarm_ansatz *a, 
 #define QARM_D0 "d0"
 #define QARM_D1 "d1"
 #define QARM_FP "w"                      /* the constraint of a floating-point register */
+#elif defined(__riscv)                   /* RV64 (1.7): the same packet behind J .+32 (docs/qarm_isa.md, section 2.2) */
+#define QARM_PACKET(op) \
+    ".balign 4\n\t"                   /* a 4-byte instruction boundary, also with compressed instructions */ \
+    ".4byte 0x0200006f\n\t"           /* J .+32 (JAL x0, 32): a plain CPU continues after the packet */ \
+    ".4byte 0x4d524151\n\t"           /* "QARM" */ \
+    ".4byte " #op "\n\t"              /* version 2, opcode */ \
+    ".4byte 0, 0, 0, 0, 0\n\t"
+#define QARM_X0 "a0"                     /* X0..X5 are a0..a5 (x10..x15); D0, D1 are fa0, fa1 */
+#define QARM_X1 "a1"
+#define QARM_X2 "a2"
+#define QARM_X3 "a3"
+#define QARM_X4 "a4"
+#define QARM_X5 "a5"
+#define QARM_D0 "fa0"
+#define QARM_D1 "fa1"
+#define QARM_FP "f"
 #else                                    /* x86-64: the same packet behind JMP +30 (docs/qarm_isa.md, section 2.1) */
 #define QARM_PACKET(op) \
     ".byte 0xeb, 0x1e, 0, 0\n\t"       /* JMP .+32: a plain CPU continues after the packet */ \

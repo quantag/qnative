@@ -71,6 +71,9 @@ QARM_API int qarm_rt_circuit_fetch(const char *ticket, uint64_t **samples, int *
  * malloc'd (free() it), or NULL refused. */
 QARM_API char *qarm_rt_ibm_job(const qarm_circuit *c, int shots, const char *device, const char *configuration,
                                const char *properties, int *twoq);
+/* the same for a QDCIRC: an OpenQASM 3 dynamic circuit, whose data.c.samples are the shots' classical registers */
+QARM_API char *qarm_rt_ibm_djob(const qarm_dcircuit *c, int shots, const char *device, const char *configuration,
+                                const char *properties, int *twoq);
 QARM_API int qarm_rt_dcircuit(const qarm_dcircuit *c, int shots, uint64_t *out);    /* QDCIRC: the same */
 /* QCIRC and QDCIRC as QIR (the QIR Alliance's Quantum Intermediate Representation, LLVM IR text): a QCIRC in the
  * Base Profile (the gates, then qubit q measured into result q), a QDCIRC in the Adaptive Profile (clbit k is

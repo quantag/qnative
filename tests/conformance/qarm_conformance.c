@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  * Copyright 2026 Quantag IT Solutions GmbH
  *
- * The Q-ARM conformance program (docs/qarm_isa.md, section 9). An arm64 or x86-64 program that issues the raw packets of
+ * The Q-ARM conformance program (docs/qarm_isa.md, section 9). An arm64, x86-64 or RV64 program that issues the raw packets of
  * every instruction and checks what a runtime does with them, independently of include/qarm.h's fallbacks:
  *
  *   - W0's protocol: 0 is left by a plain CPU; 1 done; 2 refused (each refusal case of the spec is tried);
@@ -27,6 +27,14 @@
 #define S13 "r12"
 #define S14 "r13"
 #define S15 "r14"
+#elif defined(__riscv)                   /* RV64 (1.7): a6 a7 t0 t1 t2 s1 s2 */
+#define S9 "a6"
+#define S10 "a7"
+#define S11 "t0"
+#define S12 "t1"
+#define S13 "t2"
+#define S14 "s1"
+#define S15 "s2"
 #else
 #define S9 "x9"
 #define S10 "x10"
@@ -84,7 +92,7 @@ static void result(const char *name, int ok)
 }
 #define REQUIRE(c, ...) do { if (!(c)) { snprintf(why, sizeof why, __VA_ARGS__); return 0; } } while (0)
 #define CLEAN() do { clobbered = 0; } while (0)
-#define PRESERVED() REQUIRE(!clobbered, "a register other than the outputs changed (X5, and X9-X15 or RBX R9-R14)")
+#define PRESERVED() REQUIRE(!clobbered, "a register other than the outputs changed (X5, and X9-X15, RBX R9-R14 or a6 a7 t0-t2 s1 s2)")
 
 /* guarded buffers: 8 bytes of 0xA5 before and after */
 static unsigned char arena[1 << 16];

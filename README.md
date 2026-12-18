@@ -1,6 +1,6 @@
 # QNative — QISA, the open quantum instruction set
 
-**QISA** puts quantum work into ordinary AArch64 and x86-64 programs. A program is compiled once, with clang or gcc:
+**QISA** puts quantum work into ordinary AArch64, x86-64 and RISC-V (RV64) programs. A program is compiled once, with clang or gcc:
 
 - on any CPU, every quantum instruction is skipped and the program computes the answer classically;
 - under a **QISA runtime**, the same instructions run on a quantum computer or a simulator.
@@ -13,7 +13,7 @@ examples.
 
 | | |
 |---|---|
-| [`docs/qarm_isa.md`](docs/qarm_isa.md) | **The specification** (QISA 1.6): the instructions, their encoding, operands, results and refusals, and the profiles. QNative's own runtimes implement 1.6 from release v1.20.0; v1.19.0 and earlier implement 1.5 |
+| [`docs/qarm_isa.md`](docs/qarm_isa.md) | **The specification** (QISA 1.7): the instructions, their encoding on AArch64, x86-64 and RV64, operands, results and refusals, and the profiles. QNative's own runtimes implement 1.7 from release v1.20.0; v1.19.0 and earlier implement 1.5 |
 | [`include/qarm_isa.h`](include/qarm_isa.h) | The constants and layouts of the specification, normative and self-contained (C99) |
 | [`include/qarm.h`](include/qarm.h) | The C interface for programs: one function per instruction, with the classical fallbacks a CPU runs |
 | `include/qarm_rt.h`, `qarm_lib.h`, `qarm_sv.h`, `qarm.inc` | The runtime interface, the library interface, the fallbacks' state vector, the assembly macros |
