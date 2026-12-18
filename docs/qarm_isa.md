@@ -1,6 +1,6 @@
-# The Q-ARM instruction set, version 1.7
+# The Q-ARM instruction set, version 1.8
 
-**Status:** version 1.7, 2026-12-18. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
+**Status:** version 1.8, 2026-12-18. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
 in the Dynamics profile. Version 1.2 added `QLINDBLAD`, the same for open systems (Lindblad dynamics with Pauli
 jump operators), in the Open profile, and let `QEVOLVE`'s qDRIFT run on QPUs. Version 1.3 adds `QDCIRC`,
 dynamic circuits: measurements in the middle of a circuit, resets, and gates conditioned on what was measured,
@@ -11,8 +11,11 @@ the gates RZZ, CP, CRZ, MCX, MCZ and BARRIER (Gates profile); parameters and man
 applied by `CALL` with the modifiers `QCONTROL` and `QADJOINT`, `QPHASE` (a phase by a classical function) and
 negated conditions in dynamic circuits (Program profile); and up to 256 qubits and classical bits (Wide profile).
 Version 1.7 adds RISC-V: the packet and the registers of RV64 programs (section 2.2); no opcode, layout or feature
-bit changes. QNative's runtimes (libqarm, the QEMU plugin, `qarm_exec.py`) implement 1.6 and the QEMU plugin runs
-RV64 programs from release v1.20.0; v1.19.0 and earlier implement 1.5 and refuse 1.6's tables, as section 10 says. Version 1.0 was
+bit changes. Version 1.8 adds three algorithm instructions to `QDCIRC` programs (Algorithms profile, 5.12): `QPE`
+(phase estimation of a block), `QLCU` (the block encoding of a Hamiltonian by a linear combination of unitaries)
+and `QWALK` (a continuous-time quantum walk on a weighted graph); each lowers to the gates of a device.
+QNative's runtimes (libqarm, the QEMU plugin, `qarm_exec.py`) implement 1.8, and the QEMU plugin runs
+RV64 programs, from release v1.20.0; v1.19.0 and earlier implement 1.5 and refuse 1.6's tables, as section 10 says. Version 1.0 was
 published on
 2026-11-28 (release `isa-v1.0` of github.com/quantag/cpu-qpu). Quantag
 IT Solutions GmbH. The specification is under Apache-2.0 and published at https://github.com/quantag/qnative.
@@ -195,8 +198,9 @@ answer has a cheap classical check, the library MUST run it (section 6) before i
 | `QARM_F_GATES` | 524288 | `RZZ`, `CP`, `CRZ`, `MCX`, `MCZ`, `BARRIER` in `QCIRC` and `QDCIRC` tables (1.6) |
 | `QARM_F_XCIRC` | 1048576 | `QDCIRC` programs: parameters and points, blocks (`CALL`, `QCONTROL`, `QADJOINT`), `QPHASE`, `QARM_IF_NOT` (1.6) |
 | `QARM_F_WIDE` | 2097152 | `QDCIRC` tables of up to 256 qubits and classical bits (1.6) |
+| `QARM_F_ALGO` | 4194304 | `QPE`, `QLCU`, `QWALK` in `QDCIRC` programs (1.8) |
 
-Bits 22–31 are reserved and MUST be 0 in 1.6 and 1.7 (bits 19–31 in 1.5, bits 18–31 in 1.4, bits 17–31 in 1.3, bits 16–31 in 1.2, bits 15–31 in 1.1, bits 14–31 in 1.0). A runtime that returns `W0 = 1` with `W1 = 0` is a runtime
+Bits 23–31 are reserved and MUST be 0 in 1.8 (bits 22–31 in 1.6 and 1.7, bits 19–31 in 1.5, bits 18–31 in 1.4, bits 17–31 in 1.3, bits 16–31 in 1.2, bits 15–31 in 1.1, bits 14–31 in 1.0). A runtime that returns `W0 = 1` with `W1 = 0` is a runtime
 from before feature bits. Libraries treat it as `QARM_F_SEARCH` only.
 
 ## 5. Operands
@@ -558,6 +562,81 @@ qarm_xcircuit x = {4, n, 3, QARM_DC_EXT, g, 0, 1, NULL, 1, 0, b, NULL};
 `tests/qarm_xcirc_driver.c` has this example in full, with Grover's search built from `MCZ` blocks, and the
 other features of this section.
 
+### 5.12 Algorithms (1.8)
+
+One feature bit, `QARM_F_ALGO`, the Algorithms profile. Three gate kinds in `QDCIRC` programs (`QARM_DC_EXT`,
+5.11). Each is a unitary defined exactly below, so it is allowed in a block, under `QCONTROL` and `QADJOINT`, and
+with a condition in the main table. A runtime that compiles for a device lowers it to the gates of 5.4 and 5.11
+(the definitions are already such gates) and MAY refuse a table too large for it.
+
+```c
+enum { QARM_G_QPE = 30, QARM_G_QLCU, QARM_G_QWALK };
+enum { QARM_DC_ALGO = 4 };                       /* with QARM_DC_EXT */
+typedef struct { uint32_t i, j; double w; } qarm_edge;                                               /* 16 */
+typedef struct { uint32_t vertices, edges, steps, order; const qarm_edge *e; } qarm_walk;            /* 24 */
+typedef struct { qarm_xcircuit x; uint32_t hams, walks;
+                 const qarm_hamiltonian *h; const qarm_walk *w; } qarm_acircuit;                     /* 88 */
+#define QARM_QPE(block, lo, bits, cond) {QARM_G_QPE, (uint8_t)(block), (uint8_t)(lo), (uint8_t)(bits), (cond), 0}
+#define QARM_QLCU(anc, sys, h, cond) {QARM_G_QLCU, (uint8_t)(anc), (uint8_t)(sys), (uint8_t)(h), (cond), 0}
+#define QARM_QWALK(lo, walk, t, cond) {QARM_G_QWALK, (uint8_t)(lo), (uint8_t)(walk), 0, (cond), (double)(t)}
+```
+
+`flags` bit `QARM_DC_ALGO` (4), with `QARM_DC_EXT`, says the table is a `qarm_acircuit`, whose first 64 bytes
+are a `qarm_xcircuit`: `h[0 … hams − 1]` are `QLCU`'s operators and `w[0 … walks − 1]` are `QWALK`'s graphs
+(`hams`, `walks` ≤ 256). `QPE` needs only `QARM_DC_EXT`.
+
+- **QPE** (kind 30): phase estimation of block `q0` on b = `q2` counting qubits `q1` … `q1 + b − 1`,
+  1 ≤ b ≤ 31; `angle` 0. It is, in order: H on each counting qubit; for j = 0 … b − 1, the block applied 2^j
+  times controlled by qubit `q1 + j` (`CALL` with `QARM_CALL_CTRL`, r = 2^j); then the inverse QFT on the counting
+  qubits, where the QFT is |y⟩ → 2^(−b/2) Σₖ e^(2πi·y·k/2^b) |k⟩, bit j of y and k on qubit `q1 + j`. An
+  eigenvector of the block with eigenvalue e^(2πiφ) then leaves y = φ·2^b in the counting register, exactly when
+  φ·2^b is a whole number. The counting qubits MUST NOT be qubits the block acts on. The block is applied 2^b − 1
+  times in all.
+- **QLCU** (kind 31; `QARM_DC_ALGO`): the block encoding of H = `h[q2]` (5.2's `qarm_hamiltonian`,
+  H = constant·I + Σₖ cₖPₖ) by a linear combination of unitaries; `angle` 0. Its terms are k = 0 … `terms` − 1,
+  then the constant as term `terms` when it is not 0: L terms in all. The ancillas are a = max(1, ⌈log₂ L⌉) qubits
+  `q0` … `q0 + a − 1` (ancilla bit i on `q0 + i`), the system the `qubits` qubits from `q1`. With
+  λ = |constant| + Σₖ |cₖ|, the instruction is U = PREP† · SELECT · PREP:
+  - SELECT = Σₖ |k⟩⟨k| ⊗ sign(cₖ)·Pₖ over the L terms (Pₖ = I for the constant), and the identity on ancilla
+    values from L to 2^a − 1;
+  - PREP is the tree of RY rotations that makes Σₖ √(|cₖ|/λ) |k⟩ from |0⟩: for ancilla bit l from a − 1 down to
+    0 and each value v of bits l + 1 … a − 1, RY(2·atan2(√p₁, √p₀)) on bit l when the higher bits hold v, where
+    p₀ and p₁ are the sums of |cₖ|/λ over the k with those higher bits and bit l = 0 or 1 (no rotation when
+    p₀ + p₁ = 0 or the angle is 0).
+
+  Then (⟨0|ₐ ⊗ I) U (|0⟩ₐ ⊗ I) = H/λ, and U is Hermitian (U² = I), which is what qubitization needs. The ancilla and
+  system registers MUST NOT overlap. A runtime MUST apply this U, not another block encoding of H.
+- **QWALK** (kind 32; `QARM_DC_ALGO`): the continuous-time quantum walk of the graph `w[q1]` for time
+  t = `angle` (parameterizable: t = `angle` · θ[row][k], 5.11), vertex v on qubit `q0 + v`; `q2` 0 unless
+  parameterized. Its generator is H = Σ over edges of w·(XᵢXⱼ + YᵢYⱼ)/2, which on the states with one excitation
+  is the graph's weighted adjacency matrix. The instruction is the product formula of the graph's `steps` and
+  `order`: with dt = t/`steps`, each step applies, for each edge in order, exp(−i·w·(dt/order)·(XᵢXⱼ + YᵢYⱼ)/2),
+  and for order 2 then the edges again in reverse order. Each factor is exact (two `RZZ` between basis changes);
+  the product differs from exp(−iHt) by O(t²/steps) at order 1 and O(t³/steps²) at order 2.
+
+A runtime MUST refuse with `W0 = 2`, besides 5.9's and 5.11's cases: `QARM_DC_ALGO` without `QARM_DC_EXT`, or
+`QLCU` or `QWALK` without `QARM_DC_ALGO`; a `QPE` whose block is not below `blocks` (or, inside block i, not
+above i), whose b is not 1 to 31 or leaves the circuit, whose counting qubit is one its block acts on, or whose
+angle is not 0; a `QLCU` whose operator is not below `hams`, whose registers leave the circuit or overlap, or whose
+angle is not 0; a `QWALK` whose graph is not below `walks` or whose vertices leave the circuit; an operator with
+`qubits` not 1 to 64, `terms` not 1 to 256, a non-finite coefficient, a Pauli past its qubits, or λ = 0; a graph
+with `vertices` not 2 to 256, `edges` not 1 to 65536, `steps` not 1 to 65536, `order` not 1 or 2, an edge
+whose vertices are equal or not below `vertices`, or a non-finite weight; `hams` or `walks` above 256.
+
+Example: 5.11's phase estimation of T, now one instruction, and a walk on a ring of 4 vertices:
+
+```c
+static const qarm_gate t_gate[] = {{QARM_G_T, 3, 0, 0, 0, 0}};
+static const qarm_block b[] = {{1, 0, t_gate}};
+static const qarm_edge ring[] = {{0, 1, 1.0}, {1, 2, 1.0}, {2, 3, 1.0}, {3, 0, 1.0}};
+static const qarm_walk w[] = {{4, 4, 20, 2, ring}};
+qarm_gate g[] = {{QARM_G_X, 3, 0, 0, 0, 0}, QARM_QPE(0, 0, 3, 0), /* MEASURE q0 .. q2: 1 */
+                 {QARM_G_X, 4, 0, 0, 0, 0}, QARM_QWALK(4, 0, 1.5, 0) /* MEASURE q4 .. q7 */};
+qarm_acircuit a = {{8, n, 7, QARM_DC_EXT | QARM_DC_ALGO, g, 0, 1, NULL, 1, 0, b, NULL}, 0, 1, NULL, w};
+```
+
+`tests/test_qarm_algo.py` checks the three against dense matrices.
+
 ## 6. Instructions
 
 The tables give the inputs and outputs, then what every answer satisfies. "Check" is what the library
@@ -803,13 +882,14 @@ A runtime states the profiles it implements. Its feature bits must cover them.
 | Gates (1.6) | `RZZ`, `CP`, `CRZ`, `MCX`, `MCZ`, `BARRIER` in `QCIRC` and `QDCIRC` tables | 524288 |
 | Program (1.6) | parameters and points, `CALL` with `QCONTROL` and `QADJOINT`, `QPHASE`, `QARM_IF_NOT` in `QDCIRC` | 1048576 |
 | Wide (1.6) | `QDCIRC` tables of up to 256 qubits and classical bits | 2097152 |
+| Algorithms (1.8) | `QPE`, `QLCU`, `QWALK` in `QDCIRC` programs | 4194304 |
 
-`qarm_exec.py` and the QEMU plugin with its oracle helper implement all thirteen; the Table profile on their
-simulators (state vectors), not on devices yet. Gates, Program and Wide run on devices too (libqarm decomposes
-blocks, `QPHASE` and multi-controlled gates into the device's gates). `qarm_exec.py` completes
+`qarm_exec.py` and the QEMU plugin with its oracle helper implement all fourteen; the Table profile on their
+simulators (state vectors), not on devices yet. Gates, Program, Wide and Algorithms run on devices too (libqarm
+decomposes blocks, `QPHASE`, `QPE`, `QLCU`, `QWALK` and multi-controlled gates into the device's gates). `qarm_exec.py` completes
 every request at `QSUBMIT`. The QEMU plugin submits `QEXPECTN` to libqarm, which polls an IBM job while
 the program runs. Without its oracle helper, the plugin implements Core, Variational, Circuit, Async, Dynamics, Open,
-Dynamic, Parity, Table, Gates, Program and Wide; so does it for RV64 programs in `qemu-riscv64`, where
+Dynamic, Parity, Table, Gates, Program, Wide and Algorithms; so does it for RV64 programs in `qemu-riscv64`, where
 it has no oracle helper.
 
 ## 9. Conformance
@@ -821,12 +901,12 @@ the runtime:
 ```
 $ aarch64-linux-gnu-gcc -O1 -iquote include tests/conformance/qarm_conformance.c -o conformance -lm
 $ python3 qarm_exec.py -q conformance
-Q-ARM ISA 1.7 conformance (docs/qarm_isa.md, section 9)
+Q-ARM ISA 1.8 conformance (docs/qarm_isa.md, section 9)
 PASS QAVAIL
 PASS unassigned opcode
 ...
-profiles: Core passed; Oracle passed; Variational passed; Circuit passed; Async passed; Dynamics passed; Open passed; Dynamic passed; Parity passed; Table passed; Gates passed; Program passed; Wide passed
-conformance: 23 passed, 0 failed, 0 skipped (features 0x3fffff)
+profiles: Core passed; Oracle passed; Variational passed; Circuit passed; Async passed; Dynamics passed; Open passed; Dynamic passed; Parity passed; Table passed; Gates passed; Program passed; Wide passed; Algorithms passed
+conformance: 24 passed, 0 failed, 0 skipped (features 0x7fffff)
 ```
 
 Each profile of section 8 is reported in one of three ways:
@@ -840,7 +920,7 @@ Circuit.
 For each test it checks:
 
 - **the status protocol:** for example, an unassigned opcode MUST leave `W0 = 0`;
-- **the refusal cases** of 5.3, 5.4, 5.9, 5.10 and 5.11;
+- **the refusal cases** of 5.3, 5.4, 5.9, 5.10, 5.11 and 5.12;
 - **side effects:** registers `X5` and `X9`–`X15` (on x86-64, `R8` and `RBX`, `R9`–`R14`; on RV64, `a5` and
   `a6`, `a7`, `t0`–`t2`, `s1`, `s2`) are unchanged after
   every packet, and guard bytes around every output buffer are intact;
@@ -854,14 +934,15 @@ conformance.
 
 ## 10. Versions
 
-This is version 1.7, packet format 2, `QCAPS.version` 1. Version 1.7 changes nothing for AArch64 and x86-64
+This is version 1.8, packet format 2, `QCAPS.version` 1. Version 1.7 changed nothing for AArch64 and x86-64
 programs and runtimes: a 1.6 runtime for those is a 1.7 runtime. An older runtime leaves `QEVOLVE` (1.1), `QLINDBLAD`
 (1.2) and `QDCIRC` (1.3) unexecuted (`W0 = 0`), so a newer program runs on it through the library's classical
 path. A 1.3 runtime refuses a `QDCIRC` table with `PARITY` (`W0 = 2`), so a program checks `QARM_F_PARITY`
 before it sends one. Likewise a 1.4 runtime refuses `ORACLE` and `PHASE` gates; a program checks `QARM_F_TABLE`.
 A 1.5 runtime refuses the kinds, flags and negated conditions of 5.11 (its `flags` MUST be 0 and its kinds stop at
 21), so a program checks `QARM_F_GATES`, `QARM_F_XCIRC` and `QARM_F_WIDE`; a table with `flags` 0 and only the kinds
-of 1.5 means what it meant in 1.5.
+of 1.5 means what it meant in 1.5. A 1.6 or 1.7 runtime refuses kinds 30–32 and `QARM_DC_ALGO`, so a program
+checks `QARM_F_ALGO`; a 1.6 table means what it meant in 1.6.
 
 - **Minor versions** (1.1, …) may add instructions on reserved opcodes, feature bits and operand fields
   in reserved words. A program discovers additions through the feature bits. Programs and runtimes of
@@ -875,6 +956,7 @@ of 1.5 means what it meant in 1.5.
 
 | version | date | changes |
 |---|---|---|
+| 1.8 | 2026-12-18 | Algorithms (5.12; feature bit 4194304, Algorithms profile), in `QDCIRC` programs: `QPE` (kind 30), phase estimation of a block on 1 to 31 counting qubits (H, controlled powers 2^j, inverse QFT); `QLCU` (31), the block encoding PREP† · SELECT · PREP of a `qarm_hamiltonian`, PREP a fixed RY tree, ⟨0\|U\|0⟩ = H/λ, U Hermitian; `QWALK` (32), the continuous-time quantum walk of a weighted graph (XY hopping) by a product formula of order 1 or 2, parameterizable. Flags `QARM_DC_ALGO` (4): the `qarm_acircuit` table with operators (`h`) and graphs (`w`, `qarm_walk`, `qarm_edge`). The conformance program's Algorithms test; its `QDCIRC` test's unknown kind is now 33 and its bad flags 8. No new opcode. 25 instructions in fourteen profiles. |
 | 1.7 | 2026-12-18 | RISC-V (2.2): RV64 programs, the packet behind `J .+32` (`0x0200006f`, `QARM_ISA_RV_JUMP`), 4-byte aligned; `X0`–`X5` in `a0`–`a5`, `D0`, `D1` in `fa0`, `fa1`; oracle instructions MAY be declined for RV64 code; RV32 not covered (LP64 layouts). The conformance program builds for RV64 (sentinels in `a6`, `a7`, `t0`–`t2`, `s1`, `s2`). No new opcode, layout or feature bit. |
 | 1.6 | 2026-12-18 | Gates, programs and wide circuits (5.11). Gates (feature bit 524288, Gates profile): `RZZ` (kind 22), `CP` (23), `CRZ` (24), `MCX` (25) and `MCZ` (26) with a control mask, `BARRIER` (28). Programs (1048576, Program profile), in `QDCIRC` with flags `QARM_DC_EXT`: the `qarm_xcircuit` table, parameters (`QARM_G_PARAM`, `QARM_PGATE`) with many points per call, blocks (`qarm_block`) applied by `CALL` (27) r times with the modifiers `QCONTROL` and `QADJOINT`, `QPHASE` (29) e^(iθf(x)) by a table, and `QARM_IF_NOT` (bit 30 of a condition). Wide circuits (2097152, Wide profile): flags `QARM_DC_WIDE`, up to 256 qubits and classical bits, outcomes of ⌈clbits/64⌉ words. Outcomes `out[(point · shots + shot) · words + word]`. The conformance program's Gates, Program and Wide tests; its `QDCIRC` test's unknown kind is now 30 and its bad flags 4. No new opcode. 25 instructions in thirteen profiles. |
 | 1.5 | 2026-12-12 | Table oracles (5.10): `ORACLE` (gate kind 20), \|x⟩\|y⟩ → \|x⟩\|y ⊕ f(x)⟩, and `PHASE` (kind 21), (−1)^f(x), in `QCIRC` and `QDCIRC` tables, f given by the values in a `qarm_table` whose address is in the gate's `angle`; `qarm_table_gate`, `qarm_gate_table`; feature bit 262144; the Table profile; the conformance program's table test, and its `QDCIRC` test's unknown kind is now 22. No new opcode. 25 instructions in ten profiles. |

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  * Copyright 2026 Quantag IT Solutions GmbH
  *
- * The Q-ARM instruction set, version 1.7 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
+ * The Q-ARM instruction set, version 1.8 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
  * A runtime, a library or a tool includes this header to speak the ISA; include/qarm.h (the library) includes it.
  * Every value here is normative: the section of the specification is named beside it. C99; LP64, little-endian. */
 #ifndef QARM_ISA_H
@@ -11,7 +11,7 @@
 
 /* ---------------------------------------------------------------- 10. Versions */
 #define QARM_ISA_VERSION_MAJOR 1
-#define QARM_ISA_VERSION_MINOR 7
+#define QARM_ISA_VERSION_MINOR 8
 #define QARM_ISA_PACKET_FORMAT 2                 /* the V of word 2 */
 #define QARM_ISA_CAPS_VERSION 1                  /* qarm_capabilities.version */
 
@@ -49,14 +49,16 @@ enum { QARM_F_SEARCH = 1, QARM_F_VQE = 2, QARM_F_MIN = 4, QARM_F_COUNT = 8, QARM
        QARM_F_PARITY = 131072 /* 1.4: QDCIRC's PARITY */, QARM_F_TABLE = 262144 /* 1.5: ORACLE and PHASE gates */,
        QARM_F_GATES = 524288 /* 1.6: RZZ, CP, CRZ, MCX, MCZ, BARRIER */,
        QARM_F_XCIRC = 1048576 /* 1.6: QDCIRC's parameters and points, blocks (CALL), negated conditions */,
-       QARM_F_WIDE = 2097152 /* 1.6: QDCIRC up to 256 qubits and classical bits */ };
+       QARM_F_WIDE = 2097152 /* 1.6: QDCIRC up to 256 qubits and classical bits */,
+       QARM_F_ALGO = 4194304 /* 1.8: QPE, QLCU and QWALK in QDCIRC programs */ };
 #define QARM_F_ALL_1_0 0x3fffu                   /* every bit of 1.0 */
 #define QARM_F_ALL_1_1 0x7fffu                   /* every bit of 1.1 */
 #define QARM_F_ALL_1_2 0xffffu                   /* every bit of 1.2 */
 #define QARM_F_ALL_1_3 0x1ffffu                  /* every bit of 1.3 */
 #define QARM_F_ALL_1_4 0x3ffffu                  /* every bit of 1.4 */
 #define QARM_F_ALL_1_5 0x7ffffu                  /* every bit of 1.5 */
-#define QARM_F_ALL_1_6 0x3fffffu                 /* every bit of 1.6; bits 22-31 are reserved */
+#define QARM_F_ALL_1_6 0x3fffffu                 /* every bit of 1.6 and 1.7 */
+#define QARM_F_ALL_1_8 0x7fffffu                 /* every bit of 1.8; bits 23-31 are reserved */
 
 /* 8. Profiles */
 #define QARM_PROFILE_CORE QARM_F_CAPS
@@ -73,6 +75,7 @@ enum { QARM_F_SEARCH = 1, QARM_F_VQE = 2, QARM_F_MIN = 4, QARM_F_COUNT = 8, QARM
 #define QARM_PROFILE_GATES QARM_F_GATES            /* 1.6: two-qubit rotations, multi-controlled gates, barriers */
 #define QARM_PROFILE_PROGRAM QARM_F_XCIRC          /* 1.6: parameters, points, blocks, negated conditions */
 #define QARM_PROFILE_WIDE QARM_F_WIDE              /* 1.6: up to 256 qubits and classical bits */
+#define QARM_PROFILE_ALGORITHMS QARM_F_ALGO       /* 1.8: phase estimation, block encodings, quantum walks */
 
 /* ---------------------------------------------------------------- 5.2 Pauli operators and Hamiltonians */
 /* P(x, z) = i^popcount(x & z) X^x Z^z: on qubit q, I X Z Y for (x_q, z_q) = 00 10 01 11; H = constant + sum c P */
@@ -199,6 +202,43 @@ static inline uint64_t qarm_dc_out_words(const qarm_dcircuit *c, int shots)
     return points * (uint64_t)(shots > 0 ? shots : 0) * qarm_dc_words(c);
 }
 
+/* ---------------------------------------------------------------- 5.12 Algorithms (1.8) */
+/* QARM_F_ALGO, in QDCIRC programs (flags QARM_DC_EXT). Each is unitary: allowed in blocks, under QCONTROL and
+ * QADJOINT, and with a condition in the main table.
+ *   QPE (kind 30): phase estimation of block q0 on the b = q2 counting qubits q1 .. q1 + b - 1 (1 <= b <= 31):
+ *       H on each, block q0 applied 2^j times controlled by qubit q1 + j, then the inverse QFT, so that an
+ *       eigenvector with eigenvalue e^(2 pi i phi) leaves y = phi 2^b in the counting register (bit j on q1 + j).
+ *       angle 0. The counting qubits are not the block's. QARM_QPE(block, lo, bits, cond)
+ *   QLCU (kind 31; flags QARM_DC_ALGO): the block encoding of H = h[q2] (5.2) by linear combination of unitaries:
+ *       PREP^dagger SELECT PREP on a ancillas q0 .. q0 + a - 1 and the system q1 .. q1 + h.qubits - 1, so that
+ *       (<0|_anc (x) I) U (|0>_anc (x) I) = H / lambda, lambda = sum |c_k| + |constant|, a = the bits of L - 1
+ *       (at least 1), L = terms (+ 1 for a constant term, index terms). angle 0. QARM_QLCU(anc, sys, h, cond)
+ *   QWALK (kind 32; flags QARM_DC_ALGO): the continuous-time quantum walk of the graph w[q1] on its vertices
+ *       q0 .. q0 + vertices - 1 (vertex v on qubit q0 + v) for time t = angle: H = sum_edges w (X_i X_j + Y_i Y_j) / 2,
+ *       by the walk's steps of a product formula of order 1 or 2. q2 = 0; parameterized: t = angle * theta[k].
+ *       QARM_QWALK(lo, walk, t, cond)
+ * flags QARM_DC_ALGO (4, with QARM_DC_EXT): the table is a qarm_acircuit, whose first 64 bytes are a qarm_xcircuit's. */
+enum { QARM_G_QPE = 30, QARM_G_QLCU, QARM_G_QWALK, QARM_G_ALAST = QARM_G_QWALK };
+enum { QARM_DC_ALGO = 4 };
+#define QARM_QPE(block, lo, bits, cond) {QARM_G_QPE, (uint8_t)(block), (uint8_t)(lo), (uint8_t)(bits), (cond), 0}
+#define QARM_QLCU(anc, sys, h, cond) {QARM_G_QLCU, (uint8_t)(anc), (uint8_t)(sys), (uint8_t)(h), (cond), 0}
+#define QARM_QWALK(lo, walk, t, cond) {QARM_G_QWALK, (uint8_t)(lo), (uint8_t)(walk), 0, (cond), (double)(t)}
+typedef struct { uint32_t i, j; double w; } qarm_edge;                                               /* 16 */
+typedef struct {
+    uint32_t vertices, edges;                    /* 2 <= vertices <= 256; 1 <= edges <= 65536; i != j < vertices */
+    uint32_t steps, order;                       /* 1 <= steps <= 65536; order 1 (Lie-Trotter) or 2 (Strang) */
+    const qarm_edge *e;                          /* each weight finite */
+} qarm_walk;                                                                                         /* 24 */
+typedef struct {
+    qarm_xcircuit x;                             /* x.flags has QARM_DC_EXT and QARM_DC_ALGO */
+    uint32_t hams, walks;                        /* <= 256 each */
+    const qarm_hamiltonian *h;                   /* QLCU's operators: 1 <= terms <= 256, lambda > 0 */
+    const qarm_walk *w;                          /* QWALK's graphs */
+} qarm_acircuit;                                                                                     /* 88 */
+#define QARM_LCU_MAX_TERMS 256
+#define QARM_WALK_MAX_EDGES 65536
+#define QARM_WALK_MAX_STEPS 65536
+
 /* ---------------------------------------------------------------- 5.7 Time evolution (1.1) */
 /* <init| exp(iHt) O exp(-iHt) |init> for k times t; the method: the runtime's choice, exact, a product formula of
  * order 1, 2, 4 or 6 (Lie-Trotter, Strang, Suzuki), or qDRIFT */
@@ -244,6 +284,9 @@ QARM_ISA_SIZE(qarm_dcircuit, 24);
 QARM_ISA_SIZE(qarm_table, 16);
 QARM_ISA_SIZE(qarm_block, 16);
 QARM_ISA_SIZE(qarm_xcircuit, 64);
+QARM_ISA_SIZE(qarm_edge, 16);
+QARM_ISA_SIZE(qarm_walk, 24);
+QARM_ISA_SIZE(qarm_acircuit, 88);
 QARM_ISA_SIZE(qarm_capabilities, 64);
 QARM_ISA_SIZE(qarm_evolution, 64);
 QARM_ISA_SIZE(qarm_lindblad, 72);

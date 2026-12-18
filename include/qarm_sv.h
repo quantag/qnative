@@ -806,10 +806,31 @@ static int qarm_sv_xgate(const qarm_gate *g, double a, uint32_t cond, qarm_xop *
     return n;
 }
 
+/* ---- 1.8 (5.12): QLCU's sizes ---- */
+/* L, the LCU's terms: H's terms, and one for a constant */
+static uint32_t qarm_sv_lcu_terms(const qarm_hamiltonian *h) { return h->terms + (h->constant != 0); }
+/* a, its ancillas: the bits of L - 1, at least 1 */
+static unsigned qarm_sv_lcu_bits(const qarm_hamiltonian *h)
+{
+    uint32_t L = qarm_sv_lcu_terms(h);
+    unsigned a = 1;
+    while (a < 32 && (1u << a) < L) a++;
+    return a;
+}
+/* lambda: the sum of the coefficients' magnitudes */
+static double qarm_sv_lcu_lambda(const qarm_hamiltonian *h)
+{
+    double l = fabs(h->constant);
+    uint32_t k;
+    for (k = 0; k < h->terms; k++) l += fabs(h->t[k].c);
+    return l;
+}
+
 /* ---- the check of a 1.6 table (5.11), with the size it expands to ---- */
 typedef struct {
     const qarm_dcircuit *c;
     const qarm_xcircuit *x;                       /* NULL without QARM_DC_EXT */
+    const qarm_acircuit *al;                      /* NULL without QARM_DC_ALGO (1.8) */
     uint32_t n, clbits;
     double *size;                                 /* blocks + 1: each block's operations, then the main table's */
     uint64_t *use;                                /* 4 words per block: the qubits it acts on */
@@ -841,6 +862,20 @@ static void qarm_sv_xuse(const qarm_xchk *k, const qarm_gate *g, uint64_t *u)
         for (i = 0; i < 4; i++) u[i] |= k->use[4 * g->q0 + i];
         if (g->q2 & QARM_CALL_CTRL) qarm_sv_setbit(u, g->q1, 1);
         return;
+    case QARM_G_QPE:
+        for (i = 0; i < 4; i++) u[i] |= k->use[4 * g->q0 + i];
+        for (i = 0; i < g->q2; i++) qarm_sv_setbit(u, g->q1 + i, 1);
+        return;
+    case QARM_G_QLCU: {
+        const qarm_hamiltonian *h = &k->al->h[g->q2];
+        unsigned a = qarm_sv_lcu_bits(h);
+        for (i = 0; i < a; i++) qarm_sv_setbit(u, g->q0 + i, 1);
+        for (i = 0; i < h->qubits; i++) qarm_sv_setbit(u, g->q1 + i, 1);
+        return;
+    }
+    case QARM_G_QWALK:
+        for (i = 0; i < k->al->w[g->q1].vertices; i++) qarm_sv_setbit(u, g->q0 + i, 1);
+        return;
     case QARM_G_CCX: qarm_sv_setbit(u, g->q2, 1); /* fall through */
     case QARM_G_CX: case QARM_G_CZ: case QARM_G_SWAP: case QARM_G_RZZ: case QARM_G_CP: case QARM_G_CRZ:
         qarm_sv_setbit(u, g->q1, 1); /* fall through */
@@ -865,8 +900,8 @@ static const char *qarm_sv_xlist(qarm_xchk *k, const qarm_gate *gl, uint32_t gat
         if (param) {
             if (!ext) return "a parameterized gate needs an extended table (QARM_DC_EXT)";
             if (kind != QARM_G_RX && kind != QARM_G_RY && kind != QARM_G_RZ && kind != QARM_G_RZZ && kind != QARM_G_CP &&
-                kind != QARM_G_CRZ && kind != QARM_G_QPHASE)
-                return "only RX, RY, RZ, RZZ, CP, CRZ and QPHASE take a parameter";
+                kind != QARM_G_CRZ && kind != QARM_G_QPHASE && kind != QARM_G_QWALK)
+                return "only RX, RY, RZ, RZZ, CP, CRZ, QPHASE and QWALK take a parameter";
             if (QARM_GATE_PARAM(g) >= k->x->params) return "a gate's parameter is not below params";
         }
         if (!(g->angle == g->angle) || g->angle - g->angle != 0) {
@@ -930,6 +965,35 @@ static const char *qarm_sv_xlist(qarm_xchk *k, const qarm_gate *gl, uint32_t gat
                 if (t->f[x] & over) return "a value of a QPHASE's table does not fit in out_bits";
         } else if (kind == QARM_G_BARRIER) {
             if (g->q0 || g->q1 || g->q2 || g->angle != 0 || cond) return "a BARRIER has no operands and no condition";
+        } else if (kind == QARM_G_QPE) {
+            uint32_t b = g->q2, j;
+            if (!ext) return "QPE needs an extended table (QARM_DC_EXT) with its block";
+            if (g->q0 >= k->x->blocks) return "a QPE's block is not below blocks";
+            if (block >= 0 && g->q0 <= (uint32_t)block) return "a block may name only the blocks above it";
+            if (b < 1 || b > 31 || (uint32_t)g->q1 + b > n) return "a QPE's counting register: 1 to 31 bits inside the circuit";
+            if (g->angle != 0) return "a QPE's angle must be 0";
+            for (j = 0; j < b; j++)
+                if (qarm_sv_bit(&k->use[4 * g->q0], g->q1 + j)) return "a QPE's counting qubit is one its block acts on";
+            s = 2.0 * b + 1.5 * b * b + (ldexp(1.0, (int)b) - 1) * k->size[g->q0];
+        } else if (kind == QARM_G_QLCU) {
+            const qarm_hamiltonian *h;
+            unsigned a;
+            if (!k->al) return "QLCU needs an algorithm table (QARM_DC_ALGO) with its operators";
+            if (g->q2 >= k->al->hams) return "a QLCU's operator (q2) is not below hams";
+            if (g->angle != 0) return "a QLCU's angle must be 0";
+            h = &k->al->h[g->q2];
+            a = qarm_sv_lcu_bits(h);
+            if ((uint32_t)g->q0 + a > n || (uint32_t)g->q1 + h->qubits > n) return "a QLCU's registers go past the circuit's qubits";
+            if (g->q0 < g->q1 + h->qubits && g->q1 < g->q0 + a) return "a QLCU's ancilla and system registers overlap";
+            s = 2.0 * ldexp(1.0, (int)a) * (2 * a + 1) + qarm_sv_lcu_terms(h) * (2.0 * a + h->qubits + 1);
+        } else if (kind == QARM_G_QWALK) {
+            const qarm_walk *w;
+            if (!k->al) return "QWALK needs an algorithm table (QARM_DC_ALGO) with its graphs";
+            if (g->q1 >= k->al->walks) return "a QWALK's graph (q1) is not below walks";
+            if (!param && g->q2) return "q2 must be 0";
+            w = &k->al->w[g->q1];
+            if ((uint32_t)g->q0 + w->vertices > n) return "a QWALK's vertices go past the circuit's qubits";
+            s = 18.0 * w->edges * w->steps * w->order;
         } else
             return "a gate's kind or qubits";
         if (block >= 0 && cond) return "a block's gates have no condition";
@@ -956,7 +1020,9 @@ static const char *qarm_sv_xcheck(const qarm_dcircuit *c, uint32_t *bad, double 
     if (ops) *ops = 0;
     if (pre) *pre = 0;
     if (!c) return "not a circuit";
-    if (c->flags & ~(uint32_t)(QARM_DC_EXT | QARM_DC_WIDE)) return "flags must be QARM_DC_EXT, QARM_DC_WIDE or 0";
+    if (c->flags & ~(uint32_t)(QARM_DC_EXT | QARM_DC_WIDE | QARM_DC_ALGO))
+        return "flags must be QARM_DC_EXT, QARM_DC_WIDE, QARM_DC_ALGO or 0";
+    if ((c->flags & QARM_DC_ALGO) && !(c->flags & QARM_DC_EXT)) return "QARM_DC_ALGO needs QARM_DC_EXT";
     max = (c->flags & QARM_DC_WIDE) ? QARM_WIDE_MAX : 64;
     if (c->qubits < 1 || c->qubits > max) return max == 64 ? "qubits must be 1 to 64" : "qubits must be 1 to 256";
     if (c->clbits < 1 || c->clbits > max) return max == 64 ? "clbits must be 1 to 64" : "clbits must be 1 to 256";
@@ -975,6 +1041,34 @@ static const char *qarm_sv_xcheck(const qarm_dcircuit *c, uint32_t *bad, double 
         if (x->tables && !x->t) return "no function tables (t)";
         for (i = 0; i < x->params * x->points; i++)
             if (!(x->theta[i] - x->theta[i] == 0)) return "a parameter value is not finite";
+    }
+    if (c->flags & QARM_DC_ALGO) {               /* 1.8: QLCU's operators and QWALK's graphs */
+        const qarm_acircuit *al = (const qarm_acircuit *)(const void *)c;
+        k.al = al;
+        if (al->hams > 256 || al->walks > 256) return "hams and walks must be 0 to 256";
+        if ((al->hams && !al->h) || (al->walks && !al->w)) return "no operator (h) or graph (w) table";
+        for (i = 0; i < al->hams; i++) {
+            const qarm_hamiltonian *h = &al->h[i];
+            if (h->qubits < 1 || h->qubits > 64 || h->terms < 1 || h->terms > QARM_LCU_MAX_TERMS || !h->t)
+                return "a QLCU operator: 1 to 64 qubits, 1 to 256 terms";
+            if (!(h->constant - h->constant == 0)) return "a QLCU operator's constant is not finite";
+            for (j = 0; j < h->terms; j++) {
+                if (!(h->t[j].c - h->t[j].c == 0)) return "a QLCU operator's coefficient is not finite";
+                if (h->qubits < 64 && ((h->t[j].x | h->t[j].z) >> h->qubits)) return "a QLCU operator's Pauli acts past its qubits";
+            }
+            if (!(qarm_sv_lcu_lambda(h) > 0)) return "a QLCU operator is 0";
+        }
+        for (i = 0; i < al->walks; i++) {
+            const qarm_walk *w = &al->w[i];
+            if (w->vertices < 2 || w->vertices > QARM_WIDE_MAX || w->edges < 1 || w->edges > QARM_WALK_MAX_EDGES || !w->e)
+                return "a QWALK graph: 2 to 256 vertices, 1 to 65536 edges";
+            if (w->steps < 1 || w->steps > QARM_WALK_MAX_STEPS || (w->order != 1 && w->order != 2))
+                return "a QWALK graph: steps 1 to 65536, order 1 or 2";
+            for (j = 0; j < w->edges; j++)
+                if (w->e[j].i >= w->vertices || w->e[j].j >= w->vertices || w->e[j].i == w->e[j].j ||
+                    !(w->e[j].w - w->e[j].w == 0))
+                    return "a QWALK edge: two different vertices below vertices, a finite weight";
+        }
     }
     {
         uint32_t nb = k.x ? k.x->blocks : 0;
@@ -995,6 +1089,7 @@ static const char *qarm_sv_xcheck(const qarm_dcircuit *c, uint32_t *bad, double 
                 int kind = g->kind & 0x7f;
                 if (kind == QARM_G_MEASURE || kind == QARM_G_RESET || kind == QARM_G_PARITY || QARM_GATE_COND(g)) break;
                 *pre += kind == QARM_G_CALL ? g->angle * k.size[g->q0] : kind == QARM_G_SWAP || kind == QARM_G_RZZ ? 3 : 1;
+                if (kind >= QARM_G_QPE && kind <= QARM_G_ALAST) { *pre = 0; break; }   /* counted with the rest */
             }
         }
         free(k.size);
@@ -1019,11 +1114,155 @@ static int qarm_sv_xpush(qarm_xexp *e, const qarm_xop *op)
     return 0;
 }
 
+static int qarm_sv_xemit(qarm_xexp *e, const qarm_gate *g, uint32_t cond, int inv, const uint64_t *ctl);
+
+/* ---- 1.8 (5.12): QPE, QLCU and QWALK as sequences of gates, each with its own controls and inversion ---- */
+typedef struct { qarm_gate g; uint64_t c[4]; int inv; } qarm_xsyn;
+typedef struct { qarm_xsyn *v; size_t n, cap; int bad; } qarm_xsyns;
+
+static void qarm_sv_syn(qarm_xsyns *s, int kind, unsigned q0, unsigned q1, unsigned q2, double a, const uint64_t *c, int inv)
+{
+    qarm_xsyn *v;
+    if (s->bad) return;
+    if (s->n == s->cap) {
+        size_t cap = s->cap ? 2 * s->cap : 64;
+        qarm_xsyn *nv = (qarm_xsyn *)realloc(s->v, cap * sizeof *nv);
+        if (!nv) { s->bad = 1; return; }
+        s->v = nv; s->cap = cap;
+    }
+    v = &s->v[s->n++];
+    memset(v, 0, sizeof *v);
+    v->g.kind = (uint8_t)kind; v->g.q0 = (uint8_t)q0; v->g.q1 = (uint8_t)q1; v->g.q2 = (uint8_t)q2; v->g.angle = a;
+    if (c) memcpy(v->c, c, sizeof v->c);
+    v->inv = inv;
+}
+
+/* the QFT on b qubits lo .. lo + b - 1 (bit j on lo + j): |y> -> 2^(-b/2) sum_k e^(2 pi i y k / 2^b) |k>, appended;
+ * inverted (the inverse QFT) when inv */
+static void qarm_sv_syn_qft(qarm_xsyns *s, unsigned lo, unsigned b, int inv)
+{
+    size_t from = s->n, i, j;
+    unsigned m, l;
+    for (m = b; m-- > 0;) {
+        qarm_sv_syn(s, QARM_G_H, lo + m, 0, 0, 0, 0, 0);
+        for (l = m; l-- > 0;) qarm_sv_syn(s, QARM_G_CP, lo + l, lo + m, 0, 3.14159265358979323846 / ldexp(1.0, (int)(m - l)), 0, 0);
+    }
+    for (m = 0; m < b / 2; m++) qarm_sv_syn(s, QARM_G_SWAP, lo + m, lo + b - 1 - m, 0, 0, 0, 0);
+    if (!inv || s->bad) return;
+    for (i = from, j = s->n - 1; i < j; i++, j--) { qarm_xsyn t = s->v[i]; s->v[i] = s->v[j]; s->v[j] = t; }
+    for (i = from; i < s->n; i++) s->v[i].inv = 1;
+}
+
+/* RY(theta) on qubit t when the qubits lo .. lo + w - 1 hold v; (X conjugations make it an all-ones control) */
+static void qarm_sv_syn_on(qarm_xsyns *s, int kind, unsigned t, double a, unsigned lo, unsigned w, uint64_t v)
+{
+    uint64_t c[4] = {0, 0, 0, 0};
+    unsigned i;
+    for (i = 0; i < w; i++) { qarm_sv_setbit(c, lo + i, 1); if (!(v >> i & 1)) qarm_sv_syn(s, QARM_G_X, lo + i, 0, 0, 0, 0, 0); }
+    qarm_sv_syn(s, kind, t, 0, 0, a, c, 0);
+    for (i = 0; i < w; i++) if (!(v >> i & 1)) qarm_sv_syn(s, QARM_G_X, lo + i, 0, 0, 0, 0, 0);
+}
+
+/* PREP of 5.12 on the a ancillas from anc: the RY tree, top bit first */
+static void qarm_sv_syn_prep(qarm_xsyns *s, const qarm_hamiltonian *h, unsigned anc, unsigned a, double lam, int inv)
+{
+    uint32_t L = qarm_sv_lcu_terms(h);
+    size_t from = s->n, i, j;
+    int l;
+    for (l = (int)a - 1; l >= 0; l--) {
+        uint64_t v, nv = 1ULL << (a - 1 - (unsigned)l);
+        for (v = 0; v < nv; v++) {
+            double p0 = 0, p1 = 0, th;
+            uint32_t k;
+            for (k = 0; k < L; k++) {
+                double w = (k < h->terms ? fabs(h->t[k].c) : fabs(h->constant)) / lam;
+                if ((uint64_t)(k >> (l + 1)) != v) continue;
+                if (k >> l & 1) p1 += w; else p0 += w;
+            }
+            th = 2 * atan2(sqrt(p1), sqrt(p0));
+            if (p0 + p1 > 0 && th != 0) qarm_sv_syn_on(s, QARM_G_RY, anc + (unsigned)l, th, anc + (unsigned)l + 1, a - 1 - (unsigned)l, v);
+        }
+    }
+    if (!inv || s->bad) return;
+    for (i = from, j = s->n - 1; i < j; i++, j--) { qarm_xsyn t = s->v[i]; s->v[i] = s->v[j]; s->v[j] = t; }
+    for (i = from; i < s->n; i++) s->v[i].inv ^= 1;
+}
+
+/* the gates of a QPE, QLCU or QWALK (checked) into s; t: QWALK's time */
+static void qarm_sv_syn_algo(const qarm_xexp *e, const qarm_gate *g, double t, qarm_xsyns *s)
+{
+    int kind = g->kind & 0x7f;
+    unsigned i;
+    if (kind == QARM_G_QPE) {
+        unsigned b = g->q2;
+        for (i = 0; i < b; i++) qarm_sv_syn(s, QARM_G_H, g->q1 + i, 0, 0, 0, 0, 0);
+        for (i = 0; i < b; i++) qarm_sv_syn(s, QARM_G_CALL, g->q0, g->q1 + i, QARM_CALL_CTRL, ldexp(1.0, (int)i), 0, 0);
+        qarm_sv_syn_qft(s, g->q1, b, 1);
+    } else if (kind == QARM_G_QLCU) {
+        const qarm_hamiltonian *h = &((const qarm_acircuit *)(const void *)e->x)->h[g->q2];
+        unsigned a = qarm_sv_lcu_bits(h), anc = g->q0, sys = g->q1;
+        uint32_t L = qarm_sv_lcu_terms(h), k;
+        double lam = qarm_sv_lcu_lambda(h);
+        uint64_t all[4] = {0, 0, 0, 0}, rest[4] = {0, 0, 0, 0};
+        for (i = 0; i < a; i++) { qarm_sv_setbit(all, anc + i, 1); if (i) qarm_sv_setbit(rest, anc + i, 1); }
+        qarm_sv_syn_prep(s, h, anc, a, lam, 0);
+        for (k = 0; k < L; k++) {                  /* SELECT: sign_k P_k when the ancillas hold k */
+            double c = k < h->terms ? h->t[k].c : h->constant;
+            uint64_t x = k < h->terms ? h->t[k].x : 0, z = k < h->terms ? h->t[k].z : 0;
+            if (c == 0) continue;
+            for (i = 0; i < a; i++) if (!(k >> i & 1)) qarm_sv_syn(s, QARM_G_X, anc + i, 0, 0, 0, 0, 0);
+            for (i = 0; i < h->qubits; i++) {
+                int px = (int)(x >> i & 1), pz = (int)(z >> i & 1);
+                if (px || pz) qarm_sv_syn(s, px && pz ? QARM_G_Y : px ? QARM_G_X : QARM_G_Z, sys + i, 0, 0, 0, all, 0);
+            }
+            if (c < 0) qarm_sv_syn(s, QARM_G_Z, anc, 0, 0, 0, rest, 0);
+            for (i = 0; i < a; i++) if (!(k >> i & 1)) qarm_sv_syn(s, QARM_G_X, anc + i, 0, 0, 0, 0, 0);
+        }
+        qarm_sv_syn_prep(s, h, anc, a, lam, 1);
+    } else {                                       /* QWALK: per step, exp(-i w dt (XX + YY) / 2) on each edge */
+        const qarm_walk *w = &((const qarm_acircuit *)(const void *)e->x)->w[g->q1];
+        double dt = t / w->steps;
+        uint32_t st, j, pass;
+        for (st = 0; st < w->steps; st++)
+            for (pass = 0; pass < w->order; pass++)
+                for (j = 0; j < w->edges; j++) {
+                    const qarm_edge *ed = &w->e[pass ? w->edges - 1 - j : j];
+                    unsigned a0 = g->q0 + ed->i, a1 = g->q0 + ed->j;
+                    double th = ed->w * dt / w->order;
+                    qarm_sv_syn(s, QARM_G_H, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_H, a1, 0, 0, 0, 0, 0);
+                    qarm_sv_syn(s, QARM_G_RZZ, a0, a1, 0, th, 0, 0);
+                    qarm_sv_syn(s, QARM_G_H, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_H, a1, 0, 0, 0, 0, 0);
+                    qarm_sv_syn(s, QARM_G_SDG, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_SDG, a1, 0, 0, 0, 0, 0);
+                    qarm_sv_syn(s, QARM_G_H, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_H, a1, 0, 0, 0, 0, 0);
+                    qarm_sv_syn(s, QARM_G_RZZ, a0, a1, 0, th, 0, 0);
+                    qarm_sv_syn(s, QARM_G_H, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_H, a1, 0, 0, 0, 0, 0);
+                    qarm_sv_syn(s, QARM_G_S, a0, 0, 0, 0, 0, 0); qarm_sv_syn(s, QARM_G_S, a1, 0, 0, 0, 0, 0);
+                }
+    }
+}
+
 /* gate g of a checked table, inverted (inv) and under the controls ctl, appended */
 static int qarm_sv_xemit(qarm_xexp *e, const qarm_gate *g, uint32_t cond, int inv, const uint64_t *ctl)
 {
     int kind = g->kind & 0x7f, i, k;
     qarm_xop o[3];
+    if (kind >= QARM_G_QPE && kind <= QARM_G_ALAST) {
+        qarm_xsyns s;
+        size_t j;
+        int rc = 0;
+        double t = (g->kind & QARM_G_PARAM) ? g->angle * e->row[QARM_GATE_PARAM(g)] : g->angle;
+        memset(&s, 0, sizeof s);
+        qarm_sv_syn_algo(e, g, t, &s);
+        for (j = 0; !s.bad && !rc && j < s.n; j++) {
+            const qarm_xsyn *v = &s.v[inv ? s.n - 1 - j : j];
+            uint64_t c2[4];
+            int w;
+            for (w = 0; w < 4; w++) c2[w] = ctl[w] | v->c[w];
+            rc = qarm_sv_xemit(e, &v->g, cond, inv ^ v->inv, c2);
+        }
+        free(s.v);
+        return s.bad || rc ? -1 : 0;
+    }
     if (kind == QARM_G_CALL) {
         const qarm_block *b = &e->x->b[g->q0];
         uint64_t c2[4];

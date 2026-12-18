@@ -77,9 +77,10 @@ static char why[200];
 /* 8. Profiles: each test belongs to one; a profile passes when all its tests pass, and is not claimed when all
  * are skipped */
 enum { P_CORE, P_ORACLE, P_VARIATIONAL, P_CIRCUIT, P_ASYNC, P_DYNAMICS, P_OPEN, P_DYNAMIC, P_PARITY, P_TABLE, P_GATES,
-       P_PROGRAM, P_WIDE, NPROFILES };
+       P_PROGRAM, P_WIDE, P_ALGO, NPROFILES };
 static const char *profile_name[NPROFILES] = {"Core", "Oracle", "Variational", "Circuit", "Async", "Dynamics", "Open",
-                                              "Dynamic", "Parity", "Table", "Gates", "Program", "Wide"};
+                                              "Dynamic", "Parity", "Table", "Gates", "Program", "Wide",
+                                              "Algorithms"};
 static int prof_pass[NPROFILES], prof_fail[NPROFILES], prof_skip[NPROFILES], current = P_CORE;
 
 static void result(const char *name, int ok)
@@ -139,7 +140,7 @@ static int t_qavail(void)
     PRESERVED();
     features = (uint32_t)r.x[1];
     REQUIRE(features != 0, "W1 = 0: no features");
-    REQUIRE((features & ~QARM_F_ALL_1_6) == 0, "W1 = %#x: bits above QARM_F_WIDE are reserved", features);
+    REQUIRE((features & ~QARM_F_ALL_1_8) == 0, "W1 = %#x: bits above QARM_F_ALGO are reserved", features);
     return 1;
 }
 
@@ -786,7 +787,7 @@ static const qarm_gate dyn_g[] = {
 };
 static const qarm_dcircuit dyn = {3, sizeof dyn_g / sizeof dyn_g[0], 8, 0, dyn_g};
 static const qarm_gate dyn_bad_m[] = {M(0, 4)}, dyn_bad_c[] = {{QARM_G_X, 0, 0, 0, QARM_IF(3, 2, 1), 0}},
-                       dyn_bad_v[] = {{QARM_G_X, 0, 0, 0, QARM_IF(0, 2, 4), 0}}, dyn_bad_k[] = {{30, 0, 0, 0, 0, 0}},
+                       dyn_bad_v[] = {{QARM_G_X, 0, 0, 0, QARM_IF(0, 2, 4), 0}}, dyn_bad_k[] = {{33, 0, 0, 0, 0, 0}},
                        dyn_parity[] = {QARM_PARITY(0, 0, 1, 0)};
 #undef M
 
@@ -814,12 +815,12 @@ static int t_qdcirc(void)
         {3, 1, 4, 0, dyn_bad_m},                 /* MEASURE into clbit 4 of 4 */
         {3, 1, 4, 0, dyn_bad_c},                 /* a condition on clbits 3 and 4 of 4 */
         {3, 1, 4, 0, dyn_bad_v},                 /* the value 4 on two bits */
-        {3, 1, 4, 0, dyn_bad_k},                 /* kind 30 */
-        {3, 1, 4, 4, dyn_g},                     /* flags 4 (1 and 2 are 1.6's) */
+        {3, 1, 4, 0, dyn_bad_k},                 /* kind 33 */
+        {3, 1, 4, 8, dyn_g},                     /* flags 8 (1 and 2 are 1.6's, 4 is 1.8's) */
         {3, 1, 4, 0, dyn_parity},                /* PARITY, refused only where QARM_F_PARITY is not claimed */
     };
     static const char *what[] = {"clbits 0", "MEASURE into a classical bit out of range", "a condition past clbits",
-                                 "a value wider than its bits", "kind 30", "flags 4",
+                                 "a value wider than its bits", "kind 33", "flags 8",
                                  "PARITY (kind 19) without QARM_F_PARITY"};
     for (int k = 0; k < 7 - !!(features & QARM_F_PARITY); k++) {
         regs q = {{0, (uint64_t)(uintptr_t)&bad[k], 4, (uint64_t)(uintptr_t)s}, {0}};
@@ -1135,6 +1136,67 @@ static int t_qwide(void)
     REQUIRE(q.x[0] == 2, "257 classical bits: W0 = %llu, must be 2", (unsigned long long)q.x[0]);
     return 1;
 }
+
+/* QDCIRC, QARM_DC_ALGO (1.8, 5.12), 8 qubits: X q3; QPE of RZ(5 pi / 2) on q3 (phase 5/8 on |1>) counted on q0-q2;
+ * X q6; QWALK(pi / 2) on the edge q6 - q7 (the excitation moves to q7); QLCU of 0.5 X + 0.5 X with its ancilla on
+ * q4 (the ancilla returns to 0, the system q5 flips); MEASURE all. Every shot is 0xad. */
+static const qarm_gate algo_b0[] = {{QARM_G_RZ, 3, 0, 0, 0, 5 * QPI_ / 2}};
+static const qarm_block algo_b[] = {{1, 0, algo_b0}};
+static const qarm_pauli algo_p[] = {{1, 0, 0.5}, {1, 0, 0.5}};
+static const qarm_hamiltonian algo_h[] = {{1, 2, 0.0, algo_p}};
+static const qarm_edge algo_e[] = {{0, 1, 1.0}};
+static const qarm_walk algo_w[] = {{2, 1, 1, 1, algo_e}, {2, 1, 1, 3, algo_e}};
+static const qarm_gate algo_g[] = {
+    G1(QARM_G_X, 3, 0), QARM_QPE(0, 0, 3, 0), G1(QARM_G_X, 6, 0), QARM_QWALK(6, 0, QPI_ / 2, 0), QARM_QLCU(4, 5, 0, 0),
+    M(0, 0), M(1, 1), M(2, 2), M(3, 3), M(4, 4), M(5, 5), M(6, 6), M(7, 7)};
+static const qarm_gate algo_bad[][1] = {
+    {QARM_QPE(0, 1, 3, 0)},                       /* counting q1-q3 holds the block's qubit 3 */
+    {QARM_QLCU(4, 4, 0, 0)},                      /* ancilla and system overlap */
+    {QARM_QWALK(6, 1, 1.0, 0)},                   /* graph 1 has order 3 */
+    {QARM_QLCU(4, 5, 0, 0)},                      /* without QARM_DC_ALGO */
+};
+
+static int t_qalgo(void)
+{
+    const int shots = 100;
+    uint64_t *s = guarded(8 * shots);
+    qarm_acircuit a = {{8, sizeof algo_g / sizeof algo_g[0], 8, QARM_DC_EXT | QARM_DC_ALGO, algo_g, 0, 1, 0, 1, 0, algo_b, 0},
+                       1, 1, algo_h, algo_w};
+    regs r = {{0, (uint64_t)(uintptr_t)&a, shots, (uint64_t)(uintptr_t)s}, {0}};
+    if (!(features & QARM_F_ALGO)) {
+        if (!(features & QARM_F_DCIRC)) { snprintf(why, sizeof why, "QDCIRC not claimed"); return -1; }
+        CLEAN();
+        PACKET(0x02290000, &r);
+        PRESERVED();
+        REQUIRE(r.x[0] != 1, "W0 = 1 for an algorithm table without QARM_F_ALGO");
+        snprintf(why, sizeof why, "algorithm tables not claimed in QAVAIL (refused, as they must be)");
+        return -1;
+    }
+    REQUIRE((features & QARM_F_XCIRC) && (features & QARM_F_GATES), "QARM_F_ALGO claimed without QARM_F_XCIRC and GATES");
+    CLEAN();
+    PACKET(0x02290000, &r);
+    PRESERVED();
+    REQUIRE(r.x[0] == 1, "W0 = %llu", (unsigned long long)r.x[0]);
+    REQUIRE(guards_ok(8 * shots), "wrote outside the registers");
+    for (int i = 0; i < shots; i++)
+        REQUIRE(s[i] == 0xad, "shot %d = %#llx: the circuit gives 0xad (QPE reads 5, QWALK moves the excitation, QLCU "
+                "flips its system and returns its ancilla)", i, (unsigned long long)s[i]);
+    static const char *what[] = {"a QPE counting qubit of its block", "QLCU registers that overlap", "QWALK order 3",
+                                 "QLCU without QARM_DC_ALGO"};
+    for (int k = 0; k < 4; k++) {
+        qarm_acircuit bad = a;
+        bad.x.gates = 1;
+        bad.x.g = algo_bad[k];
+        bad.walks = 2;
+        if (k == 3) bad.x.flags = QARM_DC_EXT;
+        regs q = {{0, (uint64_t)(uintptr_t)&bad, 4, (uint64_t)(uintptr_t)s}, {0}};
+        CLEAN();
+        PACKET(0x02290000, &q);
+        PRESERVED();
+        REQUIRE(q.x[0] == 2, "%s: W0 = %llu, must be 2", what[k], (unsigned long long)q.x[0]);
+    }
+    return 1;
+}
 #undef M
 #undef G1
 #undef G2
@@ -1184,6 +1246,8 @@ int main(void)
     result("QDCIRC programs (parameters, points, QCONTROL, QADJOINT, QPHASE, IF_NOT)", t_qprogram());
     current = P_WIDE;
     result("QDCIRC wide registers", t_qwide());
+    current = P_ALGO;
+    result("QPE QLCU QWALK", t_qalgo());
     printf("profiles:");
     for (int p = 0; p < NPROFILES; p++)
         printf(" %s %s%s", profile_name[p],
