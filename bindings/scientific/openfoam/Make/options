@@ -1,0 +1,6 @@
+/* QNATIVE: the folder qnative-scientific (the unpacked release archive); left out, the one this folder is in */
+QNATIVE ?= $(shell cd .. && pwd)
+
+EXE_INC = -I$(QNATIVE)/include -I$(QNATIVE)/src
+
+LIB_LIBS = -L$(QNATIVE)/lib -lqarm -Wl,-rpath,$(QNATIVE)/lib

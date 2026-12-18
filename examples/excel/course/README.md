@@ -1,4 +1,19 @@
-# Excel: course workbooks
+# Excel: course workbooks and textbooks
+
+## Textbooks
+
+`QNative-book-<n>-<name>.xlsx`: a textbook for each module, a chapter (sheet) for each lesson, with the lesson's
+text, formulas and figures. Each circuit of a lesson is live: its gates are in yellow cells, the diagram beside them
+is drawn by formulas, and a table runs the circuit with `QCOUNTS` after each gate and shows every outcome with a
+bar. Change a gate and the diagram and every step follow. Chapters on VQE run `QVQE` and draw the energy with
+`QENERGY`. Each chapter ends with the exercises of the module's workbook below, with Check cells, and the Contents
+sheet links the chapters and keeps the score. The sheets print on A4.
+
+`bindings/excel/make_book.py` writes them from the lessons of edu.qnative.site, which
+`bindings/excel/book_from_edu.py` takes into `bindings/excel/book/` (text and figures), and the tasks of
+`bindings/excel/course_tasks.py`; `tests/test_excel_book.py` checks them.
+
+## Workbooks
 
 Workbooks of exercises for the course at [edu.qnative.site](https://edu.qnative.site/), one for each of its eight
 modules, each in two versions:

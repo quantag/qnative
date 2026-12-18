@@ -142,6 +142,12 @@ So that runtime conforms to Core and Circuit. Any program built with `include/qa
 
   On a device, the corrections must happen within the shot (feed-forward). If the device cannot do that,
   refuse; do not post-select.
+- **Gates, Program, Wide** (section 5.11, 1.6). The same functions take the 1.6 tables: `qarm_sv_dcheck` and
+  `qarm_sv_gate_ok` refuse their cases; `qarm_sv_dynamic` expands each point's blocks (`CALL` with `QCONTROL` and
+  `QADJOINT`), parameters and `QPHASE` into exact controlled 2×2 operations and runs them; outcomes are
+  `points · shots · words` values (`qarm_dc_out_words`). A device runtime has to decompose controlled blocks and
+  `QPHASE` into its gates exactly (libqarm's `qarm_rt.c` does it: ABC and Barenco constructions, a Walsh diagonal),
+  or refuse. Claim each of the three bits on its own: a runtime may claim Gates and not Program.
 
 The full implementations to read are:
 - `runtime/qemu/qarm_qemu.c`, every profile, with libqarm as the backend;

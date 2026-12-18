@@ -35,7 +35,7 @@ func run_checks() -> void:
 	for f in QNative.functions():
 		names.append(f["name"])
 	check("functions", names == ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE",
-								 "QUCCSD", "QEC", "QANNEAL", "QRESULT"], str(names))
+								 "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"], str(names))
 
 	var counts := QNative.counts("h 0; cx 0 1", 1000)
 	var keys := counts.keys()

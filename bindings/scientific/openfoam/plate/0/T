@@ -1,0 +1,22 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  QNative for OpenFOAM: heat in a plate of 8 x 4 cells, solved by the solver "qnative"
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 300;
+
+boundaryField
+{
+    hot          { type fixedValue; value uniform 400; }
+    cold         { type fixedValue; value uniform 300; }
+    walls        { type zeroGradient; }
+    frontAndBack { type empty; }
+}

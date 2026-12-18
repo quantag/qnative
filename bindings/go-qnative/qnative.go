@@ -29,7 +29,7 @@ import (
 
 // Functions is the QNative functions, in the core's order.
 var Functions = []string{"QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD",
-	"QEC", "QANNEAL", "QRESULT"}
+	"QEC", "QANNEAL", "QRESULT", "QLATTICE"}
 
 // ------------------------------------------------------------------------------------------------ results and errors
 

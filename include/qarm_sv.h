@@ -671,11 +671,597 @@ static void qarm_sv_table(const qarm_sv *s, double *re, double *im, const qarm_g
     }
 }
 
+static int qarm_sv_measure(qarm_sv *s, int q, double u);
+
+/* ---------------------------------------------------------------- ISA 1.6 (docs/qarm_isa.md 5.11)
+ * A 1.6 table (new gate kinds, parameters, points, blocks, negated conditions, wide registers) is checked, then
+ * expanded for each point into a flat list of operations with exact matrices: a 2x2 unitary on a target qubit under
+ * a set of control qubits, a table oracle (under controls), MEASURE, RESET, PARITY, BARRIER. A CALL is inlined: its
+ * block r times, in reverse with each matrix's adjoint when inverted, with the control added to every operation.
+ * The simulator below runs that list; libqarm lowers the same list to a device's gates. */
+#ifndef QARM_SV_X_MAX_OPS
+#define QARM_SV_X_MAX_OPS 4194304.0               /* the operations a 1.6 table may expand to, per point */
+#endif
+enum { QARM_XO_U = 1, QARM_XO_TABLE, QARM_XO_MEASURE, QARM_XO_RESET, QARM_XO_PARITY, QARM_XO_BARRIER, QARM_XO_QPHASE };
+typedef struct {
+    uint8_t kind, t, a, nc;                       /* QARM_XO_*; the target (U), the measured or reset qubit, PARITY's
+                                                     destination; a: MEASURE's clbit, PARITY's shift; nc: controls */
+    uint32_t cond;                                /* the condition (QARM_IF, QARM_IF_NOT), 0 always */
+    uint64_t c[4];                                /* the control qubits */
+    uint64_t pm;                                  /* PARITY: m (the sources are m << a) */
+    double m[8];                                  /* U: re, im of u00, u01, u10, u11; QPHASE: m[0] = theta */
+    const qarm_gate *g;                           /* TABLE: the ORACLE or PHASE gate */
+    const qarm_table *tb;                         /* QPHASE: f (x on qubits t ..) */
+} qarm_xop;
+
+static int qarm_sv_bit(const uint64_t *v, unsigned i) { return (int)(v[i >> 6] >> (i & 63) & 1); }
+static void qarm_sv_setbit(uint64_t *v, unsigned i, int b)
+{
+    v[i >> 6] = (v[i >> 6] & ~(1ULL << (i & 63))) | (uint64_t)(b & 1) << (i & 63);
+}
+
+/* the exact matrix of a one-qubit kind of 5.4 at angle a, or of the phase gate diag(1, e^(ia)) (kind 0) */
+static void qarm_sv_xmat(int kind, double a, double *m)
+{
+    const double h = 0.70710678118654752440, c = cos(a / 2), s = sin(a / 2);
+    int i;
+    for (i = 0; i < 8; i++) m[i] = 0;
+    switch (kind) {
+    case QARM_G_X: m[2] = m[4] = 1; break;
+    case QARM_G_Y: m[3] = -1; m[5] = 1; break;
+    case QARM_G_Z: m[0] = 1; m[6] = -1; break;
+    case QARM_G_H: m[0] = m[2] = m[4] = h; m[6] = -h; break;
+    case QARM_G_S: m[0] = 1; m[7] = 1; break;
+    case QARM_G_SDG: m[0] = 1; m[7] = -1; break;
+    case QARM_G_T: m[0] = 1; m[6] = h; m[7] = h; break;
+    case QARM_G_TDG: m[0] = 1; m[6] = h; m[7] = -h; break;
+    case QARM_G_SX: m[0] = m[1] = m[6] = m[7] = 0.5; m[2] = m[4] = 0.5; m[3] = m[5] = -0.5; break;
+    case QARM_G_RX: m[0] = m[6] = c; m[3] = m[5] = -s; break;
+    case QARM_G_RY: m[0] = m[6] = c; m[2] = -s; m[4] = s; break;
+    case QARM_G_RZ: m[0] = c; m[1] = -s; m[6] = c; m[7] = s; break;
+    default: m[0] = 1; m[6] = cos(a); m[7] = sin(a); break;      /* the phase gate */
+    }
+}
+
+/* the adjoint of a 2x2 matrix, in place */
+static void qarm_sv_xdagger(double *m)
+{
+    double t0 = m[2], t1 = m[3];
+    m[1] = -m[1]; m[7] = -m[7];
+    m[2] = m[4]; m[3] = -m[5];
+    m[4] = t0; m[5] = -t1;
+}
+
+/* the controls m << shift as a bitset on 256 qubits: 0, or -1 when they pass n qubits or m is not an integer from 1 to
+ * 2^53 - 1 */
+static int qarm_sv_xmask(double mv, unsigned shift, uint32_t n, uint64_t *c)
+{
+    c[0] = c[1] = c[2] = c[3] = 0;
+    if (!(mv >= 1 && mv <= QARM_PARITY_MAX_MASK) || mv != floor(mv)) return -1;
+    uint64_t m = (uint64_t)mv;
+    for (unsigned k = 0; k < 64; k++)
+        if (m >> k & 1) {
+            if (shift + k >= n) return -1;
+            qarm_sv_setbit(c, shift + k, 1);
+        }
+    return 0;
+}
+
+/* the 1.6 features a QDCIRC table uses (it needs this engine), or a QCIRC gate of 1.6 */
+static int qarm_sv_xkind(int kind) { return (kind & 0x7f) >= QARM_G_RZZ || (kind & (int)QARM_G_PARAM); }
+static int qarm_sv_xneeded(const qarm_dcircuit *c)
+{
+    uint32_t i;
+    if (!c) return 0;
+    if (c->flags) return 1;
+    for (i = 0; c->g && i < c->gates; i++)
+        if (qarm_sv_xkind(c->g[i].kind) || QARM_COND_NOT(c->g[i].reserved)) return 1;
+    return 0;
+}
+
+/* one gate (not CALL) as up to 3 operations; a: its angle (a parameterized gate's resolved). Returns the count. */
+static int qarm_sv_xgate(const qarm_gate *g, double a, uint32_t cond, qarm_xop *o)
+{
+    int k = g->kind & 0x7f, n = 0, i;
+#define QXO(kd, tg) (memset(&o[n], 0, sizeof o[n]), o[n].kind = (uint8_t)(kd), o[n].t = (uint8_t)(tg), o[n].cond = cond, &o[n++])
+    qarm_xop *p;
+    switch (k) {
+    case QARM_G_CX: p = QXO(QARM_XO_U, g->q1); qarm_sv_xmat(QARM_G_X, 0, p->m); qarm_sv_setbit(p->c, g->q0, 1); p->nc = 1; break;
+    case QARM_G_CZ: p = QXO(QARM_XO_U, g->q1); qarm_sv_xmat(QARM_G_Z, 0, p->m); qarm_sv_setbit(p->c, g->q0, 1); p->nc = 1; break;
+    case QARM_G_SWAP:
+        for (i = 0; i < 3; i++) {
+            int c0 = i == 1 ? g->q1 : g->q0, t = i == 1 ? g->q0 : g->q1;
+            p = QXO(QARM_XO_U, t); qarm_sv_xmat(QARM_G_X, 0, p->m); qarm_sv_setbit(p->c, (unsigned)c0, 1); p->nc = 1;
+        }
+        break;
+    case QARM_G_CCX:
+        p = QXO(QARM_XO_U, g->q2); qarm_sv_xmat(QARM_G_X, 0, p->m);
+        qarm_sv_setbit(p->c, g->q0, 1); qarm_sv_setbit(p->c, g->q1, 1); p->nc = 2;
+        break;
+    case QARM_G_MEASURE: p = QXO(QARM_XO_MEASURE, g->q0); p->a = g->q1; break;
+    case QARM_G_RESET: QXO(QARM_XO_RESET, g->q0); break;
+    case QARM_G_PARITY: p = QXO(QARM_XO_PARITY, g->q0); p->a = g->q1; p->pm = (uint64_t)g->angle; break;
+    case QARM_G_ORACLE: case QARM_G_PHASE: p = QXO(QARM_XO_TABLE, g->q0); p->g = g; break;
+    case QARM_G_RZZ:
+        for (i = 0; i < 3; i++) {
+            p = QXO(QARM_XO_U, g->q1);
+            if (i == 1) qarm_sv_xmat(QARM_G_RZ, a, p->m);
+            else { qarm_sv_xmat(QARM_G_X, 0, p->m); qarm_sv_setbit(p->c, g->q0, 1); p->nc = 1; }
+        }
+        break;
+    case QARM_G_CP: p = QXO(QARM_XO_U, g->q1); qarm_sv_xmat(0, a, p->m); qarm_sv_setbit(p->c, g->q0, 1); p->nc = 1; break;
+    case QARM_G_CRZ: p = QXO(QARM_XO_U, g->q1); qarm_sv_xmat(QARM_G_RZ, a, p->m); qarm_sv_setbit(p->c, g->q0, 1); p->nc = 1; break;
+    case QARM_G_MCX: case QARM_G_MCZ: {
+        p = QXO(QARM_XO_U, g->q0);
+        qarm_sv_xmat(k == QARM_G_MCX ? QARM_G_X : QARM_G_Z, 0, p->m);
+        qarm_sv_xmask(g->angle, g->q1, 256, p->c);
+        for (i = 0; i < 4; i++) { uint64_t v = p->c[i]; while (v) { p->nc++; v &= v - 1; } }
+        break;
+    }
+    case QARM_G_BARRIER: QXO(QARM_XO_BARRIER, 0); break;
+    case QARM_G_QPHASE: p = QXO(QARM_XO_QPHASE, g->q0); p->m[0] = a; break;   /* tb: the caller's */
+    default: p = QXO(QARM_XO_U, g->q0); qarm_sv_xmat(k, a, p->m); break;     /* X .. RZ */
+    }
+#undef QXO
+    return n;
+}
+
+/* ---- the check of a 1.6 table (5.11), with the size it expands to ---- */
+typedef struct {
+    const qarm_dcircuit *c;
+    const qarm_xcircuit *x;                       /* NULL without QARM_DC_EXT */
+    uint32_t n, clbits;
+    double *size;                                 /* blocks + 1: each block's operations, then the main table's */
+    uint64_t *use;                                /* 4 words per block: the qubits it acts on */
+} qarm_xchk;
+
+/* the qubits a checked gate acts on, into u (4 words) */
+static void qarm_sv_xuse(const qarm_xchk *k, const qarm_gate *g, uint64_t *u)
+{
+    int kind = g->kind & 0x7f;
+    uint64_t c[4];
+    unsigned i;
+    switch (kind) {
+    case QARM_G_MEASURE: case QARM_G_RESET: case QARM_G_PARITY: case QARM_G_BARRIER: return;
+    case QARM_G_ORACLE: case QARM_G_PHASE: {
+        const qarm_table *t = qarm_gate_table(g);
+        for (i = 0; i < t->in_bits; i++) qarm_sv_setbit(u, g->q0 + i, 1);
+        if (kind == QARM_G_ORACLE) for (i = 0; i < t->out_bits; i++) qarm_sv_setbit(u, g->q1 + i, 1);
+        return;
+    }
+    case QARM_G_MCX: case QARM_G_MCZ:
+        qarm_sv_xmask(g->angle, g->q1, 256, c);
+        for (i = 0; i < 4; i++) u[i] |= c[i];
+        qarm_sv_setbit(u, g->q0, 1);
+        return;
+    case QARM_G_QPHASE:
+        for (i = 0; i < k->x->t[g->q1].in_bits; i++) qarm_sv_setbit(u, g->q0 + i, 1);
+        return;
+    case QARM_G_CALL:
+        for (i = 0; i < 4; i++) u[i] |= k->use[4 * g->q0 + i];
+        if (g->q2 & QARM_CALL_CTRL) qarm_sv_setbit(u, g->q1, 1);
+        return;
+    case QARM_G_CCX: qarm_sv_setbit(u, g->q2, 1); /* fall through */
+    case QARM_G_CX: case QARM_G_CZ: case QARM_G_SWAP: case QARM_G_RZZ: case QARM_G_CP: case QARM_G_CRZ:
+        qarm_sv_setbit(u, g->q1, 1); /* fall through */
+    default: qarm_sv_setbit(u, g->q0, 1); return;
+    }
+}
+
+/* NULL, or why the gate list (the main table: block -1) is refused; *bad: the gate; *size: its operations */
+static const char *qarm_sv_xlist(qarm_xchk *k, const qarm_gate *gl, uint32_t gates, int block, uint32_t *bad,
+                                 double *size)
+{
+    uint32_t i, n = k->n;
+    int ext = k->x != 0;
+    *size = 0;
+    for (i = 0; i < gates; i++) {
+        const qarm_gate *g = &gl[i];
+        int kind = g->kind & 0x7f, param = (g->kind & QARM_G_PARAM) != 0;
+        uint32_t cond = QARM_GATE_COND(g);
+        uint64_t cm[4];
+        double s = 1;
+        *bad = i;
+        if (param) {
+            if (!ext) return "a parameterized gate needs an extended table (QARM_DC_EXT)";
+            if (kind != QARM_G_RX && kind != QARM_G_RY && kind != QARM_G_RZ && kind != QARM_G_RZZ && kind != QARM_G_CP &&
+                kind != QARM_G_CRZ && kind != QARM_G_QPHASE)
+                return "only RX, RY, RZ, RZZ, CP, CRZ and QPHASE take a parameter";
+            if (QARM_GATE_PARAM(g) >= k->x->params) return "a gate's parameter is not below params";
+        }
+        if (!(g->angle == g->angle) || g->angle - g->angle != 0) {
+            if (kind != QARM_G_ORACLE && kind != QARM_G_PHASE) return "a gate's angle is not finite";
+        }
+        if (kind >= 1 && kind <= QARM_G_CCX) {
+            qarm_gate t = *g;
+            t.kind = (uint8_t)kind;
+            if (param) t.q2 = 0;
+            if (t.q0 >= n) return "a gate's kind or qubits";
+            if ((kind == QARM_G_CX || kind == QARM_G_CZ || kind == QARM_G_SWAP || kind == QARM_G_CCX) &&
+                (t.q1 >= n || t.q1 == t.q0))
+                return "a gate's kind or qubits";
+            if (kind == QARM_G_CCX && (t.q2 >= n || t.q2 == t.q0 || t.q2 == t.q1)) return "a gate's kind or qubits";
+            if (kind == QARM_G_SWAP) s = 3;
+        } else if (kind == QARM_G_MEASURE || kind == QARM_G_RESET || kind == QARM_G_PARITY) {
+            if (block >= 0) return "a block holds unitary gates only: no MEASURE, RESET or PARITY";
+            if (kind == QARM_G_MEASURE && (g->q0 >= n || g->q1 >= k->clbits))
+                return "a MEASURE's qubit or classical bit is out of range";
+            if (kind == QARM_G_RESET && g->q0 >= n) return "a RESET's qubit is out of range";
+            if (kind == QARM_G_PARITY && (g->q2 || g->q0 >= k->clbits || qarm_sv_xmask(g->angle, g->q1, k->clbits, cm)))
+                return "a PARITY's bits are out of range, or its mask is not an integer from 1 to 2^53 - 1, or q2 is not 0";
+        } else if (kind == QARM_G_ORACLE || kind == QARM_G_PHASE) {
+            const char *why = qarm_sv_table_check(g, n);
+            if (why) return why;
+        } else if (kind == QARM_G_RZZ || kind == QARM_G_CP || kind == QARM_G_CRZ) {
+            if (g->q0 >= n || g->q1 >= n || g->q0 == g->q1) return "a two-qubit gate's qubits are out of range or equal";
+            if (!param && g->q2) return "q2 must be 0";
+            if (kind == QARM_G_RZZ) s = 3;
+        } else if (kind == QARM_G_MCX || kind == QARM_G_MCZ) {
+            if (g->q2 || g->q0 >= n || qarm_sv_xmask(g->angle, g->q1, n, cm) || qarm_sv_bit(cm, g->q0))
+                return "an MCX's or MCZ's controls are out of range or hold the target, or its mask is not an integer "
+                       "from 1 to 2^53 - 1, or q2 is not 0";
+        } else if (kind == QARM_G_CALL) {
+            uint64_t u[4];
+            if (!ext) return "CALL needs an extended table (QARM_DC_EXT)";
+            if (g->q0 >= k->x->blocks) return "a CALL's block is not below blocks";
+            if (block >= 0 && g->q0 <= (uint32_t)block) return "a block may CALL only the blocks above it";
+            if (g->q2 & ~3u) return "a CALL's modifiers (q2) are QARM_CALL_INV and QARM_CALL_CTRL only";
+            if (!(g->angle >= 1 && g->angle <= QARM_XC_MAX_REPEAT) || g->angle != floor(g->angle))
+                return "a CALL's repetitions (angle) must be an integer from 1 to 2^31";
+            memcpy(u, &k->use[4 * g->q0], sizeof u);
+            if (g->q2 & QARM_CALL_CTRL) {
+                if (g->q1 >= n) return "a CALL's control qubit is out of range";
+                if (qarm_sv_bit(u, g->q1)) return "a CALL's control qubit is one its block acts on";
+            } else if (g->q1)
+                return "a CALL without QARM_CALL_CTRL has q1 0";
+            s = g->angle * k->size[g->q0];
+        } else if (kind == QARM_G_QPHASE) {
+            const qarm_table *t;
+            uint64_t over, x;
+            if (!ext) return "QPHASE needs an extended table (QARM_DC_EXT) with its functions (t)";
+            if (g->q1 >= k->x->tables) return "a QPHASE's table (q1) is not below tables";
+            if (!param && g->q2) return "q2 must be 0";
+            t = &k->x->t[g->q1];
+            if (t->in_bits < 1 || t->in_bits > QARM_TABLE_MAX_IN || t->out_bits < 1 || t->out_bits > 64 || !t->f)
+                return "a QPHASE's table: in_bits 1 to 24, out_bits 1 to 64, and its values";
+            if ((uint32_t)g->q0 + t->in_bits > n) return "a QPHASE's register goes past the circuit's qubits";
+            over = t->out_bits == 64 ? 0 : ~0ULL << t->out_bits;
+            for (x = 0; x < 1ULL << t->in_bits; x++)
+                if (t->f[x] & over) return "a value of a QPHASE's table does not fit in out_bits";
+        } else if (kind == QARM_G_BARRIER) {
+            if (g->q0 || g->q1 || g->q2 || g->angle != 0 || cond) return "a BARRIER has no operands and no condition";
+        } else
+            return "a gate's kind or qubits";
+        if (block >= 0 && cond) return "a block's gates have no condition";
+        if (!QARM_COND_VALID(cond)) return "a condition with bits QARM_IF does not set";
+        if (cond && (QARM_COND_LO(cond) + QARM_COND_N(cond) > k->clbits || QARM_COND_V(cond) >> QARM_COND_N(cond)))
+            return "a condition on classical bits out of range, or a value wider than its bits";
+        if (!param && g->reserved & 0x00ff0000u) return "a condition with bits QARM_IF does not set";
+        *size += s;
+        if (*size > QARM_SV_X_MAX_OPS) return "the table expands to too many operations";
+        if (block >= 0) qarm_sv_xuse(k, g, &k->use[4 * block]);
+    }
+    return 0;
+}
+
+/* NULL, or why a 1.6 QDCIRC table is refused (5.9, 5.11); *bad: the gate (with bit 31 set: in a block); *ops: the
+ * operations of one point; *pre: the operations before the first MEASURE, RESET, PARITY or condition */
+static const char *qarm_sv_xcheck(const qarm_dcircuit *c, uint32_t *bad, double *ops, double *pre)
+{
+    qarm_xchk k;
+    const char *why = 0;
+    uint32_t max, i, j;
+    double sz = 0;
+    *bad = 0;
+    if (ops) *ops = 0;
+    if (pre) *pre = 0;
+    if (!c) return "not a circuit";
+    if (c->flags & ~(uint32_t)(QARM_DC_EXT | QARM_DC_WIDE)) return "flags must be QARM_DC_EXT, QARM_DC_WIDE or 0";
+    max = (c->flags & QARM_DC_WIDE) ? QARM_WIDE_MAX : 64;
+    if (c->qubits < 1 || c->qubits > max) return max == 64 ? "qubits must be 1 to 64" : "qubits must be 1 to 256";
+    if (c->clbits < 1 || c->clbits > max) return max == 64 ? "clbits must be 1 to 64" : "clbits must be 1 to 256";
+    if (c->gates && !c->g) return "no gate table";
+    memset(&k, 0, sizeof k);
+    k.c = c; k.n = c->qubits; k.clbits = c->clbits;
+    if (c->flags & QARM_DC_EXT) {
+        const qarm_xcircuit *x = (const qarm_xcircuit *)(const void *)c;
+        k.x = x;
+        if (x->points < 1 || x->points > QARM_XC_MAX_POINTS) return "points must be 1 to 4096";
+        if (x->params > QARM_XC_MAX_PARAMS) return "params must be 0 to 65536";
+        if (x->params && !x->theta) return "no parameter values (theta)";
+        if (x->blocks > 256) return "blocks must be 0 to 256";
+        if (x->blocks && !x->b) return "no block table";
+        if (x->tables > 256) return "tables must be 0 to 256";
+        if (x->tables && !x->t) return "no function tables (t)";
+        for (i = 0; i < x->params * x->points; i++)
+            if (!(x->theta[i] - x->theta[i] == 0)) return "a parameter value is not finite";
+    }
+    {
+        uint32_t nb = k.x ? k.x->blocks : 0;
+        k.size = (double *)calloc(nb + 1, sizeof(double));
+        k.use = (uint64_t *)calloc(4 * (size_t)nb + 4, sizeof(uint64_t));
+        if (!k.size || !k.use) { free(k.size); free(k.use); return "out of memory"; }
+        for (j = nb; j-- > 0;) {
+            const qarm_block *b = &k.x->b[j];
+            if (b->reserved) why = "a block's reserved must be 0";
+            else if (b->gates && !b->g) why = "a block has no gate table";
+            else why = qarm_sv_xlist(&k, b->g, b->gates, (int)j, bad, &k.size[j]);
+            if (why) { *bad |= 0x80000000u | j << 20; break; }
+        }
+        if (!why) why = qarm_sv_xlist(&k, c->g, c->gates, -1, bad, &sz);
+        if (!why && pre) {                       /* the operations before the first that differs between shots */
+            for (i = 0; i < c->gates; i++) {
+                const qarm_gate *g = &c->g[i];
+                int kind = g->kind & 0x7f;
+                if (kind == QARM_G_MEASURE || kind == QARM_G_RESET || kind == QARM_G_PARITY || QARM_GATE_COND(g)) break;
+                *pre += kind == QARM_G_CALL ? g->angle * k.size[g->q0] : kind == QARM_G_SWAP || kind == QARM_G_RZZ ? 3 : 1;
+            }
+        }
+        free(k.size);
+        free(k.use);
+    }
+    if (!why && ops) *ops = sz;
+    return why;
+}
+
+/* ---- the expansion of one point ---- */
+typedef struct { const qarm_xcircuit *x; const double *row; qarm_xop *o; size_t n, cap; } qarm_xexp;
+
+static int qarm_sv_xpush(qarm_xexp *e, const qarm_xop *op)
+{
+    if (e->n == e->cap) {
+        size_t cap = e->cap ? 2 * e->cap : 256;
+        qarm_xop *o = (qarm_xop *)realloc(e->o, cap * sizeof *o);
+        if (!o) return -1;
+        e->o = o; e->cap = cap;
+    }
+    e->o[e->n++] = *op;
+    return 0;
+}
+
+/* gate g of a checked table, inverted (inv) and under the controls ctl, appended */
+static int qarm_sv_xemit(qarm_xexp *e, const qarm_gate *g, uint32_t cond, int inv, const uint64_t *ctl)
+{
+    int kind = g->kind & 0x7f, i, k;
+    qarm_xop o[3];
+    if (kind == QARM_G_CALL) {
+        const qarm_block *b = &e->x->b[g->q0];
+        uint64_t c2[4];
+        double r;
+        int inv2 = inv ^ (g->q2 & QARM_CALL_INV);
+        memcpy(c2, ctl, sizeof c2);
+        if (g->q2 & QARM_CALL_CTRL) qarm_sv_setbit(c2, g->q1, 1);
+        for (r = 0; r < g->angle; r++) {
+            uint32_t j;
+            for (j = 0; j < b->gates; j++)
+                if (qarm_sv_xemit(e, &b->g[inv2 ? b->gates - 1 - j : j], cond, inv2, c2)) return -1;
+        }
+        return 0;
+    }
+    k = qarm_sv_xgate(g, (g->kind & QARM_G_PARAM) ? g->angle * e->row[QARM_GATE_PARAM(g)] : g->angle, cond, o);
+    for (i = 0; i < k; i++) {
+        qarm_xop *p = &o[inv ? k - 1 - i : i];
+        int w;
+        if (p->kind == QARM_XO_QPHASE) {
+            p->tb = &e->x->t[g->q1];
+            if (inv) p->m[0] = -p->m[0];
+        }
+        if (p->kind == QARM_XO_U || p->kind == QARM_XO_TABLE || p->kind == QARM_XO_QPHASE)
+            for (w = 0; w < 4; w++) {
+                uint64_t v = ctl[w] & ~p->c[w];
+                p->c[w] |= ctl[w];
+                while (v) { p->nc++; v &= v - 1; }
+            }
+        if (inv && p->kind == QARM_XO_U) qarm_sv_xdagger(p->m);
+        if (qarm_sv_xpush(e, p)) return -1;
+    }
+    return 0;
+}
+
+/* the operations of point p of a checked table (malloc'd into *out), or -1 (no memory) */
+static long qarm_sv_xexpand(const qarm_dcircuit *c, uint32_t p, qarm_xop **out)
+{
+    static const uint64_t none[4] = {0, 0, 0, 0};
+    qarm_xexp e;
+    uint32_t i;
+    memset(&e, 0, sizeof e);
+    if (c->flags & QARM_DC_EXT) {
+        e.x = (const qarm_xcircuit *)(const void *)c;
+        e.row = e.x->theta ? e.x->theta + (size_t)p * e.x->params : 0;
+    }
+    for (i = 0; i < c->gates; i++)
+        if (qarm_sv_xemit(&e, &c->g[i], QARM_GATE_COND(&c->g[i]), 0, none)) { free(e.o); *out = 0; return -1; }
+    *out = e.o;
+    return (long)e.n;
+}
+
+/* the gates of a QCIRC table of 1.6 kinds, n qubits: 1 when every gate is valid (5.4, 5.10, 5.11) */
+static int qarm_sv_xgate_ok(const qarm_gate *g, uint32_t n)
+{
+    qarm_xchk k;
+    uint32_t bad;
+    double s;
+    int kind = g->kind & 0x7f;
+    if ((g->kind & QARM_G_PARAM) || kind == QARM_G_CALL || kind == QARM_G_QPHASE || g->reserved ||
+        (kind >= QARM_G_MEASURE && kind <= QARM_G_PARITY))
+        return 0;
+    memset(&k, 0, sizeof k);
+    k.n = n; k.clbits = 0;
+    return !qarm_sv_xlist(&k, g, 1, -1, &bad, &s);
+}
+
+/* ---- the simulator of the operations (n qubits up to 30; controls below n) ---- */
+static void qarm_sv_xu(const qarm_sv *s, double *re, double *im, const qarm_xop *o)
+{
+    long N = 1L << s->n, half = N >> 1, mt = 1L << o->t, j;
+    uint64_t cm = o->c[0];
+    const double *m = o->m;
+    if (m[1] == 0 && m[2] == 0 && m[3] == 0 && m[4] == 0 && m[5] == 0) {      /* diagonal */
+        QARM_SV_PAR(half)
+        for (j = 0; j < half; j++) {
+            long b = qarm_sv_ins(j, mt), u = b | mt;
+            double br, bi;
+            if (((uint64_t)b & cm) != cm) continue;
+            if (m[0] != 1) { br = re[b]; bi = im[b]; re[b] = m[0] * br - m[1] * bi; im[b] = m[0] * bi + m[1] * br; }
+            br = re[u]; bi = im[u];
+            re[u] = m[6] * br - m[7] * bi; im[u] = m[6] * bi + m[7] * br;
+        }
+        return;
+    }
+    QARM_SV_PAR(half)
+    for (j = 0; j < half; j++) {
+        long b = qarm_sv_ins(j, mt), u = b | mt;
+        double ar, ai, br, bi;
+        if (((uint64_t)b & cm) != cm) continue;
+        ar = re[b]; ai = im[b]; br = re[u]; bi = im[u];
+        re[b] = m[0] * ar - m[1] * ai + m[2] * br - m[3] * bi;
+        im[b] = m[0] * ai + m[1] * ar + m[2] * bi + m[3] * br;
+        re[u] = m[4] * ar - m[5] * ai + m[6] * br - m[7] * bi;
+        im[u] = m[4] * ai + m[5] * ar + m[6] * bi + m[7] * br;
+    }
+}
+
+/* an ORACLE or PHASE gate (checked) under controls */
+static void qarm_sv_xtable(const qarm_sv *s, double *re, double *im, const qarm_xop *o)
+{
+    const qarm_gate *g = o->g;
+    const qarm_table *t = qarm_gate_table(g);
+    const uint64_t *f = t->f;
+    long N = 1L << s->n, b;
+    uint64_t mx = (1ULL << t->in_bits) - 1, cm = o->c[0];
+    int q0 = g->q0, q1 = g->q1;
+    if (!cm) { qarm_sv_table(s, re, im, g); return; }
+    if (g->kind == QARM_G_PHASE) {
+        QARM_SV_PAR(N)
+        for (b = 0; b < N; b++)
+            if (((uint64_t)b & cm) == cm && (f[((uint64_t)b >> q0) & mx] & 1)) { re[b] = -re[b]; im[b] = -im[b]; }
+        return;
+    }
+    QARM_SV_PAR(N)
+    for (b = 0; b < N; b++) {
+        uint64_t v;
+        long c;
+        if (((uint64_t)b & cm) != cm) continue;
+        v = f[((uint64_t)b >> q0) & mx];
+        c = (long)((uint64_t)b ^ (v << q1));
+        if (c > b) {
+            double r = re[b], i = im[b];
+            re[b] = re[c]; im[b] = im[c];
+            re[c] = r; im[c] = i;
+        }
+    }
+}
+
+/* QPHASE under controls: e^(i theta f(x)) */
+static void qarm_sv_xqphase(const qarm_sv *s, double *re, double *im, const qarm_xop *o)
+{
+    long N = 1L << s->n, b;
+    uint64_t mx = (1ULL << o->tb->in_bits) - 1, cm = o->c[0];
+    const uint64_t *f = o->tb->f;
+    double th = o->m[0];
+    int q0 = o->t;
+    QARM_SV_PAR(N)
+    for (b = 0; b < N; b++) {
+        double a, c, sn, r;
+        if (((uint64_t)b & cm) != cm) continue;
+        a = th * (double)f[((uint64_t)b >> q0) & mx];
+        if (a == 0) continue;
+        c = cos(a); sn = sin(a); r = re[b];
+        re[b] = c * r - sn * im[b];
+        im[b] = c * im[b] + sn * r;
+    }
+}
+
+/* a unitary operation (U, TABLE, QPHASE; BARRIER does nothing) on (re, im) */
+static void qarm_sv_xapply(const qarm_sv *s, double *re, double *im, const qarm_xop *o)
+{
+    if (o->kind == QARM_XO_U) qarm_sv_xu(s, re, im, o);
+    else if (o->kind == QARM_XO_TABLE) qarm_sv_xtable(s, re, im, o);
+    else if (o->kind == QARM_XO_QPHASE) qarm_sv_xqphase(s, re, im, o);
+}
+
+/* one gate of a QCIRC table of a 1.6 kind (checked) on (re, im) */
+static void qarm_sv_xgate1(const qarm_sv *s, double *re, double *im, const qarm_gate *g)
+{
+    qarm_xop o[3];
+    int k = qarm_sv_xgate(g, g->angle, 0, o), i;
+    for (i = 0; i < k; i++) qarm_sv_xapply(s, re, im, &o[i]);
+}
+
+/* a condition on the classical register reg (words), QARM_IF_NOT included */
+static int qarm_sv_xtaken(uint32_t cond, const uint64_t *reg)
+{
+    unsigned lo, n, j, v = 0;
+    if (!cond) return 1;
+    lo = QARM_COND_LO(cond); n = QARM_COND_N(cond);
+    for (j = 0; j < n; j++) v |= (unsigned)qarm_sv_bit(reg, lo + j) << j;
+    return (v == QARM_COND_V(cond)) != (int)QARM_COND_NOT(cond);
+}
+
+/* the amplitude updates a checked 1.6 table takes on the simulator, about */
+static double qarm_sv_xwork(const qarm_dcircuit *c, int shots)
+{
+    uint32_t bad;
+    double ops, pre, points = (c->flags & QARM_DC_EXT) ? ((const qarm_xcircuit *)(const void *)c)->points : 1;
+    if (qarm_sv_xcheck(c, &bad, &ops, &pre)) return 1e300;
+    return points * (double)(1L << (c->qubits < 40 ? c->qubits : 40)) * (pre + (double)shots * (ops - pre + 1));
+}
+
+/* a checked 1.6 table on s (2^qubits amplitudes, with tr, ti): the outcomes of every point (5.11's order); 0, or -1
+ * when out of memory */
+static int qarm_sv_xrun(qarm_sv *s, const qarm_dcircuit *c, int shots, uint64_t *out, double (*uniform)(void *),
+                        void *ctx)
+{
+    uint32_t W = qarm_dc_words(c), points = (c->flags & QARM_DC_EXT) ? ((const qarm_xcircuit *)(const void *)c)->points : 1;
+    uint32_t p;
+    long N = 1L << s->n;
+    for (p = 0; p < points; p++) {
+        qarm_xop *o;
+        long n = qarm_sv_xexpand(c, p, &o), pre = 0, i, b;
+        int shot;
+        if (n < 0) return -1;
+        while (pre < n && o[pre].kind != QARM_XO_MEASURE && o[pre].kind != QARM_XO_RESET && o[pre].kind != QARM_XO_PARITY &&
+               !o[pre].cond)
+            pre++;
+        for (b = 0; b < N; b++) s->re[b] = s->im[b] = 0;
+        s->re[0] = 1;
+        for (i = 0; i < pre; i++) qarm_sv_xapply(s, s->re, s->im, &o[i]);
+        for (b = 0; b < N; b++) { s->tr[b] = s->re[b]; s->ti[b] = s->im[b]; }
+        for (shot = 0; shot < shots; shot++) {
+            uint64_t reg[4] = {0, 0, 0, 0};
+            uint32_t w;
+            if (shot)
+                for (b = 0; b < N; b++) { s->re[b] = s->tr[b]; s->im[b] = s->ti[b]; }
+            for (i = pre; i < n; i++) {
+                const qarm_xop *q = &o[i];
+                if (!qarm_sv_xtaken(q->cond, reg)) continue;
+                if (q->kind == QARM_XO_MEASURE) qarm_sv_setbit(reg, q->a, qarm_sv_measure(s, q->t, uniform(ctx)));
+                else if (q->kind == QARM_XO_RESET) {
+                    if (qarm_sv_measure(s, q->t, uniform(ctx))) {
+                        qarm_op x = {QARM_X, q->t, 0, 0, 0, 0, 0, 0};
+                        qarm_sv_apply(s, s->re, s->im, &x, 0);
+                    }
+                } else if (q->kind == QARM_XO_PARITY) {
+                    int par = 0;
+                    unsigned k;
+                    for (k = 0; k < 64; k++) if (q->pm >> k & 1) par ^= qarm_sv_bit(reg, q->a + k);
+                    qarm_sv_setbit(reg, q->t, par);
+                } else
+                    qarm_sv_xapply(s, s->re, s->im, q);
+            }
+            for (w = 0; w < W; w++) out[((size_t)p * (size_t)shots + (size_t)shot) * W + w] = reg[w];
+        }
+        free(o);
+    }
+    return 0;
+}
+
 /* a gate's qubits inside 0 .. n - 1 and different from each other; a table gate as 5.10 says */
 static int qarm_sv_gate_ok(const qarm_gate *g, uint32_t n)
 {
     int k = g->kind, two = k == QARM_G_CX || k == QARM_G_CZ || k == QARM_G_SWAP, three = k == QARM_G_CCX;
     if (qarm_sv_is_table(k)) return !qarm_sv_table_check(g, n);
+    if (qarm_sv_xkind(k)) return qarm_sv_xgate_ok(g, n);                /* 1.6: RZZ, CP, CRZ, MCX, MCZ, BARRIER */
     if (k < 1 || k > QARM_G_LAST || g->q0 >= n) return 0;
     if ((two || three) && (g->q1 >= n || g->q1 == g->q0)) return 0;
     if (three && (g->q2 >= n || g->q2 == g->q0 || g->q2 == g->q1)) return 0;
@@ -691,6 +1277,7 @@ static void qarm_sv_circuit(qarm_sv *s, const qarm_circuit *c)
     s->re[0] = 1;
     for (uint32_t i = 0; i < c->gates; i++) {
         if (qarm_sv_is_table(c->g[i].kind)) { qarm_sv_table(s, s->re, s->im, &c->g[i]); continue; }
+        if (qarm_sv_xkind(c->g[i].kind)) { qarm_sv_xgate1(s, s->re, s->im, &c->g[i]); continue; }   /* 1.6 */
         int k = qarm_sv_lower(&c->g[i], ops);
         for (int j = 0; j < k; j++) qarm_sv_apply(s, s->re, s->im, &ops[j], qarm_sv_angle(&ops[j], &one));
     }
@@ -719,6 +1306,7 @@ static uint64_t qarm_sv_parity_mask(const qarm_gate *g, uint32_t clbits)
 static const char *qarm_sv_dcheck(const qarm_dcircuit *c, uint32_t *bad)
 {
     *bad = 0;
+    if (qarm_sv_xneeded(c)) return qarm_sv_xcheck(c, bad, 0, 0);       /* 1.6 (5.11) */
     if (!c || c->qubits < 1 || c->qubits > 64) return "qubits must be 1 to 64";
     if (c->clbits < 1 || c->clbits > 64) return "clbits must be 1 to 64";
     if (c->flags) return "flags must be 0";
@@ -751,7 +1339,7 @@ static int qarm_sv_dtaken(uint32_t cond, uint64_t reg)
 {
     if (!cond) return 1;
     uint64_t mask = (1ULL << QARM_COND_N(cond)) - 1;
-    return ((reg >> QARM_COND_LO(cond)) & mask) == QARM_COND_V(cond);
+    return (((reg >> QARM_COND_LO(cond)) & mask) == QARM_COND_V(cond)) != (int)QARM_COND_NOT(cond);   /* 1.6: NOT */
 }
 
 /* the first gate that is not the same in every shot */
@@ -778,11 +1366,13 @@ static int qarm_sv_measure(qarm_sv *s, int q, double u)
     return one;
 }
 
-/* shots outcomes (the classical registers); s holds 2^qubits amplitudes and its tr, ti as many. The table checked. */
-static void qarm_sv_dynamic(qarm_sv *s, const qarm_dcircuit *c, int shots, uint64_t *out, double (*uniform)(void *),
-                            void *ctx)
+/* shots outcomes (the classical registers); s holds 2^qubits amplitudes and its tr, ti as many. The table checked.
+ * A 1.6 table: every point's outcomes, in its words (5.11). 0, or -1 out of memory. */
+static int qarm_sv_dynamic(qarm_sv *s, const qarm_dcircuit *c, int shots, uint64_t *out, double (*uniform)(void *),
+                           void *ctx)
 {
     static const double one = 1;
+    if (qarm_sv_xneeded(c)) return qarm_sv_xrun(s, c, shots, out, uniform, ctx);
     long N = 1L << s->n;
     qarm_op ops[16];
     uint32_t pre = qarm_sv_dprefix(c);
@@ -823,11 +1413,13 @@ static void qarm_sv_dynamic(qarm_sv *s, const qarm_dcircuit *c, int shots, uint6
         }
         out[shot] = reg;
     }
+    return 0;
 }
 
 /* the amplitude updates qarm_sv_dynamic takes, about: for a refusal above QARM_SV_D_WORK */
 static double qarm_sv_dwork(const qarm_dcircuit *c, int shots)
 {
+    if (qarm_sv_xneeded(c)) return qarm_sv_xwork(c, shots);
     uint32_t pre = qarm_sv_dprefix(c);
     return (double)(1L << (c->qubits < 40 ? c->qubits : 40)) * ((double)pre + (double)shots * (double)(c->gates - pre + 1));
 }

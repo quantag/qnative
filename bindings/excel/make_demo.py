@@ -38,6 +38,10 @@ H2_EXACT = -1.137306                              # the lowest eigenvalue of tha
 # Water for the sheet Atoms: its atoms (Angstrom), the active space, the Pauli terms of that Hamiltonian, and its lowest
 # energy (PySCF's CASCI energy for 4 electrons in 4 orbitals)
 WATER = (("O", 0, 0, 0.1173), ("H", 0, 0.7572, -0.4692), ("H", 0, -0.7572, -0.4692))
+# The Ising ring of the sheet Lattice, and its lowest energy (exact diagonalization)
+LATTICE_PARAMETERS = (("J", 1), ("h", 1))
+LATTICE_SITES = 6
+LATTICE_EXACT = -7.7274066
 ATOM_ROWS = 8                                    # rows for atoms on the sheet; the empty ones are skipped
 WATER_ACTIVE, WATER_TERMS, WATER_EXACT = (4, 4), 105, -74.970454
 H2_DISTANCES = (0.4, 0.5, 0.6, 0.735, 0.9, 1.1, 1.4, 1.8, 2.3, 3.0)
@@ -152,6 +156,7 @@ def build():
             ("Atoms", "QMOLECULE, QUCCSD: a molecule from its atoms' positions (water), and its energy"),
             ("Bond", "the hydrogen molecule's energy as its bond is stretched, each point from its geometry"),
             ("Dynamics", "QEVOLVE: four spins after a field is switched on"),
+            ("Lattice", "QLATTICE: a ring of spins (the Ising model) from its couplings, and its ground state"),
             ("Portfolio", "QAOA, QANNEAL: three of six assets, chosen for a high return and a low risk"),
             ("Error correction", "QEC: a logical qubit in a code, against the physical error rate; the threshold"))):
         put(ws, f"A{12 + i}", name)
@@ -180,7 +185,8 @@ def build():
                            "QMOLECULE(geometry, [options], [charge], [multiplicity], [electrons], [orbitals])",
                            "QUCCSD(electrons, orbitals, [mapping], [multiplicity], [excitations])",
                            "QEC(code, distance, [rounds], [noise], [shots], [backend])",
-                           "QANNEAL(cost, [reads], [backend])")):
+                           "QANNEAL(cost, [reads], [backend])",
+                           "QLATTICE(model, lattice, [parameters], [options])")):
         put(ws, f"B{31 + i}", f)                     # text: no "=" in front
 
     # ---------------------------------------------------------------- Random
@@ -388,6 +394,36 @@ def build():
     chart.series.append(s)
     finish(chart, "Average magnetization against time", "Time", "Magnetization")
     ws.add_chart(chart, "J5")
+
+    # ---------------------------------------------------------------- Lattice
+    ws = wb.create_sheet("Lattice")
+    widths(ws, A=30, B=14, C=4, D=16, E=14, F=4, G=22, H=12)
+    put(ws, "A1", "A ring of spins from its couplings (QLATTICE)", TITLE)
+    put(ws, "A2", "The Ising model in a transverse field: neighbours are coupled (J), and a field (h) turns the spins. "
+                  "QLATTICE writes the Hamiltonian and a circuit for it; QVQE finds the ground state's energy.", TEXT)
+    head(ws, 4, 1, ("Parameter", "Value"))
+    for r, (name, value) in enumerate(LATTICE_PARAMETERS):
+        inp(ws, f"A{5 + r}", name)
+        inp(ws, f"B{5 + r}", value, "0.00")
+    put(ws, "A8", "Sites", BOLD)
+    inp(ws, "B8", LATTICE_SITES)
+    lattice = '"ising",$B$8,$A$5:$B$6'
+    put(ws, "A10", "Ground state's energy by VQE", BOLD)
+    array(ws, "B10:B10", f'=QVQE(QLATTICE({lattice},"periodic"),QLATTICE({lattice},"periodic ansatz 3"))', "0.000000")
+    put(ws, "A11", "Exact", BOLD)
+    inp(ws, "B11", LATTICE_EXACT, "0.000000")
+    head(ws, 4, 4, ("Pauli term", "Coefficient"))
+    array(ws, f"D5:E{5 + 2 * LATTICE_SITES}", f'=QLATTICE({lattice},"periodic")')
+    head(ws, 4, 7, ("The model", "Value"))
+    array(ws, "G5:H9", f'=QLATTICE({lattice},"periodic info")')
+    for r, text in enumerate((
+            "Other models: heisenberg, xy, hubbard. Other lattices: \"4x3\" (a rectangle), or a range with a row for each "
+            "bond; without the option periodic the ring is an open chain.",
+            "With more sites or another field the Hamiltonian has other rows (\"Pauli terms\" in column H): "
+            "select a range of that many rows for it. For a longer chain give the circuit more layers (\"ansatz 4\").",
+            "The exact value is the lowest energy of this Hamiltonian for a ring of 6 sites with J = 1 and h = 1, "
+            "where the chain is between a magnet and a paramagnet.")):
+        put(ws, f"A{13 + r}", text, NOTE)
 
     # ---------------------------------------------------------------- Portfolio
     ws = wb.create_sheet("Portfolio")

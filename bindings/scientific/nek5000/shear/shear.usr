@@ -1,0 +1,131 @@
+c SPDX-License-Identifier: Apache-2.0
+c Copyright 2026 Quantag IT Solutions GmbH
+c
+c QNative for Nek5000: two shear layers in a periodic box. What sets them rolling up is a perturbation whose
+c amplitudes and phases are numbers measured on qubits (qns_random of the module qnative_scientific): on the
+c backend that the environment variable QNATIVE_BACKEND names, exact when it is not set, ibm for IBM Quantum
+c hardware. Rank 0 draws the 16 numbers and sends them to the other ranks, so a run sends one job at most.
+c-----------------------------------------------------------------------
+      subroutine usrdat3
+      use qnative_scientific
+      implicit none
+      include 'SIZE'
+      include 'PARALLEL'
+      real amp, phase
+      common /qnoise/ amp(8), phase(8)
+      real r(16)
+      logical ok
+      character*300 msg
+      integer k
+
+      if (nid.eq.0) then
+         msg = ' '
+         call qns_random(r, ok, message=msg)
+         if (.not.ok) then
+            write(6,*) 'QNative: ', trim(msg)
+            call exitt
+         endif
+         write(6,*) 'QNative: ', qns_version()
+         write(6,*) 'QNative: 16 numbers measured on qubits:'
+         write(6,'(4f12.6)') r
+      endif
+      call bcast(r, 16*wdsize)
+      do k = 1, 8
+         amp(k) = r(k)
+         phase(k) = r(8 + k)
+      enddo
+
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine useric (ix,iy,iz,ieg)
+      implicit none
+      include 'SIZE'
+      include 'NEKUSE'
+      real amp, phase
+      common /qnoise/ amp(8), phase(8)
+      integer ix,iy,iz,ieg,k
+      real pi, sum
+
+      pi = 4.*atan(1.)
+      if (y.le.0.5) then
+         ux = tanh(30.*(y - 0.25))
+      else
+         ux = tanh(30.*(0.75 - y))
+      endif
+c     uy: 8 waves along x, their amplitudes and phases from the qubits
+      sum = 0.
+      do k = 1, 8
+         sum = sum + amp(k)*sin(2.*pi*(k*x + phase(k)))/k
+      enddo
+      uy = 0.05*sum
+      uz = 0.
+      temp = 0.
+
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine userchk
+      implicit none
+      include 'SIZE'
+      include 'TOTAL'
+      integer lt, n
+      parameter (lt=lx1*ly1*lz1*lelv)
+      real vort, w1, w2
+      common /scrns/ vort(lt,3), w1(lt), w2(lt)
+      real glsc3, ey
+
+c     the vorticity is written as the temperature, for ParaView or VisIt
+      ifto = .true.
+      call comp_vort3(vort, w1, w2, vx, vy, vz)
+      call copy(t, vort, lt)
+
+c     the energy of the cross-stream velocity: it grows as the layers roll up
+      n = lx1*ly1*lz1*nelv
+      ey = 0.5*glsc3(vy, vy, bm1, n)/volvm1
+      if (nid.eq.0 .and. mod(istep, 100).eq.0)
+     $   write(6,'(a,i6,1p2e14.5)') ' cross-stream energy: ',
+     $                              istep, time, ey
+
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine uservp (ix,iy,iz,ieg)
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine userf  (ix,iy,iz,ieg)
+      include 'SIZE'
+      include 'NEKUSE'
+      ffx = 0.
+      ffy = 0.
+      ffz = 0.
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine userq  (ix,iy,iz,ieg)
+      include 'SIZE'
+      include 'NEKUSE'
+      qvol = 0.
+      source = 0.
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine userbc (ix,iy,iz,iside,ieg)
+      include 'SIZE'
+      include 'NEKUSE'
+      ux = 0.
+      uy = 0.
+      uz = 0.
+      temp = 0.
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine usrdat
+      return
+      end
+c-----------------------------------------------------------------------
+      subroutine usrdat2
+      return
+      end
+c-----------------------------------------------------------------------

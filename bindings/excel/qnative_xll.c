@@ -13,6 +13,7 @@
  *   =QAOA(cost, [layers], [shots], [backend], [iterations])        the bits with a small cost (a QUBO)
  *   =QEC(code, distance, [rounds], [noise], [shots], [backend])    error correction: the logical error rate
  *   =QANNEAL(cost, [reads], [backend])                             QAOA's cost by annealing; "dwave": D-Wave
+ *   =QLATTICE(model, lattice, [parameters], [options])             a lattice model's Hamiltonian (Ising, Hubbard, ...)
  *
  * This file is the Excel adapter of the QNative functions (qkernel/core/qnative_core.c has the functions
  * themselves, the same for every host): it turns Excel's values into the core's, a result into a value or an array
@@ -574,6 +575,11 @@ XLL_EXPORT void XLL_CALL QANNEAL(LPXLOPER12 cost, LPXLOPER12 reads, LPXLOPER12 b
 XLL_EXPORT void XLL_CALL QRESULT(LPXLOPER12 ticket, LPXLOPER12 outcomes, LPXLOPER12 again, LPXLOPER12 handle)
 {
     submit(QN_F_RESULT, handle, ticket, outcomes, again, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QLATTICE(LPXLOPER12 model, LPXLOPER12 lattice, LPXLOPER12 parameters, LPXLOPER12 options, LPXLOPER12 handle)
+{
+    submit(QN_F_LATTICE, handle, model, lattice, parameters, options, NULL, NULL);
 }
 
 /* ---------------------------------------------------------------- the add-in */

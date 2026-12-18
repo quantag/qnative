@@ -23,13 +23,14 @@ HELP = "https://docs.qnative.site/runtimes/excel.html"
 
 # the arguments that take a range (or an array) in Excel; the rest are one value
 GRIDS = {"circuit", "outcomes", "hamiltonian", "ansatz", "parameters", "start", "observable", "times", "cost", "oracle",
-         "geometry"}
+         "geometry", "lattice"}
 # arguments the web add-in does not have yet: it is in Microsoft Marketplace certification with these functions, so
 # its metadata stays as submitted until it is listed (then this is emptied and functions.js's NARGS follows)
 HELD = {"QCOUNTS": ["oracle"]}
 # functions it does not have yet, for the same reason (QNative 1.3: molecules); the "geometry" of QMOLECULE is a range
 HELD_FUNCTIONS = {"QMOLECULE", "QUCCSD", "QEC", "QANNEAL",
-                  "QRESULT"}                       # a job's ticket: the web add-in has no quantum computer behind it
+                  "QRESULT",                       # a job's ticket: the web add-in has no quantum computer behind it
+                  "QLATTICE"}
 
 
 def c_table(path=CORE):

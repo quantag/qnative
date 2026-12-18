@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantGames quantum die</title>
+<meta name="claude:search" content="QuantGames quantum die, a two-player demo of quantum teleportation. Alice holds a die that shows all six faces at once and teleports it to Bob, whose screen shows noise until her six bits arrive. Two pixel screens of 128 by 64 points side by side with buttons under each. The 9-qubit circuit runs on a simulator inside the page.">
+<!--SITE_HEAD-->
+<style>
+:root {
+  /* one world: two handheld screens on a dark bench; the amber of a monochrome LCD is the only accent */
+  --bench: #15171c;
+  --case: #23262e;
+  --edge: #353a45;
+  --ink: #ebe8e1;
+  --quiet: #a2a6b0;
+  --lcd: #ff8f1f;
+  --lcd-ink: #1c1000;
+  --display: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;   /* the reader's own fonts: nothing is loaded */
+  --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bench); color: var(--ink); font: 400 16px/1.5 var(--body); padding: 28px 16px 40px; }
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1 { font: 600 28px/1.15 var(--display); margin: 0; letter-spacing: 0.01em; text-wrap: balance; }
+h1 span { color: var(--lcd); }
+.lead { margin: 0; max-width: 65ch; color: var(--quiet); }
+.bench { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.device { background: var(--case); border: 1px solid var(--edge); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.device h2 { font: 600 15px/1 var(--display); margin: 0; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); display: flex; justify-content: space-between; }
+.device h2 b { color: var(--ink); font-weight: 600; }
+canvas { width: 100%; height: auto; aspect-ratio: 2 / 1; image-rendering: pixelated; image-rendering: crisp-edges; background: var(--lcd); border-radius: 6px; border: 6px solid var(--lcd); display: block; }
+.keys { display: flex; gap: 8px; flex-wrap: wrap; }
+button { font: 500 14px/1 var(--display); color: var(--ink); background: transparent; border: 1px solid var(--edge); border-radius: 8px; padding: 11px 14px; cursor: pointer; }
+button:hover { border-color: var(--quiet); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--lcd); outline-offset: 2px; }
+button.main { background: var(--lcd); color: var(--lcd-ink); border-color: var(--lcd); font-weight: 600; flex: 1 1 auto; }
+.jam { display: flex; gap: 10px; align-items: flex-start; background: var(--case); border: 1px solid var(--edge); border-radius: 10px; padding: 12px 14px; }
+.jam input { margin-top: 4px; accent-color: var(--lcd); width: 16px; height: 16px; }
+.jam span { color: var(--quiet); }
+.jam b { color: var(--ink); font-weight: 500; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.notes section { border-top: 2px solid var(--edge); padding-top: 10px; }
+.notes h3 { font: 600 14px/1.2 var(--display); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px; color: var(--lcd); }
+.notes p { margin: 0; color: var(--quiet); font-size: 15px; }
+#failed { color: var(--lcd); }
+.about { display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid var(--edge); padding-top: 14px; font-size: 14px; }
+.about a, .about button { color: var(--quiet); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.about a:hover, .about button:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <h1>QuantGames: the <span>quantum die</span></h1>
+  <p class="lead">Alice holds a die that has not been thrown: three qubits with all six faces at once. Press <b>OK</b> on her device to teleport it. Her die falls apart, six plain bits fly to Bob, and only then does the die land on his screen.</p>
+
+  <div class="bench">
+    <div class="device">
+      <h2><b>Alice</b> sends</h2>
+      <canvas id="screen0" width="128" height="64" aria-label="Alice's screen"></canvas>
+      <div class="keys">
+        <button class="main" id="ok0" type="button">OK</button>
+        <button id="up0" type="button" aria-label="Up">&#9650;</button>
+        <button id="down0" type="button" aria-label="Down">&#9660;</button>
+        <button id="back0" type="button">Back</button>
+      </div>
+    </div>
+    <div class="device">
+      <h2><b>Bob</b> receives</h2>
+      <canvas id="screen1" width="128" height="64" aria-label="Bob's screen"></canvas>
+      <div class="keys">
+        <button class="main" id="ok1" type="button">OK</button>
+        <button id="up1" type="button" aria-label="Up">&#9650;</button>
+        <button id="down1" type="button" aria-label="Down">&#9660;</button>
+        <button id="back1" type="button">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <label class="jam" for="jam">
+    <input type="checkbox" id="jam">
+    <span><b>Jam the radio: Alice's bits never reach Bob.</b> His qubits still hold the die, but all he can read is noise. This is why teleportation sends nothing faster than a radio signal.</span>
+  </label>
+
+  <p id="failed" hidden>This browser could not start the game (WebAssembly is needed).</p>
+
+  <div class="notes">
+    <section>
+      <h3>What runs here</h3>
+      <p>A circuit of 9 qubits on a simulator inside this page: 3 qubits for the die, 3 entangled pairs. Every press of OK uses one run of it. The radio between the two screens is this page.</p>
+    </section>
+    <section>
+      <h3>On two Flipper Zeros</h3>
+      <p>The same game, the same code. The circuit runs on the IBM quantum computer ibm_fez through a small WiFi board, and the six bits go from one Flipper to the other by Sub-GHz radio. All nine qubits are on one chip.</p>
+    </section>
+    <section>
+      <h3>Reading Bob's screen</h3>
+      <p>Bob's three measured bits, xor Alice's three pair bits, are the face minus one in binary. A real device sometimes gives 110 or 111: no face, an error of the hardware. The simulator never does.</p>
+    </section>
+  </div>
+<!--SITE_FOOT-->
+</main>
+<script>
+const WASM = "@WASM@";
+const KEY = { up: 0, down: 1, ok: 4, back: 5 };
+(async () => {
+  let game;
+  try {
+    const bytes = Uint8Array.from(atob(WASM), c => c.charCodeAt(0));
+    game = (await WebAssembly.instantiate(bytes, {})).instance.exports;
+  } catch (e) {
+    document.getElementById("failed").hidden = false;
+    return;
+  }
+  const seed = new Uint32Array(1);
+  crypto.getRandomValues(seed);
+  game.qg_web_init(seed[0] || 1);
+
+  const lit = [0x1c, 0x10, 0x00], dark = [0xff, 0x8f, 0x1f];
+  const screens = [0, 1].map(d => {
+    const ctx = document.getElementById("screen" + d).getContext("2d");
+    return { ctx, image: ctx.createImageData(128, 64) };
+  });
+  function draw() {
+    screens.forEach((s, d) => {
+      const points = new Uint8Array(game.memory.buffer, game.qg_web_screen(d), 128 * 64);
+      const px = s.image.data;
+      for (let i = 0; i < points.length; i++) {
+        const c = points[i] ? lit : dark;
+        px[4 * i] = c[0]; px[4 * i + 1] = c[1]; px[4 * i + 2] = c[2]; px[4 * i + 3] = 255;
+      }
+      s.ctx.putImageData(s.image, 0, 0);
+    });
+  }
+  function press(device, key) {
+    game.qg_web_key(device, key);               // Back on the menu would leave the app: a page has nowhere to go
+    draw();
+  }
+  for (const d of [0, 1])
+    for (const name of Object.keys(KEY))
+      document.getElementById(name + d).addEventListener("click", () => press(d, KEY[name]));
+  document.getElementById("jam").addEventListener("change", e => game.qg_web_block(e.target.checked ? 1 : 0));
+  setInterval(() => { game.qg_web_tick(); draw(); }, 50);   // 20 ticks a second, as on the Flipper
+  draw();
+})();
+</script>
+</body>
+</html>

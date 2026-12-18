@@ -1,0 +1,10 @@
+-2                      spatial dimension (< 0: write a .re2 file)
+1                       number of fields
+#
+#  QNative for Nek5000: a periodic box of 16 x 16 elements with two shear layers
+#
+Box
+-16 -16                                             nelx, nely (< 0: equal spacing with the ratio below)
+0 1 1.                                              x0, x1, ratio
+0 1 1.                                              y0, y1, ratio
+P  ,P  ,P  ,P                                       boundary conditions (3 characters each)

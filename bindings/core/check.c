@@ -87,6 +87,7 @@ int QN_CHECK_MAIN(void)
     qn_result r;
     uint32_t v = qarm_lib_version(), isa = qarm_lib_isa();
 
+    failed = 0;                                  /* a host may run the check again (F Prime: the command SELF_CHECK) */
     qn_init(QN_HOST, NULL, NULL);
     snprintf(line, sizeof line, "libqarm %u.%u.%u, QISA %u.%u, %d-bit, backend %s", (unsigned)(v >> 16),
              (unsigned)(v >> 8 & 255), (unsigned)(v & 255), (unsigned)(isa >> 8), (unsigned)(isa & 255),

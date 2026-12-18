@@ -35,7 +35,7 @@ public final class Quantum {
 
     /** The QNative functions, in the core's order. */
     public static final List<String> FUNCTIONS = java.util.Collections.unmodifiableList(
-            Arrays.asList("QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT"));
+            Arrays.asList("QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"));
 
     // ---------------------------------------------------------------- the functions, typed
 
@@ -285,7 +285,7 @@ public final class Quantum {
         return b.toString();
     }
 
-    /** The version of libqarm and of QISA that the jar's library has: "1.0.0 (QISA 1.5)". */
+    /** The version of libqarm and of QISA that the jar's library has: "1.0.0 (QISA 1.6)". */
     public static String runtime() {
         synchronized (GATE) {
             init();

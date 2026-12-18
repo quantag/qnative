@@ -26,7 +26,7 @@
 #include "nvs_flash.h"
 #include "qfw.h"
 
-#define VERSION "QNative WiFi 1.0"
+#define VERSION "QNative WiFi 1.1"
 #if CONFIG_IDF_TARGET_ESP32S2
 #define PORT UART_NUM_0
 #define PIN_TX 43
@@ -250,7 +250,7 @@ void app_main(void)
             send_line(NULL, ".");
         } else if (qfw_setting(&settings, line)) {
             continue;
-        } else if ((line[0] == 'R' || line[0] == 'A') && line[1] == ' ') {
+        } else if ((line[0] == 'R' || line[0] == 'A' || line[0] == 'T') && line[1] == ' ') {
             snprintf(request, sizeof request, "%s", line); /* the waiting reads the Flipper's next lines into line */
             stop = 0;
             if (join(&settings)) qfw_run_line(&settings, &ibm, request, send_line, NULL);

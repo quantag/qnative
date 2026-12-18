@@ -10,3 +10,7 @@ of this software or of a derivative work must include a readable copy of the att
 The QNative engine (libqarm and the core of the QNative functions), which the bindings call, is not part of this
 repository. It is distributed as binaries in the releases (https://github.com/quantag/qnative-releases) under the
 QNative License.
+
+The DuckDB extension's source includes the C API headers of DuckDB (https://github.com/duckdb/duckdb), Copyright
+2018-2025 Stichting DuckDB Foundation, unmodified in bindings/duckdb/duckdb_capi and licensed under the MIT License
+(bindings/duckdb/duckdb_capi/LICENSE).

@@ -146,5 +146,11 @@ assert.throws(() => q.QANNEAL("0 1 1", 5, "dwave"), (e) => e instanceof QarmErro
 // QRESULT: for jobs on ibm, which the module does not send
 assert.throws(() => q.QRESULT("ibm job x on ibm_fez, 2 qubits, 10 shots"), QarmError);
 assert.throws(() => q.QCOUNTS("h 0", 10, "ibm ticket"), QarmError);
+// QLATTICE: the Ising chain's rows, the Heisenberg ring of four by QVQE with QLATTICE's circuit, a Hubbard model's facts
+assert.deepEqual(q.QLATTICE("ising", 3, "J=1 h=0.5"), [["III", 0], ["IZZ", -1], ["ZZI", -1], ["IIX", -0.5], ["IXI", -0.5], ["XII", -0.5]]);
+const ring = q.QVQE(q.QLATTICE("heisenberg", 4, null, "periodic"), q.QLATTICE("heisenberg", 4, null, "periodic ansatz"))[0][0];
+assert.ok(Math.abs(ring + 2) < 1e-6, `Heisenberg ring ${ring}`);
+assert.deepEqual(q.QLATTICE("hubbard", [[0, 1], [1, 2], [2, 3], [3, 0]], "U=8", "parity info").slice(0, 3), [["sites", 4], ["bonds", 4], ["qubits", 6]]);
+assert.throws(() => q.QLATTICE("potts", 4), (e) => e instanceof QarmError && /ising, heisenberg, xy or hubbard/.test(e.message));
 console.log(`qnative functions: QCOUNTS, QENERGY (H2 -1.137306), QVQE (-1.414214), QEVOLVE, QRAND, QNATIVE, QAOA (cut 4 of 5 edges in ${Math.round(100 * qa[2])}% of the shots, the minimum of a cost of 10 bits ${qb[1].toFixed(3)}), QMOLECULE and QUCCSD (H2 from its atoms ${h2e[0][0].toFixed(6)}, water's Hartree-Fock ${water["Hartree-Fock energy"].toFixed(6)}), QEC (repetition code at p 0.01: d=3 ${e3[0].toExponential(1)}, d=5 ${e5[0].toExponential(1)}), QANNEAL (the cut by simulated annealing)`);
 console.log("ok");

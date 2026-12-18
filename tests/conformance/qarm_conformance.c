@@ -68,9 +68,10 @@ static char why[200];
 
 /* 8. Profiles: each test belongs to one; a profile passes when all its tests pass, and is not claimed when all
  * are skipped */
-enum { P_CORE, P_ORACLE, P_VARIATIONAL, P_CIRCUIT, P_ASYNC, P_DYNAMICS, P_OPEN, P_DYNAMIC, P_PARITY, P_TABLE, NPROFILES };
+enum { P_CORE, P_ORACLE, P_VARIATIONAL, P_CIRCUIT, P_ASYNC, P_DYNAMICS, P_OPEN, P_DYNAMIC, P_PARITY, P_TABLE, P_GATES,
+       P_PROGRAM, P_WIDE, NPROFILES };
 static const char *profile_name[NPROFILES] = {"Core", "Oracle", "Variational", "Circuit", "Async", "Dynamics", "Open",
-                                              "Dynamic", "Parity", "Table"};
+                                              "Dynamic", "Parity", "Table", "Gates", "Program", "Wide"};
 static int prof_pass[NPROFILES], prof_fail[NPROFILES], prof_skip[NPROFILES], current = P_CORE;
 
 static void result(const char *name, int ok)
@@ -130,7 +131,7 @@ static int t_qavail(void)
     PRESERVED();
     features = (uint32_t)r.x[1];
     REQUIRE(features != 0, "W1 = 0: no features");
-    REQUIRE((features & ~QARM_F_ALL_1_5) == 0, "W1 = %#x: bits above QARM_F_TABLE are reserved", features);
+    REQUIRE((features & ~QARM_F_ALL_1_6) == 0, "W1 = %#x: bits above QARM_F_WIDE are reserved", features);
     return 1;
 }
 
@@ -777,7 +778,7 @@ static const qarm_gate dyn_g[] = {
 };
 static const qarm_dcircuit dyn = {3, sizeof dyn_g / sizeof dyn_g[0], 8, 0, dyn_g};
 static const qarm_gate dyn_bad_m[] = {M(0, 4)}, dyn_bad_c[] = {{QARM_G_X, 0, 0, 0, QARM_IF(3, 2, 1), 0}},
-                       dyn_bad_v[] = {{QARM_G_X, 0, 0, 0, QARM_IF(0, 2, 4), 0}}, dyn_bad_k[] = {{22, 0, 0, 0, 0, 0}},
+                       dyn_bad_v[] = {{QARM_G_X, 0, 0, 0, QARM_IF(0, 2, 4), 0}}, dyn_bad_k[] = {{30, 0, 0, 0, 0, 0}},
                        dyn_parity[] = {QARM_PARITY(0, 0, 1, 0)};
 #undef M
 
@@ -805,12 +806,12 @@ static int t_qdcirc(void)
         {3, 1, 4, 0, dyn_bad_m},                 /* MEASURE into clbit 4 of 4 */
         {3, 1, 4, 0, dyn_bad_c},                 /* a condition on clbits 3 and 4 of 4 */
         {3, 1, 4, 0, dyn_bad_v},                 /* the value 4 on two bits */
-        {3, 1, 4, 0, dyn_bad_k},                 /* kind 22 */
-        {3, 1, 4, 1, dyn_g},                     /* flags 1 */
+        {3, 1, 4, 0, dyn_bad_k},                 /* kind 30 */
+        {3, 1, 4, 4, dyn_g},                     /* flags 4 (1 and 2 are 1.6's) */
         {3, 1, 4, 0, dyn_parity},                /* PARITY, refused only where QARM_F_PARITY is not claimed */
     };
     static const char *what[] = {"clbits 0", "MEASURE into a classical bit out of range", "a condition past clbits",
-                                 "a value wider than its bits", "kind 22", "flags 1",
+                                 "a value wider than its bits", "kind 30", "flags 4",
                                  "PARITY (kind 19) without QARM_F_PARITY"};
     for (int k = 0; k < 7 - !!(features & QARM_F_PARITY); k++) {
         regs q = {{0, (uint64_t)(uintptr_t)&bad[k], 4, (uint64_t)(uintptr_t)s}, {0}};
@@ -958,6 +959,179 @@ static int t_qtable(void)
     return 1;
 }
 
+/* ---------------------------------------------------------------- 1.6: gates, programs, wide registers (5.11) */
+#define QPI_ 3.14159265358979323846
+#define M(q, c) {QARM_G_MEASURE, q, c, 0, 0, 0}
+#define G1(k, q, a) {(k), (q), 0, 0, 0, (a)}
+#define G2(k, a, b, ang) {(k), (a), (b), 0, 0, (ang)}
+/* QCIRC on 9 qubits, every one 1 at the end: X q0-q2, MCX q3 on q0-q2; RZZ(pi) between H's on q4 q5;
+ * CP(pi) on q0 q6, CRZ(pi) on q1 q7, MCZ q8 on q0 q1, each between H's on the target; a BARRIER. Every shot 0x1ff. */
+static const qarm_gate gates_g[] = {
+    G1(QARM_G_X, 0, 0), G1(QARM_G_X, 1, 0), G1(QARM_G_X, 2, 0), QARM_MCX(3, 0, 7, 0),
+    G1(QARM_G_H, 4, 0), G1(QARM_G_H, 5, 0), G2(QARM_G_RZZ, 4, 5, QPI_), G1(QARM_G_H, 4, 0), G1(QARM_G_H, 5, 0), QARM_BARRIER,
+    G1(QARM_G_H, 6, 0), G2(QARM_G_CP, 0, 6, QPI_), G1(QARM_G_H, 6, 0),
+    G1(QARM_G_H, 7, 0), G2(QARM_G_CRZ, 1, 7, QPI_), G1(QARM_G_H, 7, 0),
+    G1(QARM_G_H, 8, 0), QARM_MCZ(8, 0, 3, 0), G1(QARM_G_H, 8, 0),
+};
+static const qarm_gate gates_bad[][1] = {
+    {QARM_MCX(0, 0, 1, 0)},                       /* the target among the controls */
+    {{QARM_G_MCX, 1, 0, 0, 0, 1.5}},              /* a mask that is not an integer */
+    {G2(QARM_G_RZZ, 1, 1, 1.0)},                  /* equal qubits */
+    {{QARM_G_BARRIER, 1, 0, 0, 0, 0}},            /* a BARRIER with an operand */
+    {QARM_CALL(0, 1, 0, 0, 0)},                   /* CALL in QCIRC */
+};
+
+static int t_qgates(void)
+{
+    const int shots = 200;
+    uint64_t *s = guarded(8 * shots);
+    qarm_circuit c = {9, sizeof gates_g / sizeof gates_g[0], gates_g};
+    regs r = {{0, (uint64_t)(uintptr_t)&c, shots, (uint64_t)(uintptr_t)s}, {0}};
+    if (!(features & QARM_F_GATES)) {
+        if (!(features & QARM_F_CIRC)) { snprintf(why, sizeof why, "QCIRC not claimed"); return -1; }
+        CLEAN();
+        PACKET(0x02300000, &r);
+        PRESERVED();
+        REQUIRE(r.x[0] != 1, "W0 = 1 for 1.6 gates without QARM_F_GATES");
+        snprintf(why, sizeof why, "1.6 gates not claimed in QAVAIL (refused, as they must be)");
+        return -1;
+    }
+    REQUIRE(features & QARM_F_CIRC, "QARM_F_GATES claimed without QCIRC");
+    CLEAN();
+    PACKET(0x02300000, &r);
+    PRESERVED();
+    REQUIRE(r.x[0] == 1, "W0 = %llu", (unsigned long long)r.x[0]);
+    REQUIRE(guards_ok(8 * shots), "wrote outside the samples");
+    for (int i = 0; i < shots; i++)
+        REQUIRE(s[i] == 0x1ff, "sample %d = %#llx: the circuit gives 0x1ff (MCX, RZZ, CP, CRZ, MCZ, BARRIER)", i,
+                (unsigned long long)s[i]);
+    static const char *what[] = {"an MCX whose target is a control", "an MCX mask that is not an integer",
+                                 "an RZZ on one qubit twice", "a BARRIER with an operand", "CALL in a QCIRC table"};
+    for (int k = 0; k < 5; k++) {
+        qarm_circuit bad = {4, 1, gates_bad[k]};
+        regs q = {{0, (uint64_t)(uintptr_t)&bad, 4, (uint64_t)(uintptr_t)s}, {0}};
+        CLEAN();
+        PACKET(0x02300000, &q);
+        PRESERVED();
+        REQUIRE(q.x[0] == 2, "%s: W0 = %llu, must be 2", what[k], (unsigned long long)q.x[0]);
+    }
+    return 1;
+}
+
+/* QDCIRC, QARM_DC_EXT, 4 qubits, 2 points (theta 0 and pi):
+ *   RY(theta) q0, MEASURE q0 -> c0 (the point's number);
+ *   X q2; H q1; QCONTROL(block 0 = QPHASE(pi f) on q2, f = (0, 1): Z) with control q1; H q1 (phase kickback: q1 = 1);
+ *   CALL(block 1 = X q3) 3 times (q3 = 1); CALL(block 2 = H T on q3), then QADJOINT(block 2) (q3 stays 1);
+ *   X q2 if NOT c0 = 1 (q2 = 0 at point 0, 1 at point 1); MEASURE q1 q2 q3 -> c1 c2 c3.
+ * Every shot of point 0 is 0xa, of point 1 0xf. */
+static const double prog_th[2] = {0, QPI_};
+static const uint64_t prog_f[2] = {0, 1};
+static const qarm_table prog_t[1] = {{1, 1, prog_f}};
+static const qarm_gate prog_b0[] = {QARM_QPHASE(2, 0, QPI_, 0)}, prog_b1[] = {G1(QARM_G_X, 3, 0)},
+                       prog_b2[] = {G1(QARM_G_H, 3, 0), G1(QARM_G_T, 3, 0)}, prog_low[] = {QARM_CALL(0, 1, 0, 0, 0)};
+static const qarm_block prog_b[] = {{1, 0, prog_b0}, {1, 0, prog_b1}, {2, 0, prog_b2}, {1, 0, prog_low}};  /* 3: bad */
+static const qarm_gate prog_g[] = {
+    QARM_PGATE(QARM_G_RY, 0, 0, 0, 1.0, 0), M(0, 0),
+    G1(QARM_G_X, 2, 0), G1(QARM_G_H, 1, 0), QARM_QCONTROL(0, 1, 0), G1(QARM_G_H, 1, 0),
+    QARM_CALL(1, 3, 0, 0, 0), QARM_CALL(2, 1, 0, 0, 0), QARM_QADJOINT(2, 0),
+    {QARM_G_X, 2, 0, 0, QARM_IF_NOT(0, 1, 1), 0}, M(1, 1), M(2, 2), M(3, 3),
+};
+static const qarm_gate prog_bad[][1] = {
+    {QARM_CALL(3, 1, 0, 0, 0)},                   /* block 3 calls block 0, below it */
+    {QARM_QCONTROL(0, 2, 0)},                     /* the control is a qubit of the block */
+    {QARM_CALL(4, 1, 0, 0, 0)},                   /* no block 4 */
+    {QARM_PGATE(QARM_G_H, 0, 0, 0, 1.0, 0)},      /* a parameter on H */
+    {QARM_PGATE(QARM_G_RX, 0, 0, 1, 1.0, 0)},     /* parameter 1 of 1 */
+    {QARM_QPHASE(0, 1, 1.0, 0)},                  /* function table 1 of 1 */
+};
+
+static int t_qprogram(void)
+{
+    const int shots = 100;
+    uint64_t *s = guarded(8 * 2 * shots);
+    qarm_xcircuit x = {4, sizeof prog_g / sizeof prog_g[0], 4, QARM_DC_EXT, prog_g, 1, 2, prog_th, 3, 1, prog_b, prog_t};
+    regs r = {{0, (uint64_t)(uintptr_t)&x, shots, (uint64_t)(uintptr_t)s}, {0}};
+    if (!(features & QARM_F_XCIRC)) {
+        if (!(features & QARM_F_DCIRC)) { snprintf(why, sizeof why, "QDCIRC not claimed"); return -1; }
+        CLEAN();
+        PACKET(0x02290000, &r);
+        PRESERVED();
+        REQUIRE(r.x[0] != 1, "W0 = 1 for an extended table without QARM_F_XCIRC");
+        snprintf(why, sizeof why, "extended tables not claimed in QAVAIL (refused, as they must be)");
+        return -1;
+    }
+    REQUIRE((features & QARM_F_DCIRC) && (features & QARM_F_GATES), "QARM_F_XCIRC claimed without QDCIRC and GATES");
+    CLEAN();
+    PACKET(0x02290000, &r);
+    PRESERVED();
+    REQUIRE(r.x[0] == 1, "W0 = %llu", (unsigned long long)r.x[0]);
+    REQUIRE(guards_ok(8 * 2 * shots), "wrote outside the registers (points x shots)");
+    for (int i = 0; i < 2 * shots; i++)
+        REQUIRE(s[i] == (i < shots ? 0xa : 0xf), "point %d shot %d = %#llx: the circuit gives 0xa, then 0xf (a parameter "
+                "at two points, QCONTROL of a QPHASE, a repeated CALL, QADJOINT, a negated condition)", i / shots,
+                i % shots, (unsigned long long)s[i]);
+    static const char *what[] = {"a block calling one below it", "QCONTROL on a qubit of the block", "CALL past blocks",
+                                 "a parameter on H", "a parameter past params", "QPHASE past tables"};
+    for (int k = 0; k < 6; k++) {
+        qarm_xcircuit bad = {4, 1, 1, QARM_DC_EXT, prog_bad[k], 1, 1, prog_th, 4, 1, prog_b, prog_t};
+        if (k == 0) bad.blocks = 4;
+        else bad.blocks = 3;                     /* the others: blocks 0-2 only, all valid */
+        regs q = {{0, (uint64_t)(uintptr_t)&bad, 4, (uint64_t)(uintptr_t)s}, {0}};
+        CLEAN();
+        PACKET(0x02290000, &q);
+        PRESERVED();
+        REQUIRE(q.x[0] == 2, "%s: W0 = %llu, must be 2", what[k], (unsigned long long)q.x[0]);
+    }
+    return 1;
+}
+
+/* QDCIRC, QARM_DC_WIDE, 2 qubits, 130 classical bits: X q0, MEASURE q0 into bits 0-128; X q1 if bits 127-128 are 3;
+ * MEASURE q1 -> c129. Every shot is the 3 words ~0, ~0, 3. */
+static qarm_gate wide_g[132];
+static int t_qwide(void)
+{
+    const int shots = 50;
+    uint64_t *s = guarded(8 * 3 * shots);
+    int n = 0;
+    wide_g[n++] = (qarm_gate)G1(QARM_G_X, 0, 0);
+    for (int k = 0; k <= 128; k++) wide_g[n++] = (qarm_gate)M(0, (uint8_t)k);
+    wide_g[n++] = (qarm_gate){QARM_G_X, 1, 0, 0, QARM_IF(127, 2, 3), 0};
+    wide_g[n++] = (qarm_gate)M(1, 129);
+    qarm_dcircuit c = {2, (uint32_t)n, 130, QARM_DC_WIDE, wide_g};
+    regs r = {{0, (uint64_t)(uintptr_t)&c, shots, (uint64_t)(uintptr_t)s}, {0}};
+    if (!(features & QARM_F_WIDE)) {
+        if (!(features & QARM_F_DCIRC)) { snprintf(why, sizeof why, "QDCIRC not claimed"); return -1; }
+        CLEAN();
+        PACKET(0x02290000, &r);
+        PRESERVED();
+        REQUIRE(r.x[0] != 1, "W0 = 1 for a wide table without QARM_F_WIDE");
+        REQUIRE(guards_ok(0), "wrote into a buffer it refused");
+        snprintf(why, sizeof why, "wide tables not claimed in QAVAIL (refused, as they must be)");
+        return -1;
+    }
+    REQUIRE(features & QARM_F_DCIRC, "QARM_F_WIDE claimed without QDCIRC");
+    CLEAN();
+    PACKET(0x02290000, &r);
+    PRESERVED();
+    REQUIRE(r.x[0] == 1, "W0 = %llu", (unsigned long long)r.x[0]);
+    REQUIRE(guards_ok(8 * 3 * shots), "wrote outside the registers (3 words a shot)");
+    for (int i = 0; i < shots; i++)
+        REQUIRE(s[3 * i] == ~0ULL && s[3 * i + 1] == ~0ULL && s[3 * i + 2] == 3, "shot %d = %#llx %#llx %#llx: the "
+                "circuit gives ~0 ~0 3", i, (unsigned long long)s[3 * i], (unsigned long long)s[3 * i + 1],
+                (unsigned long long)s[3 * i + 2]);
+    qarm_dcircuit bad = {2, 1, 257, QARM_DC_WIDE, wide_g};
+    regs q = {{0, (uint64_t)(uintptr_t)&bad, 4, (uint64_t)(uintptr_t)s}, {0}};
+    CLEAN();
+    PACKET(0x02290000, &q);
+    PRESERVED();
+    REQUIRE(q.x[0] == 2, "257 classical bits: W0 = %llu, must be 2", (unsigned long long)q.x[0]);
+    return 1;
+}
+#undef M
+#undef G1
+#undef G2
+#undef QPI_
+
 int main(void)
 {
     printf("Q-ARM ISA %d.%d conformance (docs/qarm_isa.md, section 9)\n", QARM_ISA_VERSION_MAJOR,
@@ -996,6 +1170,12 @@ int main(void)
     result("QDCIRC PARITY", t_qparity());
     current = P_TABLE;
     result("ORACLE and PHASE (table oracles)", t_qtable());
+    current = P_GATES;
+    result("RZZ CP CRZ MCX MCZ BARRIER", t_qgates());
+    current = P_PROGRAM;
+    result("QDCIRC programs (parameters, points, QCONTROL, QADJOINT, QPHASE, IF_NOT)", t_qprogram());
+    current = P_WIDE;
+    result("QDCIRC wide registers", t_qwide());
     printf("profiles:");
     for (int p = 0; p < NPROFILES; p++)
         printf(" %s %s%s", profile_name[p],

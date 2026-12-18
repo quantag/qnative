@@ -13,7 +13,7 @@ examples.
 
 | | |
 |---|---|
-| [`docs/qarm_isa.md`](docs/qarm_isa.md) | **The specification** (QISA 1.5): the instructions, their encoding, operands, results and refusals, and the profiles |
+| [`docs/qarm_isa.md`](docs/qarm_isa.md) | **The specification** (QISA 1.6): the instructions, their encoding, operands, results and refusals, and the profiles. QNative's own runtimes implement 1.6 from release v1.20.0; v1.19.0 and earlier implement 1.5 |
 | [`include/qarm_isa.h`](include/qarm_isa.h) | The constants and layouts of the specification, normative and self-contained (C99) |
 | [`include/qarm.h`](include/qarm.h) | The C interface for programs: one function per instruction, with the classical fallbacks a CPU runs |
 | `include/qarm_rt.h`, `qarm_lib.h`, `qarm_sv.h`, `qarm.inc` | The runtime interface, the library interface, the fallbacks' state vector, the assembly macros |

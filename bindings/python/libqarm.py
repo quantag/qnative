@@ -290,10 +290,12 @@ class Library:
 
     def __init__(self, path=None):
         path = path or os.environ.get("QARM_LIB")
-        if not path:                              # beside this file, or in an installation's lib/qarm
+        # beside this file, in the folder lib beside it (the package qnative), or in an installation's lib/qarm
+        if not path:
             here = os.path.dirname(os.path.abspath(__file__))
             inst = os.path.join(here, os.pardir, os.pardir, os.pardir, os.pardir, "lib", "qarm")
-            path = next((os.path.join(d, n) for d in (here, os.path.normpath(inst)) for n in _names()
+            path = next((os.path.join(d, n) for d in (here, os.path.join(here, "lib"), os.path.normpath(inst))
+                         for n in _names()
                          if os.path.exists(os.path.join(d, n))), None)
         if not path:
             path = ctypes.util.find_library("qarm")
@@ -303,7 +305,16 @@ class Library:
         if os.name == "nt" and os.path.dirname(os.path.abspath(path)):
             self._dlldir = os.add_dll_directory(os.path.dirname(os.path.abspath(path)))
         self.path = path
-        c = self._c = ctypes.CDLL(path)
+        try:
+            c = self._c = ctypes.CDLL(path)
+        except OSError:
+            # Linux, the package qnative: where the system has no libgomp.so.1 (OpenMP's runtime), the copy beside
+            # the library is loaded first
+            gomp = os.path.join(os.path.dirname(os.path.abspath(path)), "libgomp.so.1")
+            if not os.path.isfile(gomp):
+                raise
+            ctypes.CDLL(gomp, mode=ctypes.RTLD_GLOBAL)
+            c = self._c = ctypes.CDLL(path)
         P, I, D, U32, U64 = ctypes.c_void_p, ctypes.c_int, ctypes.c_double, ctypes.c_uint32, ctypes.c_uint64
         S, SZ = ctypes.c_char_p, ctypes.c_size_t
         sig = {
@@ -312,6 +323,8 @@ class Library:
             "qarm_lib_last_message": (S, []),
             "qarm_rt_circuit": (I, [ctypes.POINTER(_Circuit), I, ctypes.POINTER(U64)]),
             "qarm_rt_dcircuit": (I, [ctypes.POINTER(_DCircuit), I, ctypes.POINTER(U64)]),
+            "qarm_rt_circuit_qir": (I, [ctypes.POINTER(_Circuit), I, S, SZ]),
+            "qarm_rt_dcircuit_qir": (I, [ctypes.POINTER(_DCircuit), I, S, SZ]),
             "qarm_rt_rand": (I, [P, I]), "qarm_rt_caps": (I, [ctypes.POINTER(_Caps)]),
             "qarm_rt_load": (I, [ctypes.POINTER(_Hamiltonian), ctypes.POINTER(_Ansatz), ctypes.POINTER(P)]),
             "qarm_rt_expect_n": (I, [P, ctypes.POINTER(D), I, I, ctypes.POINTER(D), ctypes.POINTER(D)]),
@@ -401,6 +414,21 @@ class Library:
         if self._c.qarm_rt_dcircuit(ctypes.byref(c), shots, out) < 0:
             raise QarmError(self.last_message)
         return list(out)
+
+    def qir(self, qubits, gates, clbits=None, version=0):
+        """The circuit as QIR text (LLVM IR): QCIRC in the Base Profile, QDCIRC (clbits given) in the Adaptive
+        Profile; version 1 (QIR 1.0), 2 (QIR 2.0) or 0 (the settings', 1 by default)."""
+        g, n = _gates(gates)
+        if clbits is None:
+            c, f = _Circuit(qubits, n, g), self._c.qarm_rt_circuit_qir
+        else:
+            c, f = _DCircuit(qubits, n, clbits, 0, g), self._c.qarm_rt_dcircuit_qir
+        size = f(ctypes.byref(c), version, None, 0)
+        if size < 0:
+            raise QarmError(self.last_message)
+        buf = ctypes.create_string_buffer(size + 1)
+        f(ctypes.byref(c), version, buf, size + 1)
+        return buf.value.decode()
 
     def counts(self, qubits, gates, shots=1000, clbits=None):
         """The shots as {bitstring: count}, the last character qubit (or clbit) 0; clbits: a dynamic circuit."""

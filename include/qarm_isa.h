@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  * Copyright 2026 Quantag IT Solutions GmbH
  *
- * The Q-ARM instruction set, version 1.5 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
+ * The Q-ARM instruction set, version 1.6 (docs/qarm_isa.md): its constants and data layouts, and nothing else.
  * A runtime, a library or a tool includes this header to speak the ISA; include/qarm.h (the library) includes it.
  * Every value here is normative: the section of the specification is named beside it. C99; LP64, little-endian. */
 #ifndef QARM_ISA_H
@@ -11,7 +11,7 @@
 
 /* ---------------------------------------------------------------- 10. Versions */
 #define QARM_ISA_VERSION_MAJOR 1
-#define QARM_ISA_VERSION_MINOR 5
+#define QARM_ISA_VERSION_MINOR 6
 #define QARM_ISA_PACKET_FORMAT 2                 /* the V of word 2 */
 #define QARM_ISA_CAPS_VERSION 1                  /* qarm_capabilities.version */
 
@@ -45,13 +45,17 @@ enum { QARM_F_SEARCH = 1, QARM_F_VQE = 2, QARM_F_MIN = 4, QARM_F_COUNT = 8, QARM
        QARM_F_BV = 64, QARM_F_AMPEST = 128, QARM_F_CIRC = 256, QARM_F_RAND = 512, QARM_F_CAPS = 1024,
        QARM_F_VSAMPLE = 2048, QARM_F_ASYNC = 4096, QARM_F_COLLISION = 8192, QARM_F_EVOLVE = 16384 /* 1.1 */,
        QARM_F_LINDBLAD = 32768 /* 1.2 */, QARM_F_DCIRC = 65536 /* 1.3 */,
-       QARM_F_PARITY = 131072 /* 1.4: QDCIRC's PARITY */, QARM_F_TABLE = 262144 /* 1.5: ORACLE and PHASE gates */ };
+       QARM_F_PARITY = 131072 /* 1.4: QDCIRC's PARITY */, QARM_F_TABLE = 262144 /* 1.5: ORACLE and PHASE gates */,
+       QARM_F_GATES = 524288 /* 1.6: RZZ, CP, CRZ, MCX, MCZ, BARRIER */,
+       QARM_F_XCIRC = 1048576 /* 1.6: QDCIRC's parameters and points, blocks (CALL), negated conditions */,
+       QARM_F_WIDE = 2097152 /* 1.6: QDCIRC up to 256 qubits and classical bits */ };
 #define QARM_F_ALL_1_0 0x3fffu                   /* every bit of 1.0 */
 #define QARM_F_ALL_1_1 0x7fffu                   /* every bit of 1.1 */
 #define QARM_F_ALL_1_2 0xffffu                   /* every bit of 1.2 */
 #define QARM_F_ALL_1_3 0x1ffffu                  /* every bit of 1.3 */
 #define QARM_F_ALL_1_4 0x3ffffu                  /* every bit of 1.4 */
-#define QARM_F_ALL_1_5 0x7ffffu                  /* every bit of 1.5; bits 19-31 are reserved */
+#define QARM_F_ALL_1_5 0x7ffffu                  /* every bit of 1.5 */
+#define QARM_F_ALL_1_6 0x3fffffu                 /* every bit of 1.6; bits 22-31 are reserved */
 
 /* 8. Profiles */
 #define QARM_PROFILE_CORE QARM_F_CAPS
@@ -65,6 +69,9 @@ enum { QARM_F_SEARCH = 1, QARM_F_VQE = 2, QARM_F_MIN = 4, QARM_F_COUNT = 8, QARM
 #define QARM_PROFILE_DYNAMIC QARM_F_DCIRC          /* 1.3: dynamic circuits */
 #define QARM_PROFILE_PARITY QARM_F_PARITY          /* 1.4: classical parity inside a shot */
 #define QARM_PROFILE_TABLE QARM_F_TABLE            /* 1.5: oracles given by a table of values */
+#define QARM_PROFILE_GATES QARM_F_GATES            /* 1.6: two-qubit rotations, multi-controlled gates, barriers */
+#define QARM_PROFILE_PROGRAM QARM_F_XCIRC          /* 1.6: parameters, points, blocks, negated conditions */
+#define QARM_PROFILE_WIDE QARM_F_WIDE              /* 1.6: up to 256 qubits and classical bits */
 
 /* ---------------------------------------------------------------- 5.2 Pauli operators and Hamiltonians */
 /* P(x, z) = i^popcount(x & z) X^x Z^z: on qubit q, I X Z Y for (x_q, z_q) = 00 10 01 11; H = constant + sum c P */
@@ -96,11 +103,13 @@ enum { QARM_G_MEASURE = 17, QARM_G_RESET = 18, QARM_G_PARITY = 19 /* 1.4 */, QAR
 #define QARM_PARITY_MAX_MASK 9007199254740991.0  /* 2^53 - 1: every m an exact double */
 #define QARM_IF(lo, n, v) (0x80000000u | ((uint32_t)(n) - 1u) << 24 | ((uint32_t)(v) & 0xffu) << 8 | (uint32_t)(lo))
 #define QARM_IF_BIT(b, v) QARM_IF(b, 1, v)
-#define QARM_COND_LO(c) ((c) & 0x3fu)
+#define QARM_IF_NOT(lo, n, v) (QARM_IF(lo, n, v) | 0x40000000u)   /* 1.6: when the bits do NOT equal v (an else) */
+#define QARM_COND_LO(c) ((c) & 0xffu)            /* 1.6: up to 255 in a wide table; below 64 otherwise */
 #define QARM_COND_N(c) ((((c) >> 24) & 7u) + 1u)
 #define QARM_COND_V(c) (((c) >> 8) & 0xffu)
-#define QARM_COND_VALID(c) ((c) == 0 || (((c) & 0x78ff00c0u) == 0 && ((c) >> 31)))   /* the bits it may set */
-typedef struct { uint32_t qubits, gates, clbits, flags; const qarm_gate *g; } qarm_dcircuit;   /* 24; flags 0 */
+#define QARM_COND_NOT(c) (((c) >> 30) & 1u)     /* 1.6 */
+#define QARM_COND_VALID(c) ((c) == 0 || (((c) & 0x38ff0000u) == 0 && ((c) >> 31)))   /* the bits it may set (1.6) */
+typedef struct { uint32_t qubits, gates, clbits, flags; const qarm_gate *g; } qarm_dcircuit;   /* 24; flags 5.11 */
 
 /* ---------------------------------------------------------------- 5.10 Table oracles (1.5) */
 /* A classical function f: {0 .. 2^in_bits - 1} -> {0 .. 2^out_bits - 1}, given by its values f[0 .. 2^in_bits - 1].
@@ -123,6 +132,70 @@ static inline const qarm_table *qarm_gate_table(const qarm_gate *g)
     const qarm_table *t;
     memcpy(&t, &g->angle, sizeof t);
     return t;
+}
+
+/* ---------------------------------------------------------------- 5.11 Gates, parameters, blocks, wide circuits (1.6) */
+/* QARM_F_GATES, in QCIRC and QDCIRC tables; exact matrices (a global phase matters under a CALL's control):
+ *   RZZ:     exp(-i angle Z(q0) Z(q1) / 2); q2 = 0
+ *   CP:      diag(1, 1, 1, e^(i angle)) on q0, q1 (control q0, target q1; symmetric); q2 = 0
+ *   CRZ:     RZ(angle) on q1 when q0 is 1; q2 = 0
+ *   MCX/MCZ: X/Z on q0 when every qubit in m << q1 is 1, m = angle (an integer, 1 <= m < 2^53); q0 not one of them;
+ *            q2 = 0. QARM_MCX(target, shift, m, cond), QARM_MCZ(...)
+ *   BARRIER: no operation; nothing is moved, merged or cancelled across it on a device. q0 = q1 = q2 = 0, angle 0 */
+enum { QARM_G_RZZ = 22, QARM_G_CP, QARM_G_CRZ, QARM_G_MCX, QARM_G_MCZ, QARM_G_CALL, QARM_G_BARRIER, QARM_G_QPHASE,
+       QARM_G_XLAST = QARM_G_QPHASE };
+#define QARM_MCX(t, shift, m, cond) {QARM_G_MCX, (uint8_t)(t), (uint8_t)(shift), 0, (cond), (double)(m)}
+#define QARM_MCZ(t, shift, m, cond) {QARM_G_MCZ, (uint8_t)(t), (uint8_t)(shift), 0, (cond), (double)(m)}
+#define QARM_BARRIER {QARM_G_BARRIER, 0, 0, 0, 0, 0}
+/* QARM_F_XCIRC: flags QARM_DC_EXT: the table is a qarm_xcircuit, whose first 24 bytes are a qarm_dcircuit's.
+ *   - points rows of params doubles in theta: the circuit runs shots times for each row (one job on a device);
+ *   - a parameterized gate: kind | QARM_G_PARAM, kind RX, RY, RZ, RZZ, CP, CRZ or QPHASE: its angle is
+ *     angle * theta[k] of the row, k = q2 | bits 16-23 of reserved << 8 (QARM_PGATE builds it, QARM_GATE_PARAM
+ *     reads it);
+ *   - blocks b[0 .. blocks - 1]: gate tables of unitary gates (no MEASURE, RESET, PARITY or condition), that CALL
+ *     applies: CALL(block q0) r = angle times (an integer, 1 <= r <= 2^31), inverted with QARM_CALL_INV in q2
+ *     (QADJOINT), controlled by qubit q1 with QARM_CALL_CTRL (QCONTROL; q1 0 otherwise; the block must not use that
+ *     qubit). Block i may CALL only blocks above i. QARM_CALL(block, r, mods, control, cond) builds it;
+ *     QARM_QCONTROL(block, c, cond) and QARM_QADJOINT(block, cond) are the two modifiers alone;
+ *   - QPHASE (kind 29): |x> -> e^(i angle f(x)) |x>, x on qubits q0 .. q0 + in_bits - 1, f the table t[q1] (its
+ *     values as unsigned integers); q2 = 0. QARM_QPHASE(x, table, theta, cond) builds it.
+ * flags QARM_DC_WIDE (QARM_F_WIDE): 1 to 256 qubits and classical bits; a shot's outcome is (clbits + 63) / 64 words.
+ * The outcomes: out[(point * shots + shot) * words + word]. QARM_IF_NOT (QARM_F_XCIRC) in any QDCIRC table. */
+#define QARM_G_PARAM 0x80u
+enum { QARM_DC_EXT = 1, QARM_DC_WIDE = 2 };
+enum { QARM_CALL_INV = 1, QARM_CALL_CTRL = 2 };
+#define QARM_PGATE(kind, q0, q1, k, scale, cond) {(uint8_t)((kind) | QARM_G_PARAM), (uint8_t)(q0), (uint8_t)(q1), \
+    (uint8_t)((k) & 0xffu), (uint32_t)(cond) | ((uint32_t)(k) >> 8 & 0xffu) << 16, (double)(scale)}
+#define QARM_GATE_PARAM(g) ((uint32_t)(g)->q2 | ((g)->reserved >> 8 & 0xff00u))
+#define QARM_GATE_COND(g) (((g)->kind & QARM_G_PARAM) ? (g)->reserved & ~0x00ff0000u : (g)->reserved)
+#define QARM_CALL(block, r, mods, ctl, cond) {QARM_G_CALL, (uint8_t)(block), (uint8_t)(ctl), (uint8_t)(mods), (cond), \
+    (double)(r)}
+#define QARM_QCONTROL(block, c, cond) QARM_CALL(block, 1, QARM_CALL_CTRL, c, cond)
+#define QARM_QADJOINT(block, cond) QARM_CALL(block, 1, QARM_CALL_INV, 0, cond)
+#define QARM_QPHASE(x, table, theta, cond) {QARM_G_QPHASE, (uint8_t)(x), (uint8_t)(table), 0, (cond), (double)(theta)}
+typedef struct { uint32_t gates, reserved; const qarm_gate *g; } qarm_block;                          /* 16 */
+typedef struct {
+    uint32_t qubits, gates, clbits, flags;       /* as qarm_dcircuit; flags has QARM_DC_EXT */
+    const qarm_gate *g;
+    uint32_t params, points;                     /* theta: points rows of params doubles; 1 <= points <= 4096 */
+    const double *theta;
+    uint32_t blocks, tables;                     /* blocks <= 256, tables <= 256 */
+    const qarm_block *b;
+    const qarm_table *t;                         /* QPHASE's functions */
+} qarm_xcircuit;                                                                                      /* 64 */
+#define QARM_XC_MAX_POINTS 4096
+#define QARM_XC_MAX_PARAMS 65536
+#define QARM_XC_MAX_REPEAT 2147483648.0          /* 2^31 */
+#define QARM_WIDE_MAX 256
+/* the words of one shot's outcome, and the outcomes' words, of a QDCIRC table (its flags read first) */
+static inline uint32_t qarm_dc_words(const qarm_dcircuit *c)
+{
+    return (c->flags & QARM_DC_WIDE) ? (c->clbits + 63) / 64 : 1;
+}
+static inline uint64_t qarm_dc_out_words(const qarm_dcircuit *c, int shots)
+{
+    uint64_t points = (c->flags & QARM_DC_EXT) ? ((const qarm_xcircuit *)(const void *)c)->points : 1;
+    return points * (uint64_t)(shots > 0 ? shots : 0) * qarm_dc_words(c);
 }
 
 /* ---------------------------------------------------------------- 5.7 Time evolution (1.1) */
@@ -168,6 +241,8 @@ QARM_ISA_SIZE(qarm_gate, 16);
 QARM_ISA_SIZE(qarm_circuit, 16);
 QARM_ISA_SIZE(qarm_dcircuit, 24);
 QARM_ISA_SIZE(qarm_table, 16);
+QARM_ISA_SIZE(qarm_block, 16);
+QARM_ISA_SIZE(qarm_xcircuit, 64);
 QARM_ISA_SIZE(qarm_capabilities, 64);
 QARM_ISA_SIZE(qarm_evolution, 64);
 QARM_ISA_SIZE(qarm_lindblad, 72);

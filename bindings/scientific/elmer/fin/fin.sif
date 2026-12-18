@@ -1,0 +1,57 @@
+! SPDX-License-Identifier: Apache-2.0
+! Copyright 2026 Quantag IT Solutions GmbH
+!
+! QNative for Elmer: steady heat in a fin of 7 x 3 elements (32 nodes) heated inside, its base at 350 K and its
+! other sides at 300 K. The heat equation's linear system is solved by the quantum linear solver (QNative.so).
+Header
+  Mesh DB "." "fin"
+End
+
+Simulation
+  Coordinate System = Cartesian 2D
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Post File = fin.vtu
+  Max Output Level = 5
+End
+
+Body 1
+  Equation = 1
+  Material = 1
+  Body Force = 1
+End
+
+Material 1
+  Heat Conductivity = 200.0
+  Density = 2700.0
+End
+
+Body Force 1
+  Heat Source = 50000.0
+End
+
+Equation 1
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+  Before Linsolve = "QNative" "QNativeSolve"
+  ! QNative Backend = String "simulator"     ! left out: $QNATIVE_BACKEND, else exact
+  Linear System Solver = Direct
+  Linear System Direct Method = Banded
+  Nonlinear System Max Iterations = 1
+End
+
+Boundary Condition 1
+  Target Boundaries(1) = 4
+  Temperature = 350.0
+End
+
+Boundary Condition 2
+  Target Boundaries(3) = 1 2 3
+  Temperature = 300.0
+End
