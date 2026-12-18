@@ -1,0 +1,56 @@
+title: Inner products, projectors and change of basis
+lead: The inner product measures how much two states overlap. With it come projectors, the completeness relation and the rule for changing basis, the everyday tools of every quantum calculation.
+
+<h2>The inner product in n dimensions</h2>
+<p>A state of n qubits is a vector with N = 2<sup>n</sup> complex entries. The inner product of two such vectors generalises the two-entry case of <a href="vectors.html">Vectors and kets</a>:</p>
+<div class="eq">⟨ψ|φ⟩ = ψ<sub>0</sub>* φ<sub>0</sub> + ψ<sub>1</sub>* φ<sub>1</sub> + … + ψ<sub>N−1</sub>* φ<sub>N−1</sub></div>
+<p>It has three properties, and every space with such a product (and no holes, a technical condition) is a <b>Hilbert space</b>:</p>
+<ul>
+  <li>Conjugate symmetry: ⟨φ|ψ⟩ = ⟨ψ|φ⟩*.</li>
+  <li>Linearity in the ket: ⟨ψ|(a|φ⟩ + b|χ⟩) = a⟨ψ|φ⟩ + b⟨ψ|χ⟩.</li>
+  <li>Positivity: ⟨ψ|ψ⟩ ≥ 0, and 0 only for the zero vector.</li>
+</ul>
+<p>The conjugation is essential. Without it the "length" of (( 1; i )) would be 1 + i² = 0.</p>
+
+<h2>The Cauchy–Schwarz inequality</h2>
+<div class="eq">|⟨ψ|φ⟩|² ≤ ⟨ψ|ψ⟩ ⟨φ|φ⟩</div>
+<p>For normalized states this says |⟨ψ|φ⟩|² ≤ 1, which is what makes the overlap a probability. Equality holds exactly when the two vectors are multiples of each other: the same physical state. The uncertainty principle in the next module is Cauchy–Schwarz applied to two operators.</p>
+
+<h2>Outer products and projectors</h2>
+<p>A ket times a bra, in that order, is a matrix: the <b>outer product</b>.</p>
+<div class="eq">|0⟩⟨0| = [[1 0; 0 0]]   |1⟩⟨1| = [[0 0; 0 1]]   |0⟩⟨1| = [[0 1; 0 0]]</div>
+<p>For a normalized |φ⟩, the matrix P = |φ⟩⟨φ| is the <b>projector</b> onto |φ⟩: P|ψ⟩ = |φ⟩⟨φ|ψ⟩ keeps the part of |ψ⟩ along |φ⟩ and drops the rest. Projecting twice is the same as once, P² = P. A measurement in quantum mechanics is described by projectors: the probability of the result φ is ⟨ψ|P|ψ⟩ = |⟨φ|ψ⟩|², and afterwards the state is P|ψ⟩, normalized.</p>
+
+<h2>Completeness</h2>
+<p>For any orthonormal basis |e<sub>0</sub>⟩, …, |e<sub>N−1</sub>⟩ the projectors add up to the identity:</p>
+<div class="eq">Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>| = I</div>
+<p>This "resolution of the identity" is the most used trick in quantum mechanics: insert it anywhere and a vector falls apart into its components, |ψ⟩ = Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>|ψ⟩. The probabilities of a measurement add up to 1 for the same reason: Σ |⟨e<sub>k</sub>|ψ⟩|² = ⟨ψ|I|ψ⟩ = 1.</p>
+
+<h2>Changing basis</h2>
+<p>The same state has different components in different bases. In the basis |+⟩ = (|0⟩ + |1⟩)/√2, |−⟩ = (|0⟩ − |1⟩)/√2 the components of |ψ⟩ = α|0⟩ + β|1⟩ are</p>
+<div class="eq">⟨+|ψ⟩ = (α + β)/√2   ⟨−|ψ⟩ = (α − β)/√2</div>
+<p>The matrix that turns old components into new ones has the bras of the new basis as its rows. For the ± basis it is the Hadamard matrix H. This is why a quantum computer, which can only measure in the computational basis, measures in the X basis by applying H first.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="|−⟩ measured in the X basis: always the second basis state"></div>
+<p>The first two gates prepare |−⟩ = Z H|0⟩. The last H changes to the ± basis, where |−⟩ is the second basis vector: the result is always 1.</p>
+
+<h2>Gram–Schmidt</h2>
+<p>From any set of independent vectors one can build an orthonormal basis: take the first and normalize it; from the second subtract its projection on the first and normalize; from the third subtract its projections on the first two; and so on. In quantum chemistry this is how orbitals that overlap are turned into an orthonormal set before they become qubits (Module 7).</p>
+
+<div class="quiz" data-id="ip-1" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>What is |⟨+|0⟩|², the probability of finding |0⟩ in the state |+⟩?</p>
+<p class="quiz__why">⟨+|0⟩ = 1/√2, so the probability is ½.</p>
+</div>
+<div class="quiz" data-id="ip-2" data-answer="1">
+<p>Which of these is true for every projector P = |φ⟩⟨φ| with normalized |φ⟩?</p>
+<ol><li>P is unitary</li><li>P² = P</li><li>P has determinant 1</li><li>P = I</li></ol>
+<p class="quiz__why">P² = |φ⟩⟨φ|φ⟩⟨φ| = |φ⟩⟨φ| because ⟨φ|φ⟩ = 1. A projector in two dimensions has eigenvalues 1 and 0, so it is neither unitary nor of determinant 1.</p>
+</div>
+<div class="quiz" data-id="ip-3" data-type="number" data-answer="0" data-tol="0">
+<p>What is the "length squared" of the vector (( 1; i )) if one forgets to conjugate, that is, 1·1 + i·i?</p>
+<p class="quiz__why">1 + i² = 0: a non-zero vector would have zero length. With the conjugate, 1 + (−i)(i) = 2.</p>
+</div>
+<div class="quiz" data-id="ip-4" data-answer="0">
+<p>What are the components of |1⟩ in the ± basis?</p>
+<ol><li>1/√2 and −1/√2</li><li>1/√2 and 1/√2</li><li>0 and 1</li><li>1 and 0</li></ol>
+<p class="quiz__why">⟨+|1⟩ = 1/√2 and ⟨−|1⟩ = −1/√2, so |1⟩ = (|+⟩ − |−⟩)/√2.</p>
+</div>

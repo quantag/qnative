@@ -1,0 +1,48 @@
+title: Spin
+lead: Spin is an angular momentum that belongs to a particle itself. For the electron it has exactly two values, which makes it nature's own qubit.
+
+<h2>Stern and Gerlach</h2>
+<p>In 1922 Otto Stern and Walther Gerlach in Frankfurt sent a beam of silver atoms through a strongly non-uniform magnetic field. An atom with a small magnetic moment is pushed up or down depending on how the moment points. Classically the moments point every way, and the beam should smear into a band. Instead it split into two separate spots (<a href="experiments.html">The experiments</a>). The magnetic moment of a silver atom, which comes from one unpaired electron, can be found in only two orientations along any axis: up or down.</p>
+<p>In 1925 Uhlenbeck and Goudsmit explained this as an intrinsic angular momentum of the electron, spin ½. Its component along any axis, measured in units of ħ, is +½ or −½. In 1928 Dirac showed that spin is required by relativity (<a href="h-dirac.html">Dirac</a>).</p>
+
+<h2>Spin as a qubit</h2>
+<p>Call spin up along z |0⟩ (often written |↑⟩) and spin down |1⟩. The spin operators along the three axes are the Pauli matrices times ħ/2:</p>
+<div class="eq">S<sub>x</sub> = (ħ/2) X   S<sub>y</sub> = (ħ/2) Y   S<sub>z</sub> = (ħ/2) Z</div>
+<div class="eq">X = [[0 1; 1 0]]   Y = [[0 −i; i 0]]   Z = [[1 0; 0 −1]]</div>
+<p>Spin up along x is |+⟩ = (|0⟩ + |1⟩)/√2, spin up along y is (|0⟩ + i|1⟩)/√2. Every state of a spin ½ is spin up along some direction in space, the direction of its Bloch vector. This is why the Bloch sphere is a real sphere in space for a spin, not just a picture.</p>
+
+<h2>Sequential Stern–Gerlach</h2>
+<p>Three magnets in a row show the whole of quantum measurement:</p>
+<ol>
+  <li>A magnet along z splits the beam. Keep only the up beam: all atoms are now |0⟩.</li>
+  <li>A second magnet along z: all atoms go up. The measurement repeats.</li>
+  <li>A magnet along x instead: half go +x, half −x. Keep the +x beam.</li>
+  <li>A third magnet along z again: half up, half down. The x measurement erased what the first z measurement had established.</li>
+</ol>
+<div class="qsim" data-circuit="h 0" data-title="An up atom measured along x: H, then measure"></div>
+<p>A quantum computer measures only along z, so "measure along x" is written as H followed by a measurement. The atom that left the first magnet as up, |0⟩, gives the 50/50 split of step 3. Write <code>h 0; h 0</code> instead: rotating into the x basis and back <i>without</i> measuring in between restores |0⟩, and the result is always 0. What erased the z information in step 4 was the measurement, not the rotation.</p>
+
+<h2>Spins in a magnetic field</h2>
+<p>A spin in a magnetic field B along z has energy proportional to S<sub>z</sub>: up and down differ by ΔE = gμ<sub>B</sub>B (for the electron, about 0.116 meV, or 28 GHz × h, per tesla). A field along another axis makes the spin precess around it at the frequency ΔE/h, the <b>Larmor frequency</b>. A microwave or radio pulse at exactly this frequency rotates the spin from up to down: <b>magnetic resonance</b>, the physics of MRI scanners and of NMR spectroscopy. The first quantum algorithms on real hardware, in 1998–2001, ran on nuclear spins in molecules controlled by NMR. Spin qubits in silicon, built by Intel and research labs, use single electron spins controlled the same way.</p>
+
+<h2>Higher spins</h2>
+<p>Spin comes in steps of ½: spin 1 has three states (−1, 0, +1), spin 3/2 four, and so on. Particles with half-integer spin are fermions, with integer spin bosons. Systems with more than two levels are called <b>qudits</b>; some quantum computers use them, but most use only two levels, as in this book.</p>
+
+<div class="quiz" data-id="spin-1" data-answer="1">
+<p>Into how many beams does a Stern–Gerlach magnet split a beam of silver atoms?</p>
+<ol><li>One smeared band</li><li>Two</li><li>Three</li><li>As many as there are atoms</li></ol>
+<p class="quiz__why">Two spots: the spin component along the field has two possible values.</p>
+</div>
+<div class="quiz" data-id="spin-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Atoms in the state spin up along x are sent through a magnet along z. What fraction goes up?</p>
+<p class="quiz__why">|+⟩ = (|0⟩ + |1⟩)/√2: half up, half down.</p>
+</div>
+<div class="quiz" data-id="spin-3" data-answer="3">
+<p>Which Pauli matrix is the spin operator along y, up to the factor ħ/2?</p>
+<ol><li>[[0 1; 1 0]]</li><li>[[1 0; 0 −1]]</li><li>[[1 1; 1 −1]]/√2</li><li>[[0 −i; i 0]]</li></ol>
+<p class="quiz__why">Y = [[0 −i; i 0]]. The third matrix is Hadamard, not a spin operator.</p>
+</div>
+<div class="quiz" data-id="spin-4" data-type="number" data-answer="28" data-tol="0.05" data-unit="GHz">
+<p>The electron's spin flips at about 28 GHz per tesla. What is the Larmor frequency in a field of 1 T, in GHz?</p>
+<p class="quiz__why">28 GHz × 1 = 28 GHz, in the microwave range. That is why electron spin qubits are driven with microwaves.</p>
+</div>

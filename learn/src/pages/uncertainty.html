@@ -1,0 +1,49 @@
+title: Uncertainty
+lead: Two observables that do not commute cannot both be sharp. The uncertainty principle follows in three lines from the rules you already know, and a qubit shows it in its simplest form.
+
+<h2>Spread of a measurement</h2>
+<p>Measure an observable A many times on the same state |ψ⟩. The average is ⟨A⟩ = ⟨ψ|A|ψ⟩. The spread is the standard deviation</p>
+<div class="eq">ΔA = √( ⟨A²⟩ − ⟨A⟩² )</div>
+<p>ΔA = 0 exactly when |ψ⟩ is an eigenvector of A: then every measurement gives the same result.</p>
+
+<h2>The Robertson relation</h2>
+<p>For any two observables A and B and any state,</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨[A, B]⟩|</div>
+<p>where [A, B] = AB − BA is the commutator. Howard Robertson proved it in 1929. The proof is the Cauchy–Schwarz inequality of <a href="inner-product.html">Inner products</a> applied to the vectors (A − ⟨A⟩)|ψ⟩ and (B − ⟨B⟩)|ψ⟩, whose lengths are ΔA and ΔB.</p>
+<p>For position and momentum [x, p] = iħ, and the relation becomes Heisenberg's Δx · Δp ≥ ħ/2. If A and B commute, the right side is zero: there are states in which both are sharp, their common eigenvectors.</p>
+
+<h2>A qubit's uncertainty</h2>
+<p>The Pauli matrices do not commute: [X, Z] = −2iY. For a qubit, Robertson gives ΔX · ΔZ ≥ |⟨Y⟩|. A stronger and simpler statement holds for qubits:</p>
+<div class="eq">⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1</div>
+<p>The three averages are the coordinates of the Bloch vector (<a href="bloch-sphere.html">The Bloch sphere</a>), and its length is at most 1. If ⟨Z⟩ = ±1 (sharp in the Z basis) then ⟨X⟩ = ⟨Y⟩ = 0: completely random in the X and Y bases. Tilt the state and you trade sharpness in Z for sharpness in X.</p>
+<div class="qsim" data-circuit="ry 0 pi/4" data-title="Tilted by 45°: partly sharp in Z"></div>
+<div class="qsim" data-circuit="ry 0 pi/4; h 0" data-title="The same state measured in the X basis"></div>
+<p>In the Z basis this state gives 0 with probability cos²(22.5°) ≈ 85%; in the X basis, also 85% for 0. Neither is sharp. Change the angle to 0 and Z becomes sharp while X becomes a coin; change it to pi/2 and the other way round.</p>
+
+<h2>Energy and time</h2>
+<p>A relation ΔE · Δt ≳ ħ/2 is often quoted, but time is not an observable in quantum mechanics, and the relation has a different meaning: a state that changes noticeably in time Δt must have an energy spread of at least about ħ/(2Δt) (Mandelstam and Tamm, 1945). For a quantum computer this sets a speed limit: a gate that flips a qubit in time t needs a drive of energy of order ħ/t. It also explains why short-lived excited states have broad spectral lines.</p>
+
+<h2>What uncertainty is not</h2>
+<ul>
+  <li>It is not a disturbance by clumsy measurement. Heisenberg's first explanation used a microscope that kicks the electron, but the relation holds for the state itself, before any measurement.</li>
+  <li>It is not ignorance of a hidden sharp value. The experiments on Bell's inequality rule out such values (<a href="h-epr-bell.html">EPR, Bell and the experiments</a>).</li>
+</ul>
+
+<div class="quiz" data-id="unc-1" data-answer="1">
+<p>When can two observables be sharp at the same time in some state?</p>
+<ol><li>Never</li><li>When they commute; then they share eigenvectors</li><li>Only for position and momentum</li><li>When their eigenvalues are equal</li></ol>
+<p class="quiz__why">Commuting Hermitian operators have a common basis of eigenvectors, and in each of those both are sharp.</p>
+</div>
+<div class="quiz" data-id="unc-2" data-type="number" data-answer="0" data-tol="0">
+<p>A qubit is in |0⟩. What is ⟨X⟩?</p>
+<p class="quiz__why">|0⟩ = (|+⟩ + |−⟩)/√2: results +1 and −1 with equal probability, so ⟨X⟩ = 0.</p>
+</div>
+<div class="quiz" data-id="unc-3" data-type="number" data-answer="0.8" data-tol="0.001">
+<p>A qubit has ⟨Z⟩ = 0.6 and ⟨Y⟩ = 0, and it is a pure state (Bloch vector of length 1). What is |⟨X⟩|?</p>
+<p class="quiz__why">⟨X⟩² = 1 − 0.36 − 0 = 0.64, so |⟨X⟩| = 0.8.</p>
+</div>
+<div class="quiz" data-id="unc-4" data-answer="2">
+<p>What does Δx · Δp ≥ ħ/2 follow from?</p>
+<ol><li>The finite size of microscopes</li><li>Special relativity</li><li>The commutator [x, p] = iħ and the Cauchy–Schwarz inequality</li><li>The Born rule alone</li></ol>
+<p class="quiz__why">It is Robertson's relation for x and p.</p>
+</div>
