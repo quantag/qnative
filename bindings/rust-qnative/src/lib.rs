@@ -553,7 +553,7 @@ pub fn hamiltonian(terms: &[(&str, f64)]) -> String {
     terms.iter().map(|(p, c)| format!("{p} {}", number(*c))).collect::<Vec<_>>().join("; ")
 }
 
-/// The version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.7)".
+/// The version of libqarm and of QISA that the program carries: "1.0.0 (QISA 1.8)".
 pub fn runtime() -> Result<String> {
     let lib = library()?;
     let _g = GATE.lock().unwrap_or_else(|e| e.into_inner());
