@@ -1,0 +1,33 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quantum Dojo",
+    "description": "Learn qubits in Bitland and win the Yellow Belt. By Quantag, the team behind QNative. NOT AN OFFICIAL MINECRAFT PRODUCT.",
+    "uuid": "b8e1f7f3-50a3-41aa-a95f-3aea87b63f49",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "98d71501-9771-4f19-bee8-09cb3563d58d",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "2cb57a2d-0e57-4d32-b3db-9e28aaea5e5b",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "1.11.0" },
+    { "module_name": "@minecraft/server-ui", "version": "1.2.0" }
+  ],
+  "metadata": {
+    "authors": ["Quantag IT Solutions GmbH"],
+    "license": "Apache-2.0",
+    "url": "https://edu.qnative.site/"
+  }
+}

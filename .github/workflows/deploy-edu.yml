@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'edu/**'
+      - 'minecraft/**'
       - '.github/workflows/deploy-edu.yml'
   workflow_dispatch:
 
@@ -35,6 +36,10 @@ jobs:
 
       - name: Build
         run: python3 edu/build.py
+
+      # Quantum Dojo for Minecraft, linked from the index page
+      - name: Build the Minecraft world
+        run: python3 minecraft/tools/build.py --out edu/site/downloads
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3

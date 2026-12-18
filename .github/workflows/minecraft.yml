@@ -1,0 +1,58 @@
+name: Minecraft world (Quantum Dojo)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'minecraft/**'
+      - '.github/workflows/minecraft.yml'
+  pull_request:
+    paths:
+      - 'minecraft/**'
+      - '.github/workflows/minecraft.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: minecraft
+    steps:
+      # actions/checkout can't fetch SHA-256 repositories, so clone directly
+      - name: Checkout
+        working-directory: .
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ -n "${{ github.event.pull_request.number }}" ]; then
+            git fetch --depth 1 origin "pull/${{ github.event.pull_request.number }}/head"
+            git checkout FETCH_HEAD
+          else
+            git fetch --depth 1 origin "${GITHUB_SHA}" && git checkout FETCH_HEAD
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install the Script API types
+        run: npm install --no-audit --no-fund
+
+      - name: Check the scripts against the stable Script API
+        run: npm run check
+
+      - name: Play the world on a mock game
+        run: npm test
+
+      - name: Build and check the downloads
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          python3 tools/build.py --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuantumDojo
+          path: minecraft/dist/

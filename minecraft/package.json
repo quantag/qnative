@@ -1,0 +1,16 @@
+{
+  "name": "qnative-quantum-dojo",
+  "private": true,
+  "description": "Quantum Dojo: a Minecraft Bedrock and Education world that teaches qubits",
+  "type": "module",
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "test": "node --import ./tests/register.mjs --test tests/*.test.mjs",
+    "build": "python3 tools/build.py"
+  },
+  "devDependencies": {
+    "@minecraft/server": "1.11.0",
+    "@minecraft/server-ui": "1.2.0",
+    "typescript": "5.6.3"
+  }
+}
