@@ -1,16 +1,15 @@
 title: Entanglement
 lead: Two qubits can be linked so that each alone is a perfect coin toss, yet together they always agree. Einstein called it spooky. In BASIQ it takes two lines.
 
-<h2>CNOT: a gate on two qubits</h2>
-<p><code>CNOT c, t</code> (controlled NOT, also written <code>CX</code>) flips the <b>target</b> qubit t when the <b>control</b> qubit c is 1, and leaves it alone when c is 0.</p>
+<h2 id="cnot-a-gate-on-two-qubits">CNOT: a gate on two qubits</h2>
+<p><code>CNOT c, t</code> (controlled NOT, also written <code>CX</code>) flips the <strong>target</strong> qubit t when the <strong>control</strong> qubit c is 1, and leaves it alone when c is 0.</p>
 <pre class="baq">10 QUBITS 2
 20 X 0
 30 CNOT 0, 1
 40 MEASURE 0 INTO A : MEASURE 1 INTO B
 50 PRINT A; B</pre>
 <p>Qubit 0 is 1, so qubit 1 is flipped: the program prints 11. Delete line 20 and it prints 00. So far CNOT is the "if" of ordinary logic.</p>
-
-<h2>Twins</h2>
+<h2 id="twins">Twins</h2>
 <p>Now put the control into superposition first:</p>
 <pre class="baq">10 QUBITS 2
 20 H 0
@@ -22,9 +21,8 @@ lead: Two qubits can be linked so that each alone is a perfect coin toss, yet to
 <pre class="out">1000 runs on the simulator:
    512 x  Alice: 0  Bob: 0
    488 x  Alice: 1  Bob: 1</pre>
-<p>Alice's qubit gives 0 or 1 at random, and Bob's qubit always gives the same. The results 01 and 10 never come. The two qubits are <b>entangled</b>: they no longer have states of their own, only a state together, called a Bell state.</p>
-
-<h2>No arrow for one twin</h2>
+<p>Alice's qubit gives 0 or 1 at random, and Bob's qubit always gives the same. The results 01 and 10 never come. The two qubits are <strong>entangled</strong>: they no longer have states of their own, only a state together, called a Bell state.</p>
+<h2 id="no-arrow-for-one-twin">No arrow for one twin</h2>
 <pre class="baq">10 QUBITS 2
 20 H 0
 30 CNOT 0, 1
@@ -32,11 +30,9 @@ lead: Two qubits can be linked so that each alone is a perfect coin toss, yet to
 50 SHOW 0
 60 SHOW 1</pre>
 <p><code>SHOW</code> shows the pair: 00 and 11, half each. <code>SHOW 0</code> shows qubit 0 alone, and its arrow has length 0: it points nowhere. One half of an entangled pair has no direction of its own. All the information is in the pair.</p>
-
-<h2>Is it just a hidden agreement?</h2>
+<h2 id="is-it-just-a-hidden-agreement">Is it just a hidden agreement?</h2>
 <p>Two gloves in two boxes also "always agree": open one, find a left glove, and you know the other is right. Is entanglement the same? No. In 1964 John Bell showed that measurements at different angles tell the two apart: entangled qubits agree more often than any hidden agreement allows. The <a href="game-chsh.html">CHSH game</a> lets you try it. With gloves the result is fixed in advance; with qubits it is not.</p>
-
-<h2>Three and more</h2>
+<h2 id="three-and-more">Three and more</h2>
 <pre class="baq">10 QUBITS 3
 20 H 0
 30 CNOT 0, 1
@@ -45,8 +41,7 @@ lead: Two qubits can be linked so that each alone is a perfect coin toss, yet to
 60 PRINT A; B; C
 70 RUN 1000 TIMES</pre>
 <p>Three qubits that always agree: 000 or 111, never anything else. This is a GHZ state, named after Greenberger, Horne and Zeilinger. With a loop it grows to any size the computer has.</p>
-
-<h2>More gates on two qubits</h2>
+<h2 id="more-gates-on-two-qubits">More gates on two qubits</h2>
 <ul>
 <li><code>CZ a, b</code> changes the phase when both qubits are 1. It is symmetric: it does not matter which is the control.</li>
 <li><code>SWAP a, b</code> exchanges the states of two qubits.</li>
@@ -56,9 +51,8 @@ lead: Two qubits can be linked so that each alone is a perfect coin toss, yet to
 30 SWAP 0, 1
 40 MEASURE 0 INTO A : MEASURE 1 INTO B
 50 PRINT A; B</pre>
-
-<h2>Your turn</h2>
-<p>Make a pair that always <i>disagrees</i>: when Alice reads 0, Bob reads 1, and the other way round. One gate more than the twins is enough.</p>
+<h2 id="your-turn">Your turn</h2>
+<p>Make a pair that always <em>disagrees</em>: when Alice reads 0, Bob reads 1, and the other way round. One gate more than the twins is enough.</p>
 <details class="answer"><summary>One solution</summary>
 <pre class="baq">10 QUBITS 2
 20 H 0
@@ -68,9 +62,8 @@ lead: Two qubits can be linked so that each alone is a perfect coin toss, yet to
 60 PRINT A; B
 70 RUN 1000 TIMES</pre>
 </details>
-
-<h2>Questions</h2>
-<div class="quiz" data-id="bq8-1" data-type="number" data-answer="0" data-tol="0">
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq8-1" data-answer="0" data-type="number" data-tol="0">
 <p>The twins program runs 1000 times. In how many shots does Alice read 0 and Bob read 1?</p>
 <p class="quiz__why">The Bell state has only 00 and 11. The results 01 and 10 never come.</p>
 </div>

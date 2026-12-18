@@ -21,6 +21,9 @@ learn/
   src/basiq/index.html  the BASIQ editor (quantum BASIC, learn.qnative.site/basiq/): one HTML file with the BASIQ core as
                         wasm, from github.com/quantag/basiq: `python3 web/build.py learn QNATIVE/learn/src/basiq` there;
                         not edited here. Pages show programs live with <pre class="baq">...</pre> (basiq/?embed#p=...)
+  src/pages/basiq-language.html, bq-*.html
+                        the BASIQ tutorial and reference, made from github.com/quantag/basiq docs/ (the one source):
+                        `python3 tools/learn_pages.py QNATIVE/learn/src/pages` there; edit docs/ there, not these pages
   src/assets/qarm/      libqarm.js, wasi.js and libqarm.wasm, copied from cpu-qpu bindings/js: compiles circuits for the device
 ```
 

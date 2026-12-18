@@ -1,7 +1,7 @@
 title: Superposition and RUN
 lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin spinning in the air. A measurement makes it land, and RUN counts how it lands over many runs.
 
-<h2>H: a coin in the air</h2>
+<h2 id="h-a-coin-in-the-air">H: a coin in the air</h2>
 <pre class="baq">10 QUBITS 1
 20 H 0
 30 SHOW 0
@@ -9,8 +9,7 @@ lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin s
 50 PRINT C</pre>
 <p>After <code>H 0</code> the arrow of the Bloch sphere points to the equator, halfway between 0 and 1. The text says P(1) = 0.5: a measurement gives 1 with probability one half. Run the program several times: sometimes it prints 0, sometimes 1.</p>
 <p>The qubit is not secretly 0 or secretly 1 before the measurement, the way a coin under a cup is. Quantum mechanics says the result is decided only when the qubit is measured. Experiments since the 1970s, honoured with the <a href="h-epr-bell.html">Nobel Prize in Physics 2022</a>, have confirmed this.</p>
-
-<h2>RUN: many runs at once</h2>
+<h2 id="run-many-runs-at-once">RUN: many runs at once</h2>
 <p>Pressing Run a thousand times would be tedious. The statement <code>RUN</code> does it for you:</p>
 <pre class="baq">10 QUBITS 1
 20 H 0
@@ -21,10 +20,9 @@ lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin s
 <pre class="out">1000 runs on the simulator:
    511 x  Tails
    489 x  Heads</pre>
-<p>The numbers are close to 500 but rarely exactly 500, just as 1000 real coins rarely give exactly 500 heads. One run is called a <b>shot</b>. Quantum computers are always used like this: a program runs many shots, and the answer is in the counts.</p>
+<p>The numbers are close to 500 but rarely exactly 500, just as 1000 real coins rarely give exactly 500 heads. One run is called a <strong>shot</strong>. Quantum computers are always used like this: a program runs many shots, and the answer is in the counts.</p>
 <p>The rules of RUN: it stands alone on its line, it comes at most once in a program, and the lines after it run once, after the table. <code>RUN</code> without a number makes 1000 shots.</p>
-
-<h2>Interference: H twice</h2>
+<h2 id="interference-h-twice">Interference: H twice</h2>
 <p>If H were a coin toss, two H in a row would be two coin tosses, and the result would still be random. Try it:</p>
 <pre class="baq">10 QUBITS 1
 20 H 0
@@ -34,9 +32,8 @@ lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin s
 60 MEASURE 0 INTO C
 70 PRINT C
 80 RUN 1000 TIMES</pre>
-<p>All 1000 shots give 0. The second H undoes the first. A superposition is not "0 or 1, we don't know which". It is a state with its own direction, and two H turn the arrow back to the north pole. In the language of waves, the two paths to 1 cancel out and the two paths to 0 add up. This is <b>interference</b>, and every quantum algorithm uses it.</p>
-
-<h2>Measuring changes the qubit</h2>
+<p>All 1000 shots give 0. The second H undoes the first. A superposition is not "0 or 1, we don't know which". It is a state with its own direction, and two H turn the arrow back to the north pole. In the language of waves, the two paths to 1 cancel out and the two paths to 0 add up. This is <strong>interference</strong>, and every quantum algorithm uses it.</p>
+<h2 id="measuring-changes-the-qubit">Measuring changes the qubit</h2>
 <pre class="baq">10 QUBITS 1
 20 H 0
 30 MEASURE 0 INTO A
@@ -45,8 +42,7 @@ lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin s
 60 PRINT B
 70 RUN 1000 TIMES</pre>
 <p>Now the result of the second measurement is random again. The measurement in line 30 made the coin land, and the interference of the two H is gone. Measuring a qubit is not just reading it: it changes it. Delete line 30 and run again to compare.</p>
-
-<h2>Your turn</h2>
+<h2 id="your-turn">Your turn</h2>
 <p>Write a program with three qubits, each put into superposition with H and measured, that prints the three results as a number from 0 to 7 (A * 4 + B * 2 + C) and runs 800 times. About how often should each number come?</p>
 <details class="answer"><summary>One solution</summary>
 <pre class="baq">10 QUBITS 3
@@ -56,13 +52,12 @@ lead: The Hadamard gate H puts a qubit into a superposition of 0 and 1: a coin s
 50 RUN 800 TIMES</pre>
 <p>Each of the 8 numbers comes about 100 times. This is a quantum die with eight faces. The <a href="game-die.html">Quantum die</a> game turns it into a six-sided one.</p>
 </details>
-
-<h2>Questions</h2>
-<div class="quiz" data-id="bq6-1" data-type="number" data-answer="0.5" data-tol="0.001">
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq6-1" data-answer="0.5" data-type="number" data-tol="0.001">
 <p>After <code>H 0</code> on a new qubit, what is the probability of measuring 1? Write it as a decimal.</p>
 <p class="quiz__why">H puts the qubit on the equator of the Bloch sphere: 0 and 1 each with probability 0.5.</p>
 </div>
-<div class="quiz" data-id="bq6-2" data-type="number" data-answer="0" data-tol="0">
+<div class="quiz" data-id="bq6-2" data-answer="0" data-type="number" data-tol="0">
 <p>A program applies <code>H 0</code> twice to a new qubit and measures it with RUN 1000 TIMES. How many shots give 1?</p>
 <p class="quiz__why">The second H undoes the first: the qubit is back in 0 and every shot reads 0.</p>
 </div>

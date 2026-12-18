@@ -1,13 +1,12 @@
 title: On a real quantum computer
 lead: Every program of this book so far ran on a simulator, an exact calculation in your browser. One line at the top sends the same program to a quantum computer of IBM Quantum.
 
-<h2>What you need</h2>
+<h2 id="what-you-need">What you need</h2>
 <ol>
 <li>A free IBM Cloud account with an instance of IBM Quantum Platform, plan "Open". It gives a limited amount of quantum computer time per month, enough for the small programs of this book.</li>
-<li>Your <b>API key</b> and the <b>CRN</b> of your instance, both on the dashboard of <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. The page <a href="ibm.html">Run on IBM Quantum</a> explains where to find them.</li>
+<li>Your <strong>API key</strong> and the <strong>CRN</strong> of your instance, both on the dashboard of <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. The page <a href="ibm.html">Run on IBM Quantum</a> explains where to find them.</li>
 </ol>
-
-<h2>The CONFIG line</h2>
+<h2 id="the-config-line">The CONFIG line</h2>
 <pre><code>10 CONFIG QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::"</code></pre>
 <p><code>CONFIG</code> says where <code>RUN</code> runs. <code>QPU=IBM</code> means IBM Quantum, <code>QPU=SIM</code> (the default) the simulator. KEY and CRN are your account, and <code>DEVICE="ibm_marrakesh"</code> picks a device other than the default. The whole program, settings included, stays one <code>.baq</code> file.</p>
 <p>Put your own values in the program below and press Run. A job may wait in IBM's queue for a few minutes; the editor shows its progress.</p>
@@ -20,22 +19,20 @@ lead: Every program of this book so far ran on a simulator, an exact calculation
 70 PRINT A; B
 80 RUN 1000 TIMES</pre>
 <p>The key goes only to IBM: from your browser to iam.cloud.ibm.com for a token and to quantum.cloud.ibm.com for the job. Do not share a program file that still has your key in it. If your browser cannot reach IBM, the program <code>basiq</code> of the QNative release runs the same file on your computer.</p>
-
-<h2>Reading the result</h2>
+<h2 id="reading-the-result">Reading the result</h2>
 <p>A result from IBM names the device and the job, so it can always be told apart from a simulation and looked up in your IBM account:</p>
 <pre class="out">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
    489 x  00
    478 x  11
     19 x  01
     14 x  10</pre>
-<p>(The numbers here are an illustration.) Results the simulator says never happen, like 01 and 10 for the twins, are the device's <b>noise</b>: real qubits are disturbed by their surroundings, and gates and measurements make small errors. A few percent is normal for small programs; longer programs collect more noise. This is the main problem quantum computing works on today.</p>
-
-<h2>What a device can do</h2>
+<p>(The numbers here are an illustration.) Results the simulator says never happen, like 01 and 10 for the twins, are the device's <strong>noise</strong>: real qubits are disturbed by their surroundings, and gates and measurements make small errors. A few percent is normal for small programs; longer programs collect more noise. This is the main problem quantum computing works on today.</p>
+<h2 id="what-a-device-can-do">What a device can do</h2>
 <p>The program runs on the chip as one dynamic circuit: the gates, the measurements in the middle, and the gates chosen by <code>IF</code> on a measurement. Everything the program prints is computed afterwards, for each shot, from the bits the device measured. Because the chip cannot stop and wait for the rest of BASIC in the middle of a shot, three rules hold for the lines before RUN, and the editor names the line when one is broken:</p>
 <ol>
-<li><b>A gate depends on measurements only through IF</b>: <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, or <code>IF A = 1 AND B = 0 THEN ...</code> on variables measured one after the other.</li>
-<li><b>An IF on a measurement chooses gates or prints, not both, and does not jump with GOTO.</b> PRINT and calculations with measured values are free.</li>
-<li><b>Qubit numbers, angles, FOR and GOTO do not depend on measurements</b>, and MEASURE does not stand inside an IF on a measurement.</li>
+<li><strong>A gate depends on measurements only through IF</strong>: <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, or <code>IF A = 1 AND B = 0 THEN ...</code> on variables measured one after the other.</li>
+<li><strong>An IF on a measurement chooses gates or prints, not both, and does not jump with GOTO.</strong> PRINT and calculations with measured values are free.</li>
+<li><strong>Qubit numbers, angles, FOR and GOTO do not depend on measurements</strong>, and MEASURE does not stand inside an IF on a measurement.</li>
 </ol>
 <p>Everything in this book's chapters follows these rules, teleportation included. A program that breaks one still runs on the simulator.</p>
 <pre class="baq">10 CONFIG QPU=IBM, KEY="k", CRN="c"
@@ -45,11 +42,9 @@ lead: Every program of this book so far ran on a simulator, an exact calculation
 50 MEASURE 1 INTO B
 60 RUN 10 TIMES</pre>
 <p>This one is refused before anything is sent: "line 40: on a device, an angle cannot come from a measurement".</p>
-
-<h2>What happens on the way</h2>
+<h2 id="what-happens-on-the-way">What happens on the way</h2>
 <p>IBM's chips only run their own few gates, on qubits that are wired to each other. Before a job is sent, QNative compiles the program for the device: it picks well-calibrated qubits that are connected, and rewrites H, CNOT and the rotations into the device's native gates. The <a href="compiling.html">chapter on compiling</a> shows this for an example. The "Compile to QISA" button of the <a href="basiq/">editor</a> shows the program as QNative's instructions before that step.</p>
-
-<h2>Questions</h2>
+<h2 id="questions">Questions</h2>
 <div class="quiz" data-id="bq11-1" data-answer="1">
 <p>A twins program on IBM Quantum gives 19 times 01. What is the most likely reason?</p>
 <ol><li>The qubits were not entangled</li><li>Noise of the device</li><li>A mistake in BASIQ</li></ol>
