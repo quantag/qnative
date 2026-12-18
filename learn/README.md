@@ -18,6 +18,8 @@ learn/
   src/assets/ibm.js     the reader's IBM Quantum connection and "Run on IBM" (key kept in the browser, sent only to IBM)
   src/assets/q3d/       3D and VR view of circuits (Quantag q3d viewer from quantag/quantum_web, three.js r160 with WebXR, a
                         calibration snapshot of ibm_fez from qiskit-ibm-runtime's FakeFez); loaded only on pages with .q3d-widget
+  src/basiq/index.html  the BASIQ editor (quantum BASIC, learn.qnative.site/basiq/): one HTML file with the BASIQ core as
+                        wasm; built in cpu-qpu by `python3 bindings/basiq/web/build.py learn learn/src/basiq`, not edited here
   src/assets/qarm/      libqarm.js, wasi.js and libqarm.wasm, copied from cpu-qpu bindings/js: compiles circuits for the device
 ```
 
