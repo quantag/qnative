@@ -313,9 +313,19 @@ def snbt(v):
     return s
 
 
-def sign_nbt(lines):
-    msgs = (list(lines) + ["", "", "", ""])[:4]
-    return "{front_text:{messages:[" + ",".join(snbt(m) for m in msgs) + "]}}"
+def label(x, y, z, lines, scale=1.4, color="white"):
+    """Floating text that always faces the player (a text_display entity): far easier to read than a sign.
+    One entity per line, stacked from the top down; x, y, z is the block whose centre holds the lowest line."""
+    out = []
+    step = 0.28 * scale
+    for i, line in enumerate(reversed(lines)):
+        comp = snbt({"text": line, "color": color, "bold": True})
+        out.append(
+            f"summon minecraft:text_display ~{x + 0.5} ~{y + 0.2 + i * step:.2f} ~{z + 0.5} "
+            f"{{text:{comp},billboard:\"center\",background:1426063360,line_width:400,"
+            f"transformation:{{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],"
+            f"translation:[0f,0f,0f],scale:[{scale}f,{scale}f,{scale}f]}},Tags:[\"qd\",\"qd_label\"]}}")
+    return out
 
 
 # ---------------------------------------------------------------- the game
@@ -800,7 +810,11 @@ def build_pack():
         "scoreboard players add #state qd 0"])
     pk.fn("tick", [
         "execute as @a unless score @s qd_lang matches -1.. run function qdojo:hello",
-        "execute if score #state qd matches 0 as @a[limit=1] at @s align xyz run function qdojo:setup",
+        # wait 2 s after the first player appears (the spawn position settles), then stand the dojo on the
+        # ground under them: the top of the terrain, whatever height the player is at
+        "execute if score #state qd matches 0 if entity @a run scoreboard players add #join qd 1",
+        "execute if score #state qd matches 0 if score #join qd matches 40.. as @a[limit=1] at @s align xyz "
+        "positioned over world_surface run function qdojo:setup",
         "execute if score #state qd matches 1 as @e[type=minecraft:marker,tag=qd_o,limit=1] at @s run function qdojo:wait",
         "execute if score #state qd matches 2 as @e[type=minecraft:marker,tag=qd_o,limit=1] at @s run function qdojo:tick_at"])
     pk.fn("hello", ["scoreboard players set @s qd_lang -1",
@@ -830,9 +844,14 @@ def build_pack():
         "unless entity @p[distance=..3] at @p[distance=..64] run tp @s ~1 ~1.5 ~1 facing entity @p eyes"])
     # for teachers: /function qdojo:rebuild builds the dojo again where you stand
     pk.fn("rebuild", ["kill @e[tag=qd]", "kill @e[type=minecraft:marker,tag=qd_o]",
-                      "scoreboard players set #state qd 0", "scoreboard players set #duel.on qd 0",
+                      "scoreboard players set #state qd 0", "scoreboard players set #join qd 0",
+                      "scoreboard players set #duel.on qd 0",
                       "scoreboard players set #tele.ph qd 0"])
     return pk
+
+
+def gen_column_top():
+    return COLUMN + 1
 
 
 def build_lines(pk):
@@ -862,16 +881,15 @@ def build_lines(pk):
     # buttons on pedestals with a sign behind each
     for bid, x, z, sign in pk.buttons:
         back = z + 1 if z >= 0 else z - 1
-        rot = 8 if z >= 0 else 0
         L += [f"setblock ~{x} ~ ~{z} {BLOCK['pedestal']}",
               f"setblock ~{x} ~1 ~{z} {BUTTON_BLOCK}[face=floor,facing=north]",
               f"setblock ~{x} ~ ~{back} {BLOCK['pedestal']}",
-              f"setblock ~{x} ~1 ~{back} minecraft:oak_sign[rotation={rot}]{sign_nbt(sign)}"]
+              *label(x, 1, back, sign)]
     # lanterns: a label in front; the column is drawn by each register's draw function
     for reg, items in pk.lanterns.items():
-        for q, x, z, label, hide in items:
-            if label:
-                L.append(f"setblock ~{x} ~ ~{z - 1} minecraft:oak_sign[rotation=8]{sign_nbt([label])}")
+        for q, x, z, name, hide in items:
+            if name:
+                L += label(x, gen_column_top(), z, [name], scale=1.8, color="yellow")
     # titles at the entrance of each area, facing the walker (west)
     titles = {
         "gate": ["QUANTUM DOJO", "Quanten-Dojo", "-> east / Osten"],
@@ -883,13 +901,12 @@ def build_lines(pk):
     }
     for area, lines in titles.items():
         x = AREA_X[area] - (9 if area not in ("gate", "dojo") else (4 if area == "gate" else 19))
-        L.append(f"setblock ~{x} ~ ~-2 minecraft:oak_sign[rotation=4]{sign_nbt(lines)}")
+        L += label(x, 2, -2, lines, scale=2.2, color="gold")
     L.append(f"setblock ~4 ~ ~3 {BLOCK['pedestal']}")
-    L.append("setblock ~4 ~1 ~3 minecraft:oak_sign[rotation=8]" +
-             sign_nbt(["Made by Quantag", "qnative.site", "Not an official", "Minecraft product"]))
+    L += label(4, 1, 3, ["Made by Quantag", "qnative.site", "Not an official", "Minecraft product"], scale=1.0)
     for st in ("flip", "super", "wave", "twins", "tele", "dojo"):
-        L.append(f"setblock ~{AREA_X[st] + (2 if st != 'dojo' else 0)} ~ ~5 minecraft:oak_sign[rotation=8]" +
-                 sign_nbt(["blue=0 red=1", "blau=0 rot=1", "purple top=twist", "lila oben=Dreh"]))
+        L += label(AREA_X[st] + (2 if st != 'dojo' else 0), 0, 5,
+                   ["blue = 0   red = 1", "blau = 0   rot = 1", "purple top = twist", "lila oben = Dreh"], scale=0.9)
     # heroes
     mob = '{NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,Rotation:[%sf,0f],' \
           'CustomName:%s,Tags:["qd",%s]}'
