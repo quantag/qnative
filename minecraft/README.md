@@ -17,6 +17,8 @@ Lumi the allay leads the player along a road through Bitland, where every lanter
 Each station ends with a question from Sensei Ket. The duel counts for the belt once all five are answered. The lanterns
 are a small simulator of up to three qubits inside the game (`behavior_pack/scripts/sim.js`), not a quantum computer.
 
+For **Minecraft Java Edition** there is the same dojo as a data pack and a ready world: see [java/](java/README.md).
+
 ## Playing it
 
 The files are on [edu.qnative.site](https://edu.qnative.site/#minecraft):
