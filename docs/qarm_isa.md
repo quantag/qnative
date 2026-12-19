@@ -646,7 +646,8 @@ fails, the library MUST take the classical path.
 A check establishes only what it tests:
 - QSEARCH's and QCOLLISION's checks verify the answer completely.
 - QMIN's check verifies the reported cost, not that it is the least.
-- QPERIOD's, QSIMON's and QBV's checks probe four inputs.
+- QPERIOD's and QSIMON's checks verify the answer on the whole domain (2ᵇⁱᵗˢ calls of f, more for QPERIOD's "least").
+- QBV's check fixes s from f on the basis inputs 2ⁱ (under the promise, exactly) and probes four more inputs.
 
 The rest is the "guaranteed" column, which the runtime provides with the stated probability. `W0 = 2` from
 QSEARCH, QPERIOD, QSIMON and QCOLLISION means that nothing was found within the instruction's budget. It is
@@ -669,9 +670,9 @@ All take `X1` = the address of f and `W2` = bits (1 ≤ bits ≤ 31).
 | 0x15 | `QMIN` | `W0 = 1`, `W3` = x, `W4` = cost(x) (signed 32-bit) | x is a least-cost argument with probability ≥ 1/2 per run (Dürr–Høyer) | cost(W3) = W4 |
 | 0x16 | `QCOUNT` | `W0 = 1`, `X3` = M̃, `D0` = ε | \|M̃ − M\| ≤ ε with probability ≥ 8/π², where M = \|{x : f(x) = 1}\| | — |
 | 0x17 | `QAMPEST` | in: `W3` = k (value bits). `W0 = 1`, `D0` = μ̃, `D1` = ε | \|μ̃ − μ\| ≤ ε with probability ≥ 8/π², where μ = 2^−bits Σₓ f(x), f(x) ∈ [0, 2ᵏ) | — |
-| 0x18 | `QPERIOD` | `W0 = 1`, `W3` = r; `W0 = 2`: none found | r > 0 is the least period: f(x + r) = f(x) wherever both are in the domain | f(i) = f(i + r), i = 0…3 |
-| 0x19 | `QSIMON` | `W0 = 1`, `W3` = s ≠ 0; `W0 = 2`: no shift found (a runtime that verifies its candidates on every input, as the reference runtimes do, returns it only when there is none) | f(x) = f(x ⊕ s) for every x | f(i) = f(i ⊕ s), i = 0…3 |
-| 0x1A | `QBV` | `W0 = 1`, `W3` = s | f(x) = s·x ⊕ c (mod 2) for a constant c, if f has that form | f agrees at four probe inputs |
+| 0x18 | `QPERIOD` | `W0 = 1`, `W3` = r; `W0 = 2`: none found | r > 0 is the least period: f(x + r) = f(x) wherever both are in the domain | f(x) = f(x + r) for every x with x + r < 2ᵇⁱᵗˢ, and for no smaller r |
+| 0x19 | `QSIMON` | `W0 = 1`, `W3` = s ≠ 0; `W0 = 2`: no shift found (a runtime that verifies its candidates on every input, as the reference runtimes do, returns it only when there is none) | f(x) = f(x ⊕ s) for every x | f(x) = f(x ⊕ s) for every x < 2ᵇⁱᵗˢ |
+| 0x1A | `QBV` | `W0 = 1`, `W3` = s | f(x) = s·x ⊕ c (mod 2) for a constant c, if f has that form | f(2ⁱ) ⊕ f(0) = sᵢ for every bit i; f agrees at four probe inputs |
 | 0x1B | `QCOLLISION` | `W0 = 1`, `W3` = x, `W4` = y; `W0 = 2`: none found | x ≠ y and f(x) = f(y). Brassard–Høyer–Tapp: O(N^1/3) oracle calls for a two-to-one f. `W0 = 2` after three tries, likely when f is one-to-one | x ≠ y, f(x) = f(y) |
 
 ### 6.3 Variational instructions

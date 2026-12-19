@@ -44,13 +44,13 @@
  *   qarm_caps(&caps)            QCAPS: the coprocessor: features, qubits, backend name, flags (hardware, measured)
  *   qarm_mean(g, bits, k, &err) QAMPEST: the mean of g(x) over all x, g(x) in 0 .. 2^k - 1: amplitude estimation;
  *                               err: its error bound (probability >= 8/pi^2), 0 when computed classically
- *   qarm_period(f, bits, &r)    QPERIOD: the least r > 0 with f(x + r) = f(x): Shor's period finding (quantum Fourier
- *                               transform, continued fractions); checked on f(0..3) only, a probe: that r is a
- *                               period everywhere, and the least, is the runtime's guarantee. 0: none found
- *   qarm_simon(f, bits, &s)     QSIMON: s != 0 with f(x) = f(x ^ s) for all x (Simon); checked on f(0..3) only, a
- *                               probe (all x: the runtime's guarantee). 0: no shift found
+ *   qarm_period(f, bits, &r)    QPERIOD: the least r > 0 with f(x + r) = f(x) for all x, x + r < 2^bits: Shor's
+ *                               period finding (quantum Fourier transform, continued fractions); checked on the
+ *                               whole domain: r is a period, and no smaller r is. 0: none found
+ *   qarm_simon(f, bits, &s)     QSIMON: s != 0 with f(x) = f(x ^ s) for all x (Simon); checked on all 2^bits
+ *                               inputs. 0: no shift found
  *   qarm_bv(f, bits, &s)        QBV: s with f(x) = s.x mod 2 (+ a constant): one query (Bernstein-Vazirani); checked
- *                               on four inputs only, a probe
+ *                               on the bits basis vectors (which fix s) and four more inputs (a probe of the form)
  *   qarm_count(f, bits, &err)   QCOUNT: the number of x with f(x) = 1: quantum counting; err: its error bound, which
  *                               holds with probability >= 8/pi^2 (0 when
  *                               counted classically)
@@ -135,25 +135,45 @@ static inline int qarm__is_collision(int (*f)(int), int bits, int x, int y)
 {
     return x != y && x >= 0 && y >= 0 && x < (1 << bits) && y < (1 << bits) && f(x) == f(y);
 }
-/* checks of QPERIOD's, QSIMON's and QBV's answers, and their classical paths */
-static inline int qarm__is_period(int (*f)(int), int r)
+/* checks of QPERIOD's, QSIMON's and QBV's answers, and their classical paths. The domain is 0 .. 2^bits - 1, as
+ * in the runtimes (qkernel/libqarm/qarm_search.c): r is a period when f(x) = f(x + r) for every x with x + r in
+ * the domain, s a shift when f(x) = f(x ^ s) for every x in it. */
+static inline int qarm__periodic(int (*f)(int), int bits, long r)
 {
-    for (int i = 0; i < 4; i++)
-        if (f(i) != f(i + r)) return 0;
-    return r > 0;
+    long N = 1L << bits;
+    if (r <= 0 || r >= N) return 0;
+    for (long x = 0; x + r < N; x++)
+        if (f((int)x) != f((int)(x + r))) return 0;
+    return 1;
 }
-static inline int qarm__is_shift(int (*f)(int), int s)
+/* QPERIOD's answer: a period on the whole domain, and the least (a smaller r' usually fails at its first inputs) */
+static inline int qarm__is_period(int (*f)(int), int bits, int r)
 {
-    for (int i = 0; i < 4; i++)
-        if (f(i) != f(i ^ s)) return 0;
-    return s != 0;
+    if (!qarm__periodic(f, bits, r)) return 0;
+    for (long d = 1; d < r; d++)
+        if (qarm__periodic(f, bits, d)) return 0;
+    return 1;
 }
+static inline int qarm__is_shift(int (*f)(int), int bits, int s)
+{
+    long N = 1L << bits;
+    if (s <= 0 || s >= N) return 0;
+    for (long x = 0; x < N; x++)
+        if (f((int)x) != f((int)(x ^ s))) return 0;
+    return 1;
+}
+/* QBV's answer: s is fixed by f on the basis vectors 1 << i (under the promise f(x) = s.x + c, exactly), then four
+ * more inputs probe that f has that form */
 static inline int qarm__is_bv(int (*f)(int), int bits, int s)
 {
     static const int probe[4] = {0x5A5A5A5, 0x3333333, 0x0F0F0F0, 0x7FFFFFF};
+    long mask = (1L << bits) - 1;
+    if (s < 0 || (long)s > mask) return 0;
     int b0 = f(0) & 1;
+    for (int i = 0; i < bits; i++)
+        if (((f(1 << i) & 1) ^ b0) != (s >> i & 1)) return 0;
     for (int i = 0; i < 4; i++) {
-        int x = probe[i] & (int)((1L << bits) - 1), p = 0;
+        int x = probe[i] & (int)mask, p = 0;
         for (int v = x & s; v; v &= v - 1) p ^= 1;
         if ((f(x) & 1) != (p ^ b0)) return 0;
     }
@@ -161,15 +181,15 @@ static inline int qarm__is_bv(int (*f)(int), int bits, int s)
 }
 static inline int qarm__period(int (*f)(int), int bits, int *r)
 {
-    for (long v = 1; v < (1L << bits); v++)
-        if (qarm__is_period(f, (int)v)) { *r = (int)v; return 1; }
+    for (long v = 1; v < (1L << bits); v++)              /* the least period: no divisor check needed */
+        if (qarm__periodic(f, bits, v)) { *r = (int)v; return 1; }
     return 0;
 }
 static inline int qarm__simon(int (*f)(int), int bits, int *s)
 {
     int f0 = f(0);
     for (long v = 1; v < (1L << bits); v++)            /* s is f(0)'s other input: f(0) = f(0 ^ s) */
-        if (f((int)v) == f0 && qarm__is_shift(f, (int)v)) { *s = (int)v; return 1; }
+        if (f((int)v) == f0 && qarm__is_shift(f, bits, (int)v)) { *s = (int)v; return 1; }
     return 0;
 }
 static inline int qarm__bv(int (*f)(int), int bits, int *s)
@@ -547,14 +567,14 @@ static inline long qarm__structure(unsigned op, int (*f)(int), int bits, int *ou
 static inline int qarm_period(int (*f)(int), int bits, int *r)
 {
     long s = qarm__structure(0x18, f, bits, r);
-    if (s == 1 && qarm__is_period(f, *r)) return 1;
+    if (s == 1 && qarm__is_period(f, bits, *r)) return 1;
     if (s == 2) return 0;
     return qarm__period(f, bits, r);
 }
 static inline int qarm_simon(int (*f)(int), int bits, int *sh)
 {
     long s = qarm__structure(0x19, f, bits, sh);
-    if (s == 1 && qarm__is_shift(f, *sh)) return 1;
+    if (s == 1 && qarm__is_shift(f, bits, *sh)) return 1;
     if (s == 2) return 0;
     return qarm__simon(f, bits, sh);
 }
