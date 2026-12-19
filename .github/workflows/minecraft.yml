@@ -56,3 +56,41 @@ jobs:
         with:
           name: QuantumDojo
           path: minecraft/dist/
+
+  # Minecraft Java Edition: the same dojo as a data pack (minecraft/java)
+  java:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: minecraft/java
+    env:
+      CI: "1"
+    steps:
+      - name: Checkout
+        working-directory: .
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" .
+          if [ -n "${{ github.event.pull_request.number }}" ]; then
+            git fetch --depth 1 origin "pull/${{ github.event.pull_request.number }}/head"
+            git checkout FETCH_HEAD
+          else
+            git fetch --depth 1 origin "${GITHUB_SHA}" && git checkout FETCH_HEAD
+          fi
+
+      # Mojang's command trees and registries for each checked version, from misode/mcmeta (tags never change)
+      - uses: actions/cache@v4
+        with:
+          path: minecraft/java/.cache
+          key: mcmeta-${{ hashFiles('minecraft/java/gen.py') }}
+          restore-keys: mcmeta-
+
+      - name: Check every command against Minecraft's command tree and play the world on a model
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Build the downloads
+        run: python3 build.py --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuantumDojo-Java
+          path: minecraft/java/dist/

@@ -39,7 +39,9 @@ jobs:
 
       # Quantum Dojo for Minecraft, linked from the index page
       - name: Build the Minecraft world
-        run: python3 minecraft/tools/build.py --out edu/site/downloads
+        run: |
+          python3 minecraft/tools/build.py --out edu/site/downloads
+          python3 minecraft/java/build.py --out edu/site/downloads
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3
