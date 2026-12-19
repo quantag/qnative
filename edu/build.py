@@ -34,7 +34,7 @@ NAV = [
     ("8. Measurement-based and topological", ["stabilizers", "mbqc", "surface-code", "topological-qubits"]),
 ]
 # pages outside the course: in no menu and no pager, linked from the footer
-EXTRA = ["privacy"]
+EXTRA = ["privacy", "dojo", "dojo-de"]
 # the Excel workbook of each lesson: src/workbooks.json, {page: {file, sheet, tasks}}; the files in src/downloads
 WORKBOOKS = json.loads((SRC / "workbooks.json").read_text(encoding="utf-8"))
 ADDIN = "https://docs.qnative.site/runtimes/excel.html"
@@ -141,6 +141,8 @@ def build():
                 .replace("{{jsonld}}", jsonld)
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
+        if name.endswith("-de"):
+            page = page.replace('<html lang="en">', '<html lang="de">', 1)
         (OUT / f"{name}.html").write_text(page, encoding="utf-8")
     # for search engines: the lessons at the portal's public address
     urls = ["" if p == "index" else f"{p}.html" for p in order]

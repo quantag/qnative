@@ -11,6 +11,7 @@ import random
 import re
 
 BUTTON_TICKS = 20  # a stone button stays powered for 20 ticks
+GROUND_Y = -61     # the top block of a superflat world (grass)
 
 
 def split(s):
@@ -163,6 +164,12 @@ class World:
 
     # ------------------------------------------------------------ coordinates and selectors
 
+    def surface(self, pos):
+        """world_surface: one above the highest block of the column; the model's ground is GROUND_Y."""
+        x, z = math.floor(pos[0]), math.floor(pos[2])
+        ys = [y for (bx, y, bz) in self.blocks if bx == x and bz == z]
+        return max([GROUND_Y] + ys) + 1
+
     def coords(self, t, ctx):
         out = []
         for k, v in enumerate(t[:3]):
@@ -314,6 +321,9 @@ class World:
             elif w == "at":
                 ctxs = [Ctx(c.who, e.pos) for c in ctxs for e in self.select(t[i + 1], c)]
                 i += 2
+            elif w == "positioned" and t[i + 1] == "over":
+                ctxs = [Ctx(c.who, [c.pos[0], self.surface(c.pos), c.pos[2]]) for c in ctxs]
+                i += 3
             elif w == "positioned":
                 if t[i + 1] == "as":
                     ctxs = [Ctx(c.who, e.pos) for c in ctxs for e in self.select(t[i + 2], c)]

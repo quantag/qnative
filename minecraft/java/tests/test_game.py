@@ -27,9 +27,10 @@ class Game:
 
     def __init__(self, seed=1, lang="en", players=("Alex",)):
         self.w = mcsim.World(FILES, seed=seed)
-        self.players = [self.w.add_player(n, (0.5, Y, 0.5 + 3 * i)) for i, n in enumerate(players)]
+        # the first player spawns a little in the air, as can happen: the dojo still stands on the ground
+        self.players = [self.w.add_player(n, (0.5, Y + 2.3, 0.5 + 3 * i)) for i, n in enumerate(players)]
         self.p = self.players[0]
-        self.w.tick(45)
+        self.w.tick(85)
         assert self.w.score("#state") == 2, "the dojo was not built"
         self.o = next(e for e in self.w.entities if "qd_o" in e.tags).pos
         for q in self.players:
@@ -148,6 +149,11 @@ class PackTest(unittest.TestCase):
             for q, x, z, label, hide in items:
                 spots += [(x, k, z) for k in range(gen.COLUMN + 1)]
         self.assertEqual(len(spots), len(set(spots)))
+        # every button has a floating label above the block behind it
+        labels = {(round(e.pos[0] - g.o[0] - 0.5), round(e.pos[2] - g.o[2] - 0.5))
+                  for e in g.w.entities if "qd_label" in e.tags}
+        for bid, (x, z) in BUTTONS.items():
+            self.assertIn((x, z + (1 if z >= 0 else -1)), labels, bid)
         # every button really stands on a pedestal
         for bid in BUTTONS:
             p = g.pos(bid)
@@ -258,7 +264,8 @@ class SimulatorTest(unittest.TestCase):
 class StationsTest(unittest.TestCase):
     def test_world_is_built_once_with_heroes_and_forceloads_cleanly(self):
         g = Game()
-        kinds = sorted(e.type for e in g.w.entities if "qd" in e.tags)
+        self.assertEqual(g.o[1], Y)    # on the ground, not where the player floated
+        kinds = sorted(e.type for e in g.w.entities if "qd" in e.tags and "qd_label" not in e.tags)
         self.assertEqual(kinds, ["minecraft:allay", "minecraft:villager", "minecraft:villager", "minecraft:villager"])
         self.assertEqual([f[0] for f in g.w.forceloaded], ["add", "remove"])
         self.assertIn("The Quantum Dojo is ready", g.said())
