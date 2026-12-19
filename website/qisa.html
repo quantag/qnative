@@ -197,6 +197,11 @@
     <p class="sub">A quantum program is usually thousands of gates written for one machine. QISA gives you a few dozen
       commands that say what you want: search, find the minimum, count, find a period, evolve in time, run a circuit.
       The runtime turns each command into the gates of the machine it runs on.</p>
+    <p class="sub"><b>QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational
+      primitives and preserves their specified semantics across heterogeneous execution backends.</b> Each command means
+      the same thing everywhere, as the specification defines it: exact on a simulator, up to the noise on a real
+      quantum computer, and exact for the chosen formula where a command approximates a physical evolution.
+      <a href="https://docs.qnative.site/fundamentals.html#what-the-commands-promise-specified-semantics">What the commands promise</a></p>
     <div class="layers">
       <div class="langs">
         <div class="box">BASIQ</div>
