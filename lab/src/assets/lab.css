@@ -34,3 +34,9 @@
 .lab3d__at { font-size: 13px; color: var(--fg-muted); flex: 1 1 100%; font-family: "JetBrains Mono", monospace; overflow-wrap: anywhere; }
 .lab3d__phase { display: inline-block; width: 90px; height: 10px; border-radius: 5px; vertical-align: middle; margin-right: 6px;
   background: linear-gradient(90deg, hsl(0 75% 55%), hsl(60 75% 55%), hsl(120 75% 55%), hsl(180 75% 55%), hsl(240 75% 55%), hsl(300 75% 55%), hsl(360 75% 55%)); }
+.duo__head { gap: 12px; }
+.duo__key { width: 130px; text-transform: uppercase; font-family: "JetBrains Mono", monospace; }
+.duo__hex { flex: 1 1 220px; text-transform: uppercase; font-family: "JetBrains Mono", monospace; }
+.duo__n { width: 76px; }
+.duo__say { font-size: 18px; background: var(--code-bg); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 14px; }
+.game-duo input:not([type=range]) { background: var(--code-bg); color: var(--fg); border: 1px solid var(--card-border); border-radius: 6px; padding: 6px 9px; font: inherit; }

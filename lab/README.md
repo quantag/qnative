@@ -19,7 +19,10 @@ lab/
   src/assets/lab.js     picks the circuit of <page>.html?c=<id>, loads the views below
   src/assets/views/     the MBQC view (mbqc.js) and the state-geometry view (geometry.js) in three.js; core.js holds
                         the computations (circuit -> measurement pattern, the state after each gate, PCA) without DOM
+                        duo.js + duo-core.js: teleportation for two players on two devices, no server (the session key
+                        stands in for the Bell pairs, Alice says her bits); see game-teleport.html
   tests/test_views.mjs  node lab/tests/test_views.mjs: every pattern, run with all results 0, gives the circuit's state
+  tests/test_duo.mjs    node lab/tests/test_duo.mjs: keys, states and words for two players, the protocol on the simulator
 ```
 
 The MBQC and geometry views replace the old Quantag labs q3d2 and qgx, which sent the circuit to Quantag servers; here
