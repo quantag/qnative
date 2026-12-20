@@ -238,6 +238,209 @@
   </div>
 </div>
 
+<!-- 1b. COMMANDS, NOT GATES -->
+<section class="alt" id="why">
+  <div class="wrap">
+    <div class="eyebrow">Commands, not gates</div>
+    <h2>Algorithms talk to the quantum computer through a few commands</h2>
+    <p class="sub">The usual way, every algorithm is wired to the quantum processor gate by gate. With QNative an algorithm calls a small set of QISA commands, and the runtime turns each command into the gates of the machine it runs on.</p>
+    <div style="margin-top:34px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Classic: an algorithm is wired to the QPU gate by gate. QNative: algorithms call a few QISA commands, and the runtime turns each command into gates." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<linearGradient id="qpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2766"/><stop offset="1" stop-color="#141B4D"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="830" fill="#11173F"/>
+<text x="60" y="52" font-size="13" fill="#F5C451" text-anchor="start" font-weight="600" letter-spacing="3">CLASSIC</text>
+<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Every algorithm is written by hand as thousands of gates</text>
+<rect x="60" y="110" width="230" height="200" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
+<text x="175.0" y="210.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">Algorithm</text>
+<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">written gate by gate</text>
+<rect x="880" y="110" width="260" height="200" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
+<text x="1010.0" y="144" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
+<line x1="898" y1="178.0" x2="1122" y2="178.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="967.6666666666666" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<line x1="898" y1="208.0" x2="1122" y2="208.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="934.3333333333334" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1001.0" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<line x1="898" y1="238.0" x2="1122" y2="238.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="934.3333333333334" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="967.6666666666666" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="1034.3333333333333" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1067.6666666666667" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1101.0" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<line x1="898" y1="268.0" x2="1122" y2="268.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="934.3333333333334" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1001.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1067.6666666666667" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1101.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<text x="1010.0" y="330" font-size="12.5" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">gates</text>
+<path d="M290,260.0 C380.2,242.9 738.3,219.0 880,175.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,184.9 C413.0,187.3 755.4,244.5 880,289.7" fill="none" stroke="#F5C451" stroke-opacity="0.25" stroke-width="1.1"/>
+<path d="M290,186.9 C440.5,225.2 601.1,106.3 880,259.6" fill="none" stroke="#F5C451" stroke-opacity="0.20" stroke-width="1.1"/>
+<path d="M290,166.6 C505.4,141.7 727.2,126.2 880,261.8" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,136.8 C567.1,328.2 638.3,329.6 880,253.7" fill="none" stroke="#F5C451" stroke-opacity="0.18" stroke-width="1.1"/>
+<path d="M290,176.2 C540.6,186.7 592.5,241.3 880,285.9" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,176.9 C467.7,115.5 716.0,330.1 880,193.0" fill="none" stroke="#F5C451" stroke-opacity="0.27" stroke-width="1.1"/>
+<path d="M290,131.5 C407.3,283.8 720.2,155.5 880,175.4" fill="none" stroke="#F5C451" stroke-opacity="0.21" stroke-width="1.1"/>
+<path d="M290,287.1 C415.7,95.4 787.8,123.9 880,220.9" fill="none" stroke="#F5C451" stroke-opacity="0.36" stroke-width="1.1"/>
+<path d="M290,153.9 C477.9,144.8 580.5,111.8 880,174.9" fill="none" stroke="#F5C451" stroke-opacity="0.32" stroke-width="1.1"/>
+<path d="M290,253.8 C587.3,204.2 746.8,186.8 880,219.1" fill="none" stroke="#F5C451" stroke-opacity="0.19" stroke-width="1.1"/>
+<path d="M290,197.4 C565.6,296.1 690.3,88.2 880,199.8" fill="none" stroke="#F5C451" stroke-opacity="0.25" stroke-width="1.1"/>
+<path d="M290,168.8 C420.9,306.1 768.8,93.3 880,195.0" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,220.5 C458.7,314.2 656.1,285.6 880,288.9" fill="none" stroke="#F5C451" stroke-opacity="0.38" stroke-width="1.1"/>
+<path d="M290,209.1 C416.4,307.2 602.1,320.4 880,181.1" fill="none" stroke="#F5C451" stroke-opacity="0.27" stroke-width="1.1"/>
+<path d="M290,235.1 C511.3,291.9 683.8,250.2 880,265.9" fill="none" stroke="#F5C451" stroke-opacity="0.37" stroke-width="1.1"/>
+<path d="M290,172.9 C580.4,99.3 586.4,330.1 880,280.7" fill="none" stroke="#F5C451" stroke-opacity="0.36" stroke-width="1.1"/>
+<path d="M290,137.1 C398.1,331.8 653.2,95.7 880,277.9" fill="none" stroke="#F5C451" stroke-opacity="0.23" stroke-width="1.1"/>
+<path d="M290,231.6 C534.2,321.1 751.9,80.9 880,238.3" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,132.1 C395.5,290.6 627.7,308.2 880,275.2" fill="none" stroke="#F5C451" stroke-opacity="0.33" stroke-width="1.1"/>
+<path d="M290,270.6 C517.7,166.0 603.8,281.1 880,194.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,214.2 C377.5,234.6 692.5,304.8 880,173.2" fill="none" stroke="#F5C451" stroke-opacity="0.34" stroke-width="1.1"/>
+<path d="M290,152.2 C538.9,216.0 797.7,297.8 880,213.5" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,143.6 C453.9,284.7 731.5,140.8 880,235.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,284.6 C395.2,241.5 605.2,213.2 880,181.4" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,267.3 C384.7,309.1 756.9,158.6 880,263.2" fill="none" stroke="#F5C451" stroke-opacity="0.41" stroke-width="1.1"/>
+<path d="M290,197.6 C406.8,307.3 761.2,118.8 880,265.8" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,184.2 C568.9,264.7 798.8,161.1 880,235.0" fill="none" stroke="#F5C451" stroke-opacity="0.33" stroke-width="1.1"/>
+<path d="M290,207.8 C476.5,99.7 746.0,300.4 880,255.9" fill="none" stroke="#F5C451" stroke-opacity="0.28" stroke-width="1.1"/>
+<path d="M290,252.7 C507.9,256.0 665.9,161.5 880,288.3" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,204.7 C437.2,305.6 626.9,239.4 880,279.4" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,152.5 C449.7,252.1 770.7,101.5 880,262.5" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,259.4 C568.4,176.7 673.3,171.1 880,191.3" fill="none" stroke="#F5C451" stroke-opacity="0.35" stroke-width="1.1"/>
+<path d="M290,145.0 C576.0,126.7 656.1,164.9 880,218.3" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,133.7 C578.9,295.7 623.8,289.9 880,172.4" fill="none" stroke="#F5C451" stroke-opacity="0.44" stroke-width="1.1"/>
+<path d="M290,155.4 C479.0,229.2 593.7,277.7 880,240.1" fill="none" stroke="#F5C451" stroke-opacity="0.44" stroke-width="1.1"/>
+<path d="M290,148.7 C518.6,273.8 664.1,296.1 880,248.2" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,278.5 C501.8,313.2 645.2,160.5 880,218.7" fill="none" stroke="#F5C451" stroke-opacity="0.24" stroke-width="1.1"/>
+<path d="M290,182.3 C589.2,313.7 712.0,184.2 880,245.2" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,175.4 C372.9,127.8 681.2,260.3 880,219.4" fill="none" stroke="#F5C451" stroke-opacity="0.35" stroke-width="1.1"/>
+<path d="M290,188.3 C507.1,120.6 785.1,333.2 880,284.1" fill="none" stroke="#F5C451" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M290,277.2 C438.7,103.7 743.3,137.8 880,242.5" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,272.8 C402.7,142.0 734.2,326.5 880,263.4" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,256.5 C490.4,329.4 742.3,216.3 880,251.7" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,145.5 C439.6,111.7 786.5,338.1 880,173.8" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,272.4 C530.9,250.3 590.4,308.4 880,254.2" fill="none" stroke="#F5C451" stroke-opacity="0.37" stroke-width="1.1"/>
+<line x1="60" y1="378" x2="1140" y2="378" stroke="rgba(255,255,255,.1)"/>
+<text x="60" y="420" font-size="13" fill="#30C7DB" text-anchor="start" font-weight="600" letter-spacing="3">QNATIVE</text>
+<text x="60" y="446" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Algorithms call a small set of QISA commands; the runtime turns each command into gates</text>
+<rect x="60" y="504" width="230" height="272" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
+<text x="80" y="526" font-size="13" fill="rgba(255,255,255,.5)" text-anchor="start" font-weight="400" letter-spacing="0">Algorithms</text>
+<text x="80" y="555" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Search</text>
+<text x="80" y="599" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Factoring</text>
+<text x="80" y="643" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Optimization</text>
+<text x="80" y="687" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Counting</text>
+<text x="80" y="731" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Simulation</text>
+<path d="M290,550 C430,550 460,550 578,550" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,594 C430,594 460,594 578,594" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,638 C430,638 460,638 578,638" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,638 C430,638 460,550 578,550" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,682 C430,682 460,682 578,682" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,726 C430,726 460,726 578,726" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M702,550 C790,550 770,574.0 880,574.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,550 C790,550 770,590.5 880,590.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,550 C790,550 770,607.1 880,607.1" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,623.6 880,623.6" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,640.2 880,640.2" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,656.7 880,656.7" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,673.3 880,673.3" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,689.8 880,689.8" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,706.4 880,706.4" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,722.9 880,722.9" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,739.5 880,739.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,756.0 880,756.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,574.0 880,574.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,590.5 880,590.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,607.1 880,607.1" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<rect x="578" y="535" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="555" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QSEARCH</text>
+<rect x="578" y="579" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="599" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QPERIOD</text>
+<rect x="578" y="623" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="643" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QMIN</text>
+<rect x="578" y="667" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="687" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QCOUNT</text>
+<rect x="578" y="711" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="731" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QEVOLVE</text>
+<text x="640" y="490" font-size="13" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">QISA commands</text>
+<rect x="880" y="504" width="260" height="272" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
+<text x="1010.0" y="538" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
+<line x1="898" y1="572.0" x2="1122" y2="572.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="967.6666666666666" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1001.0" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1034.3333333333333" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1067.6666666666667" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<line x1="898" y1="620.0" x2="1122" y2="620.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="934.3333333333334" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1001.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1067.6666666666667" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1101.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<line x1="898" y1="668.0" x2="1122" y2="668.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1034.3333333333333" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1101.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<line x1="898" y1="716.0" x2="1122" y2="716.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="967.6666666666666" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="1034.3333333333333" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1101.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RZ</text>
+<text x="1010.0" y="796" font-size="12.5" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">gates</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNWE3MzZlMS0xZTk1LTRmYTctOTZmMS1jNTZhNTEzZTlmODEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGJLGWXMe/lt9lTnptr/HOYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxOTM3OTNmOS0xMDAxLTQ5NDktYWMyYi1hZmE2YjdhYjc1ZjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/AN3xttz0Inqhd7q2T2UpwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggrdS6UpLJogBEvndNsT0ChA2JJX1S4nL+tX5rIbaPadqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNB6Kmt5Crn8c7DPR2i72gkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINcDeiMs3B2rs5oU69bDlfjCfJ5uxxt8brlOOejXMORGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVxaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY1YTczNmUxLTFlOTUtNGZhNy05NmYxLWM1NmE1MTNlOWY4MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYzMDRhYTMyLWRlZDItNGYyZC05NzdlLTc4M2Q4MmJjNjNiOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCt1LpSksmiAES+d02xPQKEDYklfVLicv61fmshto9p2qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglmK6O5HXan7i264M/PDYZiUA994bTb8juo5Yhuyt2DqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsVHL/1WZba3y4lBZ2UE5Kd/6Rra+XGISXGBfcW9YaUl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKVn8IInrwnStMh6mEQ8JNl9w+K0uDbAYKBHUxtBR/w4wnyzY1F8nQSUhxfvRhy3Ol86Z+U9f4vG+3GIdrzOKf4=</c2pa:manifest></metadata></svg>
+    </div>
+  </div>
+</section>
+
 <!-- 2. THREE FORMS -->
 <section id="forms">
   <div class="wrap">
