@@ -11,7 +11,8 @@ engine with QNative Learn: the simulator (learn.js), the games (games.js), the 3
 taken from learn/src/assets at build time, so there is one copy of each in the repository.
 
 A page is lab/src/pages/<name>.html: a first line `title: ...`, a second line `lead: ...`, then HTML.
-{{catalog}} in a page is replaced by the algorithm cards, {{presets}} by the circuits of the catalog for the 3D view.
+{{catalog}} in a page is replaced by the algorithm cards, {{presets}} by the circuits of the catalog for a 3D view
+(links ?c=<id> to the same page).
 """
 import html
 import json
@@ -27,8 +28,8 @@ LEARN_URL = "https://learn.qnative.site"
 
 # top menu: (page, label); a page belongs to the section of the first entry its name starts with
 SECTIONS = [("algorithms", "Algorithms"), ("3d", "3D & VR"), ("play", "Games")]
-PAGES = ["index", "algorithms", "3d", "play", "game-teleport", "game-die", "game-chsh", "ibm", "privacy"]
-SECTION_OF = {"game-teleport": "play", "game-die": "play", "game-chsh": "play"}
+PAGES = ["index", "algorithms", "3d", "mbqc", "geometry", "play", "game-teleport", "game-die", "game-chsh", "ibm", "privacy"]
+SECTION_OF = {"mbqc": "3d", "geometry": "3d", "game-teleport": "play", "game-die": "play", "game-chsh": "play"}
 
 
 def load(name):
@@ -59,7 +60,8 @@ def catalog_cards(cat):
                 parts.append(f'<div class="qsim" data-circuit="{e["circuit"]}" data-title="Run it here"></div>')
             links = []
             if a["circuit"]:
-                links.append(f'<a href="3d.html?c={e["id"]}">Show on the chip in 3D</a>')
+                links.append(f'In 3D: <a href="3d.html?c={e["id"]}">on the chip</a>, <a href="mbqc.html?c={e["id"]}">as MBQC</a>, '
+                             f'<a href="geometry.html?c={e["id"]}">the state</a>')
             if a["game"]:
                 links.append(f'<a href="{e["game"]}.html">Play the game</a>')
             if a["learn"]:
@@ -73,7 +75,7 @@ def catalog_cards(cat):
 
 
 def presets(cat):
-    items = [f'<a href="3d.html?c={html.escape(a["id"])}" data-c="{html.escape(a["id"])}">{html.escape(a["name"])}</a>'
+    items = [f'<a href="?c={html.escape(a["id"])}" data-c="{html.escape(a["id"])}">{html.escape(a["name"])}</a>'
              for a in cat["algorithms"] if a["circuit"]]
     return '<p class="presets">' + "".join(items) + "</p>"
 

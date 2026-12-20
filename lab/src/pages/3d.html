@@ -4,9 +4,12 @@ lead: A circuit as written, on a line of qubits, and compiled by QNative for a 1
 <p>Circuits from the catalog:</p>
 {{presets}}
 
-<div class="q3d-widget" data-circuit="h 0; cx 0 1" data-title="Bell pair: the circuit in 3D, before and after compiling"></div>
+<div class="q3d-widget" data-circuit="h 0; cx 0 1" data-what="the circuit in 3D, before and after compiling" data-title="Bell pair: the circuit in 3D, before and after compiling"></div>
 
 <p>Write your own circuit in the box, one gate per line: <code>h 0</code>, <code>x 1</code>, <code>ry 0 1.2</code>, <code>cx 0 1</code>, <code>cz 0 2</code>, <code>swap 1 2</code>, <code>ccx 0 1 2</code>. The compiler and the chip's layout run in your browser; the chip's error rates come from a saved calibration of a real device.</p>
 
 <h2>More views</h2>
-<p class="soon">Coming next: measurement-based computing on a graph state in 3D, and the geometry of a state as a circuit runs.</p>
+<div class="tiles">
+  <a href="mbqc.html"><b>MBQC in 3D</b><span>The circuit as a graph state and a list of measurements, the way a measurement-based computer runs it.</span></a>
+  <a href="geometry.html"><b>State geometry</b><span>The amplitudes after every gate, and the whole state as a path in 3D.</span></a>
+</div>
