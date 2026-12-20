@@ -30,7 +30,6 @@ nothing you could see in the counts. The second, the diffusion, turns that hidde
 </ul>
 
 <div class="run"><h3>Run it with QNative</h3>
-<p>The two-qubit search in Excel:</p>
-<pre><code>=QCOUNTS("h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1", 1000)</code></pre>
-<p>On a Flipper Zero the same seven columns fit on the screen of the QNative app: a control dot with Z is <code>cz</code>.</p>
-<p>For real searches the oracle is written as an ordinary function and QNative builds the circuit: see <a href="https://docs.qnative.site/qarm/oracles.html">Oracles</a>.</p></div>
+<p>In QNative a search is one command, QSEARCH. You write only what you look for, as a formula in x; QNative builds the oracle, chooses the rounds and checks the answer. The search for 3 among four items, in Excel:</p>
+<pre><code>=QSEARCH("x = 3", 2)</code></pre>
+<p>In SQL it is <code>SELECT qsearch('x = 3', 2);</code>, in Python <code>qnative.search("x = 3", 2)</code>, in BASIQ <code>SEARCH 0 TO 1 WHERE X = 3 INTO N</code>. The condition can be any formula: <code>=QSEARCH("x mod 7 = 3 and x &gt; 20", 8)</code> searches 256 numbers. In C the oracle is an ordinary function: see <a href="https://docs.qnative.site/functions/qsearch.html">QSEARCH</a> and <a href="https://docs.qnative.site/qarm/oracles.html">Oracles</a>.</p></div>
