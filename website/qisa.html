@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://qnative.site/qisa.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="QISA in detail — QNative">
-  <meta property="og:description" content="QISA: 25 quantum instructions instead of thousands of gates. Write them in the language you already use; run on a simulator, on real quantum computers or on any CPU.">
+  <meta property="og:description" content="QISA: 25 quantum instructions that ordinary programs call directly. Write them in the language you already use; run on a simulator, on real quantum computers or on any CPU.">
   <meta property="og:url" content="https://qnative.site/qisa.html">
   <meta property="og:image" content="https://qnative.site/assets/images/hero-1.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -194,7 +194,7 @@
   <div class="wrap">
     <div class="eyebrow">The idea</div>
     <h2>Not a pile of gates. A small set of commands.</h2>
-    <p class="sub">A quantum program is usually thousands of gates written for one machine. QISA gives you a few dozen
+    <p class="sub">A quantum program is usually a circuit, built in an SDK and compiled for one machine. QISA gives you a few dozen
       commands that say what you want: search, find the minimum, count, find a period, evolve in time, run a circuit.
       The runtime turns each command into the gates of the machine it runs on.</p>
     <p class="sub"><b>QISA is an algorithm-oriented quantum instruction set that exposes reusable quantum computational
@@ -236,19 +236,19 @@
   <div class="wrap">
     <div class="eyebrow">Commands, not gates</div>
     <h2>Algorithms talk to the quantum computer through a few commands</h2>
-    <p class="sub">The usual way, every algorithm is wired to the quantum processor gate by gate. With QNative an algorithm calls a small set of QISA commands, and the runtime turns each command into the gates of the machine it runs on.</p>
+    <p class="sub">The usual way, every algorithm is its own circuit, built with a quantum SDK and compiled for the processor. With QNative an algorithm calls a small set of QISA commands, and the runtime turns each command into the gates of the machine it runs on.</p>
     <div style="margin-top:34px">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Classic: an algorithm is wired to the QPU gate by gate. QNative: algorithms call a few QISA commands, and the runtime turns each command into gates." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Classic: each algorithm is its own circuit, built in a quantum SDK and compiled for the QPU. QNative: algorithms call a few QISA commands, and the runtime turns each command into gates." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <defs>
 <linearGradient id="qpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2766"/><stop offset="1" stop-color="#141B4D"/></linearGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="1200" height="830" fill="#11173F"/>
 <text x="60" y="52" font-size="13" fill="#F5C451" text-anchor="start" font-weight="600" letter-spacing="3">CLASSIC</text>
-<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Every algorithm is written by hand as thousands of gates</text>
+<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Each algorithm is its own circuit, built in a quantum SDK for the QPU</text>
 <rect x="60" y="110" width="230" height="200" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
 <text x="175.0" y="210.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">Algorithm</text>
-<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">written gate by gate</text>
+<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">built as a circuit</text>
 <rect x="880" y="110" width="260" height="200" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
 <text x="1010.0" y="144" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
 <line x1="898" y1="178.0" x2="1122" y2="178.0" stroke="rgba(255,255,255,.18)"/>
@@ -447,9 +447,9 @@
         <div class="bar"><span class="name">BASIQ</span><span>shor.baq</span></div>
 <pre><span class="k">QUBITS</span> 8
 <span class="q">PERIOD</span> 0 <span class="k">TO</span> 7 <span class="k">OF</span> 7 ^ X <span class="k">MOD</span> 15 <span class="k">INTO</span> R
-H = 7 ^ (R / 2) <span class="k">MOD</span> 15
+<span class="k">IF</span> R &gt; 0 <span class="k">THEN</span> H = 7 ^ (R / 2) <span class="k">MOD</span> 15
 P = GCD(H - 1, 15) : Q = GCD(H + 1, 15)
-<span class="k">IF</span> R <span class="k">THEN PRINT</span> <span class="s">"15 = "</span>; P; <span class="s">" x "</span>; Q
+<span class="k">IF</span> R &gt; 0 <span class="k">THEN PRINT</span> <span class="s">"15 = "</span>; P; <span class="s">" x "</span>; Q
 <span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
         <div class="res">about 900 x  15 = 3 x 5</div>
       </div>
@@ -525,30 +525,25 @@ math.gcd(h - 1, 15), math.gcd(h + 1, 15)</pre>
   <div class="wrap">
     <div class="eyebrow">Compare</div>
     <h2>Grover's search, written the usual way and the QNative way</h2>
-    <p class="sub">Find item 5 among eight. Every program below is complete and was run: on a simulator each finds 5 in about 945 of 1000 runs, because Grover's search is probabilistic. The C version also checks the answer with your own function.</p>
+    <p class="sub">Find item 5 among eight. Every program below is complete and was run: on a simulator each finds 5 in about 945 of 1000 runs, because Grover's search is probabilistic. BASIQ checks every shot and reports a miss as −1; the C version checks the answer with your own function.</p>
     <div class="cmp">
       <div class="way">
         <div class="bar"><span class="name">Python</span><span>a typical quantum SDK</span></div>
-<pre>from quantum_sdk import (QuantumCircuit,
-    transpile, Simulator)
+<pre>from quantum_sdk import QuantumCircuit, transpile, Simulator
+from quantum_sdk.library import PhaseOracleGate, grover_operator
 
-def ccz(qc):                    # phase flip of 111
-    qc.h(2); qc.ccx(0, 1, 2); qc.h(2)
+oracle = PhaseOracleGate(&quot;x0 &amp; ~x1 &amp; x2&quot;)  # marks 101 = 5
+grover = grover_operator(oracle)
 
-qc = QuantumCircuit(3, 3)
+qc = QuantumCircuit(3)
 qc.h([0, 1, 2])
-for _ in range(2):              # 2 Grover rounds
-    qc.x(1); ccz(qc); qc.x(1)   # oracle: marks 101 = 5
-    qc.h([0, 1, 2]); qc.x([0, 1, 2])
-    ccz(qc)                     # diffusion
-    qc.x([0, 1, 2]); qc.h([0, 1, 2])
-qc.measure([0, 1, 2], [0, 1, 2])
+qc.compose(grover.power(2), inplace=True)   # 2 rounds
+qc.measure_all()
 
 backend = Simulator()
-job = backend.run(transpile(qc, backend), shots=1000)
-counts = job.result().get_counts()
+counts = backend.run(transpile(qc, backend), shots=1000).result().get_counts()
 print(&quot;found:&quot;, int(max(counts, key=counts.get), 2))</pre>
-        <div class="lines"><b>16</b>lines, plus an SDK to install</div>
+        <div class="lines"><b>11</b>lines, the oracle and the Grover operator from the SDK's library, plus an SDK to install</div>
       </div>
       <div class="way">
         <div class="bar"><span class="name">OpenQASM 3</span><span>grover.qasm</span></div>
@@ -572,7 +567,7 @@ c = measure q;</pre>
         <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
 <pre>10 QUBITS 3
 20 SEARCH 0 TO 2 WHERE X = 5 INTO N
-30 PRINT &quot;Found: &quot;; N
+30 IF N &lt; 0 THEN PRINT &quot;missed&quot; ELSE PRINT &quot;Found: &quot;; N
 40 RUN 1000 TIMES</pre>
         <div class="lines"><b>1</b>quantum line, runs in the browser</div>
       </div>
@@ -595,12 +590,12 @@ int main(void)
     </div>
     <table class="diff">
       <tr><th></th><th>Python SDK</th><th>OpenQASM</th><th>BASIQ</th><th>C with QNative</th></tr>
-      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>only the condition</td><td class="us">only the condition, in C</td></tr>
-      <tr><td>Look for 3 instead of 5</td><td>change the oracle gates</td><td>change the oracle gates</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
-      <tr><td>Search 256 items instead of 8</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td><code>0 TO 7</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
+      <tr><td>What you write</td><td>a circuit: the oracle from a Boolean expression, the Grover operator from the library</td><td>gates, oracle by hand</td><td>only the condition</td><td class="us">only the condition, in C</td></tr>
+      <tr><td>Look for 3 instead of 5</td><td>change the expression</td><td>change the oracle gates</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
+      <tr><td>Search 256 items instead of 8</td><td>8 variables in the expression, 12 rounds</td><td>a new circuit, by hand</td><td><code>0 TO 7</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
       <tr><td>Number of rounds</td><td>you work it out</td><td>you work it out</td><td>the runtime chooses</td><td class="us">the runtime chooses</td></tr>
       <tr><td>No quantum computer at hand</td><td>needs the simulator package</td><td>needs a simulator</td><td>built-in simulator</td><td class="us">the same binary computes the answer classically</td></tr>
-      <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>every shot is shown</td><td class="us">by your own function, automatically</td></tr>
+      <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>every shot, by the condition: a miss gives −1</td><td class="us">by your own function, automatically</td></tr>
     </table>
     <p class="note">The Python code follows the common Python SDKs; the library name is left out. The same search is <code>=QSEARCH("x = 5", 3)</code> in Excel and <code>qsearch('x = 5', 3)</code> in SQL.</p>
   </div>
