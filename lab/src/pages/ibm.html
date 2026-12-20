@@ -1,0 +1,20 @@
+title: Run on IBM Quantum
+lead: Connect your own IBM Quantum account to run the circuits of Lab on a real quantum computer.
+
+<h2>What you need</h2>
+<ol>
+  <li>A free IBM Cloud account and an instance of IBM Quantum Platform, plan "Open". The Open plan gives a limited amount of quantum computer time per month on IBM's devices, enough for the small circuits of Lab.</li>
+  <li>An API key of your IBM Cloud account and the CRN of your instance. Both are on the dashboard of <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. The QNative documentation shows where: <a href="https://docs.qnative.site/runtimes/excel.html#quick-start-ibm-quantum-from-excel">connecting an IBM Quantum account</a>.</li>
+</ol>
+
+<div class="ibm-connect"></div>
+
+<h2>Running a circuit</h2>
+<p>Once your account is connected, every circuit in Lab has a button <b>Run on IBM</b> next to <b>Run</b>. The page asks IBM for the layout and today's calibration of your device, compiles the circuit for it in your browser (it picks well-calibrated connected qubits and rewrites the gates into the device's own gates, CZ, RZ and SX), sends the job and shows the result under the simulation when it is done. Jobs can wait in IBM's queue for minutes; keep the page open. Up to 4000 shots per run. Each run uses some of your account's quantum computer time.</p>
+<p>Circuits with the <code>qft</code> and <code>iqft</code> shortcuts run on the simulator only for now.</p>
+
+<h2>Where your key goes</h2>
+<p>Your API key stays in this browser. It is sent only to IBM: to <code>iam.cloud.ibm.com</code> for an access token and, with the token, to <code>quantum.cloud.ibm.com</code> for your jobs. It is not sent to Quantag. Unless you tick "Remember on this device", it is forgotten when you close the tab. Use a key you can revoke, and revoke it in your IBM account if you lose the device.</p>
+
+<h2>Simulation or hardware</h2>
+<p>Every result in Lab says where it came from. <span class="badge badge--sim">Simulator</span> is an exact calculation in your browser. <span class="badge badge--hw">device · job number</span> is a real run, with the name of the device that ran it and the IBM job number, which you can look up in your IBM account. Real devices have noise: a Bell pair that the simulator gives as 50% 00 and 50% 11 comes back from hardware with a few percent of 01 and 10. Seeing that noise, and understanding it, is explained in QNative Learn (Module 3, <a href="https://learn.qnative.site/noise.html">Noise</a>).</p>

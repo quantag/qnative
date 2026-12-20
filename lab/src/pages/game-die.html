@@ -1,0 +1,23 @@
+title: Quantum die
+lead: A die whose number does not exist until it is measured.
+
+<div class="game-die"></div>
+
+<h2>How it works</h2>
+<p>A Hadamard gate puts a qubit in the state (|0⟩ + |1⟩)/√2: measured, it gives 0 or 1 with probability ½ each. Three such qubits give a number from 0 to 7, each with probability ⅛. A die has six faces, so the results 6 and 7 are thrown away and the qubits are prepared and measured again. What is left is a fair die.</p>
+<p>The randomness here is different in kind from a computer's random numbers. A computer's generator is a formula: from the same starting value it gives the same sequence. Before a qubit in superposition is measured, quantum mechanics says there is no hidden value that decides the result. This is what the experiments on <a href="https://learn.qnative.site/h-epr-bell.html">Bell's inequality</a> showed. On this page the dice are drawn by the simulator, which uses your browser's random numbers; on a quantum computer they come from the qubits.</p>
+
+<h2>The two-player version</h2>
+<p>On two Flipper Zero devices the die is thrown by one player and measured by the other. The three qubits of the die are <a href="https://learn.qnative.site/teleportation.html">teleported</a> to three qubits on the other side: nine qubits in a line on one IBM chip, the circuit drawn under the die. One IBM job of 100 runs gives 100 throws. The first Flipper, with a WiFi board, runs the job; the measurement bits go to the second Flipper by radio.</p>
+
+<div class="run">
+<h3>Play it on two Flipper Zeros</h3>
+<p>The app QuantGames plays this die between two Flipper Zeros: Alice's Flipper teleports the die, and her six bits go to Bob's Flipper by radio. With a WiFi board the circuit runs on IBM Quantum. The screens, the install steps and how to play are in the documentation: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a></p>
+<p>No Flipper: <a href="https://docs.qnative.site/quantgames/">QuantGames in the browser</a> shows both Flipper screens side by side.</p>
+</div>
+
+<div class="run">
+<h3>What's inside</h3>
+<p>Three qubits in superposition, measured: a number from 0 to 7, with 6 and 7 thrown again.</p>
+<p><a href="algorithms.html#random"><b>Quantum random numbers in the catalog →</b></a> · <a href="3d.html?c=random">The circuit on the chip in 3D</a></p>
+</div>
