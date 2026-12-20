@@ -37,9 +37,9 @@ lead: Factoring a large number into primes takes classical computers longer than
 <p>The response does not wait: data encrypted today can be stored and decrypted later. New public-key schemes that Shor's algorithm does not break, <b>post-quantum cryptography</b>, have been standardized and are being rolled out. Symmetric ciphers such as AES are only weakened by <a href="grover.html">Grover's search</a>, and longer keys repair that.</p>
 
 <div class="run"><h3>Run it with QNative</h3>
-<p>QNative has a statement for the arithmetic step: <code>oracle</code> adds f(x) from a table of values to a second register. Period finding for 15 with f(x) = 7<sup>x</sup> mod 15, on 8 counting qubits and 4 work qubits:</p>
-<pre><code>h 0-7; oracle 0-7 8-11; iqft 0-7</code></pre>
-<p>It runs on the simulator. How to pass the table of values is described under <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a>. A table of all values is a teaching tool: a real speed-up needs the function compiled into gates.</p></div>
+<p>Period finding is one command, QPERIOD. You write the function as a formula in x; QNative runs the quantum Fourier transform and continued fractions, and checks the period on the function. For 15 with a = 7, in Excel:</p>
+<pre><code>=QPERIOD("7^x mod 15", 8)</code></pre>
+<p>The answer is 4, so 7<sup>2</sup> &plusmn; 1 = 48 and 50 share the factors 3 and 5 with 15. In SQL it is <code>SELECT qperiod('7^x mod 15', 8);</code>, in Python <code>qnative.period("7^x mod 15", 8)</code>. See <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a>.</p></div>
 
 <h2>Check yourself</h2>
 <ol class="tasks">
