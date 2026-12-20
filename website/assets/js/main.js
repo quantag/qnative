@@ -7,7 +7,7 @@
   var DOCS_URL = 'https://docs.qnative.site/';
   var GITHUB_URL = 'https://github.com/quantag/qnative-releases';   // the public downloads
 
-  var FORM_ENDPOINT = 'https://formspree.io/f/mdkzgzwv';
+  var FORM_ENDPOINT = 'contact.php';   // stores messages in a file on the server
   var HERO_INTERVAL = 7000;
 
   document.querySelectorAll('[data-docs]').forEach(function (a) {
@@ -143,7 +143,7 @@
     }
   }
 
-  /* ---------- contact form (Formspree, as on quantum.quantag-it.com) ---------- */
+  /* ---------- contact form (contact.php on this server writes it to a file) ---------- */
   var form = document.querySelector('.contact-us__form form');
   if (form) {
     var status = form.querySelector('.contact-us__form__status');
@@ -155,6 +155,7 @@
       message: function (v) { return !v ? 'Message is required' : v.length < 10 ? 'Message must be at least 10 characters' : ''; }
     };
     var submitted = false;
+    var loadedAt = Date.now();
     function check(name) {
       var input = form.elements[name];
       var msg = rules[name](input.value.trim());
@@ -182,11 +183,14 @@
           lastName: form.elements.lastName.value.trim(),
           email: form.elements.email.value.trim(),
           message: form.elements.message.value.trim(),
-          source: 'qnative.site',
-          _subject: 'QNative: message from qnative.site'
+          website: form.elements.website ? form.elements.website.value : '',
+          elapsed: Date.now() - loadedAt
         })
       }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || !j.ok) throw new Error(j.error || 'HTTP ' + r.status);
+        });
+      }).then(function () {
         status.className = 'contact-us__form__status ok';
         status.textContent = 'Thank you for your message! We will get back to you soon.';
         form.reset();
