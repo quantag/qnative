@@ -34,6 +34,5 @@ jobs:
           rsync -avz --delete --no-owner --no-group \
             --chmod=D2775,F664 \
             --exclude 'README.md' \
-            --exclude '_messages/' \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./website/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/

@@ -35,7 +35,5 @@ cd website && python3 -m http.server 8000     # http://localhost:8000
 ## Deploy
 
 Copy the contents of `website/` to the web root of `qnative.site` (any static host: nginx, Apache, GitHub Pages,
-Cloudflare Pages). The contact form posts to `contact.php`, which needs PHP on the server and appends each message
-to `messages.csv` (opens in Excel) in the first writable folder of: `$QNATIVE_CONTACT_DIR`, `../qnative-contact/`
-next to the web root, `_messages/` inside the web root (closed by `.htaccess`, kept by the deploy's `rsync --delete`).
-Spam protection: hidden honeypot field `website`, minimum fill time, same-site Origin, 5 messages per IP per hour.
+Cloudflare Pages). The contact form needs no server: it opens the visitor's email app with a prepared email to
+`info@quantag-it.com` (`CONTACT_EMAIL` in `assets/js/main.js`).
