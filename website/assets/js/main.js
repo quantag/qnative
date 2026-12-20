@@ -7,7 +7,7 @@
   var DOCS_URL = 'https://docs.qnative.site/';
   var GITHUB_URL = 'https://github.com/quantag/qnative-releases';   // the public downloads
 
-  var FORM_ENDPOINT = 'contact.php';   // stores messages in a file on the server
+  var FORM_ENDPOINT = '/api/contact';   // contact-server/server.js on this server stores messages in a file
   var HERO_INTERVAL = 7000;
 
   document.querySelectorAll('[data-docs]').forEach(function (a) {
@@ -143,7 +143,7 @@
     }
   }
 
-  /* ---------- contact form (contact.php on this server writes it to a file) ---------- */
+  /* ---------- contact form (/api/contact on this server writes it to a file) ---------- */
   var form = document.querySelector('.contact-us__form form');
   if (form) {
     var status = form.querySelector('.contact-us__form__status');
