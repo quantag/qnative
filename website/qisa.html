@@ -86,8 +86,8 @@
     .way pre { font-size: 12.8px; padding: 14px 16px; flex: 1; }
     .way .res { border-top: 1px solid var(--line); padding: 10px 16px; font-family: var(--mono); font-size: 12.5px; color: var(--ok); }
     .way .name { font-family: 'Inter'; font-weight: 700; color: #fff; font-size: 13px; }
-    .sheet { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
-    .sheet td, .sheet th { border: 1px solid rgba(255,255,255,.1); padding: 4px 8px; color: #E6E8FF; }
+    .sheet { width: 100%; background: transparent; color: #E6E8FF; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+    .sheet td, .sheet th { border: 1px solid rgba(255,255,255,.1); padding: 4px 8px; height: auto; text-align: left; color: #E6E8FF; }
     .sheet th { color: var(--dim); font-weight: 400; background: rgba(255,255,255,.03); }
     .fx { padding: 8px 12px; font-family: var(--mono); font-size: 12.5px; border-bottom: 1px solid var(--line); color: #E6E8FF; white-space: nowrap; overflow: hidden; }
     .fx b { color: var(--dim); font-weight: 400; margin-right: 8px; }
@@ -236,47 +236,39 @@
   <div class="wrap">
     <div class="eyebrow">The proof</div>
     <h2>One algorithm. Six ways to write it. One answer.</h2>
-    <p class="sub">Grover's search over four items finds the marked one, <code>11</code>, in a single step. Here it is in
-      six places QNative lives. Each one runs the same QISA circuit through the same core.</p>
+    <p class="sub">Grover's search for the number 5 among 0 to 7. Here it is in six places QNative lives. In each one
+      you write only what you look for; the same QISA command, QSEARCH, builds the oracle and runs the search. No gates.</p>
     <div class="grid6">
 
       <div class="way">
         <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
-<pre><span class="k">QUBITS</span> 2
-<span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">H</span> 0 : <span class="q">H</span> 1 : <span class="q">X</span> 0 : <span class="q">X</span> 1
-<span class="q">CZ</span> 0, 1
-<span class="q">X</span> 0 : <span class="q">X</span> 1 : <span class="q">H</span> 0 : <span class="q">H</span> 1
-<span class="k">MEASURE</span> 0 <span class="k">INTO</span> A : <span class="k">MEASURE</span> 1 <span class="k">INTO</span> B
-<span class="k">PRINT</span> <span class="s">"found: "</span>; B; A
+<pre><span class="k">QUBITS</span> 3
+<span class="q">SEARCH</span> 0 <span class="k">TO</span> 2 <span class="k">WHERE</span> X = 5 <span class="k">INTO</span> N
+<span class="k">PRINT</span> <span class="s">"found: "</span>; N
 <span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
-        <div class="res">1000 x  found: 11</div>
+        <div class="res">about 945 x  found: 5</div>
       </div>
 
       <div class="way">
         <div class="bar"><span class="name">Excel</span><span>Book1.xlsx</span></div>
-        <div class="fx"><b>fx</b>=QCOUNTS("h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1", 1000)</div>
+        <div class="fx"><b>fx</b>=QSEARCH("x = 5", 3)</div>
         <div style="padding:14px 16px;flex:1">
           <table class="sheet">
             <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
-            <tr><th>1</th><td>outcome</td><td>count</td><td></td></tr>
-            <tr><th>2</th><td>11</td><td>1000</td><td></td></tr>
+            <tr><th>1</th><td>found</td><td></td><td></td></tr>
+            <tr><th>2</th><td>5</td><td></td><td></td></tr>
             <tr><th>3</th><td></td><td></td><td></td></tr>
           </table>
         </div>
-        <div class="res">11 · 1000</div>
+        <div class="res">5</div>
       </div>
 
       <div class="way">
         <div class="bar"><span class="name">SQL</span><span>psql</span></div>
 <pre><span class="k">CREATE EXTENSION</span> qnative;
 
-<span class="k">SELECT</span> * <span class="k">FROM</span> <span class="q">qcounts</span>(
-  <span class="s">'h 0-1; cz 0 1; h 0-1;
-   x 0-1; cz 0 1; x 0-1; h 0-1'</span>,
-  1000);</pre>
-        <div class="res"> outcome | count<br> 11      |  1000</div>
+<span class="k">SELECT</span> <span class="q">qsearch</span>(<span class="s">'x = 5'</span>, 3);</pre>
+        <div class="res"> qsearch<br>       5</div>
       </div>
 
       <div class="way">
@@ -284,24 +276,16 @@
 <pre><span class="k">import</span> { Library } <span class="k">from</span> <span class="s">"qnative-js"</span>;
 <span class="k">const</span> q = <span class="k">await</span> Library.load();
 
-q.<span class="q">QCOUNTS</span>(
-  <span class="s">"h 0-1; cz 0 1; h 0-1; " +
-  "x 0-1; cz 0 1; x 0-1; h 0-1"</span>,
-  1000);</pre>
-        <div class="res">[["11", 1000]]</div>
+q.<span class="q">QSEARCH</span>(<span class="s">"x = 5"</span>, 3);</pre>
+        <div class="res">5</div>
       </div>
 
       <div class="way">
-        <div class="bar"><span class="name">Pocket device</span><span>menu → Examples → Grover</span></div>
-        <div class="lcd">
-          <div class="t">Grover search</div>
-          <table>
-            <tr><td>q0</td><td>H</td><td>●</td><td>H</td><td>Z</td><td>●</td><td>H</td></tr>
-            <tr><td>q1</td><td>H</td><td>Z</td><td>H</td><td>Z</td><td>Z</td><td>H</td></tr>
-          </table>
-          <div style="margin-top:6px">OK: Run &nbsp; ▸ 11: 100%</div>
-        </div>
-        <div class="res">11 · 100 of 100</div>
+        <div class="bar"><span class="name">Python</span><span>find.py</span></div>
+<pre><span class="k">import</span> qnative
+
+qnative.<span class="q">search</span>(<span class="s">"x = 5"</span>, 3)</pre>
+        <div class="res">5</div>
       </div>
 
       <div class="way">
@@ -309,17 +293,18 @@ q.<span class="q">QCOUNTS</span>(
 <pre><span class="k">#include</span> <span class="s">"qarm.h"</span>
 
 <span class="c">/* the marked item, as ordinary C */</span>
-<span class="k">static int</span> marked(<span class="k">int</span> x) { <span class="k">return</span> x == 3; }
+<span class="k">static int</span> marked(<span class="k">int</span> x) { <span class="k">return</span> x == 5; }
 
 <span class="k">int</span> x;
-<span class="q">qarm_search</span>(marked, 2, &amp;x);
+<span class="q">qarm_search</span>(marked, 3, &amp;x);
 <span class="c">/* QSEARCH: no circuit at all */</span></pre>
-        <div class="res">x = 3  (binary 11)</div>
+        <div class="res">x = 5</div>
       </div>
 
     </div>
-    <p class="note"><b>Same circuit, same answer.</b> On the exact simulator every version returns <code>11</code> in every run.
-      On a real quantum computer most runs return <code>11</code> and a few do not: that is the device's noise, and QNative shows it as it is.</p>
+    <p class="note"><b>One command, one answer.</b> The condition can be any formula in x, such as <code>x mod 7 = 3 and x &gt; 20</code>.
+      QSEARCH checks the answer it measured before it returns it, so Excel, SQL, JavaScript, Python and C give <code>5</code>.
+      BASIQ shows every shot: Grover's search finds 5 in about 945 of 1000 runs, because it is probabilistic.</p>
   </div>
 </section>
 
@@ -374,16 +359,10 @@ c = measure q;</pre>
       <div class="way">
         <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
 <pre>10 QUBITS 3
-20 H 0 TO 2
-30 BLOCK GROVER
-40   PHASE 0 TO 2 WHERE X = 5
-50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2
-60 END BLOCK
-70 CALL GROVER 2 TIMES
-80 MEASURE 0 TO 2 INTO N
-90 PRINT &quot;Found: &quot;; N
-100 RUN 1000 TIMES</pre>
-        <div class="lines"><b>10</b>lines, runs in the browser</div>
+20 SEARCH 0 TO 2 WHERE X = 5 INTO N
+30 PRINT &quot;Found: &quot;; N
+40 RUN 1000 TIMES</pre>
+        <div class="lines"><b>1</b>quantum line, runs in the browser</div>
       </div>
       <div class="way us">
         <div class="bar"><span class="name">C with QNative</span><span>find.c</span></div>
@@ -404,14 +383,14 @@ int main(void)
     </div>
     <table class="diff">
       <tr><th></th><th>Python SDK</th><th>OpenQASM</th><th>BASIQ</th><th>C with QNative</th></tr>
-      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>the condition and the Grover step</td><td class="us">only the condition, in C</td></tr>
+      <tr><td>What you write</td><td>gates, oracle by hand</td><td>gates, oracle by hand</td><td>only the condition</td><td class="us">only the condition, in C</td></tr>
       <tr><td>Look for 3 instead of 5</td><td>change the oracle gates</td><td>change the oracle gates</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
-      <tr><td>Search 256 items instead of 8</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td><code>0 TO 7</code>, <code>12 TIMES</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
-      <tr><td>Number of rounds</td><td>you work it out</td><td>you work it out</td><td>you work it out</td><td class="us">the runtime chooses</td></tr>
+      <tr><td>Search 256 items instead of 8</td><td>new circuit: 8 qubits, multi-controlled gates, 12 rounds</td><td>the same, by hand</td><td><code>0 TO 7</code></td><td class="us">change <code>3</code> to <code>8</code></td></tr>
+      <tr><td>Number of rounds</td><td>you work it out</td><td>you work it out</td><td>the runtime chooses</td><td class="us">the runtime chooses</td></tr>
       <tr><td>No quantum computer at hand</td><td>needs the simulator package</td><td>needs a simulator</td><td>built-in simulator</td><td class="us">the same binary computes the answer classically</td></tr>
-      <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>by you</td><td class="us">by your own function, automatically</td></tr>
+      <tr><td>Answer checked</td><td>by you</td><td>by you</td><td>every shot is shown</td><td class="us">by your own function, automatically</td></tr>
     </table>
-    <p class="note">The Python code follows the common Python SDKs; the library name is left out. BASIQ shows the steps of the search on purpose: it is for learning how it works.</p>
+    <p class="note">The Python code follows the common Python SDKs; the library name is left out. The same search is <code>=QSEARCH("x = 5", 3)</code> in Excel and <code>qsearch('x = 5', 3)</code> in SQL.</p>
   </div>
 </section>
 
@@ -485,7 +464,7 @@ int main(void)
     <table class="where">
       <tr><th>Platform</th><th>How you write QISA</th></tr>
       <tr><td>Linux, macOS, Windows, FreeBSD<small>C and C++, AArch64 and x86-64</small></td><td>QISA instructions in C, one binary</td></tr>
-      <tr><td>Spreadsheets<small>Excel desktop and web add-in</small></td><td>Formulas: <code>=QCOUNTS</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td></tr>
+      <tr><td>Spreadsheets<small>Excel desktop and web add-in</small></td><td>Formulas: <code>=QSEARCH</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td></tr>
       <tr><td>Databases<small>PostgreSQL, DuckDB</small></td><td>SQL functions</td></tr>
       <tr><td>BASIQ<small>browser and command line</small></td><td>Quantum BASIC</td></tr>
       <tr><td>Python, C#, Java, Rust, Go<small>packages</small></td><td>The same functions</td></tr>
