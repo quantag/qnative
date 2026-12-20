@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://qnative.site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="QNative — the simplest way to program quantum computers">
-  <meta property="og:description" content="QISA: 25 quantum instructions instead of thousands of gates. Write them in the language you already use; run on a simulator, on real quantum computers or on any CPU.">
+  <meta property="og:description" content="QISA: 25 quantum instructions that ordinary programs call directly. Write them in the language you already use; run on a simulator, on real quantum computers or on any CPU.">
   <meta property="og:url" content="https://qnative.site/">
   <meta property="og:image" content="https://qnative.site/assets/images/hero-1.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -222,7 +222,7 @@
       <div class="tag">QISA · open specification</div>
       <h1>The simplest way to <em>program quantum computers</em></h1>
       <p style="font-size:26px;font-weight:600;margin:0 0 18px">A small command set: QISA</p>
-      <p class="lead">Direct integration into classic software, on many platforms. Instead of thousands of gates, a few dozen commands
+      <p class="lead">Direct integration into classic software, on many platforms. Instead of a circuit built for one machine, a few dozen commands
         that say what you want: search, find the minimum, count, find a period, evolve in time, run a circuit. The same commands work in three ways.</p>
       <a class="btn" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Try it in the browser</a>
       <a class="btn ghost" href="https://docs.qnative.site/fundamentals.html" target="_blank" rel="noopener">Fundamentals</a>
@@ -243,19 +243,19 @@
   <div class="wrap">
     <div class="eyebrow">Commands, not gates</div>
     <h2>Algorithms talk to the quantum computer through a few commands</h2>
-    <p class="sub">The usual way, every algorithm is wired to the quantum processor gate by gate. With QNative an algorithm calls a small set of QISA commands, and the runtime turns each command into the gates of the machine it runs on.</p>
+    <p class="sub">The usual way, every algorithm is its own circuit, built with a quantum SDK and compiled for the processor. With QNative an algorithm calls a small set of QISA commands, and the runtime turns each command into the gates of the machine it runs on.</p>
     <div style="margin-top:34px">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Classic: an algorithm is wired to the QPU gate by gate. QNative: algorithms call a few QISA commands, and the runtime turns each command into gates." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Classic: each algorithm is its own circuit, built in a quantum SDK and compiled for the QPU. QNative: algorithms call a few QISA commands, and the runtime turns each command into gates." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <defs>
 <linearGradient id="qpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2766"/><stop offset="1" stop-color="#141B4D"/></linearGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="1200" height="830" fill="#11173F"/>
 <text x="60" y="52" font-size="13" fill="#F5C451" text-anchor="start" font-weight="600" letter-spacing="3">CLASSIC</text>
-<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Every algorithm is written by hand as thousands of gates</text>
+<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Each algorithm is its own circuit, built in a quantum SDK for the QPU</text>
 <rect x="60" y="110" width="230" height="200" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
 <text x="175.0" y="210.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">Algorithm</text>
-<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">written gate by gate</text>
+<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">built as a circuit</text>
 <rect x="880" y="110" width="260" height="200" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
 <text x="1010.0" y="144" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
 <line x1="898" y1="178.0" x2="1122" y2="178.0" stroke="rgba(255,255,255,.18)"/>
@@ -477,7 +477,7 @@ qnative.<span class="q">search</span>(<span class="s">"x = 5"</span>, 3)</pre>
           Made for learning.</p>
 <pre><span class="k">QUBITS</span> 3
 <span class="q">SEARCH</span> 0 <span class="k">TO</span> 2 <span class="k">WHERE</span> X = 5 <span class="k">INTO</span> N
-<span class="k">PRINT</span> <span class="s">"found: "</span>; N
+<span class="k">IF</span> N &lt; 0 <span class="k">THEN PRINT</span> <span class="s">"missed"</span> <span class="k">ELSE PRINT</span> <span class="s">"found: "</span>; N
 <span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
         <a class="more" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Open BASIQ →</a>
       </div>
