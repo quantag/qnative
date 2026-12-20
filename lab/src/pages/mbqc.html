@@ -1,0 +1,12 @@
+title: MBQC in 3D
+lead: The same computation without gates: a graph of entangled qubits, then one-qubit measurements in a fixed order. Write a circuit and see it as a measurement pattern; time runs upwards, the qubits of the circuit stand on a circle. With a VR headset, enter the scene.
+
+<p>Circuits from the catalog:</p>
+{{presets}}
+
+<div class="mbqc-widget" data-circuit="h 0; cx 0 1" data-what="the measurement pattern" data-title="Bell pair: the measurement pattern"></div>
+
+<h2>How the pattern is made</h2>
+<p>Every gate is written with two pieces. <b>J(a)</b> = H·RZ(a) is one measurement: the qubit's current node is entangled with a new node and measured in the XY plane at angle −a, and the new node carries the state on. <b>CZ</b> is an edge between the current nodes of two qubits. So H is one measurement, RZ(a) and RX(a) are two, CX is H·CZ·H, and a Toffoli is six CX with T gates. Two H in a row cancel and are left out.</p>
+<p>Measurements at multiples of π/2 (blue) are Pauli measurements: they need no earlier results and can all be made at once, at the start. The others (orange) choose their sign from earlier results; they set how many rounds a measurement-based computer needs. The graph is computed in your browser, and the page checks it: run with every result 0, the pattern must leave exactly the circuit's state on the outputs.</p>
+<p>Other views of the same circuit: <a href="3d.html">on the chip</a> and <a href="geometry.html">the state's geometry</a>.</p>

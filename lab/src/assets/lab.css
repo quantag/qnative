@@ -29,3 +29,8 @@
 .presets a.on { color: var(--fg); border-color: var(--accent); }
 .soon { color: var(--fg-muted); }
 @media (max-width: 900px) { .lab__sections { display: none; } }
+.lab3d__step { align-items: center; gap: 10px; flex-wrap: wrap; }
+.lab3d__step input[type=range] { flex: 1 1 200px; width: auto; accent-color: var(--accent); }
+.lab3d__at { font-size: 13px; color: var(--fg-muted); flex: 1 1 100%; font-family: "JetBrains Mono", monospace; overflow-wrap: anywhere; }
+.lab3d__phase { display: inline-block; width: 90px; height: 10px; border-radius: 5px; vertical-align: middle; margin-right: 6px;
+  background: linear-gradient(90deg, hsl(0 75% 55%), hsl(60 75% 55%), hsl(120 75% 55%), hsl(180 75% 55%), hsl(240 75% 55%), hsl(300 75% 55%), hsl(360 75% 55%)); }

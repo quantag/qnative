@@ -16,8 +16,14 @@ lab/
   src/pages/*.html      `title:` line, `lead:` line, then HTML; {{catalog}} = the algorithm cards, {{presets}} = the
                         circuits for the 3D view (3d.html?c=<id>)
   src/assets/lab.css    layout on top of learn.css
-  src/assets/lab.js     picks the circuit of 3d.html?c=<id>
+  src/assets/lab.js     picks the circuit of <page>.html?c=<id>, loads the views below
+  src/assets/views/     the MBQC view (mbqc.js) and the state-geometry view (geometry.js) in three.js; core.js holds
+                        the computations (circuit -> measurement pattern, the state after each gate, PCA) without DOM
+  tests/test_views.mjs  node lab/tests/test_views.mjs: every pattern, run with all results 0, gives the circuit's state
 ```
+
+The MBQC and geometry views replace the old Quantag labs q3d2 and qgx, which sent the circuit to Quantag servers; here
+everything is computed in the browser on the simulator of Learn.
 
 The game pages were made from Learn's (`learn/src/pages/game-*.html`), without the questions and with links to Learn.
 

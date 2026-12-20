@@ -34,3 +34,6 @@ jobs:
       # Lab takes its engine from learn/src/assets: the build fails on a missing page, chapter or game
       - name: Build
         run: python3 lab/build.py
+      # the MBQC view must give each circuit's own state (checked on the simulator of Learn)
+      - name: Test the views
+        run: node lab/tests/test_views.mjs

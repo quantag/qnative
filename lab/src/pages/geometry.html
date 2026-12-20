@@ -1,0 +1,12 @@
+title: State geometry
+lead: What a circuit does to the state, gate by gate: the amplitudes of every basis state after each gate, or the whole state as a point that moves through space. Computed in your browser by the simulator of QNative Learn, up to 10 qubits.
+
+<p>Circuits from the catalog:</p>
+{{presets}}
+
+<div class="gx-widget" data-circuit="h 0; cx 0 1" data-what="the state after each gate" data-title="Bell pair: the state after each gate"></div>
+
+<h2>How to read it</h2>
+<p><b>Amplitudes.</b> A column for each step, a row for each basis state (up to 64; with more qubits, the 64 that get most probability). A bar's height and size show the probability, its colour the phase. The white line follows the most likely basis state: in Grover's search it climbs to the answer.</p>
+<p><b>Path in 3D.</b> The state of n qubits is 2·2<sup>n</sup> real numbers. Principal component analysis finds the three directions in which this circuit moves the state most and draws each step as a point there. The page says how much of the movement the three directions hold; when it is 100%, distances in the picture are true distances between the states.</p>
+<p>Other views of the same circuit: <a href="3d.html">on the chip</a> and <a href="mbqc.html">as an MBQC pattern</a>.</p>
