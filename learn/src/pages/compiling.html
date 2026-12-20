@@ -17,6 +17,7 @@ lead: The circuit you write and the circuit that runs are different. A compiler,
 <p>Drag to turn the scene, scroll to zoom. With a VR headset (Meta Quest or any WebXR browser), press <b>Enter VR</b> and walk through the circuit. Try <code>cx 0 3</code> on four qubits, or a GHZ state of eight, and watch the gate count grow.</p>
 <div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
 <p>The calibration used here is a snapshot that ships with Qiskit's model of that device, not today's. With your own IBM account, <b>Run on IBM</b> compiles against today's calibration (<a href="ibm.html">Run on IBM Quantum</a>).</p>
+<p>More views of a circuit, with the circuits of the algorithm catalog, are in <a href="https://lab.qnative.site/3d.html">QNative Lab</a>: on the chip, as a measurement pattern on a graph state (MBQC), and the path of the state gate by gate.</p>
 
 <h2>Step 3: making it shorter</h2>
 <p>The compiler then simplifies: neighbouring gates that cancel are removed, runs of one-qubit gates are merged into one, two-qubit blocks are resynthesized with fewer gates. Higher optimization levels try harder and take longer.</p>
