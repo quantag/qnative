@@ -1,0 +1,10 @@
+# Messages from the contact form are never served (contact.php writes them to _messages/ if it has no other place).
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(csv|json)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^_messages(/|$) - [F,L]
+</IfModule>
