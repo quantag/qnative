@@ -39,7 +39,7 @@ lead: Factoring a large number into primes takes classical computers longer than
 <div class="run"><h3>Run it with QNative</h3>
 <p>Period finding is one command, QPERIOD. You write the function as a formula in x; QNative runs the quantum Fourier transform and continued fractions, and checks the period on the function. For 15 with a = 7, in Excel:</p>
 <pre><code>=QPERIOD("7^x mod 15", 8)</code></pre>
-<p>The answer is 4, so 7<sup>2</sup> &plusmn; 1 = 48 and 50 share the factors 3 and 5 with 15. In SQL it is <code>SELECT qperiod('7^x mod 15', 8);</code>, in Python <code>qnative.period("7^x mod 15", 8)</code>. See <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a>.</p></div>
+<p>The answer is 4, so 7<sup>2</sup> &plusmn; 1 = 48 and 50 share the factors 3 and 5 with 15. In SQL it is <code>SELECT qperiod('7^x mod 15', 8);</code>, in Python <code>qnative.period("7^x mod 15", 8)</code>, in BASIQ <code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code>. See <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a>.</p></div>
 
 <h2>Check yourself</h2>
 <ol class="tasks">
