@@ -21,7 +21,7 @@ from collections import namedtuple
 from ._core import FUNCTIONS, QNativeError, call, library_file, runtime
 from ._version import __version__
 
-__all__ = ["counts", "counts_of", "energy", "energies", "vqe", "evolve", "qaoa", "anneal", "qec", "molecule", "uccsd",
+__all__ = ["search", "minimum", "count", "period", "mean", "collision", "simon", "bv", "counts", "counts_of", "energy", "energies", "vqe", "evolve", "qaoa", "anneal", "qec", "molecule", "uccsd",
            "random", "info", "call", "hamiltonian", "runtime", "library_file", "QNativeError", "Molecule",
            "VQEResult", "CostResult", "QECResult", "FUNCTIONS", "__version__"]
 
@@ -93,6 +93,55 @@ def info(backend=None):
 def random(count=1, backend=None):
     """QRAND: count random numbers from 0 to 1 from measured qubits (at most 4096 in one call)."""
     return _column(call("QRAND", count, 1, backend), "QRAND")
+
+
+def _f(f):
+    return f if isinstance(f, str) else [[v] for v in f]
+
+
+def search(f, bits=None):
+    """QSEARCH: Grover's search, an x with f(x) true. f is a formula in x, such as "x = 5" (then bits: x from 0 to
+    2^bits - 1), or the values f(0), f(1), ... The answer is checked on f."""
+    return int(_float(call("QSEARCH", _f(f), bits)[0][0], "QSEARCH"))
+
+
+def minimum(f, bits=None):
+    """QMIN: the x with the least f(x), and f(x) (Durr-Hoyer). f as for search, such as "(x - 11)^2"."""
+    r = call("QMIN", _f(f), bits)[0]
+    return int(_float(r[0], "QMIN")), _float(r[1], "QMIN")
+
+
+def count(f, bits=None):
+    """QCOUNT: quantum counting, about how many x have f(x) true, and the error bound."""
+    r = call("QCOUNT", _f(f), bits)[0]
+    return int(_float(r[0], "QCOUNT")), _float(r[1], "QCOUNT")
+
+
+def period(f, bits=None):
+    """QPERIOD: the least r with f(x + r) = f(x) (the quantum part of Shor's algorithm), such as "7^x mod 15"."""
+    return int(_float(call("QPERIOD", _f(f), bits)[0][0], "QPERIOD"))
+
+
+def mean(g, bits=None, k=None):
+    """QAMPEST: the mean of g(x) over all x by amplitude estimation, and its error bound, such as "x mod 10"."""
+    r = call("QAMPEST", _f(g), bits, k)[0]
+    return _float(r[0], "QAMPEST"), _float(r[1], "QAMPEST")
+
+
+def collision(f, bits=None):
+    """QCOLLISION: two different x with the same f(x) (Brassard-Hoyer-Tapp), such as "x*x mod 17"."""
+    r = call("QCOLLISION", _f(f), bits)[0]
+    return int(_float(r[0], "QCOLLISION")), int(_float(r[1], "QCOLLISION"))
+
+
+def simon(f, bits=None):
+    """QSIMON: the hidden shift s with f(x) = f(x xor s) for every x (Simon), such as "min(x, x xor 6)"."""
+    return int(_float(call("QSIMON", _f(f), bits)[0][0], "QSIMON"))
+
+
+def bv(f, bits=None):
+    """QBV: the hidden string s with f(x) = s.x mod 2 (Bernstein-Vazirani), such as "popcount(x & 5) mod 2"."""
+    return int(_float(call("QBV", _f(f), bits)[0][0], "QBV"))
 
 
 def counts(circuit, shots=None, backend=None, oracle=None):

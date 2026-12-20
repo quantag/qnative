@@ -35,7 +35,7 @@ public final class Quantum {
 
     /** The QNative functions, in the core's order. */
     public static final List<String> FUNCTIONS = java.util.Collections.unmodifiableList(
-            Arrays.asList("QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"));
+            Arrays.asList("QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE", "QSEARCH", "QMIN", "QCOUNT", "QPERIOD", "QAMPEST", "QCOLLISION", "QSIMON", "QBV"));
 
     // ---------------------------------------------------------------- the functions, typed
 

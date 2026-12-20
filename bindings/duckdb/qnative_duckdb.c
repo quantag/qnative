@@ -205,7 +205,7 @@ static int64_t put_list(duckdb_vector v, idx_t row, idx_t n)
 }
 
 /* what a scalar function, or an aggregate, returns */
-enum { R_TEXT, R_NUMBER, R_ENERGY, R_VQE, R_BEST, R_HAMILTONIAN, R_STATEMENTS, R_QEC };
+enum { R_TEXT, R_NUMBER, R_ENERGY, R_VQE, R_BEST, R_HAMILTONIAN, R_STATEMENTS, R_QEC, R_MIN, R_COUNT, R_MEAN, R_XY };
 
 /* a growing text */
 typedef struct { char *s; size_t len, cap; } text_buf;
@@ -288,6 +288,10 @@ static int put_result(int ret, qn_result *r, duckdb_vector out, idx_t row, char 
         break;
     }
     case R_QEC:                                  /* {rate, standard_error} */
+    case R_MIN:                                  /* {x, value} */
+    case R_COUNT:                                /* {count, bound} */
+    case R_MEAN:                                 /* {mean, bound} */
+    case R_XY:                                   /* {x, y} */
         put_double(duckdb_struct_vector_get_child(out, 0), row, r->c[0].num);
         put_double(duckdb_struct_vector_get_child(out, 1), row, r->c[1].num);
         break;
@@ -319,6 +323,14 @@ static const scalar_spec SCALARS[] = {
     {QN_F_UCCSD, "quccsd", "iitit", 2, R_STATEMENTS, 0, 0, -1},
     {QN_F_QEC, "qec", "tiitit", 2, R_QEC, 1, 0, -1},       /* the simulator when left out, not qnative_backend's */
     {QN_F_LATTICE, "qlattice", "tttt", 2, R_HAMILTONIAN, 0, 0, -1},
+    {QN_F_SEARCH, "qsearch", "ti", 1, R_NUMBER, 1, 0, -1},
+    {QN_F_MIN, "qmin", "ti", 1, R_MIN, 1, 0, -1},
+    {QN_F_COUNT, "qcount", "ti", 1, R_COUNT, 1, 0, -1},
+    {QN_F_PERIOD, "qperiod", "ti", 1, R_NUMBER, 1, 0, -1},
+    {QN_F_AMPEST, "qampest", "tii", 1, R_MEAN, 1, 0, -1},
+    {QN_F_COLLISION, "qcollision", "ti", 1, R_XY, 1, 0, -1},
+    {QN_F_SIMON, "qsimon", "ti", 1, R_NUMBER, 1, 0, -1},
+    {QN_F_BV, "qbv", "ti", 1, R_NUMBER, 1, 0, -1},
 };
 
 static void scalar_run(duckdb_function_info info, duckdb_data_chunk input, duckdb_vector output)
@@ -386,8 +398,13 @@ static duckdb_logical_type return_type(int ret)
                                        list_of(DUCKDB_TYPE_INTEGER)};
         return struct_of(5, names, types);
     }
+    case R_MIN:
+    case R_COUNT:
+    case R_MEAN:
+    case R_XY:
     case R_QEC: {
-        const char *names[] = {"rate", "standard_error"};
+        const char *names[] = {ret == R_MIN || ret == R_XY ? "x" : ret == R_COUNT ? "count" : ret == R_MEAN ? "mean" : "rate",
+                               ret == R_MIN ? "value" : ret == R_XY ? "y" : ret == R_COUNT || ret == R_MEAN ? "bound" : "standard_error"};
         duckdb_logical_type types[] = {duckdb_create_logical_type(DUCKDB_TYPE_DOUBLE), duckdb_create_logical_type(DUCKDB_TYPE_DOUBLE)};
         return struct_of(2, names, types);
     }

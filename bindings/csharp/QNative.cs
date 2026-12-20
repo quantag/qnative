@@ -255,7 +255,7 @@ namespace QNative
         }
 
         /// <summary>The QNative functions, in the core's order.</summary>
-        public static readonly string[] Functions = { "QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE" };
+        public static readonly string[] Functions = { "QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE", "QSEARCH", "QMIN", "QCOUNT", "QPERIOD", "QAMPEST", "QCOLLISION", "QSIMON", "QBV" };
 
         // ---------------------------------------------------------------- the core's structures
         // qn_cell { int kind; double num; const char *text; }        kind: 0 none, 1 number, 2 text, 3 error

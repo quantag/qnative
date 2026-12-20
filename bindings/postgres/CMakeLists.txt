@@ -71,4 +71,4 @@ elseif(APPLE)
 endif()
 
 install(TARGETS qnative_pg LIBRARY DESTINATION ${PG_pkglibdir} RUNTIME DESTINATION ${PG_pkglibdir})
-install(FILES qnative.control qnative--1.0.sql qnative--1.0--1.1.sql qnative--1.1--1.2.sql qnative--1.2--1.3.sql qnative--1.3--1.4.sql qnative--1.4--1.5.sql DESTINATION ${PG_sharedir}/extension)
+install(FILES qnative.control qnative--1.0.sql qnative--1.0--1.1.sql qnative--1.1--1.2.sql qnative--1.2--1.3.sql qnative--1.3--1.4.sql qnative--1.4--1.5.sql qnative--1.5--1.6.sql DESTINATION ${PG_sharedir}/extension)

@@ -21,6 +21,12 @@
  *                               x), QARM_HOW_BUDGET (QSEARCH found none within its budget), QARM_HOW_CLASSICAL (no
  *                               runtime, or it declined: every x in turn), QARM_HOW_RECHECKED (the coprocessor's x
  *                               failed f, so every x in turn). A classical answer is never reported as quantum.
+ *   qarm_min_how, qarm_count_how, qarm_mean_how, qarm_period_how, qarm_simon_how, qarm_bv_how, qarm_collision_how:
+ *                               the same for every oracle function, one more argument int *how: the kind of result
+ *                               (docs/qarm_isa.md, 3.1): QARM_HOW_COPROCESSOR (verified), QARM_HOW_ESTIMATE (QCOUNT's
+ *                               and QAMPEST's answers: a bound with probability >= 8/pi^2), QARM_HOW_BUDGET (not found;
+ *                               the function returns 0 and gives no classical answer instead), QARM_HOW_CLASSICAL,
+ *                               QARM_HOW_RECHECKED
  *   qarm_min(cost, bits, &x, &v)  QMIN: an x with the least cost(x) (signed), and v = cost(x): Durr-Hoyer, Grover
  *                               searches for a cheaper x, cost's oracle from its machine code; on a plain CPU every x
  *                               in turn. The answer's cost is checked by calling cost (v is x's own cost); that it
@@ -99,8 +105,13 @@
 
 typedef struct { const qarm_hamiltonian *h; const qarm_ansatz *a; intptr_t handle; int quantum; } qarm_vqe;
 
-/* qarm_search_how's report: which path gave the answer (not an ISA value; the library's) */
-enum { QARM_HOW_CLASSICAL = 0, QARM_HOW_COPROCESSOR = 1, QARM_HOW_BUDGET = 2, QARM_HOW_RECHECKED = 3 };
+/* the _how forms' report: the kind of result (docs/qarm_isa.md, 3.1) and which path gave it (the library's values):
+ *   QARM_HOW_COPROCESSOR  verified: the runtime's answer passed the check
+ *   QARM_HOW_ESTIMATE     estimate: the runtime's answer to QCOUNT or QAMPEST, within its bound with probability >= 8/pi^2
+ *   QARM_HOW_BUDGET       not found: the runtime's budget was spent (the function returns 0); not a proof of none
+ *   QARM_HOW_CLASSICAL    classical: no runtime, or it declined; the exact answer from the CPU
+ *   QARM_HOW_RECHECKED    classical: the runtime's answer failed the check, so the CPU answered */
+enum { QARM_HOW_CLASSICAL = 0, QARM_HOW_COPROCESSOR = 1, QARM_HOW_BUDGET = 2, QARM_HOW_RECHECKED = 3, QARM_HOW_ESTIMATE = 4 };
 
 /* the classical paths of QMIN and QCOUNT */
 static inline int qarm__min(int (*cost)(int), int bits, int *x, int *value)
@@ -220,13 +231,23 @@ static inline long qarm__count(int (*f)(int), int bits, double *err)
 
 static inline int qarm_available(void) { return 0; }
 static inline int qarm_features(void) { return 0; }
-static inline int qarm_min(int (*cost)(int), int bits, int *x, int *value) { return qarm__min(cost, bits, x, value); }
-static inline int qarm_collision(int (*f)(int), int bits, int *x, int *y) { return qarm__collision(f, bits, x, y); }
-static inline int qarm_period(int (*f)(int), int bits, int *r) { return qarm__period(f, bits, r); }
-static inline double qarm_mean(int (*g)(int), int bits, int k, double *err) { (void)k; return qarm__mean(g, bits, err); }
-static inline int qarm_simon(int (*f)(int), int bits, int *s) { return qarm__simon(f, bits, s); }
-static inline int qarm_bv(int (*f)(int), int bits, int *s) { return qarm__bv(f, bits, s); }
-static inline long qarm_count(int (*f)(int), int bits, double *err) { return qarm__count(f, bits, err); }
+#ifndef QARM__HOW
+#define QARM__HOW(h) (how ? (void)(*how = (h)) : (void)0)
+#endif
+static inline int qarm_min_how(int (*cost)(int), int bits, int *x, int *value, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__min(cost, bits, x, value); }
+static inline int qarm_collision_how(int (*f)(int), int bits, int *x, int *y, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__collision(f, bits, x, y); }
+static inline int qarm_period_how(int (*f)(int), int bits, int *r, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__period(f, bits, r); }
+static inline double qarm_mean_how(int (*g)(int), int bits, int k, double *err, int *how)
+{ (void)k; QARM__HOW(QARM_HOW_CLASSICAL); return qarm__mean(g, bits, err); }
+static inline int qarm_simon_how(int (*f)(int), int bits, int *s, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__simon(f, bits, s); }
+static inline int qarm_bv_how(int (*f)(int), int bits, int *s, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__bv(f, bits, s); }
+static inline long qarm_count_how(int (*f)(int), int bits, double *err, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__count(f, bits, err); }
 static inline int qarm_search_how(int (*f)(int), int bits, int *x, int *how)
 {
     if (how) *how = QARM_HOW_CLASSICAL;
@@ -518,7 +539,7 @@ static inline int qarm_expect_n(qarm_vqe *v, const double *thetas, int k, double
     return 0;
 }
 
-static inline int qarm_min(int (*cost)(int), int bits, int *x, int *value)
+static inline int qarm_min_how(int (*cost)(int), int bits, int *x, int *value, int *how)
 {
     register long x0 __asm__(QARM_X0) = 0;
     register int (*x1)(int) __asm__(QARM_X1) = cost;
@@ -529,13 +550,15 @@ static inline int qarm_min(int (*cost)(int), int bits, int *x, int *value)
     if (x0 == 1 && cost((int)x3) == (int)x4) {             /* the answer's cost checked by cost itself */
         *x = (int)x3;
         if (value) *value = (int)x4;
+        if (how) *how = QARM_HOW_COPROCESSOR;
         return 1;
     }
+    if (how) *how = x0 == 1 ? QARM_HOW_RECHECKED : QARM_HOW_CLASSICAL;
     return qarm__min(cost, bits, x, value);
 }
 
 /* QCOLLISION 0x1B: X1 = f, W2 = bits -> W0 = 1, W3 = x, W4 = y; W0 = 2: none found */
-static inline int qarm_collision(int (*f)(int), int bits, int *x, int *y)
+static inline int qarm_collision_how(int (*f)(int), int bits, int *x, int *y, int *how)
 {
     register long x0 __asm__(QARM_X0) = 0;
     register int (*x1)(int) __asm__(QARM_X1) = f;
@@ -546,8 +569,14 @@ static inline int qarm_collision(int (*f)(int), int bits, int *x, int *y)
     if (x0 == 1 && qarm__is_collision(f, bits, (int)x3, (int)x4)) {   /* checked by calling f twice */
         *x = (int)x3;
         *y = (int)x4;
+        if (how) *how = QARM_HOW_COPROCESSOR;
         return 1;
     }
+    if (x0 == 2) {                                           /* none found in three tries: not replaced (3.1, rule 3) */
+        if (how) *how = QARM_HOW_BUDGET;
+        return 0;
+    }
+    if (how) *how = x0 == 1 ? QARM_HOW_RECHECKED : QARM_HOW_CLASSICAL;
     return qarm__collision(f, bits, x, y);
 }
 
@@ -564,28 +593,38 @@ static inline long qarm__structure(unsigned op, int (*f)(int), int bits, int *ou
     *out = (int)x3;
     return x0;
 }
-static inline int qarm_period(int (*f)(int), int bits, int *r)
+/* the kind of a structure answer: verified, not found, or classical (after a failed check: rechecked) */
+static inline int qarm__structure_how(long s, int ok, int *how)
+{
+    int h = s == 1 ? (ok ? QARM_HOW_COPROCESSOR : QARM_HOW_RECHECKED) : s == 2 ? QARM_HOW_BUDGET : QARM_HOW_CLASSICAL;
+    if (how) *how = h;
+    return h;
+}
+static inline int qarm_period_how(int (*f)(int), int bits, int *r, int *how)
 {
     long s = qarm__structure(0x18, f, bits, r);
-    if (s == 1 && qarm__is_period(f, bits, *r)) return 1;
-    if (s == 2) return 0;
+    int h = qarm__structure_how(s, s == 1 && qarm__is_period(f, bits, *r), how);
+    if (h == QARM_HOW_COPROCESSOR) return 1;
+    if (h == QARM_HOW_BUDGET) return 0;
     return qarm__period(f, bits, r);
 }
-static inline int qarm_simon(int (*f)(int), int bits, int *sh)
+static inline int qarm_simon_how(int (*f)(int), int bits, int *sh, int *how)
 {
     long s = qarm__structure(0x19, f, bits, sh);
-    if (s == 1 && qarm__is_shift(f, bits, *sh)) return 1;
-    if (s == 2) return 0;
+    int h = qarm__structure_how(s, s == 1 && qarm__is_shift(f, bits, *sh), how);
+    if (h == QARM_HOW_COPROCESSOR) return 1;
+    if (h == QARM_HOW_BUDGET) return 0;
     return qarm__simon(f, bits, sh);
 }
-static inline int qarm_bv(int (*f)(int), int bits, int *sv)
+static inline int qarm_bv_how(int (*f)(int), int bits, int *sv, int *how)
 {
     long s = qarm__structure(0x1a, f, bits, sv);
-    if (s == 1 && qarm__is_bv(f, bits, *sv)) return 1;
+    if (s == 2) s = 0;                                       /* QBV defines no "none found": the classical path */
+    if (qarm__structure_how(s, s == 1 && qarm__is_bv(f, bits, *sv), how) == QARM_HOW_COPROCESSOR) return 1;
     return qarm__bv(f, bits, sv);
 }
 
-static inline double qarm_mean(int (*g)(int), int bits, int k, double *err)
+static inline double qarm_mean_how(int (*g)(int), int bits, int k, double *err, int *how)
 {
     register long x0 __asm__(QARM_X0) = 0;
     register int (*x1)(int) __asm__(QARM_X1) = g;
@@ -595,12 +634,14 @@ static inline double qarm_mean(int (*g)(int), int bits, int k, double *err)
     __asm__ volatile(QARM_PACKET(0x02170000) : "+r"(x0), "+" QARM_FP(d0), "+" QARM_FP(d1) : "r"(x1), "r"(x2), "r"(x3) : "memory");
     if (x0 == 1) {
         if (err) *err = d1;
+        if (how) *how = QARM_HOW_ESTIMATE;
         return d0;
     }
+    if (how) *how = QARM_HOW_CLASSICAL;
     return qarm__mean(g, bits, err);
 }
 
-static inline long qarm_count(int (*f)(int), int bits, double *err)
+static inline long qarm_count_how(int (*f)(int), int bits, double *err, int *how)
 {
     register long x0 __asm__(QARM_X0) = 0;
     register int (*x1)(int) __asm__(QARM_X1) = f;
@@ -610,8 +651,10 @@ static inline long qarm_count(int (*f)(int), int bits, double *err)
     __asm__ volatile(QARM_PACKET(0x02160000) : "+r"(x0), "+r"(x3), "+" QARM_FP(d0) : "r"(x1), "r"(x2) : "memory");
     if (x0 == 1) {
         if (err) *err = d0;
+        if (how) *how = QARM_HOW_ESTIMATE;
         return x3;
     }
+    if (how) *how = QARM_HOW_CLASSICAL;
     return qarm__count(f, bits, err);
 }
 
@@ -759,13 +802,23 @@ static inline int qarm_caps(qarm_capabilities *caps) { return qarm__caps(caps); 
 static inline void qarm_vqe_free(qarm_vqe *v) { v->quantum = 0; }
 static inline int qarm_available(void) { return 0; }
 static inline int qarm_features(void) { return 0; }
-static inline int qarm_min(int (*cost)(int), int bits, int *x, int *value) { return qarm__min(cost, bits, x, value); }
-static inline int qarm_collision(int (*f)(int), int bits, int *x, int *y) { return qarm__collision(f, bits, x, y); }
-static inline int qarm_period(int (*f)(int), int bits, int *r) { return qarm__period(f, bits, r); }
-static inline double qarm_mean(int (*g)(int), int bits, int k, double *err) { (void)k; return qarm__mean(g, bits, err); }
-static inline int qarm_simon(int (*f)(int), int bits, int *s) { return qarm__simon(f, bits, s); }
-static inline int qarm_bv(int (*f)(int), int bits, int *s) { return qarm__bv(f, bits, s); }
-static inline long qarm_count(int (*f)(int), int bits, double *err) { return qarm__count(f, bits, err); }
+#ifndef QARM__HOW
+#define QARM__HOW(h) (how ? (void)(*how = (h)) : (void)0)
+#endif
+static inline int qarm_min_how(int (*cost)(int), int bits, int *x, int *value, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__min(cost, bits, x, value); }
+static inline int qarm_collision_how(int (*f)(int), int bits, int *x, int *y, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__collision(f, bits, x, y); }
+static inline int qarm_period_how(int (*f)(int), int bits, int *r, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__period(f, bits, r); }
+static inline double qarm_mean_how(int (*g)(int), int bits, int k, double *err, int *how)
+{ (void)k; QARM__HOW(QARM_HOW_CLASSICAL); return qarm__mean(g, bits, err); }
+static inline int qarm_simon_how(int (*f)(int), int bits, int *s, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__simon(f, bits, s); }
+static inline int qarm_bv_how(int (*f)(int), int bits, int *s, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__bv(f, bits, s); }
+static inline long qarm_count_how(int (*f)(int), int bits, double *err, int *how)
+{ QARM__HOW(QARM_HOW_CLASSICAL); return qarm__count(f, bits, err); }
 static inline int qarm_search_how(int (*f)(int), int bits, int *x, int *how)
 {
     if (how) *how = QARM_HOW_CLASSICAL;
@@ -827,6 +880,15 @@ static inline int qarm_job_wait(qarm_job *j, double *e, double *err)
     return ok ? 1 : -1;
 }
 #endif /* QARM_RUNTIME */
+
+/* the oracle functions without the report: the _how forms with how left out */
+static inline int qarm_min(int (*cost)(int), int bits, int *x, int *value) { return qarm_min_how(cost, bits, x, value, 0); }
+static inline int qarm_collision(int (*f)(int), int bits, int *x, int *y) { return qarm_collision_how(f, bits, x, y, 0); }
+static inline int qarm_period(int (*f)(int), int bits, int *r) { return qarm_period_how(f, bits, r, 0); }
+static inline double qarm_mean(int (*g)(int), int bits, int k, double *err) { return qarm_mean_how(g, bits, k, err, 0); }
+static inline int qarm_simon(int (*f)(int), int bits, int *s) { return qarm_simon_how(f, bits, s, 0); }
+static inline int qarm_bv(int (*f)(int), int bits, int *s) { return qarm_bv_how(f, bits, s, 0); }
+static inline long qarm_count(int (*f)(int), int bits, double *err) { return qarm_count_how(f, bits, err, 0); }
 
 /* ---------------------------------------------------------------- time evolution, on the VQE instructions
  * exp(-i H t) as an ansatz table: second-order (symmetric) Trotter steps, each Pauli term of h a QARM_PAULI_ROT.

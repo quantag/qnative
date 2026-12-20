@@ -150,6 +150,7 @@ def build():
     put(ws, "B9", "3. Press Ctrl+Alt+F9 to calculate this workbook.")
     put(ws, "A11", "The sheets", BOLD)
     for i, (name, what) in enumerate((
+            ("Search", "QSEARCH, QMIN, QCOUNT, QPERIOD: Grover's search and its relatives on a formula, no gates"),
             ("Random", "QRAND: random numbers; measured on a quantum computer when the backend is one"),
             ("Circuit", "QCOUNTS: a circuit of gates, measured; a chart of the outcomes"),
             ("Molecule", "QENERGY, QVQE: the energy of the hydrogen molecule, and its lowest value"),
@@ -161,21 +162,21 @@ def build():
             ("Error correction", "QEC: a logical qubit in a code, against the physical error rate; the threshold"))):
         put(ws, f"A{12 + i}", name)
         put(ws, f"B{12 + i}", what)
-    put(ws, "A21", "Cells to edit", BOLD)
-    inp(ws, "A22", "an input")
-    put(ws, "B22", "Yellow cells with blue text are inputs: change them and the results follow.")
-    put(ws, "A24", "Backends", BOLD)
+    put(ws, "A22", "Cells to edit", BOLD)
+    inp(ws, "A23", "an input")
+    put(ws, "B23", "Yellow cells with blue text are inputs: change them and the results follow.")
+    put(ws, "A25", "Backends", BOLD)
     for i, (name, what) in enumerate((
             ("exact", "exact results, computed on this computer (the default)"),
             ("simulator", "measurements sampled on this computer: results have shot noise"),
             ("ibm", "an IBM quantum computer; needs config.json beside qnative.xll (config.example.json shows it)"),
             ("qdmi", "a device behind QDMI (Munich Quantum Software Stack); needs config.json too"))):
-        put(ws, f"A{25 + i}", name)
-        put(ws, f"B{25 + i}", what)
-    put(ws, "B29", "Nothing is sent to a quantum computer unless a Backend cell says ibm or qdmi, or the Annealer cell "
+        put(ws, f"A{26 + i}", name)
+        put(ws, f"B{26 + i}", what)
+    put(ws, "B30", "Nothing is sent to a quantum computer unless a Backend cell says ibm or qdmi, or the Annealer cell "
                    "dwave. Excel waits while "
                    "a job runs.", NOTE)
-    put(ws, "A31", "Functions", BOLD)
+    put(ws, "A32", "Functions", BOLD)
     for i, f in enumerate(("QNATIVE([backend])", "QRAND([rows], [columns], [backend])",
                            "QCOUNTS(circuit, [shots], [backend], [outcomes], [oracle])",
                            "QENERGY(hamiltonian, ansatz, parameters, [shots], [backend])",
@@ -186,8 +187,41 @@ def build():
                            "QUCCSD(electrons, orbitals, [mapping], [multiplicity], [excitations])",
                            "QEC(code, distance, [rounds], [noise], [shots], [backend])",
                            "QANNEAL(cost, [reads], [backend])",
-                           "QLATTICE(model, lattice, [parameters], [options])")):
-        put(ws, f"B{31 + i}", f)                     # text: no "=" in front
+                           "QLATTICE(model, lattice, [parameters], [options])",
+                           "QSEARCH(f, [bits])", "QMIN(f, [bits])", "QCOUNT(f, [bits])", "QPERIOD(f, [bits])",
+                           "QAMPEST(g, [bits], [k])", "QCOLLISION(f, [bits])", "QSIMON(f, [bits])", "QBV(f, [bits])")):
+        put(ws, f"B{32 + i}", f)                     # text: no "=" in front
+
+    # ---------------------------------------------------------------- Search
+    ws = wb.create_sheet("Search")
+    widths(ws, A=34, B=26, C=14, D=50)
+    put(ws, "A1", "Grover's search without gates (QSEARCH)", TITLE)
+    put(ws, "A2", "Write what you look for as a formula in x. QSEARCH builds the oracle from it and runs Grover's "
+                  "search; QMIN, QCOUNT, QPERIOD, QAMPEST, QCOLLISION, QSIMON and QBV are its relatives. The answer is checked on the formula.", TEXT)
+    head(ws, 4, 1, ("", "Formula f(x)", "Bits of x"))
+    rows = (("Search: an x with f(x) true", "x = 5", 3, "=QSEARCH(B5,C5)", "QSEARCH"),
+            ("Search: a harder condition", "x mod 7 = 3 and x > 20", 8, "=QSEARCH(B6,C6)", "QSEARCH"),
+            ("Minimum: the x with the least f(x), and f(x)", "(x - 11)^2 + 4", 5, "=QMIN(B7,C7)", "QMIN"),
+            ("Count: how many x, and the error bound", "x mod 3 = 0", 6, "=QCOUNT(B8,C8)", "QCOUNT"),
+            ("Period: the r with f(x + r) = f(x)", "7^x mod 15", 8, "=QPERIOD(B9,C9)", "QPERIOD"),
+            ("Mean of g(x), and the error bound", "x mod 10", 6, "=QAMPEST(B10,C10)", "QAMPEST"),
+            ("Collision: two x with the same f(x)", "x*x mod 17", 5, "=QCOLLISION(B11,C11)", "QCOLLISION"),
+            ("Simon: the s with f(x) = f(x xor s)", "min(x, x xor 6)", 4, "=QSIMON(B12,C12)", "QSIMON"),
+            ("Bernstein-Vazirani: the s in s.x mod 2", "popcount(x & 5) mod 2", 4, "=QBV(B13,C13)", "QBV"))
+    head(ws, 4, 4, ("Answer",))
+    for r, (what, f, bits, formula, _) in enumerate(rows):
+        put(ws, f"A{5 + r}", what, BOLD)
+        inp(ws, f"B{5 + r}", f)
+        inp(ws, f"C{5 + r}", bits, "0")
+        if formula.startswith(("=QMIN", "=QCOUNT", "=QAMPEST", "=QCOLLISION")):
+            array(ws, f"D{5 + r}:E{5 + r}", formula)
+        else:
+            put(ws, f"D{5 + r}", formula, fmt="0")
+    put(ws, "A15", "In a formula: x, whole numbers, + - * / mod ^, = <> < > <= >=, and, or, not, xor, & |, ( ), abs, gcd, "
+                   "powmod, popcount, min, max. x runs from 0 to "
+                   "2^bits - 1. In place of a formula, a column of the values f(0), f(1), ... works too.", NOTE)
+    put(ws, "A16", "Period finding is the quantum part of Shor's algorithm: 7^x mod 15 has the period 4, and 15 = 3 x 5 "
+                   "follows from it.", NOTE)
 
     # ---------------------------------------------------------------- Random
     ws = wb.create_sheet("Random")

@@ -7,7 +7,8 @@ import sys
 import threading
 
 FUNCTIONS = ("QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC",
-             "QANNEAL")
+             "QANNEAL", "QRESULT", "QLATTICE", "QSEARCH", "QMIN", "QCOUNT", "QPERIOD",
+             "QAMPEST", "QCOLLISION", "QSIMON", "QBV")
 MAX_ARGS = 6
 
 

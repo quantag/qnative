@@ -102,6 +102,10 @@ QARM_API int qarm_rt_anneal(int n, const double *h, int ne, const int *edges, co
 /* QSEARCH: a phase oracle as tools/qarm_oracle.py writes it; Grover simulated on the search register's amplitudes */
 typedef struct qarm_oracle qarm_oracle;
 QARM_API qarm_oracle *qarm_rt_oracle_parse(const char *text, char *err, size_t errlen);
+/* an oracle from its values f(0) .. f(2^bits - 1) (copied): a phase oracle (compute 0: f(x) != 0 is marked) or a compute
+ * oracle (compute 1: the values themselves, signed); bits 1 to 24. NULL and the reason in err */
+QARM_API qarm_oracle *qarm_rt_oracle_table(const int64_t *values, int bits, int compute, const char *name, char *err,
+                                           size_t errlen);
 QARM_API void qarm_rt_oracle_free(qarm_oracle *o);
 QARM_API const char *qarm_rt_oracle_name(const qarm_oracle *o);
 QARM_API int qarm_rt_oracle_qubits(const qarm_oracle *o);
