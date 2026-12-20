@@ -7,7 +7,7 @@
   var DOCS_URL = 'https://docs.qnative.site/';
   var GITHUB_URL = 'https://github.com/quantag/qnative-releases';   // the public downloads
 
-  var FORM_ENDPOINT = '/api/contact';   // contact-server/server.js on this server stores messages in a file
+  var CONTACT_EMAIL = 'info@quantag-it.com';   // the contact form opens a ready email to this address
   var HERO_INTERVAL = 7000;
 
   document.querySelectorAll('[data-docs]').forEach(function (a) {
@@ -143,7 +143,7 @@
     }
   }
 
-  /* ---------- contact form (/api/contact on this server writes it to a file) ---------- */
+  /* ---------- contact form: opens the visitor's email app with the message (no server, no third party) ---------- */
   var form = document.querySelector('.contact-us__form form');
   if (form) {
     var status = form.querySelector('.contact-us__form__status');
@@ -155,7 +155,6 @@
       message: function (v) { return !v ? 'Message is required' : v.length < 10 ? 'Message must be at least 10 characters' : ''; }
     };
     var submitted = false;
-    var loadedAt = Date.now();
     function check(name) {
       var input = form.elements[name];
       var msg = rules[name](input.value.trim());
@@ -172,33 +171,19 @@
       submitted = true;
       var ok = Object.keys(rules).map(check).every(Boolean);
       if (!ok) return;
-      button.disabled = true;
-      status.className = 'contact-us__form__status';
-      status.textContent = 'Sending…';
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          firstName: form.elements.firstName.value.trim(),
-          lastName: form.elements.lastName.value.trim(),
-          email: form.elements.email.value.trim(),
-          message: form.elements.message.value.trim(),
-          website: form.elements.website ? form.elements.website.value : '',
-          elapsed: Date.now() - loadedAt
-        })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok || !j.ok) throw new Error(j.error || 'HTTP ' + r.status);
-        });
-      }).then(function () {
-        status.className = 'contact-us__form__status ok';
-        status.textContent = 'Thank you for your message! We will get back to you soon.';
-        form.reset();
-        submitted = false;
-      }).catch(function () {
-        status.className = 'contact-us__form__status err';
-        status.textContent = 'There was an error submitting your message. Please try again later.';
-      }).then(function () { button.disabled = false; });
+      var name = form.elements.firstName.value.trim() + ' ' + form.elements.lastName.value.trim();
+      var body = form.elements.message.value.trim() + '\n\n--\n' + name + '\n' + form.elements.email.value.trim()
+               + '\n(sent from the contact form on qnative.site)';
+      var href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('QNative: message from ' + name)
+               + '&body=' + encodeURIComponent(body);
+      window.location.href = href;
+      status.className = 'contact-us__form__status ok';
+      status.innerHTML = '';
+      status.appendChild(document.createTextNode('Your email app should open with the message ready to send. If it does not, write to '));
+      var a = document.createElement('a');
+      a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
+      status.appendChild(a);
+      status.appendChild(document.createTextNode('.'));
     });
   }
 })();
