@@ -17,6 +17,15 @@
  *   QANNEAL(cost, [reads], [backend])                              the same cost, by annealing (D-Wave: "dwave")
  *   QRESULT(ticket, [outcomes], [again])                           the result of a job sent with run "ticket"
  *   QLATTICE(model, lattice, [parameters], [options])              a lattice model's Hamiltonian (Ising, Heisenberg, XY, Hubbard)
+ *   QSEARCH(f, [bits])                                             Grover's search: an x with f(x) true
+ *   QMIN(f, [bits])                                                the x with the least f(x), and f(x)
+ *   QCOUNT(f, [bits])                                              about how many x have f(x) true, and the error bound
+ *   QPERIOD(f, [bits])                                             the period of f (the quantum part of Shor's algorithm)
+ *   QAMPEST(g, [bits], [k])                                        the mean of g(x) by amplitude estimation, and the bound
+ *   QCOLLISION(f, [bits])                                          two x with the same f(x)
+ *   QSIMON(f, [bits])                                              the hidden shift s with f(x) = f(x xor s)
+ *   QBV(f, [bits])                                                 the hidden string s with f(x) = s.x mod 2
+ * f is a formula in x ("x = 5", "7^x mod 15") over x = 0 .. 2^bits - 1, or the values f(0), f(1), ... in a range.
  *
  * A circuit, a Hamiltonian and an ansatz are statements: text ("h 0; cx 0 1; ry 1 pi/2"), or a grid with one
  * statement in each row (gate, qubits, angle; Pauli string, coefficient). The last character of a Pauli string, and
@@ -39,7 +48,7 @@
 extern "C" {
 #endif
 
-#define QN_VERSION "1.5"
+#define QN_VERSION "1.6"
 /* QN_RELEASE: the QNative release the host was built for ("1.8.0"), set by the packaging scripts with
  * -DQN_RELEASE=\"1.8.0\"; empty in a build from source. QNATIVE() names it. */
 #ifndef QN_RELEASE
@@ -73,7 +82,8 @@ typedef struct { int rows, cols; qn_cell *c; char error[592]; } qn_result;
 
 /* the functions, in the order of the enum: a host registers them from this table */
 enum { QN_F_NATIVE, QN_F_RAND, QN_F_COUNTS, QN_F_ENERGY, QN_F_VQE, QN_F_EVOLVE, QN_F_QAOA, QN_F_MOLECULE, QN_F_UCCSD, QN_F_QEC, QN_F_ANNEAL,
-       QN_F_RESULT, QN_F_LATTICE };
+       QN_F_RESULT, QN_F_LATTICE, QN_F_SEARCH, QN_F_MIN, QN_F_COUNT, QN_F_PERIOD,
+       QN_F_AMPEST, QN_F_COLLISION, QN_F_SIMON, QN_F_BV };
 typedef struct {
     const char *name;                            /* "QCOUNTS" */
     int nargs;

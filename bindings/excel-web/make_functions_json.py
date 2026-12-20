@@ -30,7 +30,7 @@ HELD = {"QCOUNTS": ["oracle"]}
 # functions it does not have yet, for the same reason (QNative 1.3: molecules); the "geometry" of QMOLECULE is a range
 HELD_FUNCTIONS = {"QMOLECULE", "QUCCSD", "QEC", "QANNEAL",
                   "QRESULT",                       # a job's ticket: the web add-in has no quantum computer behind it
-                  "QLATTICE"}
+                  "QLATTICE", "QSEARCH", "QMIN", "QCOUNT", "QPERIOD", "QAMPEST", "QCOLLISION", "QSIMON", "QBV"}
 
 
 def c_table(path=CORE):

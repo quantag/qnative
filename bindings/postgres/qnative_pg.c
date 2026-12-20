@@ -16,6 +16,8 @@
  *   SELECT * FROM qanneal(cost, [reads], [backend]);                         as qaoa's, by annealing (dwave: D-Wave)
  *   SELECT * FROM qresult(ticket, [outcomes], [again]);                      the job of a ticket: as qcounts, or its state
  *   SELECT qlattice(model, lattice, [parameters], [options]);                a lattice model's Hamiltonian, as text
+ *   SELECT qsearch(f, bits);                                                 Grover's search: an x with f(x) true ('x = 5')
+ *   SELECT * FROM qmin(f, bits);  qcount(f, bits);  SELECT qperiod(f, bits); the least f(x); how many x; f's period
  *
  * This file is the PostgreSQL adapter of the QNative functions (qkernel/core/qnative_core.c has the functions
  * themselves, the same for every host, Excel among them): it turns SQL values into the core's, a result into a
@@ -74,6 +76,14 @@ PGDLLEXPORT Datum quccsd(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qlattice(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qlattice_info(PG_FUNCTION_ARGS);
 PGDLLEXPORT Datum qec(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qsearch(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qmin(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qcount(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qperiod(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qampest(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qcollision(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qsimon(PG_FUNCTION_ARGS);
+PGDLLEXPORT Datum qbv(PG_FUNCTION_ARGS);
 
 /* ---------------------------------------------------------------- settings */
 static char *guc_config, *guc_backend, *guc_backends;
@@ -282,6 +292,14 @@ PG_FUNCTION_INFO_V1(quccsd);
 PG_FUNCTION_INFO_V1(qlattice);
 PG_FUNCTION_INFO_V1(qlattice_info);
 PG_FUNCTION_INFO_V1(qec);
+PG_FUNCTION_INFO_V1(qsearch);
+PG_FUNCTION_INFO_V1(qmin);
+PG_FUNCTION_INFO_V1(qcount);
+PG_FUNCTION_INFO_V1(qperiod);
+PG_FUNCTION_INFO_V1(qampest);
+PG_FUNCTION_INFO_V1(qcollision);
+PG_FUNCTION_INFO_V1(qsimon);
+PG_FUNCTION_INFO_V1(qbv);
 
 /* qnative([backend]) -> text */
 Datum qnative(PG_FUNCTION_ARGS)
@@ -711,3 +729,94 @@ Datum qec(PG_FUNCTION_ARGS)
     qn_free(&r);
     PG_RETURN_DATUM(HeapTupleGetDatum(heap_form_tuple(desc, v, nulls)));
 }
+
+/* qsearch(f, bits), qperiod, qsimon, qbv -> bigint; qmin(f, bits) -> (x bigint, value float8); qcount(f, bits) ->
+ * (count bigint, bound float8); qcollision(f, bits) -> (x bigint, y bigint): the oracle instructions on a formula in x */
+static void oracle_call(int f, FunctionCallInfo fcinfo, qn_result *r)
+{
+    call c;
+    a_text(&c, 0, fcinfo, 0);
+    a_int(&c, 1, fcinfo, 1);
+    for (int i = 2; i < QN_MAX_ARGS; i++) a_none(&c, i);
+    run(f, &c, r);
+}
+
+Datum qsearch(PG_FUNCTION_ARGS)
+{
+    qn_result r;
+    int64 x;
+    oracle_call(QN_F_SEARCH, fcinfo, &r);
+    x = (int64)r.c[0].num;
+    qn_free(&r);
+    PG_RETURN_INT64(x);
+}
+
+Datum qperiod(PG_FUNCTION_ARGS)
+{
+    qn_result r;
+    int64 x;
+    oracle_call(QN_F_PERIOD, fcinfo, &r);
+    x = (int64)r.c[0].num;
+    qn_free(&r);
+    PG_RETURN_INT64(x);
+}
+
+Datum qsimon(PG_FUNCTION_ARGS)
+{
+    qn_result r;
+    int64 x;
+    oracle_call(QN_F_SIMON, fcinfo, &r);
+    x = (int64)r.c[0].num;
+    qn_free(&r);
+    PG_RETURN_INT64(x);
+}
+
+Datum qbv(PG_FUNCTION_ARGS)
+{
+    qn_result r;
+    int64 x;
+    oracle_call(QN_F_BV, fcinfo, &r);
+    x = (int64)r.c[0].num;
+    qn_free(&r);
+    PG_RETURN_INT64(x);
+}
+
+/* qampest(g, bits, [k]) -> (mean float8, bound float8) */
+Datum qampest(PG_FUNCTION_ARGS)
+{
+    call c;
+    qn_result r;
+    TupleDesc desc;
+    Datum v[2];
+    bool nulls[2] = {false, false};
+    if (get_call_result_type(fcinfo, NULL, &desc) != TYPEFUNC_COMPOSITE) elog(ERROR, "qampest: mean, bound");
+    desc = BlessTupleDesc(desc);
+    a_text(&c, 0, fcinfo, 0);
+    a_int(&c, 1, fcinfo, 1);
+    a_int(&c, 2, fcinfo, 2);
+    for (int i = 3; i < QN_MAX_ARGS; i++) a_none(&c, i);
+    run(QN_F_AMPEST, &c, &r);
+    v[0] = Float8GetDatum(r.c[0].num);
+    v[1] = Float8GetDatum(r.c[1].num);
+    qn_free(&r);
+    PG_RETURN_DATUM(HeapTupleGetDatum(heap_form_tuple(desc, v, nulls)));
+}
+
+static Datum oracle_pair(int f, FunctionCallInfo fcinfo)
+{
+    qn_result r;
+    TupleDesc desc;
+    Datum v[2];
+    bool nulls[2] = {false, false};
+    if (get_call_result_type(fcinfo, NULL, &desc) != TYPEFUNC_COMPOSITE) elog(ERROR, "qmin, qcount: a pair");
+    desc = BlessTupleDesc(desc);
+    oracle_call(f, fcinfo, &r);
+    v[0] = Int64GetDatum((int64)r.c[0].num);
+    v[1] = f == QN_F_COLLISION ? Int64GetDatum((int64)r.c[1].num) : Float8GetDatum(r.c[1].num);
+    qn_free(&r);
+    PG_RETURN_DATUM(HeapTupleGetDatum(heap_form_tuple(desc, v, nulls)));
+}
+
+Datum qmin(PG_FUNCTION_ARGS) { return oracle_pair(QN_F_MIN, fcinfo); }
+Datum qcollision(PG_FUNCTION_ARGS) { return oracle_pair(QN_F_COLLISION, fcinfo); }
+Datum qcount(PG_FUNCTION_ARGS) { return oracle_pair(QN_F_COUNT, fcinfo); }

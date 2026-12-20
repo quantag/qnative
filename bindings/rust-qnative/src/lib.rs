@@ -348,8 +348,10 @@ pub struct Qec {
 }
 
 /// The QNative functions, in the core's order.
-pub const FUNCTIONS: [&str; 13] =
-    ["QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE"];
+pub const FUNCTIONS: [&str; 21] = [
+    "QNATIVE", "QRAND", "QCOUNTS", "QENERGY", "QVQE", "QEVOLVE", "QAOA", "QMOLECULE", "QUCCSD", "QEC", "QANNEAL", "QRESULT", "QLATTICE",
+    "QSEARCH", "QMIN", "QCOUNT", "QPERIOD", "QAMPEST", "QCOLLISION", "QSIMON", "QBV",
+];
 
 /// QNATIVE: the version, the backend and the config file in use.
 pub fn info() -> Result<String> {

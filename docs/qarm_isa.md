@@ -1,6 +1,6 @@
-# The Q-ARM instruction set, version 1.8
+# The Q-ARM instruction set, version 1.8.1
 
-**Status:** version 1.8, 2026-12-18. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
+**Status:** version 1.8.1, 2026-12-20. Version 1.8.1 changes no encoding, layout, feature bit or conformance test: it defines the five kinds of result (section 3.1: measurement, verified, estimate, not found, classical) and requires the library and every host to report which kind a value is. Version 1.1 added `QEVOLVE`, time evolution with a guaranteed error bound,
 in the Dynamics profile. Version 1.2 added `QLINDBLAD`, the same for open systems (Lindblad dynamics with Pauli
 jump operators), in the Open profile, and let `QEVOLVE`'s qDRIFT run on QPUs. Version 1.3 adds `QDCIRC`,
 dynamic circuits: measurements in the middle of a circuit, resets, and gates conditioned on what was measured,
@@ -168,6 +168,52 @@ queued QPU job while the program is stopped. The asynchronous form of any instru
 **Randomness.** Quantum instructions are probabilistic. Section 6 states, per instruction, what is
 guaranteed: an exact property of every answer, or a bound that holds with a stated probability. Where the
 answer has a cheap classical check, the library MUST run it (section 6) before it returns the answer.
+
+### 3.1 Kinds of result (1.8.1)
+
+Every value a program receives from a quantum instruction, through the library (`include/qarm.h`) or through a host's
+function (Excel, SQL, a language binding, BASIQ), is of exactly one of five kinds. They differ in what the value
+promises, and a program must not treat one as another.
+
+| kind | what it is | what it promises | where it comes from |
+|---|---|---|---|
+| **measurement** | the outcome of measuring qubits in one shot | nothing about one outcome: the outcomes are samples of the distribution the circuit defines (on a device, with its noise) | `QCIRC`, `QDCIRC`, `QVSAMPLE` outcomes; `QRAND` bytes |
+| **verified** | an instruction's answer that passed the library's check (section 6) | what the check establishes, exactly: the whole answer for `QSEARCH`, `QCOLLISION`, `QPERIOD`, `QSIMON`; the reported cost for `QMIN`; `s` under `QBV`'s promise | `W0 = 1` of an instruction that defines a check, then the check |
+| **estimate** | a value and an error bound that no cheap check can confirm | \|value − true value\| ≤ bound, with the instruction's stated probability | `QCOUNT`, `QAMPEST` (8/π²); `QEXPECT`, `QEXPECTN`, `QGRAD` on a `MEASURED` backend (standard error); `QEVOLVE`, `QLINDBLAD` (their guaranteed bound) |
+| **not found** | `W0 = 2` of a search: the instruction's budget is spent and no answer was found | nothing: it is not a proof that no answer exists | `QSEARCH`, `QPERIOD`, `QSIMON`, `QCOLLISION` |
+| **classical** | the library's classical path (7.1): no runtime, a runtime that declined (`W0 = 0`), or an answer that failed its check | the exact answer, computed on the CPU; not a quantum result | every instruction |
+
+**The probability of success** belongs to each kind, not to a kind of its own:
+- a measurement: the probability that one shot's outcome is a correct answer. For Grover's search with k rounds,
+  N inputs and M of them marked it is sin²((2k + 1)θ) with sin²θ = M / N: 0.945 for one input in eight and two
+  rounds, so about 945 shots in 1000 find it;
+- verified: 1 for what the check establishes; for `QMIN`, that the cost is also the least holds with probability
+  ≥ 1/2 per run (Dürr–Høyer);
+- estimate: the instruction's stated probability, 8/π² ≈ 0.81 for `QCOUNT` and `QAMPEST`;
+- not found: a search that ends at its budget misses an existing answer with small probability (for `QSEARCH`,
+  BBHT with about 4.5 √N oracle calls);
+- classical: 1.
+
+The kind says what the value means. **Where it ran** is another question (a simulator, a device, the CPU), which
+`QCAPS` answers (`hardware`, `MEASURED`). A simulator's verified answer and a device's verified answer promise the same.
+
+**Rules.**
+1. A library and every host MUST let a program tell which kind it received, and MUST NOT report a value as a kind
+   it is not: a classical answer is never reported as quantum, and an unchecked value never as verified. The library
+   does this with the `_how` form of each oracle function (7.1). A host function whose values are always of one kind
+   says so in its documentation, and reports "not found" as such, not as an answer.
+2. A measurement is not an answer. A program, language or host that takes one shot's outcome as the answer of an
+   algorithm (for example a language that writes `QSEARCH` out as a circuit and measures it) MUST run that
+   instruction's check on the outcome, and report an outcome that fails as "not found" for that shot, not as an
+   answer. A program that reports the outcomes themselves reports measurements, and says so.
+3. "Not found" is a result, not an error. The library returns it as such (`qarm_search` returns 0) and does not
+   replace it with a classical answer. A host MAY compute the answer classically after a "not found", but then reports
+   it as classical.
+4. A host that holds f as a table of its values MAY decide classically, before the quantum run, that no answer
+   exists (no x with f(x) = 1, no two equal values, no period, no shift). That statement is classical, and the host
+   reports it as "none exists", distinct from "not found".
+
+Section 6 gives each instruction's kinds; `docs/qarm_v2.md` and the function reference give each host's.
 
 ## 4. Discovery
 
@@ -653,6 +699,18 @@ The rest is the "guaranteed" column, which the runtime provides with the stated 
 QSEARCH, QPERIOD, QSIMON and QCOLLISION means that nothing was found within the instruction's budget. It is
 not a proof that nothing exists.
 
+The kinds of result (3.1) each instruction gives:
+
+| instruction | `W0 = 1` and the check passes | `W0 = 2` | `W0 = 0`, or the check fails |
+|---|---|---|---|
+| `QSEARCH`, `QCOLLISION`, `QPERIOD`, `QSIMON` | verified | not found | classical |
+| `QMIN` | verified (the cost); the least with probability ≥ 1/2 | — | classical |
+| `QBV` | verified (under the promise) | — | classical |
+| `QCOUNT`, `QAMPEST` | estimate (no check) | — | classical (bound 0) |
+| `QCIRC`, `QDCIRC`, `QVSAMPLE`, `QRAND` | measurements | refused | measurements of the library's simulation |
+| `QEXPECT`, `QEXPECTN`, `QGRAD` | estimate on a `MEASURED` backend, exact otherwise | — | classical |
+| `QEVOLVE`, `QLINDBLAD` | estimate (the guaranteed bound) | refused | classical |
+
 ### 6.1 Discovery
 
 | opcode | name | in | out |
@@ -837,6 +895,22 @@ exhaustive search, a state vector, a direct sum. When `W0 = 0`, or a check fails
 the answer classically. A conforming program therefore gives correct results on every AArch64 or x86-64
 CPU, only slower.
 
+The library MUST report which kind of result (3.1) each oracle function returned. `include/qarm.h` gives every
+oracle function a `_how` form with one more argument, `int *how`:
+
+| `how` | kind |
+|---|---|
+| `QARM_HOW_COPROCESSOR` | verified: the runtime's answer passed the check |
+| `QARM_HOW_ESTIMATE` | estimate: the runtime's answer to `QCOUNT` or `QAMPEST`, with its bound |
+| `QARM_HOW_BUDGET` | not found within the instruction's budget (the function returns 0) |
+| `QARM_HOW_CLASSICAL` | classical: no runtime, or it declined |
+| `QARM_HOW_RECHECKED` | classical: the runtime's answer failed the check, so the classical path answered |
+
+`qarm_search_how`, `qarm_min_how`, `qarm_count_how`, `qarm_mean_how`, `qarm_period_how`, `qarm_simon_how`,
+`qarm_bv_how` and `qarm_collision_how`; the forms without `_how` are the same functions with `how` left out. The
+circuit functions (`qarm_run`, `qarm_drun`, `qarm_vsample`, `qarm_rand`) return measurements and say in their return
+value whether the coprocessor or the library's simulation made them.
+
 ### 7.2 Library functions on top of the instructions
 
 Some algorithms need no new instruction:
@@ -935,7 +1009,7 @@ conformance.
 
 ## 10. Versions
 
-This is version 1.8, packet format 2, `QCAPS.version` 1. Version 1.7 changed nothing for AArch64 and x86-64
+This is version 1.8.1, packet format 2, `QCAPS.version` 1. Version 1.8.1 changes only text and library obligations: a 1.8 runtime is a 1.8.1 runtime. Version 1.7 changed nothing for AArch64 and x86-64
 programs and runtimes: a 1.6 runtime for those is a 1.7 runtime. An older runtime leaves `QEVOLVE` (1.1), `QLINDBLAD`
 (1.2) and `QDCIRC` (1.3) unexecuted (`W0 = 0`), so a newer program runs on it through the library's classical
 path. A 1.3 runtime refuses a `QDCIRC` table with `PARITY` (`W0 = 2`), so a program checks `QARM_F_PARITY`
@@ -957,6 +1031,7 @@ checks `QARM_F_ALGO`; a 1.6 table means what it meant in 1.6.
 
 | version | date | changes |
 |---|---|---|
+| 1.8.1 | 2026-12-20 | Kinds of result (3.1): measurement, verified, estimate, not found (budget spent) and classical, with what each promises, the probability of success of each, and four rules: the kind is reported and never misstated, a shot's outcome taken as an algorithm's answer is checked first (a failed shot is "not found"), "not found" is a result and not silently replaced by a classical answer, and a host's classical "none exists" is reported as such. Section 6's table of kinds per instruction; 7.1: the library's `_how` forms for every oracle function and `QARM_HOW_ESTIMATE`. No change to encodings, `qarm_isa.h` or conformance. |
 | 1.8 | 2026-12-18 | Algorithms (5.12; feature bit 4194304, Algorithms profile), in `QDCIRC` programs: `QPE` (kind 30), phase estimation of a block on 1 to 31 counting qubits (H, controlled powers 2^j, inverse QFT); `QLCU` (31), the block encoding PREP† · SELECT · PREP of a `qarm_hamiltonian`, PREP a fixed RY tree, ⟨0\|U\|0⟩ = H/λ, U Hermitian; `QWALK` (32), the continuous-time quantum walk of a weighted graph (XY hopping) by a product formula of order 1 or 2, parameterizable. Flags `QARM_DC_ALGO` (4): the `qarm_acircuit` table with operators (`h`) and graphs (`w`, `qarm_walk`, `qarm_edge`). The conformance program's Algorithms test; its `QDCIRC` test's unknown kind is now 33 and its bad flags 8. No new opcode. 25 instructions in fourteen profiles. |
 | 1.7 | 2026-12-18 | RISC-V (2.2): RV64 programs, the packet behind `J .+32` (`0x0200006f`, `QARM_ISA_RV_JUMP`), 4-byte aligned; `X0`–`X5` in `a0`–`a5`, `D0`, `D1` in `fa0`, `fa1`; oracle instructions MAY be declined for RV64 code; RV32 not covered (LP64 layouts). The conformance program builds for RV64 (sentinels in `a6`, `a7`, `t0`–`t2`, `s1`, `s2`). No new opcode, layout or feature bit. |
 | 1.6 | 2026-12-18 | Gates, programs and wide circuits (5.11). Gates (feature bit 524288, Gates profile): `RZZ` (kind 22), `CP` (23), `CRZ` (24), `MCX` (25) and `MCZ` (26) with a control mask, `BARRIER` (28). Programs (1048576, Program profile), in `QDCIRC` with flags `QARM_DC_EXT`: the `qarm_xcircuit` table, parameters (`QARM_G_PARAM`, `QARM_PGATE`) with many points per call, blocks (`qarm_block`) applied by `CALL` (27) r times with the modifiers `QCONTROL` and `QADJOINT`, `QPHASE` (29) e^(iθf(x)) by a table, and `QARM_IF_NOT` (bit 30 of a condition). Wide circuits (2097152, Wide profile): flags `QARM_DC_WIDE`, up to 256 qubits and classical bits, outcomes of ⌈clbits/64⌉ words. Outcomes `out[(point · shots + shot) · words + word]`. The conformance program's Gates, Program and Wide tests; its `QDCIRC` test's unknown kind is now 30 and its bad flags 4. No new opcode. 25 instructions in thirteen profiles. |

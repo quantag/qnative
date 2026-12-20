@@ -161,6 +161,7 @@ operating-system user only, since it holds the API key.
 | `qnative--1.2--1.3.sql` | what version 1.3 adds: `qmolecule`, `qmolecule_info`, `quccsd` |
 | `qnative--1.3--1.4.sql` | what version 1.4 adds: `qanneal` |
 | `qnative--1.4--1.5.sql` | what version 1.5 adds: `qresult`, a job's result by its ticket; `qlattice`, `qlattice_info` |
+| `qnative--1.5--1.6.sql` | what version 1.6 adds: `qsearch`, `qmin`, `qcount`, `qperiod` on a formula in x |
 | `qnative.control` | the extension's description for PostgreSQL |
 | `../core/qnative_core.c` | the functions themselves, the same for every host |
 

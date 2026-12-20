@@ -14,6 +14,10 @@
  *   =QEC(code, distance, [rounds], [noise], [shots], [backend])    error correction: the logical error rate
  *   =QANNEAL(cost, [reads], [backend])                             QAOA's cost by annealing; "dwave": D-Wave
  *   =QLATTICE(model, lattice, [parameters], [options])             a lattice model's Hamiltonian (Ising, Hubbard, ...)
+ *   =QSEARCH(f, [bits])                                            Grover's search: an x with f(x) true ("x = 5")
+ *   =QMIN(f, [bits]), =QCOUNT(f, [bits]), =QPERIOD(f, [bits])      the least f(x); how many x; the period of f
+ *   =QAMPEST(g, [bits], [k]), =QCOLLISION(f, [bits])               the mean of g(x); two x with the same f(x)
+ *   =QSIMON(f, [bits]), =QBV(f, [bits])                            Simon's hidden shift; Bernstein-Vazirani's string
  *
  * This file is the Excel adapter of the QNative functions (qkernel/core/qnative_core.c has the functions
  * themselves, the same for every host): it turns Excel's values into the core's, a result into a value or an array
@@ -580,6 +584,46 @@ XLL_EXPORT void XLL_CALL QRESULT(LPXLOPER12 ticket, LPXLOPER12 outcomes, LPXLOPE
 XLL_EXPORT void XLL_CALL QLATTICE(LPXLOPER12 model, LPXLOPER12 lattice, LPXLOPER12 parameters, LPXLOPER12 options, LPXLOPER12 handle)
 {
     submit(QN_F_LATTICE, handle, model, lattice, parameters, options, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QSEARCH(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_SEARCH, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QMIN(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_MIN, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QCOUNT(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_COUNT, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QPERIOD(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_PERIOD, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QAMPEST(LPXLOPER12 g, LPXLOPER12 bits, LPXLOPER12 k, LPXLOPER12 handle)
+{
+    submit(QN_F_AMPEST, handle, g, bits, k, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QCOLLISION(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_COLLISION, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QSIMON(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_SIMON, handle, f, bits, NULL, NULL, NULL, NULL);
+}
+
+XLL_EXPORT void XLL_CALL QBV(LPXLOPER12 f, LPXLOPER12 bits, LPXLOPER12 handle)
+{
+    submit(QN_F_BV, handle, f, bits, NULL, NULL, NULL, NULL);
 }
 
 /* ---------------------------------------------------------------- the add-in */
