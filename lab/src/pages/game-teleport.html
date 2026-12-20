@@ -1,6 +1,13 @@
 title: Teleport
-lead: Alice sends you a qubit by teleportation. You hold one half of a Bell pair, she phones you two bits, and the rest is up to you.
+lead: Teleportation for two players on two devices: Alice makes a session and gives Bob the key, then teleports states and words to him and says her two bits for each qubit. Or practise alone as Bob.
 
+<div class="game-duo"></div>
+
+<h2>How the game for two works</h2>
+<p>Teleportation needs two things: Bell pairs shared before the game, and two ordinary bits per qubit sent after Alice's measurement. In this game the <b>session key</b> stands in for the Bell pairs: Alice makes it, Bob gets it before the game, and alone it says nothing about any state. The <b>bits</b> travel the way the protocol says they must, by an ordinary channel: Alice says them to Bob. They come out at random, each pair as likely whatever Alice sent, so they alone say nothing either. Together, the key and the bits put Bob's qubit in Alice's state, and the page runs the protocol's circuit on the simulator.</p>
+<p>Two limits, honestly. The page has no server, so nothing but what you say passes between your devices; on a real quantum computer the Bell pairs would be real qubits shared in advance. And because only your words pass, a state is one of four (|0⟩, |1⟩, |+⟩, |−⟩): two bits per qubit, the cost of the real protocol. Real teleportation moves any state on the sphere.</p>
+
+<h2>Practise alone</h2>
 <div class="game-teleport"></div>
 
 <h2>How the game works</h2>

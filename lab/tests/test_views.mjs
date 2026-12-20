@@ -4,18 +4,9 @@
 //   node lab/tests/test_views.mjs
 // The measurement pattern of each circuit, run with every result 0, must give the circuit's own state.
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import * as core from '../src/assets/views/core.js';
-
-const root = fileURLToPath(new URL('../../', import.meta.url));
-const nothing = { querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, documentElement: { dataset: {} } };
-const ctx = { document: nothing, window: { addEventListener() {} }, localStorage: { getItem: () => null }, console, Math, Float64Array };
-ctx.window.document = nothing;
-vm.runInNewContext(readFileSync(root + 'learn/src/assets/learn.js', 'utf8').replace('window.QNativeLearn =', 'globalThis.QNativeLearn = window.QNativeLearn ='), ctx);
-const Q = ctx.QNativeLearn;
-assert.ok(Q && Q.parse, 'learn.js did not load');
+import { Q, root } from './learn.mjs';
 
 const catalog = JSON.parse(readFileSync(root + 'lab/src/catalog.json', 'utf8'));
 const circuits = {

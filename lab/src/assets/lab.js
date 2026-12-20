@@ -6,12 +6,12 @@
    the page has loaded; the MBQC and geometry views (assets/views) are loaded here, also after the page. */
 (function () {
   'use strict';
-  var VIEWS = { '.q3d-widget': null, '.mbqc-widget': 'mbqc', '.gx-widget': 'geometry' };
+  var VIEWS = { '.q3d-widget': null, '.mbqc-widget': 'mbqc', '.gx-widget': 'geometry', '.game-duo': 'duo' };
   var cat = window.LAB_CATALOG || {}, id = new URLSearchParams(location.search).get('c'), a = id && cat[id];
   Object.keys(VIEWS).forEach(function (sel) {
     var box = document.querySelector(sel);
     if (!box) return;
-    if (a && a.circuit) {
+    if (a && a.circuit && sel !== '.game-duo') {
       box.dataset.circuit = a.circuit;
       box.dataset.title = a.name + ': ' + (box.dataset.what || 'the circuit in 3D');
     }
