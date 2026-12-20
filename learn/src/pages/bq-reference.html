@@ -201,7 +201,7 @@ PRINT "no number needed"
 <p>A remark for people; the program ignores it.</p>
 <h2 id="quantum-statements">Quantum statements</h2>
 <p>Qubits are numbered from 0. Wherever a qubit number or an angle is expected, any expression may stand, such as <code>Q + 1</code> or <code>T / 2</code>. Angles are in degrees.</p>
-<p>The one-qubit statements (<code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>MEASURE</code>, <code>RESET</code>, <code>PHASE</code>, <code>SEARCH</code>, <code>PERIOD</code>) also take a range of qubits, <code>first TO last</code>: <code>H 0 TO 2</code> is <code>H 0 : H 1 : H 2</code>.</p>
+<p>The one-qubit statements (<code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>MEASURE</code>, <code>RESET</code>, <code>PHASE</code>, <code>SEARCH</code>, <code>PERIOD</code>, <code>BV</code>, <code>MIN</code>, <code>COUNT</code>, <code>AMPEST</code>, <code>COLLISION</code>, <code>SIMON</code>) also take a range of qubits, <code>first TO last</code>: <code>H 0 TO 2</code> is <code>H 0 : H 1 : H 2</code>.</p>
 <h3 id="qubits">QUBITS</h3>
 <p><code>QUBITS n</code></p>
 <p>Makes a new register of n qubits, numbered 0 to n-1, all in the state 0. It must come before the first gate. The simulator takes 1 to 12 qubits, a device up to 64. QUBITS again starts a new register.</p>
@@ -286,6 +286,59 @@ PRINT "no number needed"
 40 IF R = 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
 50 RUN 1000 TIMES</pre>
 <p>About 890 shots of 1000 find the period 4, and with it the factors of 15: 7² MOD 15 = 4, GCD(3, 15) = 3 and GCD(5, 15) = 5. That is Shor's algorithm. When the function has no period below N, PERIOD says so. On a device PERIOD becomes ordinary gates: H, the oracle as PHASE writes it (CX and RZ) and the Fourier transform (RZ and CX); the variable is worked out from the measured bits after the run. It takes up to 12 qubits, and the function must not use a measured variable on a device.</p>
+<h3 id="bv">BV</h3>
+<p><code>BV first TO last WHERE condition INTO variable</code></p>
+<p>Bernstein-Vazirani, QISA's QBV: the condition is the parity of some of X's bits (plus perhaps a constant), and BV finds which bits, the hidden string s, with one query. It is H on the qubits, the oracle <code>PHASE ... WHERE condition</code>, H again, and the measurement into the variable: every shot gives s.</p>
+<pre class="baq">10 QUBITS 4
+20 BV 0 TO 3 WHERE ((X MOD 2) + INT(X / 4) MOD 2) MOD 2 = 1 INTO S
+30 PRINT "s = "; S
+40 RUN 100 TIMES</pre>
+<p>The condition is bit 0 of X plus bit 2 of X, mod 2, so all 100 shots print s = 5 (binary 0101). A classical program needs four questions, one for each bit. A condition that is not such a parity is refused. On a device BV becomes ordinary gates, as PHASE does; up to 12 qubits.</p>
+<h3 id="min-count-ampest-collision-simon">MIN, COUNT, AMPEST, COLLISION, SIMON</h3>
+<p><code>MIN first TO last OF f INTO V</code> · <code>COUNT first TO last WHERE condition INTO C</code> · <code>AMPEST first TO last OF g INTO M</code> · <code>COLLISION first TO last OF f INTO X, Y</code> · <code>SIMON first TO last OF f INTO S</code></p>
+<p>The rest of QISA's algorithm commands, one statement each. They run <strong>on the simulator only</strong>: each needs several runs with classical steps between them, or a register of precision qubits, which one circuit per RUN on a device cannot hold.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>statement</th>
+<th>QISA</th>
+<th>what the variable gets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIN 0 TO 4 OF (X - 11) ^ 2 INTO V</code></td>
+<td>QMIN</td>
+<td>the X with the least f(X), here 11: Dürr-Høyer, Grover's search for a smaller value again and again</td>
+</tr>
+<tr>
+<td><code>COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C</code></td>
+<td>QCOUNT</td>
+<td>about how many X make the condition true, here 22: quantum counting</td>
+</tr>
+<tr>
+<td><code>AMPEST 0 TO 5 OF X MOD 10 INTO M</code></td>
+<td>QAMPEST</td>
+<td>about the mean of g(X), here 4.3125: amplitude estimation; g whole and not negative</td>
+</tr>
+<tr>
+<td><code>COLLISION 0 TO 4 OF X * X MOD 17 INTO P, Q</code></td>
+<td>QCOLLISION</td>
+<td>P &lt; Q with f(P) = f(Q): Brassard-Høyer-Tapp</td>
+</tr>
+<tr>
+<td><code>SIMON 0 TO 3 OF X MOD 8 INTO S</code></td>
+<td>QSIMON</td>
+<td>the S with f(X) = f(X XOR S) for every X, here 8: Simon's algorithm</td>
+</tr>
+</tbody>
+</table>
+<pre class="baq">10 QUBITS 6
+20 MIN 0 TO 4 OF (X - 11) ^ 2 + 4 INTO V
+30 COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C
+40 SIMON 0 TO 3 OF X MOD 8 INTO S
+50 PRINT V; " "; C; " "; S</pre>
+<p>MIN, COLLISION and SIMON run Grover's search or Simon's queries on the program's qubits, measure them, and put them back to 0. COUNT and AMPEST simulate the phase estimation of their precision register (n + 3 qubits) apart, and leave the qubits as they were. When COLLISION or SIMON has nothing to find, it says so.</p>
 <h3 id="block-and-call">BLOCK and CALL</h3>
 <p><code>BLOCK NAME</code> ... <code>END BLOCK</code> · <code>CALL NAME</code> · <code>CALL NAME n TIMES</code></p>
 <p>A block gives a name to a group of lines. The lines between BLOCK and END BLOCK do not run where they stand; <code>CALL NAME</code> runs them and goes on after the CALL, and <code>CALL NAME n TIMES</code> runs them n times (0 to 10000). BLOCK NAME and END BLOCK stand alone on their lines, and a block cannot stand inside another. A block may CALL other blocks. Blocks may hold any statements, but they are meant for gates: a step of an algorithm that repeats.</p>
@@ -403,6 +456,10 @@ PRINT "no number needed"
 <td>H on the qubits, the phase e^(2πi f(X) g) as CX and RZ (g the golden ratio), the Fourier transform with each controlled phase as RZ, CX, RZ, CX, RZ, and QARM_G_MEASURE into bits R.0 to R.7</td>
 </tr>
 <tr>
+<td><code>BV 0 TO 3 WHERE ... INTO S</code></td>
+<td>H on the qubits, the oracle as PHASE writes it, H, and QARM_G_MEASURE into bits S.0 to S.3</td>
+</tr>
+<tr>
 <td><code>PHASE 0 TO 2 WHERE X = 5</code></td>
 <td>the phase as QARM_G_CX and QARM_G_RZ: one RZ on the parity of each group of the qubits, with CX before and after (the exact Walsh decomposition of the phase, up to a global phase)</td>
 </tr>
@@ -505,7 +562,7 @@ PRINT "no number needed"
 <ul>
 <li>Up to 1000 lines and 32 KB of text.</li>
 <li>Up to 128 variables, 16 nested FOR loops and 32 INPUTs in a program with RUN.</li>
-<li>Up to 16 blocks, 16 CALLs inside each other; PHASE, SEARCH and PERIOD on up to 12 qubits.</li>
+<li>Up to 16 blocks, 16 CALLs inside each other; PHASE, SEARCH, PERIOD, BV, MIN, COUNT, AMPEST, COLLISION and SIMON on up to 12 qubits.</li>
 <li>The simulator takes up to 12 qubits; a device up to 64 qubits, 64 measurements and 2048 gates.</li>
 <li>RUN counts up to 64 different outputs.</li>
 <li>Variables are numbers; there are no text variables, arrays (DIM) or GOSUB; BLOCK and CALL take the place of subroutines.</li>
