@@ -22,13 +22,13 @@ lead: With superposition, interference and entanglement you can already write pr
 30 SEARCH 0 TO 1 WHERE X = 3 INTO CARD
 40 PRINT "Card: "; CARD
 50 RUN 100 TIMES</pre>
-<p>All 100 shots find card 3. The two qubits hold a number X from 0 to 3, and <code>WHERE X = 3</code> says which number you are looking for. <code>SEARCH</code> does the rest: it puts the qubits in superposition, runs as many rounds of Grover's search as give the best chance, and <code>INTO CARD</code> measures the answer.</p>
+<p>All 100 shots find card 3. The two qubits hold a number X from 0 to 3, and <code>WHERE X = 3</code> says which number you are looking for. <code>SEARCH</code> does the rest: it puts the qubits in superposition, runs as many rounds of Grover's search as give the best chance, and <code>INTO CARD</code> measures the qubits and checks the number on the condition. A number that passes is the answer. When a shot measures a number that does not, which Grover's search allows (for four cards it never happens, for eight it happens about once in 18 shots), the variable gets -1: "not found in this shot", never a wrong card.</p>
 <p>The condition can be any calculation, and the qubits can be more. Here the search looks among 64 numbers for those that leave 3 when divided by 7 and are larger than 20:</p>
 <pre class="baq">10 QUBITS 6
 20 SEARCH 0 TO 5 WHERE X MOD 7 = 3 AND X &gt; 20 INTO N
 30 PRINT N
 40 RUN 100 TIMES</pre>
-<p>Every shot gives one of the six answers 24, 31, 38, 45, 52 and 59. For N numbers, Grover's search needs about √N looks instead of N. For a million that is about 800 instead of up to a million.</p>
+<p>Almost every shot gives one of the six answers 24, 31, 38, 45, 52 and 59; a shot that missed prints -1. For N numbers, Grover's search needs about √N looks instead of N. For a million that is about 800 instead of up to a million.</p>
 <h2 id="inside-search-the-oracle-and-the-diffusion">Inside SEARCH: the oracle and the diffusion</h2>
 <p><code>SEARCH</code> is short, but it is not magic. It is made of two steps that repeat, and BASIQ can write them out too. <code>PHASE 0 TO 2 WHERE X = 5</code> is the <strong>oracle</strong>: it flips the phase of the states where the condition is true. It does not say which number that is: the probabilities stay equal. The <strong>diffusion</strong>, H gates around a phase flip of 0, turns that phase into probability, the trick of the chapter on <a href="bq-angles.html">angles and phases</a>. <code>BLOCK</code> gives a name to lines that repeat, and <code>CALL</code> runs them. Here is what <code>SEARCH 0 TO 2 WHERE X = 5</code> does, step by step:</p>
 <pre class="baq">10 QUBITS 3
@@ -41,20 +41,20 @@ lead: With superposition, interference and entanglement you can already write pr
 80 MEASURE 0 TO 2 INTO N
 90 PRINT "Found: "; N
 100 RUN 1000 TIMES</pre>
-<p>About 945 shots in 1000 find 5. One round of oracle and diffusion turns the state a little towards the marked number. With N numbers the best is about π/4 · √N rounds: one for 4, two for 8, three for 16. More rounds turn past the answer, and the chance falls again. Try <code>CALL GROVER 3 TIMES</code>. <code>SEARCH</code> counts the marked numbers and chooses the rounds itself.</p>
+<p>About 945 shots in 1000 find 5, and the others print another number: here <code>MEASURE</code> gives what the qubits showed, a <strong>measurement</strong>, and nothing checks it. That is the difference from <code>SEARCH ... INTO N</code>, which checks the number and gives -1 when a shot missed. One round of oracle and diffusion turns the state a little towards the marked number. With N numbers the best is about π/4 · √N rounds: one for 4, two for 8, three for 16. More rounds turn past the answer, and the chance falls again. Try <code>CALL GROVER 3 TIMES</code>. <code>SEARCH</code> counts the marked numbers and chooses the rounds itself.</p>
 <p>On IBM Quantum both <code>SEARCH</code> and <code>PHASE</code> become ordinary gates, CX and RZ, so the same program runs on a real chip.</p>
 <h2 id="shors-algorithm-period">Shor's algorithm: PERIOD</h2>
 <p>Grover finds a number. Peter Shor showed in 1994 that a quantum computer can also find the <strong>period</strong> of a function, and that this breaks a number into its factors. Take 15 and the powers of 7: 7^X MOD 15 gives 1, 7, 4, 13, 1, 7, 4, 13, ... and repeats every 4 steps. The period 4 tells you the factors: 7² MOD 15 = 4, and the common divisors of 4 - 1 and 4 + 1 with 15 are 3 and 5. In BASIQ the quantum part is one statement, <code>PERIOD</code>, QISA's period command:</p>
 <pre class="baq">10 QUBITS 8
 20 PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R
-30 H = 7 ^ (R / 2) MOD 15
-40 IF R = 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
+30 IF R &gt; 0 THEN H = 7 ^ (R / 2) MOD 15
+40 IF R &lt; 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
 50 RUN 1000 TIMES</pre>
-<p>About 9 shots in 10 find the period 4 and 15 = 3 x 5; the others measure 0, which says nothing, and print "missed". Inside, <code>PERIOD</code> puts the qubits in superposition, writes 7^X MOD 15 into the phase of each state, and runs the quantum Fourier transform, which turns a period into peaks that the measurement finds. For 15 an ordinary computer is faster, of course. Shor's algorithm matters for numbers with hundreds of digits, which need far more qubits than any chip has today.</p>
+<p>About 9 shots in 10 find the period 4 and 15 = 3 x 5. In the others the measured number gives no period that passes the check on 7^X MOD 15 (a measured 0 says nothing at all), so R is -1 and the shot prints "missed". Inside, <code>PERIOD</code> puts the qubits in superposition, writes 7^X MOD 15 into the phase of each state, and runs the quantum Fourier transform, which turns a period into peaks that the measurement finds. For 15 an ordinary computer is faster, of course. Shor's algorithm matters for numbers with hundreds of digits, which need far more qubits than any chip has today.</p>
 <h2 id="your-turn">Your turn</h2>
 <p>Change the search so that it finds all numbers from 0 to 15 whose square leaves 4 when divided by 15, then run it.</p>
 <details class="answer"><summary>One solution</summary>
-<p>Four qubits hold the numbers 0 to 15. Four of them qualify, and the search finds each about equally often.</p>
+<p>Four qubits hold the numbers 0 to 15. Four of them qualify, and the search finds each about equally often; a shot that missed prints -1.</p>
 <pre class="baq">10 QUBITS 4
 20 SEARCH 0 TO 3 WHERE X * X MOD 15 = 4 INTO N
 30 PRINT N
