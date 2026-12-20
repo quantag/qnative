@@ -1,0 +1,33 @@
+title: Teleport
+lead: Alice sends you a qubit by teleportation. You hold one half of a Bell pair, she phones you two bits, and the rest is up to you.
+
+<div class="game-teleport"></div>
+
+<h2>How the game works</h2>
+<p>Every round is the protocol of the chapter <a href="https://learn.qnative.site/teleportation.html">Teleportation</a>, run on the simulator: Alice's qubit 0 is prepared in a random state, qubits 1 and 2 form a Bell pair, Alice applies <code>cx 0 1; h 0</code> and measures her two qubits. Her two results are random, each of the four pairs with probability ¼, whatever her state was.</p>
+<p>Your qubit is then in Alice's state up to one of four known errors. The table is the whole game:</p>
+<table class="data">
+  <tr><th>Bit of qubit 0</th><th>Bit of qubit 1</th><th>Your qubit is</th><th>Correction</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>nothing</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, then Z</td></tr>
+</table>
+<p>Look at the orange arrow before you correct: X turns the Bloch sphere half way round the x axis, Z half way round the z axis. After the right correction the two arrows coincide.</p>
+
+<h2>Send a word</h2>
+<p>A letter is 8 bits, so 8 teleportations and 16 phone bits. Teleportation is no faster and no cheaper than the phone for classical data: it is the way to move <i>quantum</i> states, which cannot be copied or read out. Cut the phone line and watch: Bob's qubits carry no information without Alice's bits, which is why teleportation never sends anything faster than light.</p>
+
+<h2>Quantum lock</h2>
+<p>Bob's lock is a quantum state. To check your key he must estimate the state of the qubit you teleported, and one copy is not enough: a measurement gives one bit and destroys the rest. He measures many copies in three bases and reconstructs the Bloch vector (quantum state tomography). The more copies, the finer the check. This is also how laboratories check that a teleportation worked.</p>
+
+<div class="run">
+<h3>Play it on a Flipper Zero</h3>
+<p>The app QNative has Teleportation in its menu of examples: the circuit of this page on the Flipper's screen, run on the Flipper itself or, with a WiFi board, on IBM Quantum. Between two Flippers, with the bits going by radio, teleportation is played as the <a href="game-die.html">Quantum die</a>. The screens, the install steps and how to play are in the documentation: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a></p>
+</div>
+
+<div class="run">
+<h3>What's inside</h3>
+<p>A Bell pair, two measurements and two classical bits. The game runs this protocol every round.</p>
+<p><a href="algorithms.html#teleportation"><b>Teleportation in the catalog →</b></a> · <a href="3d.html?c=teleportation">The circuit on the chip in 3D</a></p>
+</div>

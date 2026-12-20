@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: Apache-2.0
+   Copyright 2026 Quantag IT Solutions GmbH
+   QNative Lab: layout on top of learn.css (one wide column, the three sections in the top bar). */
+.lab__sections { display: flex; gap: 6px; margin-left: 12px; }
+.lab__sections a { color: var(--fg-muted); padding: 6px 12px; border-radius: 16px; font-size: 14px; }
+.lab__sections a:hover { text-decoration: none; color: var(--fg); }
+.lab__sections a.on { color: var(--fg); background: var(--card-bg); border: 1px solid var(--card-border); }
+.lab__main { max-width: 1100px; margin: 0 auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0 32px; }
+.tiles a { display: block; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; color: var(--fg); }
+.tiles a:hover { border-color: var(--accent); text-decoration: none; }
+.tiles b { display: block; font-size: 20px; margin-bottom: 6px; }
+.tiles span { color: var(--fg-muted); font-size: 14px; line-height: 1.5; display: block; }
+.algos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin: 12px 0 28px; }
+.algo { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.algo:target { border-color: var(--accent); }
+.algo h3 { margin: 0 0 6px; font-size: 18px; }
+.algo__level { font-size: 13px; margin: 0 0 6px; }
+.algo__level--one { color: var(--accent); }
+.algo__level--blocks { color: var(--link); }
+.algo__level--gates { color: var(--warm); }
+.algo__code { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--fg-muted); margin: 0 0 8px; overflow-wrap: anywhere; }
+.algo__note { font-size: 14px; line-height: 1.5; }
+.algo__links { font-size: 14px; margin: 10px 0 0; }
+.algo .widget { margin: 10px 0 0; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets a { border: 1px solid var(--card-border); border-radius: 16px; padding: 4px 12px; font-size: 14px; color: var(--fg-muted); }
+.presets a.on { color: var(--fg); border-color: var(--accent); }
+.soon { color: var(--fg-muted); }
+@media (max-width: 900px) { .lab__sections { display: none; } }

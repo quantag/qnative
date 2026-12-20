@@ -1,0 +1,27 @@
+title: Beat the classical limit
+lead: A cooperative game that Alice and Bob win more often with a shared Bell pair than with any classical plan.
+
+<div class="game-chsh"></div>
+
+<h2>The rules</h2>
+<p>A referee sends Alice a random bit x and Bob a random bit y. They cannot talk during the game. Alice answers a bit a, Bob a bit b. They win the round if a ⊕ b = x · y: if both questions are 1 their answers must differ, otherwise they must agree.</p>
+
+<h2>The best classical plan wins 75%</h2>
+<p>Any classical plan, even with shared random numbers agreed in advance, fixes Alice's answer for each x and Bob's answer for each y. Write the four winning conditions: a<sub>0</sub> = b<sub>0</sub>, a<sub>0</sub> = b<sub>1</sub>, a<sub>1</sub> = b<sub>0</sub>, a<sub>1</sub> ≠ b<sub>1</sub>. The first three force a<sub>1</sub> = b<sub>1</sub>, so the fourth fails: at most three of the four question pairs are won, 75% on average. "Both always answer 0" reaches it.</p>
+
+<h2>The quantum plan wins about 85%</h2>
+<p>Alice and Bob share a Bell pair (|00⟩ + |11⟩)/√2. Alice measures along the angle 0 if x = 0 and 90° if x = 1; Bob along 45° if y = 0 and −45° if y = 1 (angles in the x–z plane of the Bloch sphere). For this state the answers agree with probability cos²(Δ/2), where Δ is the difference of the two angles. Each question pair has Δ = 45°, or 135° when both questions are 1, so every round is won with probability cos²(22.5°) ≈ 0.854.</p>
+<p>No signal passes between Alice and Bob: each of their answers alone is a fair coin. The advantage is in the correlations, and no classical mechanism of the kind Einstein hoped for, with values decided in advance, can produce them. This is <a href="https://learn.qnative.site/h-epr-bell.html">Bell's theorem</a> in the form found by Clauser, Horne, Shimony and Holt in 1969.</p>
+
+<div class="run">
+<h3>On a Flipper Zero</h3>
+<p>The CHSH game itself is not on the Flipper yet. The Bell pair it is built on is the first example of the app QNative, on the Flipper or, with a WiFi board, on IBM Quantum. The screens, the install steps and how to run it are in the documentation: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a></p>
+<h3>In Roblox</h3>
+<p>Qubit Lab, a lab for children in Roblox, teaches entanglement and Grover's search with gate blocks on a wire: <a href="https://github.com/quantag/qnative-releases/releases/latest/download/QubitLab.rbxlx">QubitLab.rbxlx</a> for Roblox Studio, <a href="https://docs.qnative.site/runtimes/roblox.html">how to open it</a>.</p>
+</div>
+
+<div class="run">
+<h3>What's inside</h3>
+<p>One Bell pair per round, each side measured along the angle its question asks for.</p>
+<p><a href="algorithms.html#bell"><b>Bell pair and the CHSH test in the catalog →</b></a> · <a href="3d.html?c=bell">The circuit on the chip in 3D</a></p>
+</div>
