@@ -7,10 +7,15 @@ name: Deploy capetown-app.site
 # or into CAPETOWN_DEPLOY_PATH if that variable is set. SSH_USER must be able to write there.
 #
 # quantag/capetown is private: the secret CAPETOWN_TOKEN (a fine-grained token with
-# read access to the contents of quantag/capetown) lets this workflow clone it.
-# Without the secret it clones anonymously, which works once the repository is public.
+# read access to the contents of quantag/capetown) lets this workflow read it.
+# Without the secret it clones anonymously, which works when the repository is public.
 #
-# A run that finds the same capetown commit as the last upload stops early.
+# Three jobs, so that capetown's code never runs next to the server's SSH key:
+#   check   finds the capetown commit and asks the server which one is live (SSH, runs no capetown code)
+#   build   builds that exact commit with no server secrets and stores the site as an artifact
+#   deploy  uploads that artifact with rsync (SSH, runs nothing from the artifact)
+# A run that finds the same capetown commit as the last upload stops after "check".
+# Third-party actions are pinned to full commit SHAs (the tag they had is in the comment).
 
 on:
   schedule:
@@ -26,11 +31,19 @@ concurrency:
   group: deploy-capetown
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+      run: ${{ steps.changed.outputs.run }}
+      target: ${{ steps.target.outputs.target }}
     steps:
-      - name: Checkout quantag/capetown
+      - name: Latest quantag/capetown commit
+        id: sha
         env:
           CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
         run: |
@@ -39,30 +52,38 @@ jobs:
           else
             url="https://github.com/quantag/capetown.git"
           fi
-          if ! GIT_TERMINAL_PROMPT=0 git clone --depth 1 "$url" app; then
-            echo "::error::Could not clone quantag/capetown. It is private: add the secret CAPETOWN_TOKEN (read access to its contents) to this repository."
+          sha=$(GIT_TERMINAL_PROMPT=0 git ls-remote "$url" HEAD | cut -f1)
+          if [ -z "$sha" ]; then
+            echo "::error::Could not read quantag/capetown. It is private: add the secret CAPETOWN_TOKEN (read access to its contents) to this repository."
             exit 1
           fi
-          echo "SHA=$(git -C app rev-parse HEAD)" >> "$GITHUB_ENV"
-
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: Target folder
+        id: target
         env:
           CAPETOWN_DEPLOY_PATH: ${{ vars.CAPETOWN_DEPLOY_PATH }}
         run: |
           target="${CAPETOWN_DEPLOY_PATH:-/var/www/capetown-app.site}"
-          echo "TARGET=$target" >> "$GITHUB_ENV"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
           echo "capetown-app.site is uploaded to: $target"
 
-      # The uploaded commit is kept in .deployed inside the site folder (the repository is public)
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # The uploaded commit is kept in .deployed inside the site folder
       - name: Changed since the last upload?
         id: changed
+        env:
+          SHA: ${{ steps.sha.outputs.sha }}
+          TARGET: ${{ steps.target.outputs.target }}
         run: |
           last=$(ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cat '${TARGET%/}/.deployed' 2>/dev/null" || true)
           if [ "$last" = "$SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
@@ -72,8 +93,35 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519
+
+  build:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    # No server secrets in this job: it runs capetown's build scripts and dependencies.
+    steps:
+      - name: Checkout quantag/capetown at the checked commit
+        env:
+          CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
+          SHA: ${{ needs.check.outputs.sha }}
+        run: |
+          if [ -n "$CAPETOWN_TOKEN" ]; then
+            url="https://x-access-token:${CAPETOWN_TOKEN}@github.com/quantag/capetown.git"
+          else
+            url="https://github.com/quantag/capetown.git"
+          fi
+          git init -q app
+          git -C app remote add origin "$url"
+          GIT_TERMINAL_PROMPT=0 git -C app fetch -q --depth 1 origin "$SHA"
+          git -C app checkout -q --detach FETCH_HEAD
+          # Drop the token from the checkout before any capetown code runs.
+          git -C app remote remove origin
+          test "$(git -C app rev-parse HEAD)" = "$SHA"
+
       - name: Is there a web app?
-        if: steps.changed.outputs.run == 'true'
         id: app
         run: |
           if [ -f app/apps/web/package.json ]; then
@@ -94,25 +142,25 @@ jobs:
 
       - name: Install wasm-bindgen and wasm-opt
         if: steps.app.outputs.web == 'true'
-        uses: taiki-e/install-action@v2
+        uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2
         with:
           tool: wasm-bindgen@${{ steps.wb.outputs.version }},wasm-opt
 
       - name: Cache Rust build
         if: steps.app.outputs.web == 'true'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: app/crates/mls-wasm
 
       - name: pnpm
         if: steps.app.outputs.web == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
           package_json_file: app/package.json
 
       - name: Node
         if: steps.app.outputs.web == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
@@ -129,8 +177,40 @@ jobs:
         if: steps.app.outputs.web == 'false'
         run: mkdir -p out && cp -a app/deploy/site/. out/
 
+      - name: Store the built site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site-${{ needs.check.outputs.sha }}
+          path: out/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    # Only copies files: nothing from the artifact is executed here.
+    steps:
+      - name: Get the built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site-${{ needs.check.outputs.sha }}
+          path: out
+
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
       - name: Upload site
-        if: steps.changed.outputs.run == 'true'
+        env:
+          SHA: ${{ needs.check.outputs.sha }}
+          TARGET: ${{ needs.check.outputs.target }}
         run: |
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
           rsync -rlvz --checksum --delete \
@@ -138,3 +218,7 @@ jobs:
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo '$SHA' > '${TARGET%/}/.deployed'"
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519
