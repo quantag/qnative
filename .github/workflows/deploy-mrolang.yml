@@ -44,7 +44,7 @@ jobs:
       - name: Upload site
         run: |
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
-          rsync -avz --checksum --delete --no-owner --no-group \
+          rsync -avz --checksum --omit-dir-times --delete --no-owner --no-group \
             --chmod=D2775,F664 \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./site/docs/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
