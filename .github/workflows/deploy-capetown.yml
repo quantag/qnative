@@ -3,8 +3,8 @@ name: Deploy capetown-app.site
 # The site is built from quantag/capetown (default branch): the PWA in apps/web,
 # or, until that exists, the holding page in deploy/site. This repository holds
 # the SSH secrets of the web server, so the upload runs here, as for mrolang.org.
-# It goes next to the qnative.site folder, into <parent of DEPLOY_PATH>/capetown-app.site,
-# or into CAPETOWN_DEPLOY_PATH if that variable is set.
+# It goes to /var/www/capetown-app.site (the DocumentRoot of the capetown-app.site vhost),
+# or into CAPETOWN_DEPLOY_PATH if that variable is set. SSH_USER must be able to write there.
 #
 # quantag/capetown is private: the secret CAPETOWN_TOKEN (a fine-grained token with
 # read access to the contents of quantag/capetown) lets this workflow clone it.
@@ -54,22 +54,17 @@ jobs:
 
       - name: Target folder
         env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
           CAPETOWN_DEPLOY_PATH: ${{ vars.CAPETOWN_DEPLOY_PATH }}
         run: |
-          if [ -n "$CAPETOWN_DEPLOY_PATH" ]; then
-            target="$CAPETOWN_DEPLOY_PATH"
-          else
-            target="$(dirname "${DEPLOY_PATH%/}")/capetown-app.site"
-          fi
+          target="${CAPETOWN_DEPLOY_PATH:-/var/www/capetown-app.site}"
           echo "TARGET=$target" >> "$GITHUB_ENV"
           echo "capetown-app.site is uploaded to: $target"
 
-      # The uploaded commit is kept beside the site folder, not inside it
+      # The uploaded commit is kept in .deployed inside the site folder (the repository is public)
       - name: Changed since the last upload?
         id: changed
         run: |
-          last=$(ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cat '${TARGET%/}.deployed' 2>/dev/null" || true)
+          last=$(ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cat '${TARGET%/}/.deployed' 2>/dev/null" || true)
           if [ "$last" = "$SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
             echo "capetown $SHA is already uploaded."
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -142,4 +137,4 @@ jobs:
             --chmod=D2775,F664 \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
-          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo '$SHA' > '${TARGET%/}.deployed'"
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo '$SHA' > '${TARGET%/}/.deployed'"
