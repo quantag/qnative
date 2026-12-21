@@ -1,0 +1,50 @@
+name: Deploy mrolang.org
+
+# The site lives in the public repository quantag/mrolang (folder docs/).
+# This repository holds the SSH secrets of the web server, so the upload
+# runs here: it copies docs/ next to the qnative.site folder, into
+# <parent of DEPLOY_PATH>/mrolang.org, or into MROLANG_DEPLOY_PATH if set.
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mrolang
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout quantag/mrolang
+        run: git clone --depth 1 https://github.com/quantag/mrolang.git site
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Target folder
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          MROLANG_DEPLOY_PATH: ${{ vars.MROLANG_DEPLOY_PATH }}
+        run: |
+          if [ -n "$MROLANG_DEPLOY_PATH" ]; then
+            target="$MROLANG_DEPLOY_PATH"
+          else
+            target="$(dirname "${DEPLOY_PATH%/}")/mrolang.org"
+          fi
+          echo "TARGET=$target" >> "$GITHUB_ENV"
+          echo "mrolang.org is uploaded to: $target"
+
+      - name: Upload site
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
+          rsync -avz --checksum --delete --no-owner --no-group \
+            --chmod=D2775,F664 \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" \
+            ./site/docs/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
