@@ -1,0 +1,145 @@
+name: Deploy capetown-app.site
+
+# The site is built from quantag/capetown (default branch): the PWA in apps/web,
+# or, until that exists, the holding page in deploy/site. This repository holds
+# the SSH secrets of the web server, so the upload runs here, as for mrolang.org.
+# It goes next to the qnative.site folder, into <parent of DEPLOY_PATH>/capetown-app.site,
+# or into CAPETOWN_DEPLOY_PATH if that variable is set.
+#
+# quantag/capetown is private: the secret CAPETOWN_TOKEN (a fine-grained token with
+# read access to the contents of quantag/capetown) lets this workflow clone it.
+# Without the secret it clones anonymously, which works once the repository is public.
+#
+# A run that finds the same capetown commit as the last upload stops early.
+
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build and upload even if capetown has not changed'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-capetown
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout quantag/capetown
+        env:
+          CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
+        run: |
+          if [ -n "$CAPETOWN_TOKEN" ]; then
+            url="https://x-access-token:${CAPETOWN_TOKEN}@github.com/quantag/capetown.git"
+          else
+            url="https://github.com/quantag/capetown.git"
+          fi
+          if ! GIT_TERMINAL_PROMPT=0 git clone --depth 1 "$url" app; then
+            echo "::error::Could not clone quantag/capetown. It is private: add the secret CAPETOWN_TOKEN (read access to its contents) to this repository."
+            exit 1
+          fi
+          echo "SHA=$(git -C app rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Target folder
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          CAPETOWN_DEPLOY_PATH: ${{ vars.CAPETOWN_DEPLOY_PATH }}
+        run: |
+          if [ -n "$CAPETOWN_DEPLOY_PATH" ]; then
+            target="$CAPETOWN_DEPLOY_PATH"
+          else
+            target="$(dirname "${DEPLOY_PATH%/}")/capetown-app.site"
+          fi
+          echo "TARGET=$target" >> "$GITHUB_ENV"
+          echo "capetown-app.site is uploaded to: $target"
+
+      # The uploaded commit is kept beside the site folder, not inside it
+      - name: Changed since the last upload?
+        id: changed
+        run: |
+          last=$(ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "cat '${TARGET%/}.deployed' 2>/dev/null" || true)
+          if [ "$last" = "$SHA" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "capetown $SHA is already uploaded."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Is there a web app?
+        if: steps.changed.outputs.run == 'true'
+        id: app
+        run: |
+          if [ -f app/apps/web/package.json ]; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+            echo "apps/web does not exist yet: the page in deploy/site is uploaded."
+          fi
+
+      # The PWA imports the OpenMLS module built by crates/mls-wasm/build.sh
+      - name: wasm-bindgen version from Cargo.lock
+        if: steps.app.outputs.web == 'true'
+        id: wb
+        run: |
+          rustup target add wasm32-unknown-unknown
+          v=$(grep -A1 '^name = "wasm-bindgen"$' app/crates/mls-wasm/Cargo.lock | sed -n 's/^version = "\(.*\)"/\1/p')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Install wasm-bindgen and wasm-opt
+        if: steps.app.outputs.web == 'true'
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wb.outputs.version }},wasm-opt
+
+      - name: Cache Rust build
+        if: steps.app.outputs.web == 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/crates/mls-wasm
+
+      - name: pnpm
+        if: steps.app.outputs.web == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          package_json_file: app/package.json
+
+      - name: Node
+        if: steps.app.outputs.web == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the web app
+        if: steps.app.outputs.web == 'true'
+        working-directory: app
+        run: |
+          pnpm build:mls
+          if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install; fi
+          pnpm --filter @capetown/web build
+          mkdir -p ../out && cp -a apps/web/dist/. ../out/
+
+      - name: Holding page
+        if: steps.app.outputs.web == 'false'
+        run: mkdir -p out && cp -a app/deploy/site/. out/
+
+      - name: Upload site
+        if: steps.changed.outputs.run == 'true'
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
+          rsync -rlvz --checksum --delete \
+            --chmod=D2775,F664 \
+            -e "ssh -p ${{ secrets.SSH_PORT }}" \
+            ./out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo '$SHA' > '${TARGET%/}.deployed'"
