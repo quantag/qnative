@@ -73,6 +73,9 @@ jobs:
           echo "--- api"
           curl -sS -m 10 "https://api.$d/health"; echo
           curl -sS -m 10 "https://api.$d/config"; echo
+          # API generation: 401 means the route exists (usernames/Browse/privacy build), 404 means an older API.
+          echo "API /users/browse -> $(curl -s -m 10 -o /dev/null -w '%{http_code}' "https://api.$d/users/browse")"
+          echo "API CORS PUT allowed -> $(curl -s -m 10 -D - -o /dev/null -X OPTIONS -H "Origin: https://$d" -H 'Access-Control-Request-Method: PUT' "https://api.$d/attachments/x/blob" | grep -i 'access-control-allow-methods' | tr -d '\r')"
           curl -sS -m 10 -o /dev/null -w "CORS preflight -> %{http_code}\n" -X OPTIONS -H "Origin: https://$d" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type" "https://api.$d/auth/google" || true
           curl -sS -m 10 -i -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "https://api.$d/ws" --http1.1 --max-time 3 2>/dev/null | head -1 || true
           echo "--- livekit"
