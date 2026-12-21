@@ -175,6 +175,17 @@ def contents(pages, quizzes):
     return "\n".join(out)
 
 
+EDU_PAGES = HERE.parent / "edu" / "src" / "pages"   # the lessons of edu.qnative.site
+EDU_URL = "https://edu.qnative.site"
+
+
+def same_as_edu(name):
+    """A chapter still copied word for word from the edu lesson of the same name. Search engines index one of two
+    equal pages, so the copy names the lesson as the original until the chapter is rewritten for the book."""
+    lesson = EDU_PAGES / f"{name}.html"
+    return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
+
+
 def build():
     edu = HERE.parent / "edu" / "src" / "downloads"     # the textbooks are published by edu.qnative.site
     if edu.exists():
@@ -184,6 +195,12 @@ def build():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
     shutil.copytree(SRC / "basiq", OUT / "basiq")     # the BASIQ editor, built in quantag/basiq (web/build.py learn)
+    editor = OUT / "basiq" / "index.html"             # one address for search engines: chapters embed it as basiq/?embed
+    text = editor.read_text(encoding="utf-8")
+    if 'rel="canonical"' not in text:
+        text = text.replace("</title>\n", f'</title>\n<link rel="canonical" href="{SITE_URL}/basiq/">\n', 1)
+        assert 'rel="canonical"' in text, "basiq/index.html: no <title> line to put the canonical link after"
+        editor.write_text(text, encoding="utf-8")
 
     sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES), ("BASIQ: program in quantum BASIC", BASIQ)]
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
@@ -230,7 +247,8 @@ def build():
                       + json.dumps(course, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
                 .replace("{{description}}", html.escape(description, quote=True))
-                .replace("{{url}}", SITE_URL + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{url}}", f"{EDU_URL}/{name}.html" if same_as_edu(name)
+                         else SITE_URL + "/" + ("" if name == "index" else f"{name}.html"))
                 .replace("{{jsonld}}", jsonld)
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
@@ -240,7 +258,7 @@ def build():
         "window.LEARN_QUIZZES = " + json.dumps({p: q for p, q in quizzes.items() if q}) + ";\n"
         + "window.LEARN_MODULES = " + json.dumps([[n, t, [p for p, _ in ch]] for n, t, _, ch in MODULES]) + ";\n",
         encoding="utf-8")
-    urls = ["" if p == "index" else f"{p}.html" for p in order] + ["basiq/"]
+    urls = ["" if p == "index" else f"{p}.html" for p in order if not same_as_edu(p)] + ["basiq/"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
