@@ -1,0 +1,92 @@
+name: CapeTown backend setup
+
+# Sets up or updates the CapeTown backend (API, Postgres, Redis, MinIO, LiveKit)
+# on the web server, behind Apache, using this repository's SSH secrets.
+# The work is done by deploy/server-setup.sh from quantag/capetown:
+#   check  report only (read-only)
+#   apply  clone/update, generate secrets once, Apache vhosts + certbot (needs sudo),
+#          docker compose up
+# Secrets are generated on the server and never printed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check (report only) or apply'
+        type: choice
+        options: [check, apply]
+        default: check
+  push:
+    branches: [claude/capetown-backend-setup]
+    paths: [.github/workflows/capetown-backend.yml]
+
+concurrency:
+  group: capetown-backend
+  cancel-in-progress: false
+
+env:
+  DOMAIN: capetown-app.site
+  # A push run (from the setup branch) uses this; manual runs use the input.
+  PUSH_MODE: check
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Mode
+        run: echo "MODE=${{ inputs.mode || env.PUSH_MODE }}" >> "$GITHUB_ENV"
+
+      - name: Get the setup script
+        # quantag/capetown is private: read it with the CAPETOWN_TOKEN secret (contents: read).
+        env:
+          CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
+        run: |
+          curl -fsSL -H "Authorization: Bearer $CAPETOWN_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o server-setup.sh https://api.github.com/repos/quantag/capetown/contents/deploy/server-setup.sh
+
+      - name: DNS as seen from outside
+        run: |
+          for h in "" www. api. files. livekit. turn.; do
+            printf '%-28s %s\n' "${h}${DOMAIN}" "$(dig +short A "${h}${DOMAIN}" @1.1.1.1 | tr '\n' ' ')"
+          done
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+
+      - name: Run server-setup.sh ${{ env.MODE }}
+        run: |
+          ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} \
+            "DOMAIN=$DOMAIN bash -s -- $MODE" < server-setup.sh 2>&1 | tee setup.log
+          { echo '```'; cat setup.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Reachability from outside
+        if: always()
+        run: |
+          d=$DOMAIN
+          echo "--- site"
+          curl -sS -m 10 -o /dev/null -w "https://$d/ -> %{http_code}\n" "https://$d/" || true
+          curl -sSI -m 10 "https://$d/" | grep -i "content-security-policy" | cut -c1-120 || echo "no CSP header"
+          wasm=$(curl -sS -m 10 "https://$d/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$wasm" ] && curl -sS -m 20 "https://$d/$wasm" | grep -o 'capetown_mls_bg-[A-Za-z0-9_-]*\.wasm' | head -1 | while read w; do
+            curl -sSI -m 10 "https://$d/assets/$w" | grep -i "^content-type"; done
+          curl -sS -m 10 -o /dev/null -w "https://$d/some/deep/link -> %{http_code}\n" "https://$d/some/deep/link" || true
+          echo "--- api"
+          curl -sS -m 10 "https://api.$d/health"; echo
+          curl -sS -m 10 "https://api.$d/config"; echo
+          # API generation: 401 means the route exists (usernames/Browse/privacy build), 404 means an older API.
+          echo "API /users/browse -> $(curl -s -m 10 -o /dev/null -w '%{http_code}' "https://api.$d/users/browse")"
+          echo "API CORS PUT allowed -> $(curl -s -m 10 -D - -o /dev/null -X OPTIONS -H "Origin: https://$d" -H 'Access-Control-Request-Method: PUT' "https://api.$d/attachments/x/blob" | grep -i 'access-control-allow-methods' | tr -d '\r')"
+          curl -sS -m 10 -o /dev/null -w "CORS preflight -> %{http_code}\n" -X OPTIONS -H "Origin: https://$d" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type" "https://api.$d/auth/google" || true
+          curl -sS -m 10 -i -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "https://api.$d/ws" --http1.1 --max-time 3 2>/dev/null | head -1 || true
+          echo "--- livekit"
+          curl -sS -m 10 "https://livekit.$d/"; echo
+          curl -sS -m 10 -i -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "https://livekit.$d/rtc" --http1.1 --max-time 3 2>/dev/null | head -1 || true
+          for p in 7881 5349; do
+            timeout 5 bash -c "</dev/tcp/turn.$d/$p" 2>/dev/null && echo "tcp $p open" || echo "tcp $p closed"
+          done
+          echo | timeout 5 openssl s_client -connect turn.$d:5349 -servername turn.$d 2>/dev/null | grep -E "subject=|Verify return" || echo "no TLS on 5349"
