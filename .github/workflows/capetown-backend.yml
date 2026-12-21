@@ -62,8 +62,23 @@ jobs:
       - name: Reachability from outside
         if: always()
         run: |
-          curl -sS -m 10 -o /dev/null -w "https://api.$DOMAIN/health -> %{http_code}\n" "https://api.$DOMAIN/health" || true
-          curl -sS -m 10 -o /dev/null -w "https://livekit.$DOMAIN -> %{http_code}\n" "https://livekit.$DOMAIN" || true
+          d=$DOMAIN
+          echo "--- site"
+          curl -sS -m 10 -o /dev/null -w "https://$d/ -> %{http_code}\n" "https://$d/" || true
+          curl -sSI -m 10 "https://$d/" | grep -i "content-security-policy" | cut -c1-120 || echo "no CSP header"
+          wasm=$(curl -sS -m 10 "https://$d/" | grep -o 'assets/index-[^"]*\.js' | head -1)
+          [ -n "$wasm" ] && curl -sS -m 20 "https://$d/$wasm" | grep -o 'capetown_mls_bg-[A-Za-z0-9_-]*\.wasm' | head -1 | while read w; do
+            curl -sSI -m 10 "https://$d/assets/$w" | grep -i "^content-type"; done
+          curl -sS -m 10 -o /dev/null -w "https://$d/some/deep/link -> %{http_code}\n" "https://$d/some/deep/link" || true
+          echo "--- api"
+          curl -sS -m 10 "https://api.$d/health"; echo
+          curl -sS -m 10 "https://api.$d/config"; echo
+          curl -sS -m 10 -o /dev/null -w "CORS preflight -> %{http_code}\n" -X OPTIONS -H "Origin: https://$d" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type" "https://api.$d/auth/google" || true
+          curl -sS -m 10 -i -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "https://api.$d/ws" --http1.1 --max-time 3 2>/dev/null | head -1 || true
+          echo "--- livekit"
+          curl -sS -m 10 "https://livekit.$d/"; echo
+          curl -sS -m 10 -i -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" "https://livekit.$d/rtc" --http1.1 --max-time 3 2>/dev/null | head -1 || true
           for p in 7881 5349; do
-            timeout 5 bash -c "</dev/tcp/turn.$DOMAIN/$p" 2>/dev/null && echo "tcp $p open" || echo "tcp $p closed"
+            timeout 5 bash -c "</dev/tcp/turn.$d/$p" 2>/dev/null && echo "tcp $p open" || echo "tcp $p closed"
           done
+          echo | timeout 5 openssl s_client -connect turn.$d:5349 -servername turn.$d 2>/dev/null | grep -E "subject=|Verify return" || echo "no TLS on 5349"
