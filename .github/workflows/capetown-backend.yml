@@ -38,7 +38,12 @@ jobs:
         run: echo "MODE=${{ inputs.mode || env.PUSH_MODE }}" >> "$GITHUB_ENV"
 
       - name: Get the setup script
-        run: curl -fsSL -o server-setup.sh https://raw.githubusercontent.com/quantag/capetown/HEAD/deploy/server-setup.sh
+        # quantag/capetown is private: read it with the CAPETOWN_TOKEN secret (contents: read).
+        env:
+          CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
+        run: |
+          curl -fsSL -H "Authorization: Bearer $CAPETOWN_TOKEN" -H "Accept: application/vnd.github.raw" \
+            -o server-setup.sh https://api.github.com/repos/quantag/capetown/contents/deploy/server-setup.sh
 
       - name: DNS as seen from outside
         run: |
