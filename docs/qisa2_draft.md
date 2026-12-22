@@ -9,6 +9,7 @@ specification is under Apache-2.0.
 - `include/qisa2_packet.h`: the packets of a C program, one function for each instruction;
 - `include/qisa2_rt.h`: the interface of a library that runs texts;
 - `runtime/qisa2`: the reference runtime in Python, which executes a text letter by letter;
+- `bindings/python/libqisa2.py`: a text from Python on a library that runs texts;
 - `runtime/minimal`: a minimal runtime in C. `qisa2_letters.h` executes a text on a state vector, `qisa2_run.c`
   runs a text file on this computer, and `qisa2_minimal.c` is a QEMU plugin that executes QAVAIL, QCAPS, QRUN and
   QMEAN in an ordinary AArch64, x86-64 or RV64 program.
@@ -271,3 +272,10 @@ conditions in the three forms. It agrees with the reference runtime to 1e-14 on 
 puts it behind the packets as a QEMU plugin: it reads the text from the program's memory, executes QRUN and QMEAN,
 and leaves every other opcode to the program's own path. A runtime for a device replaces the state vector with
 the device and keeps the rest.
+
+## 12. A text from Python
+
+`bindings/python/libqisa2.py` hands a text to a library with the interface of `qisa2_rt.h`, through ctypes.
+`Program(library, text)` takes the texts of the reference runtime as they are and gives `run` (QRUN), `mean` and
+`grad` (QMEAN), and `cost` (QCOST). An oracle travels as its table, as its circuit, or as a Python function
+lifted by its values on up to 24 bits. A refusal arrives as an exception with the library's reason.
