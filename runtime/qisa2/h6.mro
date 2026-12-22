@@ -1,0 +1,13 @@
+# The ground state of a chain of six hydrogen atoms: the program of the MR(O) concept.
+# Data from the host (h6_data.py): H, the Hamiltonian with its shift taken in; tau; below_cut; energy_of.
+qubits sys 12, ph 9
+O = lift(below_cut, bits = 9)               # the rule, from the CPU
+word hf = R(X,pi/2) on sys[0..5]            # the guess
+word U  = evolve(H, tau, 1)                 # the molecule
+word A  = hf spread(ph)
+          for j in 0..8: ctrl(ph[j], U^(2^j))
+          iqft(ph)
+amplify(A, O, 1)                            # interference does the search
+m  = read_all(ph)
+n  = parity(sys);  up = parity(sys[0,2,4,6,8,10])
+if O(m) and n = 0 and up = 1: E = energy_of(m)
