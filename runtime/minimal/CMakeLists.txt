@@ -17,10 +17,16 @@ pkg_check_modules(GLIB REQUIRED glib-2.0)
 add_library(qarm-minimal MODULE qarm_minimal.c)
 set_target_properties(qarm-minimal PROPERTIES PREFIX "lib" C_STANDARD 11 POSITION_INDEPENDENT_CODE ON)
 # only qarm_isa.h and qarm_sv.h: include/ also holds the minimal stdio.h of the QPU programs, which must not shadow libc's
-foreach(h qarm_isa.h qarm_sv.h)
+foreach(h qarm_isa.h qarm_sv.h qisa2.h)
   configure_file(${CMAKE_CURRENT_SOURCE_DIR}/../../include/${h} ${CMAKE_CURRENT_BINARY_DIR}/include/${h} COPYONLY)
 endforeach()
 target_include_directories(qarm-minimal PRIVATE ${QEMU_PLUGIN_DIR} ${GLIB_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/include)
+# libqisa2-minimal.so: the same for the QISA 2.0 draft (docs/qisa2_draft.md): QAVAIL, QCAPS, QRUN and QMEAN of packets
+# with format 3, a text executed letter by letter by qisa2_letters.h
+add_library(qisa2-minimal MODULE qisa2_minimal.c)
+set_target_properties(qisa2-minimal PROPERTIES PREFIX "lib" C_STANDARD 11 POSITION_INDEPENDENT_CODE ON)
+target_include_directories(qisa2-minimal PRIVATE ${QEMU_PLUGIN_DIR} ${GLIB_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/include)
 if(NOT WIN32)
   target_link_libraries(qarm-minimal PRIVATE m)
+  target_link_libraries(qisa2-minimal PRIVATE m)
 endif()
