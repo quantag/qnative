@@ -8,7 +8,10 @@ specification is under Apache-2.0.
 - `include/qisa2.h`: the constants and layouts, normative and self-contained (C99);
 - `include/qisa2_packet.h`: the packets of a C program, one function for each instruction;
 - `include/qisa2_rt.h`: the interface of a library that runs texts;
-- `runtime/qisa2`: the reference runtime in Python, which executes a text letter by letter.
+- `runtime/qisa2`: the reference runtime in Python, which executes a text letter by letter;
+- `runtime/minimal`: a minimal runtime in C. `qisa2_letters.h` executes a text on a state vector, `qisa2_run.c`
+  runs a text file on this computer, and `qisa2_minimal.c` is a QEMU plugin that executes QAVAIL, QCAPS, QRUN and
+  QMEAN in an ordinary AArch64, x86-64 or RV64 program.
 
 MR(O) (https://mrolang.org) is the idea: a language of quantum programs with two letters and one seal.
 QISA 2.0 is its machine form: the binary tables an ordinary program hands to a quantum coprocessor, and the
@@ -259,3 +262,12 @@ expands every word, control, power and oracle into R and M and applies each lett
 text. Its engine `fast` gives the same action the way a runtime would and is held to the first to 1e-10,
 phase included. `QRUN`, `QMEAN`, `QMEAN_GRAD` and `QCOST` take texts as objects; `write_binary` writes the
 tables of section 2.
+
+## 11. The minimal runtime
+
+`runtime/minimal/qisa2_letters.h` is a runtime's core in one header of C99: the two letters on a state vector,
+the vocabulary as its expansions, words with powers and inverses, controls, oracles by table in the three forms,
+conditions in the three forms. It agrees with the reference runtime to 1e-14 on every word. `qisa2_minimal.c`
+puts it behind the packets as a QEMU plugin: it reads the text from the program's memory, executes QRUN and QMEAN,
+and leaves every other opcode to the program's own path. A runtime for a device replaces the state vector with
+the device and keeps the rest.
