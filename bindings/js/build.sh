@@ -7,7 +7,8 @@
 #   WASI_SDK=/opt/wasi-sdk bindings/js/build.sh
 #   OUT=/tmp/libqarm.wasm bindings/js/build.sh  # elsewhere (tests/test_js.py compares it with the committed one)
 # The module has libqarm and the QNative functions (bindings/core: QCOUNTS, QVQE, ... as in Excel and PostgreSQL),
-# with the exact and simulator backends; ibm (HTTPS) and qdmi (drivers) are left out.
+# with the exact and simulator backends; ibm (HTTPS) and qdmi (drivers) are left out, and so is the engine of the
+# QISA 2.0 draft (QARM_NO_QISA2).
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
@@ -24,7 +25,7 @@ if [ -z "${WASI_SDK:-}" ]; then
 fi
 cc="$WASI_SDK/bin/clang --target=wasm32-wasip1 --sysroot=$WASI_SDK/share/wasi-sysroot"
 exports=$(grep -oh 'qarm_\(rt\|lib\)_[a-z_]*(' "$root/include/qarm_rt.h" | tr -d '(' | sort -u | sed 's/^/-Wl,--export=/')
-$cc -O2 -DQARM_RUNTIME -DQARM_NO_CURL -iquote "$root/include" -iquote "$root/qkernel/libqarm/qdmi" \
+$cc -O2 -DQARM_RUNTIME -DQARM_NO_CURL -DQARM_NO_QISA2 -iquote "$root/include" -iquote "$root/qkernel/libqarm/qdmi" \
   -iquote "$root/qkernel/libqarm" -iquote "$root/bindings/core" \
   -mexec-model=reactor -Wl,--export=malloc -Wl,--export=free $exports \
   -Wl,--export=qn_init -Wl,--export=qn_call -Wl,--export=qn_free \

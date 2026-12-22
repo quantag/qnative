@@ -19,6 +19,9 @@ examples.
 | `include/qarm_rt.h`, `qarm_lib.h`, `qarm_sv.h`, `qarm.inc` | The runtime interface, the library interface, the fallbacks' state vector, the assembly macros |
 | [`tests/conformance`](tests/conformance) | **The conformance program**: issues every instruction's raw packets and checks what a runtime does |
 | [`docs/qarm_runtime_guide.md`](docs/qarm_runtime_guide.md) | How to write a runtime |
+| [`docs/qisa2_draft.md`](docs/qisa2_draft.md) | **The draft of QISA 2.0**, the instruction set derived from [MR(O)](https://mrolang.org): one table format, two letters R(P, t) and M(P), a numbered vocabulary, oracles lifted from the program's own functions |
+| `include/qisa2.h`, `qisa2_packet.h`, `qisa2_rt.h` | The draft's layouts, the packets of a C program, the interface of a library that runs texts |
+| [`runtime/qisa2`](runtime/qisa2) | The draft's reference runtime in Python: a text executed letter by letter |
 | [`runtime/minimal`](runtime/minimal) | A conforming runtime of about 200 lines (Core and Circuit profiles), as a QEMU plugin |
 | [`examples/qarm`](examples/qarm) | Programs to start from: GHZ and Toffoli, Grover's search, VQE for H2 |
 
