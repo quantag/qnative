@@ -39,7 +39,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     outputs:
-      sha: ${{ steps.sha.outputs.sha }}
+      # Written with a dash after every character: GitHub drops a job output that happens to contain a secret's
+      # value (a short one such as a port number can occur inside a commit id). Jobs remove the dashes again.
+      sha: ${{ steps.sha.outputs.dashed }}
       run: ${{ steps.changed.outputs.run }}
       target: ${{ steps.target.outputs.target }}
     steps:
@@ -59,6 +61,7 @@ jobs:
             exit 1
           fi
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "dashed=$(printf %s "$sha" | sed 's/./&-/g')" >> "$GITHUB_OUTPUT"
 
       - name: Target folder
         id: target
@@ -107,8 +110,9 @@ jobs:
       - name: Checkout quantag/capetown at the checked commit
         env:
           CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
-          SHA: ${{ needs.check.outputs.sha }}
+          SHA_DASHED: ${{ needs.check.outputs.sha }}
         run: |
+          SHA=$(printf %s "$SHA_DASHED" | tr -d -)
           if [ -n "$CAPETOWN_TOKEN" ]; then
             url="https://x-access-token:${CAPETOWN_TOKEN}@github.com/quantag/capetown.git"
           else
@@ -196,7 +200,7 @@ jobs:
       - name: Store the built site
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: site-${{ needs.check.outputs.sha }}
+          name: site-${{ github.run_id }}
           path: out/
           include-hidden-files: true
           retention-days: 7
@@ -210,7 +214,7 @@ jobs:
       - name: Get the built site
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: site-${{ needs.check.outputs.sha }}
+          name: site-${{ github.run_id }}
           path: out
 
       - name: Setup SSH
@@ -225,9 +229,10 @@ jobs:
 
       - name: Upload site
         env:
-          SHA: ${{ needs.check.outputs.sha }}
+          SHA_DASHED: ${{ needs.check.outputs.sha }}
           TARGET: ${{ needs.check.outputs.target }}
         run: |
+          SHA=$(printf %s "$SHA_DASHED" | tr -d -)
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
           rsync -rlvz --checksum --delete \
             --chmod=D2775,F664 \
