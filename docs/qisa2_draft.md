@@ -10,6 +10,7 @@ specification is under Apache-2.0.
 - `include/qisa2_rt.h`: the interface of a library that runs texts;
 - `runtime/qisa2`: the reference runtime in Python, which executes a text letter by letter;
 - `bindings/python/libqisa2.py`: a text from Python on a library that runs texts;
+- `runtime/qisa2/mro.py`: MR(O) to QISA 2.0, a program in the text form of MR(O) compiled into one text;
 - `runtime/minimal`: a minimal runtime in C. `qisa2_letters.h` executes a text on a state vector, `qisa2_run.c`
   runs a text file on this computer, and `qisa2_minimal.c` is a QEMU plugin that executes QAVAIL, QCAPS, QRUN and
   QMEAN in an ordinary AArch64, x86-64 or RV64 program.
@@ -279,3 +280,25 @@ the device and keeps the rest.
 `Program(library, text)` takes the texts of the reference runtime as they are and gives `run` (QRUN), `mean` and
 `grad` (QMEAN), and `cost` (QCOST). An oracle travels as its table, as its circuit, or as a Python function
 lifted by its values on up to 24 bits. A refusal arrives as an exception with the library's reason.
+
+## 13. MR(O) to a text
+
+`runtime/qisa2/mro.py` compiles a program in the text form of MR(O) into one text. The correspondence is direct:
+
+| MR(O) | QISA 2.0 |
+|---|---|
+| `R(P, t)`, `M(P)` | an entry R, an entry M |
+| `mix`, `mark`, `had`, `link`, `check`, `parity` | the letters of their expansions |
+| `spread`, `read_all`, `zero_mark`, `reflect`, `evolve`, `qft`, `iqft` | SPREAD, READ, ZERO_MARK, REFLECT, EVOLVE, QFT, IQFT |
+| `O = lift(f, bits = n)`, `mark(O)`, `O.bit(y)` | an oracle of the text; an entry O in phase form with the angle pi, in bit form |
+| `inv(W)`, `ctrl(c, W)`, `W^r` | the flags INV and CTRL, the power of an entry W |
+| `word N = W` | a word of the text |
+| `for` | unrolled at compile time |
+| `if b: W`, `if O(m): W` | an entry IF in the form EQ, in the form RULE |
+| `grover`, `qpe`, `amplify` | their expansions in the words above |
+
+Data comes from the host by name: a function for each `lift`, a Hamiltonian as a list of terms for `evolve`,
+numbers for angles. A line of a condition that computes on the host, such as `E = energy_of(m)`, is evaluated
+on the bits of each run. The H6 program of the language specification compiles as it stands
+(`runtime/qisa2/h6.mro`): 21 qubits, 11 classical bits, 5 words, 943 entries. A `task` is a dialogue of the
+host and runs there.

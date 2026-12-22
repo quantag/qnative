@@ -8,6 +8,8 @@ numpy alone. It executes a text (entries R, M, O, W, IF and the standard vocabul
 | `qisa2.py` | Entries, the text, validation, the vocabulary, two engines, `QAVAIL`, `QCAPS`, `QRUN`, `QMEAN`, `QMEAN_GRAD`, `QCOST`, `write_binary` |
 | `tasks.py` | Tasks of MR(O) over `QRUN`: `sample`, `search`, `bv`, `mean` |
 | `h6_text.py` | The H6 ground-state program of the MR(O) concept as one text of five words, and its run |
+| `mro.py` | MR(O) to QISA 2.0: a program in the text form of MR(O) compiled into one text, and its run |
+| `h6.mro`, `h6_data.py` | The same H6 program in the text form of MR(O), and its data from the host |
 | `h6_hamiltonian.json` | The 918 Pauli terms of H6 (a chain of six atoms 2.5 Å apart, STO-3G, Jordan-Wigner) |
 
 ## A first text
@@ -23,6 +25,26 @@ ghz = Text(3, 3, [[
 ]])
 print(q.QRUN(ghz, shots=10, seed=1)[0])         # 0 and 7
 ```
+
+## A program in MR(O)
+
+```python
+import mro
+p = mro.compile("""
+    qubits x 4
+    O = lift(f, bits = 4)
+    r = grover(O, 3)
+    if O(r): found = 1
+""", {"f": lambda v: int(v == 11)})
+print(p.run(shots=5, seed=1))                   # {'r': 11, 'found': 1}, ...
+print(p.text.entries(), "entries")
+```
+
+`mro.compile` takes the text form of the language specification at mrolang.org: letters R and M with crowns
+by symbols, targets or sites, the syllables and words of the vocabulary, `inv`, `ctrl`, powers, `for`, `if`,
+named words, Seals lifted from functions of the host, and phrases `grover`, `qpe`, `amplify`. A letter stays a
+letter and a word of the vocabulary becomes the vocabulary word of QISA 2.0 with the same expansion.
+`python3 mro.py h6.mro --data h6_data.py` compiles the H6 program: 21 qubits, 5 words, 943 entries.
 
 ## Two engines
 
