@@ -1,0 +1,95 @@
+name: Deploy getcapetown.com
+
+# Uploads only the information site of CapeTown (apps/web/info in quantag/capetown): static pages, about two minutes,
+# no browser tests. Start it by hand after a change of its texts or pictures. Every run of deploy-capetown.yml
+# uploads it too. As there, capetown's code never runs next to the server's SSH key.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-capetown-info
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.src.outputs.dashed }}
+    steps:
+      - name: Checkout quantag/capetown
+        id: src
+        env:
+          CAPETOWN_TOKEN: ${{ secrets.CAPETOWN_TOKEN }}
+        run: |
+          GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 "https://x-access-token:${CAPETOWN_TOKEN}@github.com/quantag/capetown.git" app
+          git -C app remote remove origin
+          echo "dashed=$(git -C app rev-parse HEAD | sed 's/./&-/g')" >> "$GITHUB_OUTPUT"
+
+      - name: pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          package_json_file: app/package.json
+
+      - name: Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Build
+        working-directory: app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @capetown/web build:info
+
+      - name: Store the built site
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: info-${{ github.run_id }}
+          path: app/apps/web/dist-info/
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout this repository's upload script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: .github/scripts/capetown-extra-sites.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Get the built site
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: info-${{ github.run_id }}
+          path: out-info
+
+      - name: Setup SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload
+        env:
+          SHA_DASHED: ${{ needs.build.outputs.sha }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_TO: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: bash .github/scripts/capetown-extra-sites.sh info out-info
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519

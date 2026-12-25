@@ -15,6 +15,10 @@ name: Deploy capetown-app.site
 #   build   builds that exact commit with no server secrets, runs its browser tests (e2e/run-all.sh),
 #           and stores the site as an artifact; a failed test stops the run before the upload
 #   deploy  uploads that artifact with rsync (SSH, runs nothing from the artifact)
+# The same run also fills the two newer addresses on that server (.github/scripts/capetown-extra-sites.sh):
+#   getcapetown.com   the information site (apps/web/dist-info); deploy-capetown-info.yml uploads it alone, in minutes
+#   getcapetown.app   the messenger, the same files, once the server sends its security headers there
+# A problem with one of them is a warning: it never stops or fails the upload of capetown-app.site.
 # A run that finds the same capetown commit as the last upload stops after "check".
 # Third-party actions are pinned to full commit SHAs (the tag they had is in the comment).
 
@@ -177,6 +181,10 @@ jobs:
           if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install; fi
           pnpm --filter @capetown/web build
           mkdir -p ../out && cp -a apps/web/dist/. ../out/
+          if grep -q '"build:info"' apps/web/package.json; then
+            if pnpm --filter @capetown/web build:info; then mkdir -p ../out-info && cp -a apps/web/dist-info/. ../out-info/
+            else echo "::warning::the information site was not built"; fi
+          fi
 
       # The browser tests of the same commit must pass before anything is uploaded.
       - name: Browser tests
@@ -206,16 +214,40 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - name: Store the information site
+        if: hashFiles('out-info/index.html') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: info-${{ github.run_id }}
+          path: out-info/
+          include-hidden-files: true
+          retention-days: 7
+
   deploy:
     needs: [check, build]
     runs-on: ubuntu-latest
     # Only copies files: nothing from the artifact is executed here.
     steps:
+      - name: Checkout this repository's upload script
+        continue-on-error: true
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          sparse-checkout: .github/scripts/capetown-extra-sites.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
       - name: Get the built site
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: site-${{ github.run_id }}
           path: out
+
+      - name: Get the information site
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: info-${{ github.run_id }}
+          path: out-info
 
       - name: Setup SSH
         env:
@@ -239,6 +271,16 @@ jobs:
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "echo '$SHA' > '${TARGET%/}/.deployed'"
+
+      - name: Upload to getcapetown.com and getcapetown.app
+        continue-on-error: true
+        env:
+          SHA_DASHED: ${{ needs.check.outputs.sha }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_TO: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          bash .github/scripts/capetown-extra-sites.sh info out-info || echo "::warning::getcapetown.com was not updated"
+          bash .github/scripts/capetown-extra-sites.sh app out || echo "::warning::getcapetown.app was not updated"
 
       - name: Remove SSH key
         if: always()
