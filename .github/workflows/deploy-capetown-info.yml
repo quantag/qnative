@@ -60,12 +60,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout this repository's upload script
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          sparse-checkout: .github/scripts/capetown-extra-sites.sh
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
+      - name: This repository's upload script
+        # actions/checkout can't fetch SHA-256 repositories, so only this one file is fetched
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .github/scripts
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/.github/scripts/capetown-extra-sites.sh?ref=$GITHUB_SHA" > .github/scripts/capetown-extra-sites.sh
 
       - name: Get the built site
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
