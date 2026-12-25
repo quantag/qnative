@@ -28,7 +28,9 @@ fi
 remote() { ssh -p "$SSH_PORT" "$SSH_TO" "$@"; }
 # --delete below: only ever in a folder that this script filled before, or that holds no more than a first page.
 remote "cd '$to' && test -w . && { test -f .deployed || test \$(find . -type f | head -20 | wc -l) -le 5; }" || {
-  echo "$host: $to is missing, not writable for the upload, or holds something else"; exit 1; }
+  echo "$host: $to is missing, not writable for the upload, or holds something else:"
+  remote "id; ls -ld /var/www '$to' /var/www/capetown-app.site; ls -A '$to' | head" || true
+  exit 1; }
 # The mark comes first: an upload that breaks off must not lock the next one out.
 remote "test -f '$to/.deployed' || echo started > '$to/.deployed'"
 rsync -rlz --stats --checksum --delete --exclude=/.deployed --chmod=D2775,F664 -e "ssh -p $SSH_PORT" "$from/" "$SSH_TO:$to/"
