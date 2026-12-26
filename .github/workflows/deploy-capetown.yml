@@ -173,6 +173,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Keep the translator's language packs
+        if: steps.app.outputs.web == 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: app/apps/web/node_modules/.cache/capetown-translate
+          key: translate-${{ hashFiles('app/apps/web/src/lib/translate/packs.ts') }}
+
       - name: Build the web app
         if: steps.app.outputs.web == 'true'
         working-directory: app
@@ -267,7 +274,8 @@ jobs:
         run: |
           SHA=$(printf %s "$SHA_DASHED" | tr -d -)
           ssh -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "mkdir -p '$TARGET'"
-          rsync -rlvz --checksum --delete \
+          # /translate/: language packs named after their sums. One that a build could not fetch stays on the server.
+          rsync -rlvz --checksum --delete --filter='P /translate/***' \
             --chmod=D2775,F664 \
             -e "ssh -p ${{ secrets.SSH_PORT }}" \
             ./out/ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:"$TARGET"/

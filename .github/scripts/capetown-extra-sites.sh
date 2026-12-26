@@ -33,6 +33,6 @@ remote "cd '$to' && test -w . && { test -f .deployed || test \$(find . -type f |
   exit 1; }
 # The mark comes first: an upload that breaks off must not lock the next one out.
 remote "test -f '$to/.deployed' || echo started > '$to/.deployed'"
-rsync -rlz --stats --checksum --delete --exclude=/.deployed --chmod=D2775,F664 -e "ssh -p $SSH_PORT" "$from/" "$SSH_TO:$to/"
+rsync -rlz --stats --checksum --delete --filter='P /translate/***' --exclude=/.deployed --chmod=D2775,F664 -e "ssh -p $SSH_PORT" "$from/" "$SSH_TO:$to/"
 remote "echo '$(printf %s "$SHA_DASHED" | tr -d -)' > '$to/.deployed'"
 echo "https://$host is up to date"
