@@ -18,6 +18,7 @@ Ukrainian: learn/src/uk/pages/<name>.html has the same format and is built into 
 learn/src/uk/template.html. Every page of the English book needs its Ukrainian file, with the same question ids
 (the score is shared between the languages). A chapter that is word for word the edu lesson is copied from
 edu/src/uk/pages. Menu titles in Ukrainian are UK_TITLES below; the Excel textbooks stay in English.
+German works the same way: learn/src/de/pages, learn/src/de/template.html, DE_TITLES.
 """
 import base64
 import html
@@ -150,11 +151,68 @@ UK_TITLES = {
     "lattice-gauge": "Калібрувальні поля на ґратці", "schwinger": "Модель Швінгера на кубітах",
     "qft-outlook": "Куди рухається квантова теорія поля",
 }
+# German titles, the same way
+DE_MODULES = {0: "Geschichte der Quantenmechanik", 1: "Lineare Algebra", 2: "Quantenphysik", 3: "Der Quantencomputer",
+              4: "Schaltkreise und Gatter", 5: "Beispielschaltkreise", 6: "Algorithmen", 7: "Quantenchemie",
+              8: "Messbasiert und topologisch", 9: "Quanteninformation",
+              10: "Von vielen Teilchen zu Quantenfeldern"}
+DE_SECTIONS = {"Start": "Start", "Games": "Spiele", "BASIQ: program in quantum BASIC": "BASIQ: Programmieren in Quanten-BASIC"}
+DE_TITLES = {
+    "index": "Willkommen", "progress": "Mein Fortschritt", "ibm": "Auf IBM Quantum ausführen",
+    "games": "Alle Spiele", "game-teleport": "Teleport", "game-die": "Quantenwürfel", "game-chsh": "Schlag die klassische Grenze",
+    "basiq-language": "Was BASIQ ist", "bq-first": "1. Dein erstes Programm", "bq-variables": "2. Variablen und Fragen",
+    "bq-decisions": "3. Entscheidungen mit IF", "bq-loops": "4. Schleifen und Zufall", "bq-qubit": "5. Das Qubit",
+    "bq-superposition": "6. Superposition und RUN", "bq-angles": "7. Winkel und Phasen", "bq-entanglement": "8. Verschränkung",
+    "bq-algorithms": "9. Ein Spiel und eine Suche", "bq-teleport": "10. Teleportation",
+    "bq-ibm": "11. Auf einem echten Quantencomputer", "bq-reference": "BASIQ-Referenz",
+    "h-1900": "Physik im Jahr 1900", "h-planck": "Planck und das Wirkungsquantum", "h-einstein": "Einstein und das Lichtquant",
+    "h-bohr": "Das Bohrsche Atom", "h-de-broglie": "Materiewellen", "h-1925": "Matrizen und Wellen: 1925 und 1926",
+    "h-copenhagen": "Unschärfe, Bornsche Regel und Solvay 1927", "h-dirac": "Dirac: Relativität, Spin und Antimaterie",
+    "h-epr-bell": "EPR, Bell und die Experimente", "h-computing": "Von Feynman zu Quantencomputern",
+    "complex-numbers": "Komplexe Zahlen", "vectors": "Vektoren und Kets", "inner-product": "Skalarprodukte und Basen",
+    "matrices": "Matrizen und Operatoren", "eigenvalues": "Eigenwerte", "unitary-hermitian": "Unitäre und hermitesche Matrizen",
+    "tensor-product": "Tensorprodukte",
+    "experiments": "Die Experimente", "postulates": "Die Postulate", "superposition": "Superposition", "measurement": "Messung",
+    "uncertainty": "Unschärfe", "evolution": "Zeitentwicklung", "spin": "Spin", "no-cloning": "No-Cloning",
+    "qubit": "Das Qubit", "bloch-sphere": "Die Bloch-Kugel", "quantum-computer": "Arten von Quantencomputern",
+    "hardware": "Hardware heute", "noise": "Rauschen",
+    "gates": "Ein-Qubit-Gatter", "entanglement": "Verschränkung", "multi-qubit-gates": "Mehr-Qubit-Gatter",
+    "universality": "Universelle Gattersätze", "compiling": "Kompilieren für ein Gerät",
+    "bell": "Bell-Zustände", "ghz": "GHZ-Zustände", "teleportation": "Teleportation", "superdense-coding": "Superdichte Kodierung",
+    "random-numbers": "Zufallszahlen", "chsh": "Der CHSH-Test",
+    "deutsch-jozsa": "Deutsch-Jozsa", "bernstein-vazirani": "Bernstein-Vazirani", "grover": "Grover-Suche",
+    "fourier": "Die Quanten-Fourier-Transformation", "phase-estimation": "Phasenschätzung", "shor": "Der Shor-Algorithmus",
+    "vqe": "VQE", "qaoa": "QAOA",
+    "molecular-hamiltonian": "Der molekulare Hamiltonoperator", "hartree-fock": "Hartree-Fock",
+    "fermion-mappings": "Fermionen auf Qubits", "uccsd": "UCCSD", "active-space": "Aktive Räume",
+    "molecules": "Moleküle Schritt für Schritt",
+    "stabilizers": "Stabilisatoren", "mbqc": "Messbasiertes Rechnen", "surface-code": "Der Oberflächencode",
+    "topological-qubits": "Topologische Qubits",
+    "density-matrix": "Dichtematrizen", "channels": "Quantenkanäle", "entropy": "Entropie und Information",
+    "error-correction": "Fehlerkorrigierende Codes", "fault-tolerance": "Fehlertoleranz",
+    "oscillator": "Der harmonische Oszillator", "second-quantization": "Zweite Quantisierung", "fock-space": "Der Fock-Raum",
+    "lattice-models": "Gittermodelle: Ising, Heisenberg, Hubbard", "free-field": "Das freie Skalarfeld",
+    "lattice-gauge": "Eichfelder auf dem Gitter", "schwinger": "Das Schwinger-Modell auf Qubits",
+    "qft-outlook": "Wohin die Quantenfeldtheorie geht",
+}
+TRANSLATIONS = ("uk", "de")                           # a language is built once src/<lang>/pages exists
+MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES}
+SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS}
+TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES}
 LANG = "en"                                          # set by build()
 
 
-def uk(en, ukr):
-    return ukr if LANG == "uk" else en
+def uk(en, ukr, de=None):
+    """the text in the language being built"""
+    return {"uk": ukr, "de": de}.get(LANG) or en
+
+
+def module_title(n, en):
+    return MODULE_TR[LANG][n] if LANG in MODULE_TR else en
+
+
+def chapter_title(p, en):
+    return TITLE_TR[LANG][p] if LANG in TITLE_TR else en
 
 
 def cells(text, sep):
@@ -173,8 +231,8 @@ def vector(m):
 
 
 def figure(m):
-    own = SRC / "uk" / "figures" / f"{m.group(1)}.svg"
-    svg = (own if LANG == "uk" and own.exists() else SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
+    own = SRC / LANG / "figures" / f"{m.group(1)}.svg"
+    svg = (own if LANG != "en" and own.exists() else SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
     return f'<figure class="fig">{svg}<figcaption>{m.group(2).strip()}</figcaption></figure>'
 
 
@@ -183,12 +241,12 @@ def baq(m):
     code = html.unescape(m.group(1)).strip("\n") + "\n"
     key = base64.urlsafe_b64encode(code.encode("utf-8")).decode().rstrip("=")
     height = 150 + 24 * min(code.count("\n"), 24)
-    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="{uk("BASIQ program", "Програма BASIQ")}" loading="lazy" '
+    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="{uk("BASIQ program", "Програма BASIQ", "BASIQ-Programm")}" loading="lazy" '
             f'style="height:{height}px"></iframe></div>')
 
 
 def pages_dir():
-    return SRC / "uk" / "pages" if LANG == "uk" else SRC / "pages"
+    return SRC / LANG / "pages" if LANG != "en" else SRC / "pages"
 
 
 def exists(name):
@@ -203,7 +261,7 @@ def load(name):
     body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
     body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
     body = re.sub(r'<pre class="baq">(.*?)</pre>', baq, body, flags=re.S)
-    if LANG == "uk":                                  # one folder down
+    if LANG != "en":                                  # one folder down
         body = re.sub(r'((?:href|src)=")(assets/|basiq/)', r"\1../\2", body)
     ids = re.findall(r'<div class="quiz" data-id="([a-z0-9-]+)"', body)
     assert len(ids) == len(set(ids)), f"{name}: two questions with the same data-id"
@@ -229,15 +287,15 @@ def contents(pages, quizzes):
     for n, mtitle, book, chapters in MODULES:
         total = sum(len(quizzes.get(p, [])) for p, _ in chapters)
         out.append(f'<section class="module" data-module="{n}" data-total="{total}">'
-                   f'<h3><span class="module__n">{n}</span> {html.escape(uk(mtitle, UK_MODULES[n]))}</h3><ol>')
+                   f'<h3><span class="module__n">{n}</span> {html.escape(module_title(n, mtitle))}</h3><ol>')
         for p, ctitle in chapters:
-            ctitle = uk(ctitle, UK_TITLES[p])
+            ctitle = chapter_title(p, ctitle)
             out.append(f'<li><a href="{p}.html">{html.escape(ctitle)}</a></li>' if p in pages
                        else f'<li class="soon">{html.escape(ctitle)}</li>')
         out.append("</ol>")
         if book:
             out.append(f'<p class="module__book"><a href="{BOOKS}/{book}" download>'
-                       f'{uk("Excel textbook", "Підручник Excel (англійською)")}</a></p>')
+                       f'{uk("Excel textbook", "Підручник Excel (англійською)", "Excel-Lehrbuch (auf Englisch)")}</a></p>')
         out.append('<p class="module__score" data-score></p></section>')
     out.append("</div>")
     return "\n".join(out)
@@ -250,12 +308,12 @@ EDU_URL = "https://edu.qnative.site"
 def same_as_edu(name, lang="en"):
     """A chapter still copied word for word from the edu lesson of the same name. Search engines index one of two
     equal pages, so the copy names the lesson as the original until the chapter is rewritten for the book."""
-    edu, own = (EDU_PAGES.parent / "uk" / "pages", SRC / "uk" / "pages") if lang == "uk" else (EDU_PAGES, SRC / "pages")
+    edu, own = (EDU_PAGES.parent / lang / "pages", SRC / lang / "pages") if lang != "en" else (EDU_PAGES, SRC / "pages")
     lesson = edu / f"{name}.html"
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
-LIVE_LANGS = ("en", "uk")                      # add "de" once every German page exists
+LIVE_LANGS = ("en", "uk", "de")
 
 
 def langswitch(path):
@@ -273,8 +331,8 @@ def alternates(name):
         links = ""
     else:
         links = (f'\n  <link rel="alternate" hreflang="en" href="{SITE_URL}/{path}">'
-                 f'\n  <link rel="alternate" hreflang="uk" href="{SITE_URL}/uk/{path}">'
-                 f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
+                 + "".join(f'\n  <link rel="alternate" hreflang="{t}" href="{SITE_URL}/{t}/{path}">' for t in LIVE_LANGS if t != "en")
+                 +                  f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
     return links, langswitch(path)
 
 
@@ -299,11 +357,12 @@ def build():
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
     order = [p for _, items in sections for p, _ in items if exists(p)]
     english = {}
-    for LANG in ("en", "uk"):
-        english = build_lang(sections, order, english)
+    for LANG in ("en",) + TRANSLATIONS:
+        if LANG == "en" or (SRC / LANG / "pages").exists():
+            english = build_lang(sections, order, english)
     LANG = "en"
     urls = ["" if p == "index" else f"{p}.html" for p in order if not same_as_edu(p)]
-    urls += ["uk/" + u for u in urls] + ["basiq/"]
+    urls += [f"{t}/" + u for t in LIVE_LANGS if t != "en" for u in urls] + ["basiq/"]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
@@ -313,17 +372,17 @@ def build():
 
 def build_lang(sections, order, english):
     """writes the pages of one language; returns {page: question ids}"""
-    out = OUT / "uk" if LANG == "uk" else OUT
+    out = OUT / LANG if LANG != "en" else OUT
     out.mkdir(exist_ok=True)
-    base = SITE_URL + ("/uk" if LANG == "uk" else "")
+    base = SITE_URL + (f"/{LANG}" if LANG != "en" else "")
     module_of = {p: (n, book) for n, _, book, ch in MODULES for p, _ in ch}
     for p in order + EXTRA:
-        assert (pages_dir() / f"{p}.html").exists(), f"{p}: no Ukrainian page in learn/src/uk/pages"
+        assert (pages_dir() / f"{p}.html").exists(), f"{p}: no page in learn/src/{LANG}/pages"
     loaded = {p: load(p) for p in order + EXTRA}
     quizzes = {p: loaded[p][3] for p in loaded}
     for p, ids in english.items():
-        assert quizzes[p] == ids, f"{p}: the Ukrainian page must have the same questions as the English one"
-    template = ((SRC / "uk" if LANG == "uk" else SRC) / "template.html").read_text(encoding="utf-8")
+        assert quizzes[p] == ids, f"{p}: the {LANG} page must have the same questions as the English one"
+    template = ((SRC / LANG if LANG != "en" else SRC) / "template.html").read_text(encoding="utf-8")
     for i, name in enumerate(order + EXTRA):
         title, lead, body, ids = loaded[name]
         body = body.replace("{{contents}}", contents(loaded, quizzes))
@@ -335,19 +394,22 @@ def build_lang(sections, order, english):
                        f'their gates and the exercises checked as you type.</p></div>\n',
                        f'\n<div class="run"><h3>Також в Excel</h3><p>Цей розділ є в підручнику '
                        f'<a href="{BOOKS}/{book}" download>Модуль {n} (Excel, англійською)</a>, зі схемами, що '
-                       f'запускаються, щойно ви змінюєте гейти, і вправами, які перевіряються під час введення.</p></div>\n')
+                       f'запускаються, щойно ви змінюєте гейти, і вправами, які перевіряються під час введення.</p></div>\n',
+                       f'\n<div class="run"><h3>Auch in Excel</h3><p>Dieses Kapitel steht im Lehrbuch '
+                       f'<a href="{BOOKS}/{book}" download>Modul {n} (Excel, auf Englisch)</a>, mit Schaltkreisen, die laufen, '
+                       f'sobald du ihre Gatter änderst, und Übungen, die beim Tippen geprüft werden.</p></div>\n')
         if ids:
             body += f'\n<div class="score" data-page="{name}" data-total="{len(ids)}"></div>\n'
         nav = []
         for section, items in sections:
-            if LANG == "uk":
+            if LANG != "en":
                 n = section.split(".")[0]
-                section = UK_SECTIONS[section] if section in UK_SECTIONS else f"{n}. {UK_MODULES[int(n)]}"
+                section = SECTION_TR[LANG][section] if section in SECTION_TR[LANG] else f"{n}. {MODULE_TR[LANG][int(n)]}"
             nav.append(f'<p class="side__title">{html.escape(section)}</p><ul>')
             for p, t in items:
-                t = uk(t, UK_TITLES[p])
+                t = chapter_title(p, t)
                 if p not in loaded:
-                    nav.append(f'<li class="soon" title="{uk("Coming soon", "Незабаром")}">{html.escape(t)}</li>')
+                    nav.append(f'<li class="soon" title="{uk("Coming soon", "Незабаром", "Demnächst")}">{html.escape(t)}</li>')
                     continue
                 cur = ' class="current" aria-current="page"' if p == name else ""
                 nav.append(f'<li><a{cur} href="{p}.html" data-page="{p}">{html.escape(t)}</a></li>')
@@ -369,7 +431,7 @@ def build_lang(sections, order, english):
                       + json.dumps(course, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
                 .replace("{{description}}", html.escape(description, quote=True))
-                .replace("{{url}}", f"{EDU_URL}{'/uk' if LANG == 'uk' else ''}/{name}.html" if same_as_edu(name, LANG)
+                .replace("{{url}}", f"{EDU_URL}{'/' + LANG if LANG != 'en' else ''}/{name}.html" if same_as_edu(name, LANG)
                          else base + "/" + ("" if name == "index" else f"{name}.html"))
                 .replace("{{alternates}}", alternates(name)[0] if name in order else "")
                 .replace("{{langswitch}}", alternates(name)[1])
@@ -378,9 +440,9 @@ def build_lang(sections, order, english):
                 .replace("{{name}}", name).replace("{{body}}", body))
         (out / f"{name}.html").write_text(page, encoding="utf-8")
     # every question of the book, for the progress page: {page: [ids]}
-    (OUT / "assets" / uk("quizzes.js", "quizzes-uk.js")).write_text(
+    (OUT / "assets" / ("quizzes.js" if LANG == "en" else f"quizzes-{LANG}.js")).write_text(
         "window.LEARN_QUIZZES = " + json.dumps({p: q for p, q in quizzes.items() if q}) + ";\n"
-        + "window.LEARN_MODULES = " + json.dumps([[n, uk(t, UK_MODULES[n]), [p for p, _ in ch]] for n, t, _, ch in MODULES],
+        + "window.LEARN_MODULES = " + json.dumps([[n, module_title(n, t), [p for p, _ in ch]] for n, t, _, ch in MODULES],
                                                  ensure_ascii=False) + ";\n",
         encoding="utf-8")
     print(f"{len(order)} pages, {sum(len(q) for q in quizzes.values())} questions in {out}")

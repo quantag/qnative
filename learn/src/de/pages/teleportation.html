@@ -1,0 +1,49 @@
+title: Teleportation
+lead: Den Zustand eines Qubits auf ein weit entferntes anderes Qubit übertragen, mit einem gemeinsamen Bell-Paar und zwei klassischen Bits. Nichts reist schneller als das Licht, und nichts wird kopiert.
+
+<h2>Die Aufgabe</h2>
+<p>Alice hat ein Qubit in einem Zustand <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span>, den sie nicht kennt. Sie will, dass Bob ihn bekommt. Sie kann ihn nicht messen und das Ergebnis durchtelefonieren: Eine Messung liefert ein Bit und zerstört den Zustand. Sie kann ihn auch nicht <a href="no-cloning.html">kopieren</a>.</p>
+<p>Was sie tun können: im Voraus ein <a href="bell.html">Bell-Paar</a> teilen, jeder ein Qubit, und über einen gewöhnlichen Kanal reden.</p>
+
+<h2>Das Protokoll</h2>
+<ol>
+  <li><b>Teilen.</b> Die Qubits 1 (Alice) und 2 (Bob) werden als Bell-Paar vorbereitet: <code>h 1; cx 1 2</code>.</li>
+  <li><b>Alices Messung.</b> Sie wendet <code>cx 0 1; h 0</code> auf ihre beiden Qubits an, das zu sendende und ihre Hälfte des Paars, und misst beide. Sie erhält zwei zufällige Bits.</li>
+  <li><b>Der Anruf.</b> Sie schickt Bob die zwei Bits.</li>
+  <li><b>Bobs Korrektur.</b> Ist das Bit von Qubit 1 gleich 1, wendet er X an. Ist das Bit von Qubit 0 gleich 1, wendet er Z an. Sein Qubit ist jetzt im Zustand |ψ⟩.</li>
+</ol>
+
+<h2>Warum es funktioniert</h2>
+<p>Schreibe die drei Qubits vor Alices Messung hin und ordne die Terme nach ihren beiden Qubits. Der Lesbarkeit halber steht Qubit 0 hier an erster Stelle:</p>
+<div class="eq">|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2  =  ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>nachdem ihre Gatter <code>cx 0 1; h 0</code> angewendet wurden. Jedes ihrer vier Ergebnisse tritt mit Wahrscheinlichkeit ¼ auf und hinterlässt Bob |ψ⟩ bis auf einen bekannten Fehler: nichts, ein X, ein Z oder beides. Ihre zwei Bits sagen, welcher, und er macht ihn rückgängig.</p>
+<p>Drei Dinge fallen auf:</p>
+<ul>
+  <li>Alices Ergebnisse sind völlig zufällig. Sie tragen keine Information über α und β.</li>
+  <li>Bis die zwei Bits ankommen, sieht Bobs Qubit für ihn wie reines Rauschen aus. Nichts Brauchbares bewegt sich also schneller als der Anruf.</li>
+  <li>Alices Qubit bleibt in |0⟩ oder |1⟩ zurück. Das Original ist weg, wie es das No-Cloning-Theorem verlangt.</li>
+</ul>
+
+<h2>Ausführen</h2>
+<p>Der Schaltkreis unten bereitet auf Qubit 0 einen Zustand mit 23 % Wahrscheinlichkeit für 1 vor und teleportiert ihn auf Qubit 2. Bobs Korrekturen sind als gesteuerte Gatter <code>cx 1 2</code> und <code>cz 0 2</code> geschrieben: Ein Gatter, das von einem anschließend gemessenen Qubit gesteuert wird, bewirkt dasselbe, wie zuerst zu messen und das Gatter anzuwenden, wenn das Ergebnis 1 war (das Prinzip der aufgeschobenen Messung).</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2" data-title="Hier ausführen: das erste Bit jedes Ergebnisses ist Bobs Qubit"></div>
+<p>Die Ergebnisse werden als q2 q1 q0 geschrieben. Addiere die vier, die mit 1 beginnen: etwa 23 %, egal, welche zwei Bits Alice hatte. Ändere den Winkel in der ersten Zeile, und Bobs Anteil folgt.</p>
+
+<h2>Auf echter Hardware</h2>
+<p>Eine echte Teleportation misst Alices Qubits mitten im Schaltkreis und wendet Bobs Gatter abhängig von den Ergebnissen an. Schaltkreise mit solchen Schritten heißen <b>dynamische Schaltkreise</b>. Derselbe Mechanismus, eine Messung mit anschließender bedingter Korrektur, ist der Herzschlag der <a href="noise.html">Fehlerkorrektur</a>.</p>
+<p>Teleportation ist keine Kuriosität. So reichen Quantennetze Zustände zwischen entfernten Knoten weiter, so bewegen manche Architekturen Qubits innerhalb einer Maschine, und so wenden fehlertolerante Computer ihre teuren Gatter an.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Der Schaltkreis dieser Seite, wie geschrieben, in Excel:</p>
+<pre><code>=QCOUNTS("ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2", 1000)</code></pre>
+<p>Die Fassung mit einer echten Messung in der Mitte und bedingten Gattern steht unter <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (auf Englisch), mit der Teleportation als Beispiel.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele klassische Bits und wie viele gemeinsame Bell-Paare braucht es, um ein Qubit zu teleportieren?
+    <details class="answer"><summary>Antwort</summary>Zwei Bits und ein Paar. Das Paar wird dabei verbraucht.</details></li>
+  <li>Bob vergisst die Korrekturen. Was findet er, wenn er sein Qubit über viele Durchläufe hinweg misst?
+    <details class="answer"><summary>Antwort</summary>0 und 1 jeweils in der Hälfte der Fälle, egal, was |ψ⟩ war. Ohne Alices Bits trägt sein Qubit keine Information.</details></li>
+  <li>Warum kopiert die Teleportation den Zustand nicht?
+    <details class="answer"><summary>Antwort</summary>Alices Messung lässt ihr Qubit in einem Basiszustand zurück, der nichts mit α und β zu tun hat. Zu keinem Zeitpunkt existieren zwei Kopien.</details></li>
+</ol>

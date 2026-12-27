@@ -1,0 +1,48 @@
+title: EPR, Bell und die Experimente
+lead: 1935 benutzte Einstein die Verschränkung, um zu argumentieren, dass die Quantenmechanik unvollständig ist. 1964 machte John Bell aus dem Argument einen Test. Die 2015 abgeschlossenen Experimente widerlegten Einsteins Hoffnung.
+
+<h2>EPR, 1935</h2>
+<p>Im Mai 1935 veröffentlichten Albert Einstein, Boris Podolsky und Nathan Rosen „Can quantum-mechanical description of physical reality be considered complete?“. Sie betrachteten zwei Teilchen, die miteinander gewechselt­wirkt hatten und auseinanderflogen, in einem Zustand, in dem ihre Orte perfekt korreliert sind und ebenso ihre Impulse. Miss den Ort von Teilchen A, und du kennst den Ort von B, ohne es zu berühren. Miss stattdessen den Impuls von A, und du kennst den Impuls von B. Wenn nichts, was man mit A tut, das ferne B stören kann (Lokalität), dann muss B die ganze Zeit sowohl einen bestimmten Ort als auch einen bestimmten Impuls gehabt haben, „Elemente der Realität“. Die Quantenmechanik enthält sie nicht, also, so schlossen sie, ist sie unvollständig.</p>
+<p>Bohr antwortete in derselben Zeitschrift, das Argument setze einen Begriff von Realität voraus, der auf Quantensysteme nicht zutrifft. Die meisten Physiker stellten sich auf Bohrs Seite und gingen wieder an die Arbeit, da die Vorhersagen in beiden Fällen dieselben waren. Schrödinger gab dem Phänomen im Briefwechsel mit Einstein seinen Namen: <b>Verschränkung</b>, „der charakteristische Zug der Quantenmechanik“.</p>
+
+<h2>Die moderne Form</h2>
+<p>David Bohm schrieb das Argument 1951 mit zwei Spins statt Orten und Impulsen um. In der Sprache der Qubits: ein Bell-Paar (|00⟩ + |11⟩)/√2. Miss beide Qubits in derselben Basis, und die Ergebnisse stimmen immer überein, obwohl jedes für sich eine faire Münze ist.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Ein Bell-Paar: Die beiden Ergebnisse stimmen immer überein"></div>
+<p>Eine Erklärung durch verborgene Variablen scheint einfach: Jedes Paar wird mit übereinstimmenden, eingeschriebenen Werten erzeugt, wie zwei versiegelte Umschläge mit derselben Karte. Einstein wäre zufrieden gewesen.</p>
+
+<h2>Das Bellsche Theorem, 1964</h2>
+<p>John Bell, ein Physiker am CERN, der sich in seiner Freizeit mit den Grundlagen der Quantenmechanik beschäftigte, zeigte 1964, dass das Bild der Umschläge nicht funktionieren kann, wenn die Qubits entlang <i>verschiedener</i> Achsen gemessen werden. Jede Theorie mit lokalen verborgenen Variablen, im Voraus festgelegten Werten und ohne Einfluss schneller als das Licht, muss eine Ungleichung für die Korrelationen erfüllen; die Quantenmechanik verletzt sie. 1969 brachten John Clauser, Michael Horne, Abner Shimony und Richard Holt sie in die Form, die Experimente verwenden, die <b>CHSH-Ungleichung</b>: Eine bestimmte Kombination von vier Korrelationen ist für jede lokale Theorie höchstens 2, während die Quantenmechanik 2√2 ≈ 2,83 erreicht.</p>
+<p>Dieselbe Tatsache als Spiel: Mit dem besten klassischen Plan gewinnen zwei Spieler, die nicht kommunizieren können, das CHSH-Spiel in 75 % der Fälle; mit einem gemeinsamen Bell-Paar in 85 %. Du kannst es in <a href="game-chsh.html">Schlag die klassische Grenze</a> spielen.</p>
+
+<h2>Die Experimente</h2>
+<table class="data">
+  <tr><th>Jahr</th><th>Wer</th><th>Was</th></tr>
+  <tr><td>1972</td><td>Freedman und Clauser, Berkeley</td><td>Erster Test mit verschränkten Photonen aus Calciumatomen: Die Ungleichung ist verletzt</td></tr>
+  <tr><td>1982</td><td>Aspect, Dalibard und Roger, Orsay</td><td>Die Analysatoreinstellungen werden umgeschaltet, während die Photonen unterwegs sind, was die Lücke für langsame Signale zwischen den Stationen schließt</td></tr>
+  <tr><td>1998</td><td>Weihs, Zeilinger und andere, Innsbruck</td><td>Einstellungen von schnellen Zufallsgeneratoren gewählt, Stationen 400 m voneinander entfernt</td></tr>
+  <tr><td>2015</td><td>Hensen, Hanson und andere, Delft; Gruppen in Wien und am NIST</td><td>„Schlupflochfreie“ Tests: Einstellungen, Abstände und Nachweiseffizienz gut genug, um die wichtigsten Schlupflöcher auf einmal zu schließen</td></tr>
+</table>
+<p>Jeder Test stimmt mit der Quantenmechanik überein. Die Natur wird nicht durch lokale verborgene Variablen beschrieben. Einsteins versiegelte Umschläge sind ausgeschlossen, doch auch kein Signal ist schneller als das Licht: Jede Seite für sich sieht weiterhin zufällige Ergebnisse. 2022 erhielten Alain Aspect, John Clauser und Anton Zeilinger den Nobelpreis „für Experimente mit verschränkten Photonen, den Nachweis der Verletzung der Bellschen Ungleichungen und die Pionierarbeit in der Quanteninformationswissenschaft“.</p>
+
+<h2>Vom Paradox zur Ressource</h2>
+<p>Was Einstein unannehmbar fand, wurde zum Werkzeug. 1993 zeigten Charles Bennett und Kollegen, wie man mit einem verschränkten Paar und zwei klassischen Bits einen Quantenzustand <a href="teleportation.html">teleportiert</a>; Zeilingers Gruppe in Innsbruck tat es 1997 mit Photonen. Artur Ekert schlug 1991 eine kryptografische Schlüsselverteilung vor, deren Sicherheit auf einem Bell-Test beruht. Verschränkung wird heute gemessen, auf Abruf erzeugt und wie Energie als Ressource gezählt. Du kannst selbst ein Qubit teleportieren, im Spiel <a href="game-teleport.html">Teleport</a>.</p>
+
+<div class="quiz" data-id="epr-1" data-answer="1">
+<p>Was schlossen EPR 1935?</p>
+<ol><li>Die Quantenmechanik ist falsch</li><li>Die Quantenmechanik ist unvollständig</li><li>Signale können schneller als das Licht sein</li><li>Verschränkung lässt sich zur Kommunikation nutzen</li></ol>
+<p class="quiz__why">Sie akzeptierten die Vorhersagen, argumentierten aber, dass die Theorie Elemente der Realität auslässt.</p>
+</div>
+<div class="quiz" data-id="epr-2" data-type="number" data-answer="2.83" data-tol="0.01">
+<p>Die CHSH-Kombination der Korrelationen ist für lokale verborgene Variablen höchstens 2. Welchen größten Wert erlaubt die Quantenmechanik? Gib zwei Nachkommastellen an.</p>
+<p class="quiz__why">2√2 ≈ 2,83, die Tsirelson-Schranke.</p>
+</div>
+<div class="quiz" data-id="epr-3" data-answer="3">
+<p>Kann Alice mit ihrer Hälfte eines Bell-Paars Bob eine Nachricht schneller als das Licht senden?</p>
+<ol><li>Ja, indem sie wählt, wann sie misst</li><li>Ja, indem sie die Messbasis wählt</li><li>Nur über kurze Entfernungen</li><li>Nein: Bobs Ergebnisse allein sind zufällig, egal was Alice tut</li></ol>
+<p class="quiz__why">Die Korrelationen zeigen sich erst, wenn man die beiden Ergebnislisten vergleicht, und dafür braucht es einen gewöhnlichen Kanal.</p>
+</div>
+<div class="quiz" data-id="epr-4" data-answer="0">
+<p>In welchem Jahr gab es die ersten schlupflochfreien Bell-Tests?</p>
+<ol><li>2015</li><li>1982</li><li>1972</li><li>2022</li></ol>
+<p class="quiz__why">Delft, Wien und NIST 2015. 1982 ist Aspects Experiment, 2022 der Nobelpreis.</p>
+</div>

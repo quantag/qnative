@@ -1,0 +1,62 @@
+title: Auf einem echten Quantencomputer
+lead: Jedes Programm dieses Buchs lief bisher auf einem Simulator, einer exakten Rechnung in deinem Browser. Eine Zeile ganz oben schickt dasselbe Programm an einen Quantencomputer von IBM Quantum.
+
+<h2 id="what-you-need">Was du brauchst</h2>
+<ol>
+<li>Ein kostenloses IBM-Cloud-Konto mit einer Instanz der IBM Quantum Platform, Tarif „Open“. Er gibt eine begrenzte Menge Quantencomputerzeit pro Monat, genug für die kleinen Programme dieses Buchs.</li>
+<li>Deinen <strong>API-Schlüssel</strong> und die <strong>CRN</strong> deiner Instanz, beide auf dem Dashboard von <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. Die Seite <a href="ibm.html">Auf IBM Quantum ausführen</a> erklärt, wo du sie findest.</li>
+</ol>
+<h2 id="the-config-line">Die CONFIG-Zeile</h2>
+<pre><code>10 CONFIG QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::"</code></pre>
+<p><code>CONFIG</code> sagt, wo <code>RUN</code> läuft. <code>QPU=IBM</code> bedeutet IBM Quantum, <code>QPU=SIM</code> (die Voreinstellung) den Simulator. KEY und CRN sind dein Konto, und <code>DEVICE="ibm_marrakesh"</code> wählt ein anderes Gerät als das voreingestellte. Das ganze Programm, mit Einstellungen, bleibt eine <code>.baq</code>-Datei.</p>
+<p>Trage deine eigenen Werte in das Programm unten ein und drücke Run. Ein Auftrag kann einige Minuten in der Warteschlange von IBM warten; der Editor zeigt seinen Fortschritt.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="your API key", CRN="your CRN"
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT A; B
+80 RUN 1000 TIMES</pre>
+<p>Der Schlüssel geht nur an IBM: von deinem Browser an iam.cloud.ibm.com für ein Token und an quantum.cloud.ibm.com für den Auftrag. Gib keine Programmdatei weiter, in der noch dein Schlüssel steht. Wenn dein Browser IBM nicht erreicht, führt das Programm <code>basiq</code> aus dem Release von QNative dieselbe Datei auf deinem Computer aus.</p>
+<h2 id="reading-the-result">Das Ergebnis lesen</h2>
+<p>Ein Ergebnis von IBM nennt das Gerät und den Auftrag, sodass es sich immer von einer Simulation unterscheiden und in deinem IBM-Konto nachschlagen lässt:</p>
+<pre class="out">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
+   489 x  00
+   478 x  11
+    19 x  01
+    14 x  10</pre>
+<p>(Die Zahlen hier sind ein Beispiel.) Ergebnisse, die laut Simulator nie vorkommen, wie 01 und 10 bei den Zwillingen, sind das <strong>Rauschen</strong> des Geräts: Echte Qubits werden von ihrer Umgebung gestört, und Gatter und Messungen machen kleine Fehler. Einige Prozent sind bei kleinen Programmen normal; längere Programme sammeln mehr Rauschen. Das ist das Hauptproblem, an dem das Quantencomputing heute arbeitet.</p>
+<h2 id="what-a-device-can-do">Was ein Gerät kann</h2>
+<p>Das Programm läuft auf dem Chip als ein dynamischer Schaltkreis: die Gatter, die Messungen mittendrin und die Gatter, die durch <code>IF</code> auf einer Messung gewählt werden. Alles, was das Programm ausgibt, wird danach für jeden Shot aus den Bits berechnet, die das Gerät gemessen hat. Weil der Chip mitten in einem Shot nicht anhalten und auf den Rest von BASIC warten kann, gelten für die Zeilen vor RUN drei Regeln, und der Editor nennt die Zeile, wenn eine verletzt ist:</p>
+<ol>
+<li><strong>Ein Gatter hängt von Messungen nur über IF ab</strong>: <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code> oder <code>IF A = 1 AND B = 0 THEN ...</code> auf nacheinander gemessenen Variablen.</li>
+<li><strong>Ein IF auf einer Messung wählt Gatter oder gibt aus, nicht beides, und springt nicht mit GOTO.</strong> PRINT und Rechnungen mit gemessenen Werten sind frei.</li>
+<li><strong>Qubit-Nummern, Winkel, FOR und GOTO hängen nicht von Messungen ab</strong>, und MEASURE steht nicht innerhalb eines IF auf einer Messung.</li>
+</ol>
+<p>Alles in den Kapiteln dieses Buchs hält sich an diese Regeln, auch die Teleportation. Ein Programm, das eine verletzt, läuft weiterhin auf dem Simulator.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="k", CRN="c"
+20 QUBITS 2
+30 MEASURE 0 INTO A
+40 RY 1, A * 90
+50 MEASURE 1 INTO B
+60 RUN 10 TIMES</pre>
+<p>Dieses wird abgelehnt, bevor etwas gesendet wird: „line 40: on a device, an angle cannot come from a measurement“.</p>
+<h2 id="what-happens-on-the-way">Was unterwegs passiert</h2>
+<p>Die Chips von IBM führen nur ihre eigenen wenigen Gatter aus, auf Qubits, die miteinander verdrahtet sind. Bevor ein Auftrag gesendet wird, kompiliert QNative das Programm für das Gerät: Es wählt gut kalibrierte, verbundene Qubits und schreibt H, CNOT und die Drehungen in die nativen Gatter des Geräts um. Das <a href="compiling.html">Kapitel über das Kompilieren</a> zeigt das an einem Beispiel. Der Knopf „Compile to QISA“ des <a href="basiq/">Editors</a> zeigt das Programm vor diesem Schritt als Befehle von QNative.</p>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq11-1" data-answer="1">
+<p>Ein Zwillingsprogramm auf IBM Quantum liefert 19-mal 01. Was ist der wahrscheinlichste Grund?</p>
+<ol><li>Die Qubits waren nicht verschränkt</li><li>Das Rauschen des Geräts</li><li>Ein Fehler in BASIQ</li></ol>
+<p class="quiz__why">Der Simulator liefert für die Zwillinge nie 01. Einige Prozent solcher Ergebnisse auf echter Hardware stammen vom Rauschen.</p>
+</div>
+<div class="quiz" data-id="bq11-2" data-answer="2">
+<p>Welche Zeile kann nach <code>MEASURE 0 INTO A</code> auf IBM Quantum laufen?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">Auf einem Gerät kann eine Messung ein Gatter nur ein- oder ausschalten.</p>
+</div>
+<div class="quiz" data-id="bq11-3" data-answer="0">
+<p>Woran erkennst du ein Ergebnis von IBM Quantum gegenüber einer Simulation?</p>
+<ol><li>Es nennt das Gerät und den Auftrag</li><li>Es hat immer mehr Shots</li><li>Es ist immer 50:50</li></ol>
+<p class="quiz__why">Jede Tabelle nennt, wo sie lief: „on the simulator“ oder IBM Quantum mit dem Gerät und der Auftragsnummer.</p>
+</div>

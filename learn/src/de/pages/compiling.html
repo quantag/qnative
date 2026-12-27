@@ -1,0 +1,64 @@
+title: Vom Schaltkreis zum Gerät
+lead: Der Schaltkreis, den du schreibst, und der Schaltkreis, der läuft, sind verschieden. Ein Compiler, oft Transpiler genannt, schreibt deinen für eine bestimmte Maschine um. Wer seine Schritte kennt, versteht das meiste von dem, was man in echten Ergebnissen sieht.
+
+<h2>Schritt 1: die eigenen Gatter des Geräts</h2>
+<p>Jede Maschine hat einen kleinen Satz <b>nativer Gatter</b>, die Operationen, die ihre Steuerpulse direkt umsetzen. Ein typischer supraleitender Prozessor hat eine Drehung um z, das Gatter √X, X und ein Zwei-Qubit-Gatter wie CZ. Alles andere wird umgeschrieben.</p>
+<p>Eine Drehung um z ist besonders: Auf den meisten Geräten wird sie durch eine Phasenverschiebung aller späteren Pulse erledigt, sie kostet also keine Zeit und fügt keinen Fehler hinzu. Jedes Ein-Qubit-Gatter lässt sich mit höchstens zwei √X-Gattern und drei z-Drehungen schreiben. Das Gatter H zum Beispiel ist</p>
+<div class="eq">H = rz(π/2) · √X · rz(π/2)   bis auf eine globale Phase</div>
+<div class="qsim" data-circuit="rz 0 pi/2; sx 0; rz 0 pi/2; rz 0 pi/2; sx 0; rz 0 pi/2" data-title="Hier ausführen: H in nativen Gattern geschrieben, zweimal angewendet, kehrt zu 0 zurück"></div>
+
+<h2>Schritt 2: welches Qubit wohin kommt</h2>
+<p>Auf einem Chip wirkt ein Zwei-Qubit-Gatter nur zwischen Nachbarn. Das Muster der Nachbarn ist die <b>Kopplungskarte</b>. Die Prozessoren von IBM zum Beispiel verwenden ein Muster namens Heavy-Hex, in dem jedes Qubit zwei oder drei Nachbarn hat.</p>
+<p>Der Compiler wählt zuerst, welches physikalische Qubit jedes deiner Qubits hält (das <b>Layout</b>). Dann fügt er überall dort, wo dein Schaltkreis ein Gatter zwischen Qubits verlangt, die keine Nachbarn sind, SWAP-Gatter ein, um sie zusammenzubringen (<b>Routing</b>). Jeder SWAP sind drei Zwei-Qubit-Gatter.</p>
+<p>Das ist der Hauptgrund, warum ein Schaltkreis wächst. Ein Schaltkreis, in dem jedes Qubit mit jedem anderen spricht, etwa die Fourier-Transformation, kann auf einem Chip mehrfach tiefer werden. Bei gefangenen Ionen, wo jedes Paar wechselwirken kann, kostet Routing nichts.</p>
+
+<h2>In 3D oder in VR ansehen</h2>
+<p>Die Ansicht unten zeigt denselben Schaltkreis zweimal. <b>Wie geschrieben</b>: deine Qubits auf einer Linie, die Zeit läuft nach oben, eine Form pro Gatter. <b>Für IBM Quantum kompiliert</b>: die 156 Qubits eines IBM-Heron-Prozessors (hier ibm_fez) auf seinem Heavy-Hex-Gitter, mit dem Schaltkreis, nachdem der Compiler von QNative ihn auf gut kalibrierte benachbarte Qubits gelegt, geroutet und jedes Gatter in CZ, RZ, SX und X umgeschrieben hat. Es ist der Compiler, den QNative für echte Läufe verwendet, hier in deinem Browser. Die Qubits, die dein Schaltkreis nicht verwendet, sind blass dargestellt.</p>
+<p>Ziehe, um die Szene zu drehen, scrolle zum Zoomen. Mit einer VR-Brille (Meta Quest oder jeder WebXR-Browser) drücke <b>Enter VR</b> und geh durch den Schaltkreis. Probiere <code>cx 0 3</code> auf vier Qubits oder einen GHZ-Zustand aus acht und sieh zu, wie die Gatterzahl wächst.</p>
+<div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
+<p>Die hier verwendete Kalibrierung ist eine Momentaufnahme, die mit Qiskits Modell dieses Geräts geliefert wird, nicht die heutige. Mit deinem eigenen IBM-Konto kompiliert <b>Auf IBM ausführen</b> gegen die heutige Kalibrierung (<a href="ibm.html">Auf IBM Quantum ausführen</a>).</p>
+<p>Weitere Ansichten eines Schaltkreises, mit den Schaltkreisen des Algorithmenkatalogs, gibt es im <a href="https://lab.qnative.site/3d.html">QNative Lab</a> (auf Englisch): auf dem Chip, als Messmuster auf einem Graphzustand (MBQC) und der Weg des Zustands Gatter für Gatter.</p>
+
+<h2>Schritt 3: kürzer machen</h2>
+<p>Danach vereinfacht der Compiler: Benachbarte Gatter, die sich aufheben, werden entfernt, Folgen von Ein-Qubit-Gattern zu einem zusammengefasst, Zwei-Qubit-Blöcke mit weniger Gattern neu synthetisiert. Höhere Optimierungsstufen bemühen sich mehr und brauchen länger.</p>
+<p>Ein guter Compiler nutzt auch die <b>Kalibrierungsdaten</b> des Tages. Qubits auf demselben Chip unterscheiden sich in der Qualität um ein Mehrfaches, deshalb kann es wichtiger sein als jeder andere Schritt, den Schaltkreis auf die besten zu legen.</p>
+
+<h2>Die Zahlen, auf die man achten sollte</h2>
+<table class="data">
+  <tr><th>Zahl</th><th>warum sie zählt</th></tr>
+  <tr><td>Anzahl der Zwei-Qubit-Gatter</td><td>das sind die ungenauesten Gatter, ihre Anzahl bestimmt also den Fehler</td></tr>
+  <tr><td>Tiefe</td><td>die Anzahl der Gatterschichten. Sie bestimmt, wie lange die Qubits kohärent bleiben müssen</td></tr>
+  <tr><td>Breite</td><td>wie viele Qubits verwendet werden, Hilfsqubits eingeschlossen</td></tr>
+</table>
+<p>Eine grobe Vorhersage für den Erfolg eines Durchlaufs, aus <a href="noise.html">Lektion 3.5</a>, ist <span class="math">(1 − p)<sup>N</sup></span>, mit N der Anzahl der Zwei-Qubit-Gatter und p ihrem Fehler. Vergleiche Schaltkreise anhand dieser Zahlen nach dem Kompilieren, nicht davor.</p>
+
+<h2>Unterhalb der Gatter</h2>
+<p>Unter den Gattern gibt es noch eine Ebene. Jedes native Gatter wird zu einem geformten Mikrowellen- oder Laser<b>puls</b>, zeitlich eingeplant, und ruhende Qubits bekommen manchmal zusätzliche Pulse, die sie schützen (dynamische Entkopplung). Die meisten Nutzer arbeiten nie auf dieser Ebene, aber hier entscheiden sich die Gatterfehler.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Wenn du das Backend eines Geräts wählst, kompiliert QNative den Schaltkreis dafür: native Gatter, Layout und Routing auf der Kopplungskarte des Geräts. Die Schritte und ihre Ergebnisse stehen unter <a href="https://docs.qnative.site/runtimes/transpiler.html">Der Gerätecompiler</a> (auf Englisch).</p></div>
+
+<div class="quiz" data-id="comp-1" data-answer="2">
+<p>In welche Gatter wird ein Schaltkreis auf den Heron-Prozessoren von IBM verwandelt?</p>
+<ol><li>H, CX und T</li><li>Jedes Gatter, das der Nutzer schreibt</li><li>CZ, RZ, SX und X</li><li>Nur SWAP und Messung</li></ol>
+<p class="quiz__why">Das sind die nativen Gatter der Heron-Prozessoren von IBM. Alles andere wird in sie umgeschrieben.</p>
+</div>
+<div class="quiz" data-id="comp-2" data-type="number" data-answer="3" data-tol="0">
+<p>Wie viele CZ- oder CX-Gatter kostet ein SWAP?</p>
+<p class="quiz__why">Drei: SWAP = CX CX CX mit abwechselnder Richtung.</p>
+</div>
+<div class="quiz" data-id="comp-3" data-answer="1">
+<p>Warum schaut der Compiler bei der Wahl des Layouts auf Kalibrierdaten?</p>
+<ol><li>Um die Qubits nahe der Chipmitte zu finden</li><li>Qubits und Koppler unterscheiden sich in der Fehlerrate, und die besten liefern bessere Ergebnisse</li><li>Die Kalibrierdaten legen die Anzahl der Shots fest</li></ol>
+<p class="quiz__why">Auslese- und Zwei-Qubit-Gatterfehler schwanken über einen Chip um ein Mehrfaches; ein gutes Layout meidet die schlechtesten.</p>
+</div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Auf einer Linie von Qubits 0-1-2-3 brauchst du <code>cx 0 3</code>. Wie viele zusätzliche SWAPs sind mindestens nötig, und wie viele Zwei-Qubit-Gatter sind das?
+    <details class="answer"><summary>Antwort</summary>Zwei SWAPs bringen die Zustände nebeneinander, zum Beispiel indem der Zustand von Qubit 0 auf Position 2 wandert. Das sind 6 zusätzliche Zwei-Qubit-Gatter, 7 mit dem CX selbst.</details></li>
+  <li>Warum heißen z-Drehungen auf vielen Geräten „virtuell“?
+    <details class="answer"><summary>Antwort</summary>Es wird kein Puls gesendet. Die Phasenreferenz der folgenden Pulse wird in Software verschoben, was keine Zeit kostet und keinen Fehler hinzufügt.</details></li>
+  <li>Zwei kompilierte Fassungen eines Schaltkreises: A hat 40 Zwei-Qubit-Gatter und Tiefe 60, B hat 55 und Tiefe 30. Welche ist besser?
+    <details class="answer"><summary>Antwort</summary>Das hängt vom Gerät ab. Wenn Gatterfehler überwiegen, A. Wenn die Qubits schnell ihre Kohärenz verlieren, B. In der Praxis schätzt man beide ab oder führt beide aus.</details></li>
+</ol>

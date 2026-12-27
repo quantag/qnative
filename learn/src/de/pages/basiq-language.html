@@ -1,0 +1,54 @@
+title: In BASIQ programmieren
+lead: BASIQ ist ein Quanten-BASIC: das PRINT, IF und GOTO der ersten Heimcomputer, plus Qubits. Ein Programm von wenigen Zeilen läuft hier in deinem Browser oder auf einem echten Quantencomputer von IBM.
+
+<h3 id="three-ways-in">Drei Einstiege</h3>
+<p><a href="bq-first.html"><strong>Das Lehrbuch →</strong></a> Elf Kapitel, vom ersten PRINT bis zur Teleportation auf einem echten Quantencomputer. Keine Kenntnisse in Programmierung oder Physik nötig.</p>
+<p><a href="bq-reference.html"><strong>Die Referenz →</strong></a> Jede Anweisung mit ihrer Syntax und Beispielen.</p>
+<p><a href="basiq/"><strong>Der Editor →</strong></a> Beispiele, Run, Compile to QISA, <code>.baq</code>-Dateien öffnen und speichern, Run on IBM Quantum. Die Oberfläche des Editors ist auf Englisch.</p>
+<p>BASIQ ist Open Source (Apache-2.0): <a href="https://github.com/quantag/basiq">github.com/quantag/basiq</a>.</p>
+<p class="note">Die Programme auf diesen Seiten bleiben auf Englisch: Die Wörter der Sprache BASIQ sind englisch, und die Texte in PRINT gehören zu den Beispielen.</p>
+<h2 id="a-quantum-coin">Eine Quantenmünze</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> gibt dem Programm ein Qubit im Zustand |0⟩. Das <a href="gates.html">Hadamard-Gatter</a> <code>H 0</code> bringt es in eine gleichmäßige Überlagerung. <code>MEASURE 0 INTO C</code> misst es und speichert das Ergebnis, 0 oder 1, in der gewöhnlichen Variablen <code>C</code>. Ab da ist es klassisches BASIC. <code>RUN 100 TIMES</code> führt das ganze Programm 100-mal aus und gibt aus, wie oft jede Zeile herauskam, zum Beispiel 52-mal Tails und 48-mal Heads.</p>
+<h2 id="the-statements">Die Anweisungen</h2>
+<p>Quanten: <code>QUBITS n</code>, die Gatter <code>H X Y Z S T</code>, die Drehungen <code>RX RY RZ</code> (Winkel in Grad), <code>CNOT</code> (oder <code>CX</code>), <code>CZ</code>, <code>SWAP</code>, <code>MEASURE q INTO v</code>, <code>RESET</code>, <code>SHOW</code> (die Qubits als Bloch-Vektoren) und <code>RUN</code>. Klassisch: <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. Zeilennummern können wegfallen, außer bei Zeilen, zu denen <code>GOTO</code> springt. Die vollständige Liste steht in der <a href="https://docs.qnative.site/runtimes/basiq.html">Dokumentation</a> (auf Englisch).</p>
+<h2 id="teleportation-in-twelve-lines">Teleportation in zwölf Zeilen</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>Das ist der Schaltkreis aus dem Kapitel <a href="teleportation.html">Teleportation</a>. Die Zeilen 70 und 80 wenden ein Gatter abhängig von einer Messung an, die früher im selben Lauf gemacht wurde. Auf IBM Quantum wird daraus ein dynamischer Schaltkreis: Der Chip misst, und die Korrektur wird angewandt, während die Qubits noch leben. Auf einem Simulator geben alle 1000 Läufe „arrived“ aus. Auf echter Hardware geben einige Läufe wegen des Rauschens „lost“ aus.</p>
+<h2 id="on-ibm-quantum">Auf IBM Quantum</h2>
+<p>Die erste Zeile des Programms sagt, wo es läuft:</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>Der Schlüssel und die Instanz (CRN) stammen aus deinem kostenlosen IBM-Quantum-Konto, siehe <a href="ibm.html">Auf IBM Quantum ausführen</a>. Der Editor sendet sie nur an IBM. Das Ergebnis ist mit dem Gerät und der Auftragsnummer beschriftet, sodass es sich immer von einer Simulation unterscheiden lässt. Ein Quantencomputer kann nicht mitten in einem Lauf anhalten, um auf dein Programm zu warten, also darf auf einem Gerät ein Gatter von einer Messung nur in der Form <code>IF A = 1 THEN</code> abhängen. Ein Winkel oder eine Schleife kann nicht davon abhängen. Der Editor nennt die Zeile, wenn ein Programm diese Regel verletzt.</p>
+<h2 id="on-your-computer">Auf deinem Computer</h2>
+<p>Das Release von QNative enthält dieselbe Sprache als Programm <code>basiq</code>: <code>basiq coin.baq</code> führt ein Programm aus, <code>basiq -c coin.baq</code> kompiliert es nach C, mit seinem Quantenteil als Tabelle von QISA-Befehlen. Siehe die <a href="https://docs.qnative.site/runtimes/basiq.html">BASIQ-Dokumentation</a> (auf Englisch).</p>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>Das Münzprogramm läuft mit <code>RUN 1000 TIMES</code> auf dem Simulator. Was gibt es aus?</p>
+<ol><li>1000 x Heads</li><li>Etwa 500 x Heads und 500 x Tails</li><li>Abwechselnd Heads und Tails</li></ol>
+<p class="quiz__why">H liefert |0⟩ und |1⟩ mit Wahrscheinlichkeit je ½, und jeder Lauf misst neu. Die Zählungen liegen nahe bei je 500, aber selten genau bei 500.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>Welche Zeile kann nach <code>MEASURE 0 INTO A</code> auf IBM Quantum laufen?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">Auf einem Gerät kann eine Messung ein Gatter nur ein- oder ausschalten. Ein daraus berechneter Winkel oder eine Anzahl von Wiederholungen würde verlangen, dass das Programm mitten im Lauf anhält.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-answer="1000" data-type="number" data-tol="0">
+<p>Das Teleportationsprogramm läuft auf dem Simulator mit <code>RUN 1000 TIMES</code>. In wie vielen Läufen gibt es „arrived“ aus?</p>
+<p class="quiz__why">Mit beiden Korrekturen ist Bobs Qubit in jedem Lauf genau Alices Zustand, also liefert das Rückgängigmachen mit RY −60° immer 0. Nur das Rauschen auf echter Hardware lässt Läufe scheitern.</p>
+</div>

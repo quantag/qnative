@@ -1,0 +1,36 @@
+title: Das Qubit
+lead: Ein Bit ist 0 oder 1. Ein Qubit wird durch zwei Zahlen beschrieben, und diese zwei Zahlen bestimmen, wie oft Sie 0 lesen und wie oft 1.
+
+<h2><span class="level level--1">1 Minute</span>Zwei Zahlen, eine Antwort</h2>
+<p>Ein klassisches Bit ist wie eine Münze auf dem Tisch: Kopf oder Zahl. Ein Qubit ist eher wie ein Pfeil, der in jede Richtung zeigen kann.
+Wenn Sie es messen, bekommen Sie trotzdem nur 0 oder 1. Die Richtung des Pfeils bestimmt die Chancen.</p>
+<p>Bewegen Sie den ersten Schieberegler. Oben liest das Qubit immer 0, unten immer 1, und dazwischen ist es Zufall.</p>
+<div class="bloch-widget" data-gates="x h" data-measure="1" data-title="Ein Qubit, das Sie drehen und messen können"></div>
+<p>Zwei Dinge sieht man hier schon. Erstens gibt derselbe Zustand bei verschiedenen Versuchen verschiedene Antworten. Zweitens springt der Pfeil nach der Messung
+auf die Antwort, die Sie bekommen haben: Messen verändert das Qubit.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Amplituden</h2>
+<p>Der Zustand eines Qubits ist ein Vektor aus zwei komplexen Zahlen, den Amplituden:</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩ = (( α; β ))</div>
+<p>Dabei sind <span class="math">|0⟩ = (1, 0)</span> und <span class="math">|1⟩ = (0, 1)</span> die beiden Zustände, die als 0 und als 1 gelesen werden.
+Die Wahrscheinlichkeiten sind die Betragsquadrate der Amplituden, und sie summieren sich zu eins:</p>
+<div class="eq">P(0) = |α|²,   P(1) = |β|²,   |α|² + |β|² = 1</div>
+<p>Zum Beispiel ergibt <span class="math">α = β = 1/√2 ≈ 0,707</span> je zur Hälfte 0 und 1. Dieser Zustand wird <span class="math">|+⟩</span> geschrieben.</p>
+<p>Amplituden sind keine Wahrscheinlichkeiten. Sie können negativ oder komplex sein, und genau darum geht es: Zwei Wege zur selben Antwort können sich addieren
+oder aufheben. <span class="math">|+⟩ = (|0⟩ + |1⟩)/√2</span> und <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span> ergeben dieselben 50/50-Häufigkeiten,
+sind aber verschiedene Zustände, und das Gatter H unterscheidet sie: Es macht aus dem ersten eine sichere 0 und aus dem zweiten eine sichere 1.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Hier ausführen: Zweimal H führt zurück zu 0, weil sich die Wege zur 1 aufheben"></div>
+
+<h2><span class="level level--3">Profi</span>Was ein physikalisches Qubit hinzufügt</h2>
+<ul>
+  <li><b>Eine globale Phase gibt es physikalisch nicht.</b> Beide Amplituden mit demselben <span class="math">e<sup>iγ</sup></span> zu multiplizieren ändert keine Messung.
+  Damit bleiben für ein Qubit zwei reelle Zahlen, weshalb es auf eine Kugel passt (<a href="bloch-sphere.html">nächste Lektion</a>).</li>
+  <li><b>Ein echtes Qubit vergisst.</b> Die Energierelaxation (Zeit T1) zieht es Richtung |0⟩, die Dephasierung (Zeit T2) verwürfelt die Phase zwischen α und β.
+  Auf heutigen supraleitenden Geräten liegen diese Zeiten in der Größenordnung von hundert Mikrosekunden, und ein Schaltkreis muss deutlich innerhalb davon fertig sein.</li>
+  <li><b>Ein verrauschtes Qubit ist kein Vektor.</b> Es wird durch eine Dichtematrix beschrieben, und sein Pfeil ist kürzer als 1. Das Vektorbild dieser Lektion ist der Idealfall.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>In Excel, ein Qubit, mit H gedreht und 1000-mal gelesen:</p>
+<pre><code>=QCOUNTS("h 0", 1000)</code></pre>
+<p>Sie erhalten zwei Zeilen, die Ergebnisse 0 und 1 mit je etwa 500. Unter <a href="https://docs.qnative.site/functions/qcounts.html">QCOUNTS</a> finden Sie denselben Aufruf in SQL und JavaScript.</p></div>

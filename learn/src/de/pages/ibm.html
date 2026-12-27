@@ -1,0 +1,20 @@
+title: Auf IBM Quantum ausführen
+lead: Verbinde dein eigenes IBM-Quantum-Konto, um die Schaltkreise des Buchs auf einem echten Quantencomputer auszuführen.
+
+<h2>Was du brauchst</h2>
+<ol>
+  <li>Ein kostenloses IBM-Cloud-Konto und eine Instanz der IBM Quantum Platform mit dem Tarif „Open“. Der Open-Tarif gibt pro Monat eine begrenzte Menge Quantencomputerzeit auf den Geräten von IBM, genug für die kleinen Schaltkreise dieses Buchs.</li>
+  <li>Einen API-Schlüssel deines IBM-Cloud-Kontos und die CRN deiner Instanz. Beides steht im Dashboard von <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. Wo genau, zeigt die QNative-Dokumentation (auf Englisch): <a href="https://docs.qnative.site/runtimes/excel.html#quick-start-ibm-quantum-from-excel">ein IBM-Quantum-Konto verbinden</a>.</li>
+</ol>
+
+<div class="ibm-connect"></div>
+
+<h2>Einen Schaltkreis ausführen</h2>
+<p>Sobald dein Konto verbunden ist, hat jeder Schaltkreis im Buch neben <b>Ausführen</b> einen Knopf <b>Auf IBM ausführen</b>. Die Seite fragt IBM nach dem Aufbau und der heutigen Kalibrierung deines Geräts, kompiliert den Schaltkreis dafür in deinem Browser (sie wählt gut kalibrierte, verbundene Qubits und schreibt die Gatter in die eigenen Gatter des Geräts um, CZ, RZ und SX), schickt den Auftrag und zeigt das Ergebnis unter der Simulation, wenn er fertig ist. Aufträge können minutenlang in der Warteschlange von IBM stehen; lass die Seite offen. Bis zu 4000 Durchläufe pro Lauf. Jeder Lauf verbraucht etwas von der Quantencomputerzeit deines Kontos.</p>
+<p>Schaltkreise mit den Kurzformen <code>qft</code> und <code>iqft</code> laufen vorerst nur auf dem Simulator.</p>
+
+<h2>Wohin dein Schlüssel geht</h2>
+<p>Dein API-Schlüssel bleibt in diesem Browser. Er wird nur an IBM gesendet: an <code>iam.cloud.ibm.com</code> für ein Zugriffstoken und, mit dem Token, an <code>quantum.cloud.ibm.com</code> für deine Aufträge. An Quantag wird er nicht gesendet. Wenn du nicht „Auf diesem Gerät merken“ ankreuzt, wird er vergessen, sobald du den Tab schließt. Verwende einen Schlüssel, den du widerrufen kannst, und widerrufe ihn in deinem IBM-Konto, wenn du das Gerät verlierst.</p>
+
+<h2>Simulation oder Hardware</h2>
+<p>Jedes Ergebnis in diesem Buch sagt, woher es stammt. <span class="badge badge--sim">Simulator</span> ist eine exakte Rechnung in deinem Browser. <span class="badge badge--hw">Gerät · Auftragsnummer</span> ist ein echter Lauf, mit dem Namen des Geräts, das ihn ausgeführt hat, und der IBM-Auftragsnummer, die du in deinem IBM-Konto nachschlagen kannst. Echte Geräte haben Rauschen: Ein Bell-Paar, das der Simulator als 50 % 00 und 50 % 11 liefert, kommt von der Hardware mit ein paar Prozent 01 und 10 zurück. Dieses Rauschen zu sehen und zu verstehen, gehört zum Kurs (Modul 3, <a href="noise.html">Rauschen</a>).</p>

@@ -1,0 +1,79 @@
+title: Verschränkung
+lead: Zwei Qubits lassen sich so verbinden, dass jedes allein ein perfekter Münzwurf ist und sie doch zusammen immer übereinstimmen. Einstein nannte das spukhaft. In BASIQ braucht es zwei Zeilen.
+
+<h2 id="cnot-a-gate-on-two-qubits">CNOT: ein Gatter auf zwei Qubits</h2>
+<p><code>CNOT c, t</code> (kontrolliertes NOT, auch <code>CX</code> geschrieben) klappt das <strong>Ziel</strong>qubit t um, wenn das <strong>Kontroll</strong>qubit c gleich 1 ist, und lässt es in Ruhe, wenn c gleich 0 ist.</p>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 CNOT 0, 1
+40 MEASURE 0 INTO A : MEASURE 1 INTO B
+50 PRINT A; B</pre>
+<p>Qubit 0 ist 1, also wird Qubit 1 umgeklappt: Das Programm gibt 11 aus. Lösche Zeile 20, und es gibt 00 aus. Bis hierher ist CNOT das „wenn“ der gewöhnlichen Logik.</p>
+<h2 id="twins">Zwillinge</h2>
+<p>Bringe nun zuerst das Kontrollqubit in Überlagerung:</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 MEASURE 0 INTO A
+50 MEASURE 1 INTO B
+60 PRINT "Alice: "; A; "  Bob: "; B
+70 RUN 1000 TIMES</pre>
+<pre class="out">1000 runs on the simulator:
+   512 x  Alice: 0  Bob: 0
+   488 x  Alice: 1  Bob: 1</pre>
+<p>Alices Qubit liefert zufällig 0 oder 1, und Bobs Qubit liefert immer dasselbe. Die Ergebnisse 01 und 10 kommen nie vor. Die beiden Qubits sind <strong>verschränkt</strong>: Sie haben keine eigenen Zustände mehr, nur noch einen gemeinsamen, einen sogenannten Bell-Zustand.</p>
+<h2 id="no-arrow-for-one-twin">Kein Pfeil für einen Zwilling</h2>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 SHOW
+50 SHOW 0
+60 SHOW 1</pre>
+<p><code>SHOW</code> zeigt das Paar: 00 und 11, je zur Hälfte. <code>SHOW 0</code> zeigt Qubit 0 allein, und sein Pfeil hat die Länge 0: Er zeigt nirgendwohin. Eine Hälfte eines verschränkten Paars hat keine eigene Richtung. Die ganze Information steckt im Paar.</p>
+<h2 id="is-it-just-a-hidden-agreement">Ist das nur eine heimliche Absprache?</h2>
+<p>Zwei Handschuhe in zwei Schachteln „stimmen auch immer überein“: Öffne eine, finde einen linken Handschuh, und du weißt, dass der andere rechts ist. Ist Verschränkung dasselbe? Nein. 1964 zeigte John Bell, dass Messungen unter verschiedenen Winkeln die beiden unterscheiden: Verschränkte Qubits stimmen öfter überein, als jede heimliche Absprache erlaubt. Im <a href="game-chsh.html">CHSH-Spiel</a> kannst du es ausprobieren. Bei Handschuhen steht das Ergebnis im Voraus fest, bei Qubits nicht.</p>
+<h2 id="three-and-more">Drei und mehr</h2>
+<pre class="baq">10 QUBITS 3
+20 H 0
+30 CNOT 0, 1
+40 CNOT 1, 2
+50 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+60 PRINT A; B; C
+70 RUN 1000 TIMES</pre>
+<p>Drei Qubits, die immer übereinstimmen: 000 oder 111, nie etwas anderes. Das ist ein GHZ-Zustand, benannt nach Greenberger, Horne und Zeilinger. Mit einer Schleife wächst er auf jede Größe, die der Computer hat.</p>
+<h2 id="more-gates-on-two-qubits">Weitere Gatter auf zwei Qubits</h2>
+<ul>
+<li><code>CZ a, b</code> ändert die Phase, wenn beide Qubits 1 sind. Es ist symmetrisch: Es spielt keine Rolle, welches das Kontrollqubit ist.</li>
+<li><code>SWAP a, b</code> vertauscht die Zustände zweier Qubits.</li>
+</ul>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 SWAP 0, 1
+40 MEASURE 0 INTO A : MEASURE 1 INTO B
+50 PRINT A; B</pre>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Erzeuge ein Paar, das immer <em>nicht</em> übereinstimmt: Liest Alice 0, liest Bob 1, und umgekehrt. Ein Gatter mehr als bei den Zwillingen genügt.</p>
+<details class="answer"><summary>Eine Lösung</summary>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 X 1
+50 MEASURE 0 INTO A : MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq8-1" data-answer="0" data-type="number" data-tol="0">
+<p>Das Zwillingsprogramm läuft 1000-mal. In wie vielen Shots liest Alice 0 und Bob 1?</p>
+<p class="quiz__why">Der Bell-Zustand hat nur 00 und 11. Die Ergebnisse 01 und 10 kommen nie vor.</p>
+</div>
+<div class="quiz" data-id="bq8-2" data-answer="1">
+<p>Qubit 0 ist 0 und Qubit 1 ist 1. Was sind sie nach <code>CNOT 0, 1</code>?</p>
+<ol><li>1 und 1</li><li>0 und 1</li><li>0 und 0</li></ol>
+<p class="quiz__why">Das Kontrollqubit, Qubit 0, ist 0: Nichts wird umgeklappt.</p>
+</div>
+<div class="quiz" data-id="bq8-3" data-answer="2">
+<p>Was zeigt SHOW 0 für ein Qubit eines verschränkten Paars?</p>
+<ol><li>Einen Pfeil zum Nordpol</li><li>Einen Pfeil zum Äquator</li><li>Einen Pfeil der Länge 0</li></ol>
+<p class="quiz__why">Eine Hälfte eines Bell-Paars hat keine eigene Richtung: Ihr Bloch-Vektor ist 0.</p>
+</div>

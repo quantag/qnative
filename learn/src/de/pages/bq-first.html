@@ -1,0 +1,72 @@
+title: Dein erstes Programm
+lead: Ein Programm ist eine Liste von Anweisungen, die ein Computer nacheinander ausführt. Hier schreibst du dein erstes, änderst es und führst es aus, alles auf dieser Seite.
+
+<h2 id="what-you-need">Was du brauchst</h2>
+<p>Nichts außer dieser Seite. Jeder dunkle Kasten mit einem Knopf <strong>Run</strong> unten ist ein kleiner Editor: Oben steht das Programm, und Run führt es aus. Was das Programm ausgibt, erscheint darunter. Du kannst das Programm beliebig ändern. <strong>Reset</strong> holt die Fassung aus dem Buch zurück, und <strong>Open in the editor</strong> öffnet es im vollständigen BASIQ-Editor, wo du es als Datei speichern kannst.</p>
+<p>Du musst nichts über Programmierung oder Quantenphysik wissen. Die ersten vier Kapitel lehren klassisches BASIC, die Sprache, in der Millionen Menschen in den 1980er-Jahren auf Heimcomputern ihr erstes Programm schrieben. Ab Kapitel 5 bekommt dieselbe Sprache Qubits.</p>
+<p class="note">Die Programme bleiben auf Englisch: Die Wörter der Sprache BASIQ sind englisch, und die Texte in Anführungszeichen kannst du durch beliebige eigene ersetzen.</p>
+<h2 id="hello-world">Hallo, Welt</h2>
+<p>Traditionell gibt das erste Programm in einer neuen Sprache einen Gruß aus. Drücke <strong>Run</strong>:</p>
+<pre class="baq">10 PRINT "Hello, world!"</pre>
+<p>Die Zeile hat drei Teile:</p>
+<ul>
+<li><code>10</code> ist die <strong>Zeilennummer</strong>. Sie gibt der Zeile einen Namen, damit andere Zeilen später auf sie verweisen können. In BASIQ sind Zeilennummern freiwillig, aber sie machen es leicht, über Programme zu sprechen: „Schau dir Zeile 10 an“.</li>
+<li><code>PRINT</code> ist eine <strong>Anweisung</strong>, ein Befehl. PRINT schreibt etwas auf den Bildschirm.</li>
+<li><code>"Hello, world!"</code> ist ein <strong>Text</strong>. Die Anführungszeichen markieren, wo er beginnt und endet. Alles dazwischen wird genau so ausgegeben, wie es dasteht.</li>
+</ul>
+<p>Ändere den Text zwischen den Anführungszeichen in deinen Namen und drücke wieder Run. Probiere dann eine zweite Zeile: Füge <code>20 PRINT "This is my first program."</code> in einer neuen Zeile hinzu.</p>
+<h2 id="lines-run-in-order">Zeilen laufen der Reihe nach</h2>
+<p>Ein Programm mit mehreren Zeilen läuft von oben nach unten. Die Zeilennummern müssen ebenfalls von oben nach unten wachsen; meist gehen sie in Zehnerschritten, damit später Platz ist, eine Zeile dazwischenzuschieben, etwa 15 zwischen 10 und 20.</p>
+<pre class="baq">10 PRINT "One"
+20 PRINT "Two"
+30 PRINT "Three"</pre>
+<p>Vertausche im Editor die Zeilen 20 und 30 und führe das Programm aus: BASIQ hält mit „line numbers must grow from top to bottom“ an. Zeilen ohne Nummer dürfen überall stehen, und viele Programme in diesem Buch lassen die Nummern weg, außer wo ein <code>GOTO</code> sie braucht.</p>
+<h2 id="the-computer-as-a-calculator">Der Computer als Taschenrechner</h2>
+<p>Ohne Anführungszeichen rechnet PRINT. <code>+</code> und <code>-</code> sind wie gewohnt, <code>*</code> heißt mal, <code>/</code> geteilt und <code>^</code> „hoch“.</p>
+<pre class="baq">10 PRINT 2 + 3
+20 PRINT 7 * 6
+30 PRINT 10 / 4
+40 PRINT 2 ^ 10
+50 PRINT (1 + 2) * 3</pre>
+<p>Das Programm gibt 5, 42, 2.5, 1024 und 9 aus. Punkt- geht vor Strichrechnung, wie in der Schule, und Klammern ändern die Reihenfolge. BASIQ schreibt Dezimalzahlen mit Punkt, wie im Englischen.</p>
+<h2 id="text-and-numbers-on-one-line">Text und Zahlen in einer Zeile</h2>
+<p>Ein Semikolon <code>;</code> verbindet Dinge in einer Zeile. Ein Komma <code>,</code> springt zur nächsten Spalte, praktisch für Tabellen. Ein Semikolon ganz am Ende hält das nächste PRINT in derselben Zeile.</p>
+<pre class="baq">10 PRINT "2 + 3 = "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT 1, 22, 333
+40 PRINT "same ";
+50 PRINT "line"</pre>
+<pre class="out">2 + 3 = 5
+A         B         C
+1         22        333
+same line</pre>
+<h2 id="remarks">Bemerkungen</h2>
+<p>Eine Zeile, die mit <code>REM</code> (für englisch „remark“, Bemerkung) beginnt, ist eine Notiz für Menschen. Der Computer überspringt sie. Ein Apostroph <code>'</code> beginnt eine Bemerkung am Ende einer Zeile.</p>
+<pre class="baq">10 REM My calculator
+20 PRINT 365 * 24    ' hours in a year</pre>
+<h2 id="when-something-is-wrong">Wenn etwas falsch ist</h2>
+<p>Computer sind streng. Eine falsch geschriebene Anweisung oder ein fehlendes Anführungszeichen hält das Programm mit einem Fehler an, der die Zeile nennt:</p>
+<pre class="baq">10 PRINT "Fine"
+20 PRNT "Oops"</pre>
+<pre class="out">error: line 20: unknown statement: PRNT</pre>
+<p>Fehler sind normal, auch für erfahrene Programmierer. Lies die Meldung, korrigiere die Zeile, führe neu aus. Korrigiere Zeile 20 oben.</p>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Schreibe ein Programm, das ausgibt, wie viele Sekunden ein Tag hat, mit einem Satz um die Zahl herum, etwa <code>A day has 86400 seconds.</code></p>
+<details class="answer"><summary>Eine Lösung</summary>
+<pre class="baq">10 PRINT "A day has "; 24 * 60 * 60; " seconds."</pre>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq1-1" data-answer="14" data-type="number" data-tol="0">
+<p>Was gibt <code>PRINT 2 + 3 * 4</code> aus?</p>
+<p class="quiz__why">Die Multiplikation kommt zuerst: 3 * 4 = 12, dann 2 + 12 = 14. Mit Klammern ergibt <code>(2 + 3) * 4</code> 20.</p>
+</div>
+<div class="quiz" data-id="bq1-2" data-answer="1">
+<p>Ein Programm hat die Zeilen 10, 30 und 20, in dieser Reihenfolge geschrieben. Was passiert beim Ausführen?</p>
+<ol><li>Die Zeilen laufen als 10, 20, 30</li><li>BASIQ hält an: Zeilennummern müssen von oben nach unten wachsen</li><li>Nur Zeile 10 läuft</li></ol>
+<p class="quiz__why">In BASIQ laufen die Zeilen so, wie sie geschrieben sind, von oben nach unten, und die Zeilennummern müssen in dieser Richtung wachsen; der Fehler wird also gemeldet, bevor irgendetwas läuft.</p>
+</div>
+<div class="quiz" data-id="bq1-3" data-answer="2">
+<p>Was gibt <code>PRINT "2 + 2"</code> aus?</p>
+<ol><li>4</li><li>2 + 2 = 4</li><li>2 + 2</li></ol>
+<p class="quiz__why">Zwischen Anführungszeichen steht ein Text, der genau so ausgegeben wird. Ohne Anführungszeichen rechnet <code>PRINT 2 + 2</code> und gibt 4 aus.</p>
+</div>

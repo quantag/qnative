@@ -1,0 +1,40 @@
+title: Die Bloch-Kugel
+lead: Jeder Zustand eines Qubits ist ein Punkt auf einer Kugel. Gatter sind Drehungen dieser Kugel. Das Bild ist nach dem Physiker Felix Bloch benannt.
+
+<h2><span class="level level--1">1 Minute</span>Ein Pfeil auf einem Globus</h2>
+<p>Setzen Sie |0⟩ an den Nordpol und |1⟩ an den Südpol. Jeder andere Zustand eines Qubits liegt irgendwo sonst auf dem Globus.
+Wie weit der Pfeil nach Süden zeigt, bestimmt die Chance, eine 1 zu lesen. Die Richtung um die Achse, die Länge, ist die Phase: Sie ändert die Chancen nicht, aber Gatter sehen sie.</p>
+<p>Drücken Sie die Gatter und beobachten Sie den Pfeil. Ziehen Sie die Kugel, um sie von einer anderen Seite anzusehen.</p>
+<div class="bloch-widget" data-title="Gatter drehen den Pfeil"></div>
+<p>Zum Ausprobieren: H bringt den Nordpol zum Punkt x auf dem Äquator. Z dreht ihn dann halb um den Äquator. H bringt ihn wieder hinunter zum Südpol.
+Sie haben gerade ein X aus H, Z, H gebaut.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Zwei Winkel</h2>
+<p>Weil die globale Phase keine Rolle spielt und sich die Wahrscheinlichkeiten zu eins summieren, braucht ein Qubit nur zwei reelle Zahlen, die Winkel θ und φ:</p>
+<div class="eq">|ψ⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩</div>
+<p>Der Punkt auf der Kugel ist <span class="math">(sin θ cos φ, sin θ sin φ, cos θ)</span>. Beachten Sie den halben Winkel: |0⟩ und |1⟩ stehen als Vektoren senkrecht aufeinander
+und liegen auf der Kugel einander gegenüber.</p>
+<table class="data">
+  <tr><th>Zustand</th><th>θ, φ</th><th>wo</th></tr>
+  <tr><td class="math">|0⟩</td><td>0°</td><td>Nordpol</td></tr>
+  <tr><td class="math">|1⟩</td><td>180°</td><td>Südpol</td></tr>
+  <tr><td class="math">|+⟩ = (|0⟩ + |1⟩)/√2</td><td>90°, 0°</td><td>+x auf dem Äquator</td></tr>
+  <tr><td class="math">|−⟩ = (|0⟩ − |1⟩)/√2</td><td>90°, 180°</td><td>−x auf dem Äquator</td></tr>
+  <tr><td class="math">(|0⟩ + i|1⟩)/√2</td><td>90°, 90°</td><td>+y auf dem Äquator</td></tr>
+</table>
+<p>Die Gatter X, Y und Z sind halbe Drehungen um die Achsen x, y und z. S ist eine Vierteldrehung um z und T eine Achteldrehung.
+<code>rx</code>, <code>ry</code> und <code>rz</code> drehen um jeden Winkel, den Sie angeben. H ist eine halbe Drehung um die Achse genau zwischen x und z.</p>
+
+<h2><span class="level level--3">Profi</span>Wo das Bild endet</h2>
+<ul>
+  <li><b>Nur ein Qubit.</b> Zwei Qubits sind nicht zwei Kugeln: Ein verschränktes Paar hat keinen Pfeil für jedes Qubit (<a href="entanglement.html">Verschränkung</a>).
+  Ein Zustand von n Qubits hat 2<sup>n</sup> Amplituden, und aus diesem Wachstum bezieht das Quantencomputing seinen Spielraum.</li>
+  <li><b>Im Inneren der Kugel.</b> Ein verrauschter Zustand ist ein Punkt im Inneren der Kugel. Dephasierung zieht den Punkt zur z-Achse, Relaxation zum Nordpol.</li>
+  <li><b>Hardware-Gatter.</b> Auf vielen Geräten kostet eine Drehung um z nichts: Sie wird durch Verschieben der Phase späterer Steuerpulse erledigt.
+  Compiler schreiben Schaltkreise daher in z-Drehungen plus eine kleine Menge physikalischer Pulse wie √X um.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Drehen Sie ein Qubit mit <code>ry</code> ein Drittel des Weges nach unten und lesen Sie es 1000-mal. Der erwartete Anteil an Einsen ist sin²(θ/2) = sin²(30°) = 25 %:</p>
+<pre><code>=QCOUNTS("ry 0 pi/3", 1000)</code></pre>
+<div class="qsim" data-circuit="ry 0 pi/3"></div></div>

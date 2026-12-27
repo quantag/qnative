@@ -1,0 +1,60 @@
+title: Das Qubit
+lead: Ein Bit ist 0 oder 1. Ein Qubit, das Bit eines Quantencomputers, kann mehr sein, aber wann immer du hinsiehst, zeigt es eine 0 oder eine 1. In diesem Kapitel bekommt ein Programm seine ersten Qubits.
+
+<h2 id="bits">Bits</h2>
+<p>Alles in einem gewöhnlichen Computer besteht aus Bits. Ein Bit ist ein Schalter mit zwei Stellungen, geschrieben 0 und 1. Acht Bits speichern einen Buchstaben, Millionen ein Foto. Ein Bit lässt sich so oft lesen, wie man will, und das Lesen ändert es nicht.</p>
+<h2 id="qubits">Qubits</h2>
+<p>Ein Quantencomputer speichert Information in Qubits: winzigen physikalischen Systemen, die der Quantenmechanik gehorchen. In den Quantencomputern von IBM ist ein Qubit ein supraleitender Schaltkreis auf einem Chip, der auf ein Hundertstel Grad über dem absoluten Nullpunkt gekühlt ist. Ein Qubit hat zwei Grundzustände, ebenfalls 0 und 1 genannt. Was es besonders macht, ist, was zwischen ihnen passiert, und darum geht es in den nächsten Kapiteln. Hier beginnen wir mit dem, was ein Qubit mit einem Bit gemeinsam hat.</p>
+<h2 id="qubits-and-measure">QUBITS und MEASURE</h2>
+<pre class="baq">10 QUBITS 1
+20 MEASURE 0 INTO A
+30 PRINT "The qubit reads "; A</pre>
+<p><code>QUBITS 1</code> gibt dem Programm ein Qubit. Qubits werden ab 0 nummeriert, also ist dieses Qubit 0. Ein neues Qubit ist im Zustand 0.</p>
+<p><code>MEASURE 0 INTO A</code> sieht sich Qubit 0 an und legt, was es zeigt, 0 oder 1, in die gewöhnliche Variable <code>A</code>. Ab da ist A eine Zahl wie jede andere: Du kannst sie ausgeben, vergleichen, mit ihr rechnen.</p>
+<h2 id="x-the-not-gate">X: das NOT-Gatter</h2>
+<p>Operationen auf Qubits heißen <strong>Gatter</strong>. Das einfachste ist <code>X</code>: Es macht aus 0 eine 1 und aus 1 eine 0, wie das NOT der gewöhnlichen Logik.</p>
+<pre class="baq">10 QUBITS 1
+20 X 0
+30 MEASURE 0 INTO A
+40 PRINT "After X the qubit reads "; A</pre>
+<p>Probiere <code>X 0</code> zweimal, dreimal. Jedes X klappt es noch einmal um.</p>
+<h2 id="several-qubits">Mehrere Qubits</h2>
+<p><code>QUBITS 3</code> liefert die Qubits 0, 1 und 2. Jedes Gatter nennt das Qubit, auf das es wirkt:</p>
+<pre class="baq">10 QUBITS 3
+20 X 0
+30 X 2
+40 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+50 PRINT A; B; C</pre>
+<p>Das Programm gibt 101 aus. Auch eine Schleife kann Gatter anwenden, denn eine Qubit-Nummer darf ein beliebiger Ausdruck sein:</p>
+<pre class="baq">10 QUBITS 4
+20 FOR Q = 0 TO 3
+30 X Q
+40 NEXT
+50 FOR Q = 0 TO 3
+60 MEASURE Q INTO M
+70 PRINT M;
+80 NEXT</pre>
+<h2 id="looking-inside-show">Ein Blick hinein: SHOW</h2>
+<p>Ein Programm kann in seine Qubits hineinschauen, ohne sie zu messen. Auf einem echten Quantencomputer ist das unmöglich, und genau deshalb ist ein Simulator gut zum Lernen. <code>SHOW 0</code> zeichnet Qubit 0 als Pfeil in einer Kugel, der <a href="bloch-sphere.html">Bloch-Kugel</a>. Oben, am Nordpol, ist 0. Unten, am Südpol, ist 1.</p>
+<pre class="baq">10 QUBITS 1
+20 SHOW 0
+30 X 0
+40 SHOW 0</pre>
+<p>Unter den Kugeln sagt der Text dasselbe in Zahlen: P(1) ist die Wahrscheinlichkeit, dass eine Messung 1 liefert, und x, y, z geben an, wohin der Pfeil zeigt. <code>SHOW</code> ohne Nummer zeigt die Wahrscheinlichkeiten aller Kombinationen aller Qubits als Balken.</p>
+<h2 id="so-far-nothing-quantum">Bisher nichts Quantenhaftes</h2>
+<p>Alles in diesem Kapitel ginge auch mit gewöhnlichen Bits. Ein Qubit, das immer nur 0 oder 1 ist, ist einfach ein Bit. Das nächste Kapitel stellt den Pfeil irgendwo zwischen die Pole, und dort beginnt das Quantencomputing.</p>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq5-1" data-answer="1" data-type="number" data-tol="0">
+<p>Ein Programm wendet <code>X 0</code> dreimal auf ein neues Qubit an und misst es dann. Was liest es?</p>
+<p class="quiz__why">0, dann 1, 0, 1: Eine ungerade Anzahl von Umklappungen ergibt 1.</p>
+</div>
+<div class="quiz" data-id="bq5-2" data-answer="2">
+<p>Ein Programm hat <code>QUBITS 2</code>. Welche Zeile ist ein Fehler?</p>
+<ol><li><code>X 0</code></li><li><code>X 1</code></li><li><code>X 2</code></li></ol>
+<p class="quiz__why">Zwei Qubits sind mit 0 und 1 nummeriert. BASIQ hält mit „qubits are numbered 0 to 1“ an.</p>
+</div>
+<div class="quiz" data-id="bq5-3" data-answer="1">
+<p>Wohin zeigt der Pfeil von SHOW bei einem Qubit im Zustand 1?</p>
+<ol><li>Nach oben, zum Nordpol</li><li>Nach unten, zum Südpol</li><li>Zur Seite, zum Äquator</li></ol>
+<p class="quiz__why">0 ist der Nordpol und 1 der Südpol der Bloch-Kugel.</p>
+</div>

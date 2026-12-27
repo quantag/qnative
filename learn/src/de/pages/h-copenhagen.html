@@ -1,0 +1,35 @@
+title: Unschärfe, Bornsche Regel und Solvay 1927
+lead: Die neue Theorie funktionierte. Was sie bedeutete, war eine andere Frage. 1927 fand Heisenberg eine Grenze dessen, was man wissen kann, Bohr baute eine Deutung darum herum, und Einstein weigerte sich, sie anzunehmen.
+
+<h2>Die Unschärferelation</h2>
+<p>Im März 1927 veröffentlichte Heisenberg die Folgerung aus x p − p x = iħ, die ihn berühmt machte: Ort und Impuls können nicht beide scharf sein. In der Form, die Earle Kennard im selben Jahr bewies,</p>
+<div class="eq">Δx · Δp ≥ ħ / 2</div>
+<p>wobei Δ die Standardabweichung vieler Messungen an gleich präparierten Systemen ist. Das ist kein Fehler der Instrumente. Ein Zustand mit scharfem Ort ist eine Überlagerung aller Impulse und umgekehrt. Dasselbe gilt für je zwei Observablen, deren Operatoren nicht kommutieren.</p>
+<p>Ein Qubit zeigt das in der einfachsten Form. Ein Qubit in |0⟩ liefert bei jeder Messung in der Rechenbasis (der Z-Basis) 0. In der X-Basis gemessen (H anwenden, dann messen) liefert es zufällig 0 oder 1. Kein Zustand eines Qubits ist in beiden Basen zugleich scharf.</p>
+<div class="qsim" data-circuit="h 0" data-title="Miss |0⟩ in der X-Basis"></div>
+
+<h2>Komplementarität und die Kopenhagener Sicht</h2>
+<p>Im September 1927 stellte Niels Bohr auf einer Konferenz in Como die <b>Komplementarität</b> vor: Welle und Teilchen, Ort und Impuls sind komplementäre Beschreibungen. Jede wird gebraucht, aber ein Experiment, das die eine zeigt, schließt die andere aus. Zusammen mit Borns Wahrscheinlichkeiten und Heisenbergs Unschärfe wurde daraus die <b>Kopenhagener Deutung</b>, benannt nach Bohrs Institut. Ihre Arbeitsregeln sind die, die dieses Buch verwendet: Der Zustand gibt die Wahrscheinlichkeiten der Messergebnisse an, eine Messung liefert ein bestimmtes Ergebnis, und danach ist das System in dem Zustand, der diesem Ergebnis entspricht.</p>
+
+<h2>Solvay, Oktober 1927</h2>
+<p>Die fünfte Solvay-Konferenz in Brüssel, über „Elektronen und Photonen“, versammelte fast alle, die die Quantentheorie geschaffen hatten: Planck, Einstein, Bohr, Born, Heisenberg, Pauli, Dirac, Schrödinger, de Broglie, Marie Curie und andere. Siebzehn der 29 Teilnehmer erhielten einen Nobelpreis. Das berühmte Foto stammt von diesem Treffen.</p>
+<p>Einstein akzeptierte nicht, dass die Physik nur Wahrscheinlichkeiten liefern soll. Er hatte Born im Dezember 1926 geschrieben: „Die Quantenmechanik ist sehr achtunggebietend. Aber eine innere Stimme sagt mir, dass das doch nicht der wahre Jakob ist. Die Theorie liefert viel, aber dem Geheimnis des Alten bringt sie uns kaum näher. Jedenfalls bin ich überzeugt, dass der nicht würfelt.“ Beim Frühstück in Brüssel schlug er ein Gedankenexperiment vor, das die Unschärferelation zu schlagen schien; bis zum Abendessen hatte Bohr den Fehler gefunden. Auf der nächsten Solvay-Konferenz, 1930, schlug Einstein einen Lichtkasten mit einer Uhr vor, die ein Photon freigibt; Bohr antwortete nach einer schlaflosen Nacht mit Einsteins eigener allgemeiner Relativitätstheorie.</p>
+<p>Bohr gewann diese Debatten. Einstein änderte seinen Angriff: Er behauptete nicht mehr, die Quantenmechanik sei widersprüchlich, sondern argumentierte, sie sei unvollständig. Dieses Argument führte 1935 zur Verschränkung und dreißig Jahre später zum Bellschen Theorem (<a href="h-epr-bell.html">EPR, Bell und die Experimente</a>).</p>
+
+<h2>Schrödingers Katze</h2>
+<p>1935 spitzte Schrödinger das Messproblem zu einem Bild zu: eine Katze in einer Kiste mit einem radioaktiven Atom, einem Detektor und Gift. Ist das Atom in einer Überlagerung von zerfallen und nicht zerfallen, so versetzt die Theorie, auf die ganze Kiste angewandt, die Katze in eine Überlagerung von tot und lebendig, bis jemand nachsieht. Er meinte es als Reductio ad absurdum. Heute stellen Physiker „Katzenzustände“ absichtlich her: Ein GHZ-Zustand vieler Qubits, (|00…0⟩ + |11…1⟩)/√2, ist einer, und du kannst einen in Modul 5 erzeugen (<a href="ghz.html">GHZ-Zustände</a>). Warum wir nie eine Katze in einem solchen Zustand sehen, erklärt die Dekohärenz: Je größer das System, desto schneller misst es seine Umgebung.</p>
+
+<div class="quiz" data-id="cph-1" data-answer="1">
+<p>Was begrenzt Δx · Δp ≥ ħ/2?</p>
+<ol><li>Die Genauigkeit unserer Instrumente</li><li>Wie scharf Ort und Impuls in irgendeinem Zustand sein können</li><li>Die Geschwindigkeit des Elektrons</li><li>Die Anzahl der Messungen</li></ol>
+<p class="quiz__why">Die Relation folgt aus dem Kommutator und gilt für jeden Zustand, unabhängig von den Instrumenten.</p>
+</div>
+<div class="quiz" data-id="cph-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Ein Qubit in |0⟩ wird in der X-Basis gemessen (H, dann Messung). Wie groß ist die Wahrscheinlichkeit für das Ergebnis 0?</p>
+<p class="quiz__why">H|0⟩ = (|0⟩ + |1⟩)/√2, also hat jedes Ergebnis die Wahrscheinlichkeit ½.</p>
+</div>
+<div class="quiz" data-id="cph-3" data-answer="3">
+<p>Was meinte Einstein mit „der würfelt nicht“?</p>
+<ol><li>Dass die Quantenmechanik mathematisch widersprüchlich ist</li><li>Dass die Unschärferelation für Photonen falsch ist</li><li>Dass Elektronen keine Welleneigenschaften haben</li><li>Dass eine fundamentale Theorie nicht nur probabilistisch sein sollte</li></ol>
+<p class="quiz__why">Einstein akzeptierte die Vorhersagen der Quantenmechanik, glaubte aber, dass eine tiefere, deterministische Theorie dahintersteht.</p>
+</div>

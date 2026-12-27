@@ -1,0 +1,51 @@
+title: Der Oberflächencode
+lead: Der fehlerkorrigierende Code, um den die meisten Hardware-Fahrpläne gebaut sind. Die Qubits sitzen auf einem flachen Gitter, jede Prüfung betrifft nur Nachbarn, und er verträgt Fehlerraten, die echte Geräte erreichen können.
+
+<h2>Die Anordnung</h2>
+<p>Die Datenqubits sitzen auf den Ecken eines Schachbretts. Jedes Feld ist ein <a href="stabilizers.html">Stabilisator</a> der Qubits an seinen Ecken: Die Felder der einen Farbe messen das Produkt der Z, die der anderen Farbe das Produkt der X. An den Rändern gibt es Prüfungen auf zwei Qubits.</p>
+{{fig:surface-code|Der Oberflächencode mit Abstand 3. Neun Datenqubits, vier Z-Prüfungen und vier X-Prüfungen. In der Hardware hat jede Prüfung ein eigenes Hilfsqubit in der Mitte ihres Feldes: 17 Qubits für ein logisches Qubit.}}
+<p>Eine Z-Prüfung und eine X-Prüfung, die sich überlappen, teilen immer zwei Qubits, also vertauschen sie, und alle Prüfungen lassen sich gemeinsam messen. Jede Prüfung braucht vier CX-Gatter zu ihren Nachbarn und eine Messung, genau wie in den <a href="stabilizers.html">Paritätsschaltkreisen</a> der vorigen Lektion. Ein solcher Durchgang über alle Prüfungen ist eine <b>Runde</b>, und Runden werden ohne Ende wiederholt, solange der Computer läuft.</p>
+
+<h2>Wie sich Fehler zeigen</h2>
+<p>Ein X-Fehler auf einem Datenqubit kippt die Z-Prüfungen daneben. Ein Z-Fehler kippt die X-Prüfungen. Eine Kette von Fehlern ist auf ihrer Länge stumm und kippt nur die Prüfungen an ihren beiden Enden. Das Syndrom ist also eine Menge von Punkten, und die Aufgabe des <b>Decoders</b>, eines klassischen Programms, ist es zu erraten, welche Ketten sie erzeugt haben. Das Standardverfahren paart die Punkte nach der kürzesten Gesamtlänge (Minimum-Weight Matching).</p>
+<p>Auch die Messungen der Prüfungen sind fehlerhaft. Deshalb werden Runden wiederholt: Eine Prüfung, die sich von einer Runde zur nächsten ändert, markiert ein Ereignis, und der Decoder paart Ereignisse in Raum und Zeit.</p>
+
+<h2>Logisches Qubit und Abstand</h2>
+<p>Mit d × d Datenqubits gibt es d² − 1 Prüfungen, also bleibt genau ein logisches Qubit übrig. Sein logisches X ist eine Linie von X-Operatoren von einem Rand zum gegenüberliegenden, sein logisches Z eine Linie von Z in der anderen Richtung. Beide berühren d Qubits: d ist der <b>Abstand</b>.</p>
+<p>Eine Kette von Fehlern ist harmlos, solange der Decoder sie richtig paart. Zu einem logischen Fehler wird sie, wenn die Fehler zusammen mit der Korrektur eine Linie quer über das ganze Feld bilden. Dafür braucht es etwa d/2 Fehler an den falschen Stellen.</p>
+
+<h2>Die Schwelle</h2>
+<p>Liegt die physikalische Fehlerrate p unter einer Schwelle von etwa 1 %, ist ein größeres Feld exponentiell besser. Grob gilt</p>
+<div class="eq">logischer Fehler pro Runde ≈ 0,1 · (p / p<sub>th</sub>)<sup>(d+1)/2</sup></div>
+<table class="data">
+  <tr><th>p = 0,1 %</th><th>physikalische Qubits</th><th>logischer Fehler pro Runde, grob</th></tr>
+  <tr><td>d = 3</td><td>17</td><td>10⁻³</td></tr>
+  <tr><td>d = 11</td><td>241</td><td>10⁻⁷</td></tr>
+  <tr><td>d = 25</td><td>1.249</td><td>10⁻¹⁴</td></tr>
+</table>
+<p>Die Anzahl der physikalischen Qubits ist 2d² − 1. Ein Algorithmus mit Milliarden Operationen braucht für jedes logische Qubit etwa die letzte Zeile, und daher stammen die Schätzungen von einer Million physikalischer Qubits.</p>
+<p>2024 zeigte ein Experiment auf einem supraleitenden Prozessor diese Skalierung in der Praxis: Beim Übergang von Abstand 3 zu 5 zu 7 sank die logische Fehlerrate bei jedem Schritt etwa um die Hälfte, und das logische Qubit lebte länger als sein bestes physikalisches Qubit.</p>
+
+<h2>Damit rechnen</h2>
+<ul>
+  <li><b>Lattice Surgery.</b> Zwei Felder werden entlang eines Randes verschmolzen, indem man Prüfungen über die Lücke hinweg misst, und dann wieder getrennt. Das misst einen gemeinsamen logischen Operator und ergibt das logische CX.</li>
+  <li><b>Clifford-Gatter</b> sind vergleichsweise billig.</li>
+  <li><b>Das T-Gatter</b> lässt sich nicht direkt ausführen. Es wird angewendet, indem man einen speziell vorbereiteten <b>magischen Zustand</b> verbraucht, und gute davon herzustellen (Destillation oder Kultivierung) beansprucht einen großen Teil der Maschine.</li>
+</ul>
+<p>Der Oberflächencode ist nicht der einzige Kandidat. Codes mit weitreichenden Verbindungen, die Quanten-LDPC-Codes, speichern viele logische Qubits in einem Block mit jeweils weniger physikalischen Qubits, und Plattformen, die Qubits bewegen oder entfernte verbinden können, werden gebaut, um sie zu nutzen.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Funktion <a href="https://docs.qnative.site/functions/qec.html">QEC</a> führt einen Code mit Rauschen auf dem Simulator aus, dekodiert ihn und liefert die logische Fehlerrate. Der Oberflächencode mit Abstand 3 bei p = 0,1 % und ein Wiederholungscode bei zwei Abständen, um die Schwelle am Werk zu sehen:</p>
+<pre><code>=QEC("surface", 3, , 0.001, 100000)
+=QEC("repetition", 3, , 0.01)
+=QEC("repetition", 5, , 0.01)</code></pre></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele physikalische Qubits verwendet ein Feld des Oberflächencodes mit Abstand 7?
+    <details class="answer"><summary>Antwort</summary>2 · 49 − 1 = 97.</details></li>
+  <li>Zwei X-Fehler sitzen auf benachbarten Datenqubits, die sich eine Z-Prüfung teilen. Was zeigt diese Prüfung?
+    <details class="answer"><summary>Antwort</summary>Nichts: Sie wird zweimal gekippt. Nur die Prüfungen an den beiden Enden der Kette schlagen an.</details></li>
+  <li>Die physikalische Fehlerrate beträgt 2 %, über der Schwelle. Was passiert, wenn du das Feld vergrößerst?
+    <details class="answer"><summary>Antwort</summary>Das logische Qubit wird schlechter: Mehr Qubits bringen mehr Fehler, als der Code entfernen kann.</details></li>
+</ol>

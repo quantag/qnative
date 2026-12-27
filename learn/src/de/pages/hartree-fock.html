@@ -1,0 +1,54 @@
+title: Orbitale und Hartree-Fock
+lead: Bevor irgendein Quantencomputer ins Spiel kommt, wählt eine klassische Rechnung die Orbitale und findet den besten einfachen Zustand der Elektronen. Sie ist der Ausgangspunkt jedes Verfahrens in diesem Modul.
+
+<h2>Basissätze</h2>
+<p>Das Orbital eines Elektrons ist eine Funktion im Raum. Ein Computer kann keine Funktion speichern, deshalb werden Orbitale als Kombinationen eines festen Satzes einfacher Funktionen gebaut, die auf den Atomen zentriert sind: des <b>Basissatzes</b>.</p>
+<table class="data">
+  <tr><th>Basis</th><th>was sie enthält</th><th>Funktionen für Wasser</th></tr>
+  <tr><td>STO-3G</td><td>eine Funktion für jedes Orbital des freien Atoms: das Minimum</td><td>7</td></tr>
+  <tr><td>6-31G</td><td>zwei Funktionen für jedes Valenzorbital</td><td>13</td></tr>
+  <tr><td>cc-pVDZ, cc-pVTZ, …</td><td>mehr Funktionen, mit höheren Drehimpulsformen</td><td>24, 58, …</td></tr>
+</table>
+<p>Eine größere Basis kommt der wahren Antwort näher und kostet mehr: Jede Basisfunktion wird zu zwei Qubits. Ergebnisse in einer kleinen Basis wie STO-3G sind Übungen, keine Vorhersagen. Der Abstand zum Grenzwert einer unendlichen Basis ist meist weit größer als die chemische Genauigkeit.</p>
+
+<h2>Spinorbitale und das Pauli-Prinzip</h2>
+<p>Ein Elektron hat außerdem einen Spin, nach oben oder nach unten. Ein <b>Spinorbital</b> ist ein räumliches Orbital zusammen mit einem Spin, also ergeben M räumliche Orbitale 2M Spinorbitale.</p>
+<p>Elektronen sind <b>Fermionen</b>: Der Zustand wechselt das Vorzeichen, wenn zwei von ihnen vertauscht werden. Eine Folge ist das Pauli-Prinzip: Ein Spinorbital enthält ein Elektron oder keines. Dieses Ja-oder-Nein wird zu einem Qubit.</p>
+
+<h2>Die Idee von Hartree-Fock</h2>
+<p>Hartree-Fock nimmt den einfachsten Zustand an, der die Vorzeichenregel beachtet: Jedes Elektron sitzt in seinem eigenen Spinorbital, und die N niedrigsten sind besetzt. Ein solcher Zustand heißt <b>Slater-Determinante</b>. Jedes Elektron spürt die Kerne und die <i>gemittelte</i> Wolke der anderen, nicht ihre Positionen in jedem Augenblick.</p>
+<p>Die Orbitale hängen von der gemittelten Wolke ab, und die Wolke hängt von den Orbitalen ab. Deshalb werden die Gleichungen in einer Schleife gelöst, bis sich nichts mehr ändert: das Verfahren des <b>selbstkonsistenten Feldes</b>.</p>
+<ol>
+  <li>Berechne die Integrale des Hamiltonoperators über die Basisfunktionen.</li>
+  <li>Rate Orbitale. Bilde das gemittelte Feld der Elektronen.</li>
+  <li>Löse in diesem Feld nach den Orbitalen auf. Wiederhole ab Schritt 2, bis die Energie stabil ist.</li>
+</ol>
+<p>Das Ergebnis ist ein Satz nach Energie geordneter <b>Molekülorbitale</b>, einige besetzt und einige leer, und die Hartree-Fock-Energie. Nach dem Variationsprinzip aus <a href="vqe.html">Lektion 6.6</a> liegt sie über der wahren Energie.</p>
+
+<h2>Was fehlt: Korrelation</h2>
+<p>Elektronen weichen einander in jedem Augenblick aus, was das gemittelte Feld nicht beschreiben kann. Die Differenz</p>
+<div class="eq">E<sub>Korrelation</sub> = E<sub>exakt</sub> − E<sub>Hartree-Fock</sub></div>
+<p>heißt <b>Korrelationsenergie</b>. Sie beträgt etwa ein Prozent der Gesamtenergie, und sie ist der Teil, der über die Chemie entscheidet. Für H₂ bei seiner Bindungslänge in STO-3G:</p>
+<table class="data">
+  <tr><td>Hartree-Fock</td><td class="math">−1,116999 Ha</td></tr>
+  <tr><td>exakt in dieser Basis</td><td class="math">−1,137306 Ha</td></tr>
+  <tr><td>Korrelationsenergie</td><td class="math">−0,020307 Ha = 12,7 kcal/mol</td></tr>
+</table>
+<p>Zwölfmal die chemische Genauigkeit, beim einfachsten Molekül, das es gibt. Wird eine Bindung gedehnt, wird es schlimmer: Hartree-Fock hält beide Elektronen in einem gemeinsamen Orbital, selbst wenn die Atome weit voneinander entfernt sind, und der Fehler wächst auf hunderte mHa.</p>
+<p>Der exakte Zustand ist eine Superposition vieler Slater-Determinanten. In der Sprache dieses Kurses: Hartree-Fock ist ein einziger Basiszustand der Qubits, ein <a href="tensor-product.html">Produktzustand</a>, und Korrelation ist Verschränkung zwischen den Orbitalen.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Funktion <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> erledigt diese ganze Lektion ausgehend von den Atomen: die Integrale, Hartree-Fock und die Orbitale. Mit der Option <code>info</code> liefert sie die Kenndaten, darunter die Hartree-Fock-Energie:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "6-31g info")</code></pre>
+<p>Die Basissätze sind STO-3G und 6-31G, für die Elemente H bis Ar. Ein anderswo in einer anderen Basis berechnetes Molekül kommt als FCIDUMP-Datei herein.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wasser hat 10 Elektronen und in STO-3G 7 räumliche Orbitale. Wie viele sind bei Hartree-Fock besetzt, und wie viele Spinorbitale gibt es?
+    <details class="answer"><summary>Antwort</summary>5 räumliche Orbitale sind doppelt besetzt. Es gibt 14 Spinorbitale.</details></li>
+  <li>Warum liegt die Hartree-Fock-Energie nie unter der exakten Energie in derselben Basis?
+    <details class="answer"><summary>Antwort</summary>Sie ist die Energie eines bestimmten Zustands, und kein Zustand hat eine Energie unter dem kleinsten Eigenwert.</details></li>
+  <li>Wie ändert sich die Anzahl der Qubits für Wasser beim Übergang von STO-3G zu 6-31G?
+    <details class="answer"><summary>Antwort</summary>Von 14 auf 26: zwei für jede der 7, dann 13 Basisfunktionen.</details></li>
+</ol>

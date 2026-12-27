@@ -1,0 +1,48 @@
+title: Spin
+lead: Der Spin ist ein Drehimpuls, der zum Teilchen selbst gehört. Beim Elektron hat er genau zwei Werte, und das macht ihn zum Qubit der Natur.
+
+<h2>Stern und Gerlach</h2>
+<p>1922 schickten Otto Stern und Walther Gerlach in Frankfurt einen Strahl von Silberatomen durch ein stark inhomogenes Magnetfeld. Ein Atom mit einem kleinen magnetischen Moment wird nach oben oder unten gedrückt, je nachdem, wie das Moment zeigt. Klassisch zeigen die Momente in alle Richtungen, und der Strahl müsste zu einem Band verschmieren. Stattdessen spaltete er sich in zwei getrennte Flecken (<a href="experiments.html">Drei Experimente</a>). Das magnetische Moment eines Silberatoms, das von einem ungepaarten Elektron stammt, findet man entlang jeder Achse nur in zwei Orientierungen: auf oder ab.</p>
+<p>1925 erklärten Uhlenbeck und Goudsmit das als Eigendrehimpuls des Elektrons, Spin ½. Seine Komponente entlang jeder Achse, gemessen in Einheiten von ħ, ist +½ oder −½. 1928 zeigte Dirac, dass der Spin von der Relativität verlangt wird (<a href="h-dirac.html">Dirac</a>).</p>
+
+<h2>Der Spin als Qubit</h2>
+<p>Nenne Spin auf entlang z |0⟩ (oft |↑⟩ geschrieben) und Spin ab |1⟩. Die Spinoperatoren entlang der drei Achsen sind die Pauli-Matrizen mal ħ/2:</p>
+<div class="eq">S<sub>x</sub> = (ħ/2) X   S<sub>y</sub> = (ħ/2) Y   S<sub>z</sub> = (ħ/2) Z</div>
+<div class="eq">X = [[0 1; 1 0]]   Y = [[0 −i; i 0]]   Z = [[1 0; 0 −1]]</div>
+<p>Spin auf entlang x ist |+⟩ = (|0⟩ + |1⟩)/√2, Spin auf entlang y ist (|0⟩ + i|1⟩)/√2. Jeder Zustand eines Spin ½ ist Spin auf entlang irgendeiner Richtung im Raum, der Richtung seines Bloch-Vektors. Deshalb ist die Bloch-Kugel für einen Spin eine echte Kugel im Raum und nicht nur ein Bild.</p>
+
+<h2>Stern-Gerlach hintereinander</h2>
+<p>Drei Magnete hintereinander zeigen die ganze Quantenmessung:</p>
+<ol>
+  <li>Ein Magnet entlang z spaltet den Strahl. Behalte nur den oberen Strahl: Alle Atome sind jetzt |0⟩.</li>
+  <li>Ein zweiter Magnet entlang z: Alle Atome gehen nach oben. Die Messung wiederholt sich.</li>
+  <li>Stattdessen ein Magnet entlang x: Die Hälfte geht nach +x, die Hälfte nach −x. Behalte den +x-Strahl.</li>
+  <li>Ein dritter Magnet wieder entlang z: halb oben, halb unten. Die x-Messung hat gelöscht, was die erste z-Messung festgestellt hatte.</li>
+</ol>
+<div class="qsim" data-circuit="h 0" data-title="Ein Atom mit Spin auf, entlang x gemessen: H, dann Messung"></div>
+<p>Ein Quantencomputer misst nur entlang z, also wird „entlang x messen“ als H gefolgt von einer Messung geschrieben. Das Atom, das den ersten Magneten mit Spin auf verließ, |0⟩, liefert die Aufteilung 50/50 aus Schritt 3. Schreibe stattdessen <code>h 0; h 0</code>: In die x-Basis und zurück zu drehen, <i>ohne</i> dazwischen zu messen, stellt |0⟩ wieder her, und das Ergebnis ist immer 0. Was in Schritt 4 die z-Information gelöscht hat, war die Messung, nicht die Drehung.</p>
+
+<h2>Spins im Magnetfeld</h2>
+<p>Ein Spin in einem Magnetfeld B entlang z hat eine Energie proportional zu S<sub>z</sub>: Auf und ab unterscheiden sich um ΔE = gμ<sub>B</sub>B (für das Elektron etwa 0,116 meV, oder 28 GHz × h, pro Tesla). Ein Feld entlang einer anderen Achse lässt den Spin mit der Frequenz ΔE/h um sie präzedieren, der <b>Larmorfrequenz</b>. Ein Mikrowellen- oder Radiopuls genau dieser Frequenz dreht den Spin von auf nach ab: <b>Magnetresonanz</b>, die Physik der MRT-Scanner und der NMR-Spektroskopie. Die ersten Quantenalgorithmen auf echter Hardware liefen 1998–2001 auf Kernspins in Molekülen, gesteuert durch NMR. Spin-Qubits in Silizium, gebaut von Intel und Forschungslaboren, nutzen einzelne Elektronenspins, die auf dieselbe Weise gesteuert werden.</p>
+
+<h2>Höhere Spins</h2>
+<p>Spin kommt in Stufen von ½: Spin 1 hat drei Zustände (−1, 0, +1), Spin 3/2 vier und so weiter. Teilchen mit halbzahligem Spin sind Fermionen, mit ganzzahligem Bosonen. Systeme mit mehr als zwei Niveaus heißen <b>Qudits</b>; manche Quantencomputer nutzen sie, die meisten aber nur zwei Niveaus, wie in diesem Buch.</p>
+
+<div class="quiz" data-id="spin-1" data-answer="1">
+<p>In wie viele Strahlen spaltet ein Stern-Gerlach-Magnet einen Strahl von Silberatomen?</p>
+<ol><li>Ein verschmiertes Band</li><li>Zwei</li><li>Drei</li><li>So viele, wie es Atome gibt</li></ol>
+<p class="quiz__why">Zwei Flecken: Die Spinkomponente entlang des Feldes hat zwei mögliche Werte.</p>
+</div>
+<div class="quiz" data-id="spin-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Atome im Zustand Spin auf entlang x werden durch einen Magneten entlang z geschickt. Welcher Anteil geht nach oben?</p>
+<p class="quiz__why">|+⟩ = (|0⟩ + |1⟩)/√2: halb oben, halb unten.</p>
+</div>
+<div class="quiz" data-id="spin-3" data-answer="3">
+<p>Welche Pauli-Matrix ist bis auf den Faktor ħ/2 der Spinoperator entlang y?</p>
+<ol><li>[[0 1; 1 0]]</li><li>[[1 0; 0 −1]]</li><li>[[1 1; 1 −1]]/√2</li><li>[[0 −i; i 0]]</li></ol>
+<p class="quiz__why">Y = [[0 −i; i 0]]. Die dritte Matrix ist Hadamard, kein Spinoperator.</p>
+</div>
+<div class="quiz" data-id="spin-4" data-type="number" data-answer="28" data-tol="0.05" data-unit="GHz">
+<p>Der Elektronenspin klappt bei etwa 28 GHz pro Tesla um. Wie groß ist die Larmorfrequenz in einem Feld von 1 T, in GHz?</p>
+<p class="quiz__why">28 GHz × 1 = 28 GHz, im Mikrowellenbereich. Deshalb werden Elektronenspin-Qubits mit Mikrowellen angesteuert.</p>
+</div>
