@@ -6,8 +6,8 @@
 
   var GA_ID = 'G-GP26JBBNZQ';
   var KEY = 'qnative-consent';            // 'granted' | 'denied'
-  var LANG = document.documentElement.lang;   // Ukrainian pages under /uk/, German under /de/
-  function t(en, uk, de) { return LANG === 'uk' ? uk : LANG === 'de' && de ? de : en; }
+  var LANG = document.documentElement.lang;   // translated pages live under /uk/, /de/, /fr/, /es/, /ar/
+  function t(en, uk, de, fr, es, ar) { var v = { uk: uk, de: de, fr: fr, es: es, ar: ar }[LANG]; return v || en; }
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -45,18 +45,24 @@
     banner = document.createElement('div');
     banner.className = 'consent';
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', t('Cookie consent', 'Згода на cookies', 'Cookie-Einwilligung'));
+    banner.setAttribute('aria-label', t('Cookie consent', 'Згода на cookies', 'Cookie-Einwilligung', 'Consentement aux cookies', 'Consentimiento de cookies', 'الموافقة على ملفات تعريف الارتباط'));
     banner.innerHTML =
       '<p class="consent__text">' + t('We would like to use Google Analytics to understand how visitors use this site. ' +
       'It sets cookies and is loaded only if you agree. ',
       'Ми хотіли б використовувати Google Analytics, щоб розуміти, як відвідувачі користуються сайтом. ' +
       'Він встановлює cookies і завантажується лише з вашої згоди. ',
       'Wir würden gern Google Analytics nutzen, um zu verstehen, wie Besucher diese Website nutzen. ' +
-      'Es setzt Cookies und wird nur mit Ihrer Zustimmung geladen. ') +
-      '<a href="privacy.html">' + t('Privacy Policy', 'Політика конфіденційності', 'Datenschutzerklärung') + '</a></p>' +
+      'Es setzt Cookies und wird nur mit Ihrer Zustimmung geladen. ',
+      'Nous aimerions utiliser Google Analytics pour comprendre comment les visiteurs utilisent ce site. ' +
+      'Il dépose des cookies et n’est chargé qu’avec votre accord. ',
+      'Nos gustaría usar Google Analytics para entender cómo usan los visitantes este sitio. ' +
+      'Instala cookies y solo se carga si usted lo acepta. ',
+      'نود استخدام Google Analytics لفهم كيفية استخدام الزوار لهذا الموقع. ' +
+      'وهو يضبط ملفات تعريف الارتباط ولا يُحمَّل إلا بموافقتك. ') +
+      '<a href="privacy.html">' + t('Privacy Policy', 'Політика конфіденційності', 'Datenschutzerklärung', 'Politique de confidentialité', 'Política de privacidad', 'سياسة الخصوصية') + '</a></p>' +
       '<div class="consent__buttons">' +
-      '<button type="button" class="btn btn--stroked" data-consent="denied">' + t('Decline', 'Відхилити', 'Ablehnen') + '</button>' +
-      '<button type="button" class="btn btn--stroked" data-consent="granted">' + t('Accept', 'Прийняти', 'Akzeptieren') + '</button>' +
+      '<button type="button" class="btn btn--stroked" data-consent="denied">' + t('Decline', 'Відхилити', 'Ablehnen', 'Refuser', 'Rechazar', 'رفض') + '</button>' +
+      '<button type="button" class="btn btn--stroked" data-consent="granted">' + t('Accept', 'Прийняти', 'Akzeptieren', 'Accepter', 'Aceptar', 'قبول') + '</button>' +
       '</div>';
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');

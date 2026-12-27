@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QISA en détail — QNative</title>
+  <meta name="description" content="QNative place une seule couche entre votre algorithme et le matériel : QISA, un jeu ouvert de 25 instructions quantiques. Écrivez-les en BASIQ, C, Excel, SQL ou JavaScript. Le même programme tourne sur un simulateur, sur de vrais ordinateurs quantiques et sur n’importe quel processeur ordinaire.">
+  <meta name="keywords" content="QNative, QISA, informatique quantique, programmation quantique, ordinateur quantique, jeu d’instructions quantiques, quantum instruction set, quantum programming, quantum computing, BASIQ, quantum BASIC, quantum in Excel, quantum in SQL, PostgreSQL, DuckDB, WebAssembly, C, C++, AArch64, x86-64, Grover, VQE, QAOA, Quantag">
+  <link rel="canonical" href="https://qnative.site/fr/qisa.html">
+  <link rel="alternate" hreflang="en" href="https://qnative.site/qisa.html">
+  <link rel="alternate" hreflang="uk" href="https://qnative.site/uk/qisa.html">
+  <link rel="alternate" hreflang="de" href="https://qnative.site/de/qisa.html">
+  <link rel="alternate" hreflang="x-default" href="https://qnative.site/qisa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="QISA en détail — QNative">
+  <meta property="og:description" content="QISA : 25 instructions quantiques que les programmes ordinaires appellent directement. Écrivez-les dans le langage que vous utilisez déjà ; exécutez sur un simulateur, sur de vrais ordinateurs quantiques ou sur n’importe quel processeur.">
+  <meta property="og:url" content="https://qnative.site/fr/qisa.html">
+  <meta property="og:image" content="https://qnative.site/assets/images/hero-1.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QNative","description":"QISA, a small open instruction set for quantum computers, written in BASIQ, C, Excel, SQL or JavaScript; programs run on a simulator, on real quantum computers or classically on any CPU.","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux, macOS, FreeBSD","url":"https://qnative.site/","downloadUrl":"https://github.com/quantag/qnative-releases/releases/latest","publisher":{"@type":"Organization","name":"Quantag IT Solutions GmbH","url":"https://quantag-it.com/"}}</script>
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" sizes="any">
+  <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261227b">
+<style>
+    :root {
+      --bg: #161D50; --bg2: #11173F; --deep: #0E1336; --fg: #fff; --muted: rgba(255,255,255,.72); --dim: rgba(255,255,255,.5);
+      --accent: #4E61F6; --accent2: #9BA3F7; --glow: #30C7DB; --line: rgba(255,255,255,.12); --card: rgba(255,255,255,.04);
+      --ok: #3DDC97; --warn: #F5C451; --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.55; letter-spacing: .2px; }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: var(--mono); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    header { position: sticky; top: 0; z-index: 10; background: rgba(22,29,80,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    header img { height: 30px; filter: brightness(0) invert(1); }
+    nav a { margin-left: 26px; font-size: 14px; color: var(--muted); }
+    nav a:hover, nav a.on { color: #fff; }
+
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; }
+    .btn.ghost { background: transparent; border: 1px solid var(--accent2); color: var(--accent2); }
+
+    /* hero */
+    .hero { padding: 84px 0 64px; background: radial-gradient(900px 420px at 78% 10%, rgba(48,199,219,.18), transparent 70%),
+      radial-gradient(700px 400px at 10% 90%, rgba(78,97,246,.25), transparent 70%); }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 13px; color: var(--glow); border: 1px solid rgba(48,199,219,.4);
+      border-radius: 999px; padding: 4px 12px; margin-bottom: 22px; }
+    h1 { font-size: 52px; line-height: 1.08; margin: 0 0 22px; font-weight: 700; letter-spacing: -.5px; }
+    h1 em { font-style: normal; color: var(--glow); }
+    .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+    .hero .btn { margin-right: 12px; }
+    .hero-card { background: var(--deep); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+    .bar { display: flex; gap: 7px; align-items: center; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--dim); font-family: var(--mono); }
+    .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4170; display: inline-block; }
+    .bar span { margin-left: 8px; }
+    pre { margin: 0; padding: 18px 20px; font-size: 14px; line-height: 1.6; color: #E6E8FF; white-space: pre; overflow-x: auto; }
+    .k { color: #9BA3F7; } .q { color: var(--glow); font-weight: 600; } .c { color: #7B84B8; } .s { color: #F7B267; } .o { color: var(--ok); }
+
+    section { padding: 80px 0; }
+    section.alt { background: var(--bg2); }
+    .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--glow); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    h2 { font-size: 36px; line-height: 1.15; margin: 0 0 14px; font-weight: 700; letter-spacing: -.3px; }
+    .sub { color: var(--muted); font-size: 17px; max-width: 760px; margin: 0 0 40px; }
+
+    /* layer diagram */
+    .layers { display: grid; grid-template-columns: 1fr 70px 1.25fr 70px 1fr; align-items: center; }
+    .box { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 22px; }
+    .box h3 { margin: 0 0 8px; font-size: 18px; }
+    .box p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .box.qisa { border: 1.5px solid var(--glow); background: linear-gradient(180deg, rgba(48,199,219,.12), rgba(78,97,246,.10)); text-align: center; padding: 30px 22px; }
+    .box.qisa .big { font-size: 34px; font-weight: 800; letter-spacing: 1px; }
+    .box.qisa .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .chip { font-family: var(--mono); font-size: 12px; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,.08); color: #E6E8FF; }
+    .arrow { text-align: center; color: var(--glow); font-size: 28px; }
+    .targets .box { margin: 10px 0; padding: 14px 18px; }
+    .targets .box h3 { font-size: 15.5px; margin: 0 0 2px; }
+    .targets .box p { font-size: 13.5px; }
+    .langs .box { margin: 8px 0; padding: 12px 18px; font-family: var(--mono); font-size: 14px; }
+
+    /* six ways */
+    .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .way { background: var(--deep); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .way pre { font-size: 12.8px; padding: 14px 16px; flex: 1; }
+    .way .res { border-top: 1px solid var(--line); padding: 10px 16px; font-family: var(--mono); font-size: 12.5px; color: var(--ok); }
+    .way .name { font-family: 'Inter'; font-weight: 700; color: #fff; font-size: 13px; }
+    .sheet { width: 100%; background: transparent; color: #E6E8FF; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+    .sheet td, .sheet th { border: 1px solid rgba(255,255,255,.1); padding: 4px 8px; height: auto; text-align: left; color: #E6E8FF; }
+    .sheet th { color: var(--dim); font-weight: 400; background: rgba(255,255,255,.03); }
+    .fx { padding: 8px 12px; font-family: var(--mono); font-size: 12.5px; border-bottom: 1px solid var(--line); color: #E6E8FF; white-space: nowrap; overflow: hidden; }
+    .fx b { color: var(--dim); font-weight: 400; margin-right: 8px; }
+    .lcd { background: #FF8A1F; margin: 16px; border-radius: 8px; padding: 10px; font-family: var(--mono); color: #1d1200; font-size: 12px; }
+    .lcd .t { font-weight: 700; border-bottom: 1px solid #1d1200; margin-bottom: 6px; padding-bottom: 2px; }
+    .lcd table { border-collapse: collapse; }
+    .lcd td { width: 22px; height: 18px; text-align: center; font-weight: 700; }
+    .lcd td.w { position: relative; }
+    .note { margin-top: 22px; color: var(--muted); font-size: 14.5px; }
+    .note b { color: #fff; }
+
+    /* two forms */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .two .box { padding: 28px; }
+    .two .box h3 { font-size: 21px; margin-bottom: 10px; }
+    .two ul { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+    .two li { margin: 6px 0; }
+    .two pre { background: var(--deep); border-radius: 10px; margin-top: 16px; font-size: 12.8px; }
+
+    /* families */
+    .fam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .fam .box h3 { font-size: 16px; }
+    .fam .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+    .stat { border-left: 2px solid var(--glow); padding: 4px 0 4px 16px; }
+    .stat b { display: block; font-size: 34px; font-weight: 800; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    /* where */
+    table.where { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .where th { text-align: left; color: var(--dim); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .where td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .where td:first-child { font-weight: 600; }
+    .where td small { color: var(--dim); display: block; font-size: 12.5px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+    .g { background: var(--ok); } .y { background: var(--warn); } .n { background: #5b628f; }
+    .legend { margin-top: 16px; color: var(--muted); font-size: 13.5px; }
+    .legend span { margin-right: 22px; }
+
+    /* proof */
+    .proof { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+    .bars { background: var(--deep); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .bars .row { display: grid; grid-template-columns: 110px 1fr 46px; gap: 12px; align-items: center; margin: 12px 0; font-family: var(--mono); font-size: 14px; }
+    .bars .fill { height: 22px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--glow)); }
+    .bars .fill.noise { background: #5b628f; }
+    .bars .cap { color: var(--dim); font-size: 12.5px; margin-top: 14px; font-family: var(--mono); }
+
+    .cta { text-align: center; }
+    .cta .btn { margin: 6px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--dim); font-size: 13.5px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { margin-right: 18px; }
+    h3 { font-weight: 600; }
+    html, body { overflow-x: clip; }
+    .hero .wrap > *, .layers > *, .grid6 > *, .two > *, .fam > * { min-width: 0; }
+    .where code { font-size: .9em; }
+    #contact { border-top: 1px solid var(--line); }
+    @media (max-width: 960px) {
+      .hero .wrap, .layers, .two, .proof { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); margin: 8px 0; }
+      .grid6, .fam { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 40px; }
+      header .wrap { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+      nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+      nav a { margin-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .grid6, .fam, .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 34px; } h2 { font-size: 28px; }
+      .wrap { padding: 0 16px; }
+      section { padding: 56px 0; }
+      .where td:first-child { width: 55%; }
+    }
+    .cmp { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .cmp .way pre { font-size: 13px; }
+    .cmp .lines { border-top: 1px solid var(--line); padding: 10px 16px; font-size: 13px; color: var(--muted); }
+    .cmp .lines b { color: #fff; font-size: 18px; margin-right: 6px; }
+    .cmp .way.us { border-color: var(--glow); }
+    table.diff { width: 100%; border-collapse: collapse; margin-top: 34px; font-size: 14.5px; }
+    .diff th, .diff td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .diff th { color: var(--dim); font-weight: 500; font-size: 13px; }
+    .diff td:first-child { color: var(--muted); }
+    .diff td.us { color: #fff; background: rgba(48,199,219,.07); }
+    @media (max-width: 960px) { .cmp { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .diff { font-size: 13px; } }
+    @media (max-width: 640px) { .cmp { grid-template-columns: minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/fr/"><img src="../assets/images/logo-horizontal.svg" alt="QNative"></a>
+    <nav>
+      <a href="/fr/">Accueil</a><a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">QISA</a><a href="https://docs.qnative.site/" target="_blank" rel="noopener">Docs</a><a href="https://learn.qnative.site/" target="_blank" rel="noopener">Learn</a><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Edu</a><a href="https://docs.qnative.site/playground.html" target="_blank" rel="noopener">Playground</a><a href="https://lab.qnative.site/" target="_blank" rel="noopener">Lab</a><a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Télécharger</a><a href="https://quantum.quantag-it.com/" target="_blank" rel="noopener">Studio</a><details class="langmenu"><summary title="Langue: Français" aria-label="Langue: Français"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span class="langmenu__arrow" aria-hidden="true">▾</span></summary><div class="langmenu__list"><a href="/qisa.html" hreflang="en" lang="en"><svg class="flag" viewBox="0 0 19 13" width="22" height="15" aria-hidden="true"><rect width="19" height="13" fill="#fff"/><rect y="0" width="19" height="1" fill="#B22234"/><rect y="2" width="19" height="1" fill="#B22234"/><rect y="4" width="19" height="1" fill="#B22234"/><rect y="6" width="19" height="1" fill="#B22234"/><rect y="8" width="19" height="1" fill="#B22234"/><rect y="10" width="19" height="1" fill="#B22234"/><rect y="12" width="19" height="1" fill="#B22234"/><rect width="8" height="7" fill="#3C3B6E"/><circle cx="1.3" cy="1.4" r=".45" fill="#fff"/><circle cx="3.1" cy="1.4" r=".45" fill="#fff"/><circle cx="4.9" cy="1.4" r=".45" fill="#fff"/><circle cx="6.7" cy="1.4" r=".45" fill="#fff"/><circle cx="1.3" cy="3.5" r=".45" fill="#fff"/><circle cx="3.1" cy="3.5" r=".45" fill="#fff"/><circle cx="4.9" cy="3.5" r=".45" fill="#fff"/><circle cx="6.7" cy="3.5" r=".45" fill="#fff"/><circle cx="1.3" cy="5.6" r=".45" fill="#fff"/><circle cx="3.1" cy="5.6" r=".45" fill="#fff"/><circle cx="4.9" cy="5.6" r=".45" fill="#fff"/><circle cx="6.7" cy="5.6" r=".45" fill="#fff"/></svg><span>English</span></a><a href="/uk/qisa.html" hreflang="uk" lang="uk"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="1" fill="#0057B7"/><rect y="1" width="3" height="1" fill="#FFD700"/></svg><span>Українська</span></a><a href="/de/qisa.html" hreflang="de" lang="de"><svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a class="on" aria-current="true" href="/fr/qisa.html" hreflang="fr" lang="fr"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg><span>Français</span></a><a href="/es/qisa.html" hreflang="es" lang="es"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a><a href="/ar/qisa.html" hreflang="ar" lang="ar"><svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true"><rect width="3" height="2" fill="#007A3D"/><text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg><span>العربية</span></a></div></details>
+    </nav>
+  </div>
+</header>
+<div class="hero" style="padding:64px 0 24px"><div class="wrap" style="display:block">
+  <div class="tag">QISA</div>
+  <h1 style="font-size:44px">QISA en détail</h1>
+  <p class="lead">Les mêmes commandes à six endroits, à côté de la façon habituelle de les écrire, le jeu d’instructions complet et où il tourne.</p>
+</div></div>
+<!-- 2. THE LAYER -->
+<section id="qisa">
+  <div class="wrap">
+    <div class="eyebrow">L’idée</div>
+    <h2>Pas un tas de portes. Un petit jeu de commandes.</h2>
+    <p class="sub">Un programme quantique est d’habitude un circuit, construit dans un SDK et compilé pour une machine. QISA vous donne quelques dizaines
+      de commandes qui disent ce que vous voulez : chercher, trouver le minimum, compter, trouver une période, faire évoluer dans le temps, exécuter un circuit.
+      Le runtime transforme chaque commande en portes de la machine sur laquelle il tourne.</p>
+    <p class="sub"><b>QISA est un jeu d’instructions quantiques orienté algorithmes qui expose des primitives de calcul quantique
+      réutilisables et préserve leur sémantique spécifiée sur des backends d’exécution hétérogènes.</b> Chaque commande signifie
+      la même chose partout, comme la spécification le définit : exacte sur un simulateur, au bruit près sur un vrai
+      ordinateur quantique, et exacte pour la formule choisie lorsqu’une commande approche une évolution physique.
+      <a href="https://docs.qnative.site/fundamentals.html#what-the-commands-promise-specified-semantics">Ce que les commandes garantissent</a></p>
+    <div class="layers">
+      <div class="langs">
+        <div class="box">BASIQ</div>
+        <div class="box">C / C++</div>
+        <div class="box">Excel</div>
+        <div class="box">SQL</div>
+        <div class="box">JavaScript · Python · …</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="box qisa">
+        <div class="eyebrow" style="margin:0 0 6px">une couche</div>
+        <div class="big">QISA</div>
+        <p>25 instructions · spécification ouverte · suite de conformité</p>
+        <div class="chips">
+          <span class="chip">QSEARCH</span><span class="chip">QMIN</span><span class="chip">QCOUNT</span><span class="chip">QPERIOD</span>
+          <span class="chip">QEVOLVE</span><span class="chip">QEXPECT</span><span class="chip">QCIRC</span><span class="chip">QDCIRC</span>
+          <span class="chip">QRAND</span><span class="chip">…</span>
+        </div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="targets">
+        <div class="box"><h3>Tout processeur</h3><p>Sans matériel quantique, le même fichier calcule la réponse de façon classique.</p></div>
+        <div class="box"><h3>Simulateur</h3><p>Exact ou avec le bruit d’un appareil, sur votre ordinateur ou dans le navigateur.</p></div>
+        <div class="box"><h3>Vrais ordinateurs quantiques</h3><p>Compilé vers les portes propres à la puce et envoyé comme une seule tâche.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3a. COMMANDS, NOT GATES -->
+<section id="why">
+  <div class="wrap">
+    <div class="eyebrow">Des commandes, pas des portes</div>
+    <h2>Les algorithmes parlent à l’ordinateur quantique par quelques commandes</h2>
+    <p class="sub">D’habitude, chaque algorithme est son propre circuit, construit avec un SDK quantique et compilé pour le processeur. Avec QNative, un algorithme appelle un petit jeu de commandes QISA, et le runtime transforme chaque commande en portes de la machine sur laquelle il tourne.</p>
+    <div style="margin-top:34px">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-label="Approche classique : chaque algorithme est son propre circuit, construit dans un SDK quantique et compilé pour le QPU. QNative : les algorithmes appellent quelques commandes QISA, et le runtime transforme chaque commande en portes." style="width:100%;height:auto;display:block;border-radius:16px" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<linearGradient id="qpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2766"/><stop offset="1" stop-color="#141B4D"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="830" fill="#11173F"/>
+<text x="60" y="52" font-size="13" fill="#F5C451" text-anchor="start" font-weight="600" letter-spacing="3">CLASSIQUE</text>
+<text x="60" y="78" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Chaque algorithme est son propre circuit, construit dans un SDK quantique pour le QPU</text>
+<rect x="60" y="110" width="230" height="200" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
+<text x="175.0" y="210.0" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">Algorithme</text>
+<text x="175.0" y="234.0" font-size="12.5" fill="rgba(255,255,255,.55)" text-anchor="middle" font-weight="400" letter-spacing="0">construit comme un circuit</text>
+<rect x="880" y="110" width="260" height="200" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
+<text x="1010.0" y="144" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
+<line x1="898" y1="178.0" x2="1122" y2="178.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="967.6666666666666" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="170.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="181.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<line x1="898" y1="208.0" x2="1122" y2="208.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="934.3333333333334" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1001.0" y="200.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="211.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<line x1="898" y1="238.0" x2="1122" y2="238.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="934.3333333333334" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="967.6666666666666" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="1034.3333333333333" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1067.6666666666667" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1101.0" y="230.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="241.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<line x1="898" y1="268.0" x2="1122" y2="268.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="934.3333333333334" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1001.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1067.6666666666667" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1101.0" y="260.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="271.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<text x="1010.0" y="330" font-size="12.5" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">portes</text>
+<path d="M290,260.0 C380.2,242.9 738.3,219.0 880,175.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,184.9 C413.0,187.3 755.4,244.5 880,289.7" fill="none" stroke="#F5C451" stroke-opacity="0.25" stroke-width="1.1"/>
+<path d="M290,186.9 C440.5,225.2 601.1,106.3 880,259.6" fill="none" stroke="#F5C451" stroke-opacity="0.20" stroke-width="1.1"/>
+<path d="M290,166.6 C505.4,141.7 727.2,126.2 880,261.8" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,136.8 C567.1,328.2 638.3,329.6 880,253.7" fill="none" stroke="#F5C451" stroke-opacity="0.18" stroke-width="1.1"/>
+<path d="M290,176.2 C540.6,186.7 592.5,241.3 880,285.9" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,176.9 C467.7,115.5 716.0,330.1 880,193.0" fill="none" stroke="#F5C451" stroke-opacity="0.27" stroke-width="1.1"/>
+<path d="M290,131.5 C407.3,283.8 720.2,155.5 880,175.4" fill="none" stroke="#F5C451" stroke-opacity="0.21" stroke-width="1.1"/>
+<path d="M290,287.1 C415.7,95.4 787.8,123.9 880,220.9" fill="none" stroke="#F5C451" stroke-opacity="0.36" stroke-width="1.1"/>
+<path d="M290,153.9 C477.9,144.8 580.5,111.8 880,174.9" fill="none" stroke="#F5C451" stroke-opacity="0.32" stroke-width="1.1"/>
+<path d="M290,253.8 C587.3,204.2 746.8,186.8 880,219.1" fill="none" stroke="#F5C451" stroke-opacity="0.19" stroke-width="1.1"/>
+<path d="M290,197.4 C565.6,296.1 690.3,88.2 880,199.8" fill="none" stroke="#F5C451" stroke-opacity="0.25" stroke-width="1.1"/>
+<path d="M290,168.8 C420.9,306.1 768.8,93.3 880,195.0" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,220.5 C458.7,314.2 656.1,285.6 880,288.9" fill="none" stroke="#F5C451" stroke-opacity="0.38" stroke-width="1.1"/>
+<path d="M290,209.1 C416.4,307.2 602.1,320.4 880,181.1" fill="none" stroke="#F5C451" stroke-opacity="0.27" stroke-width="1.1"/>
+<path d="M290,235.1 C511.3,291.9 683.8,250.2 880,265.9" fill="none" stroke="#F5C451" stroke-opacity="0.37" stroke-width="1.1"/>
+<path d="M290,172.9 C580.4,99.3 586.4,330.1 880,280.7" fill="none" stroke="#F5C451" stroke-opacity="0.36" stroke-width="1.1"/>
+<path d="M290,137.1 C398.1,331.8 653.2,95.7 880,277.9" fill="none" stroke="#F5C451" stroke-opacity="0.23" stroke-width="1.1"/>
+<path d="M290,231.6 C534.2,321.1 751.9,80.9 880,238.3" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,132.1 C395.5,290.6 627.7,308.2 880,275.2" fill="none" stroke="#F5C451" stroke-opacity="0.33" stroke-width="1.1"/>
+<path d="M290,270.6 C517.7,166.0 603.8,281.1 880,194.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,214.2 C377.5,234.6 692.5,304.8 880,173.2" fill="none" stroke="#F5C451" stroke-opacity="0.34" stroke-width="1.1"/>
+<path d="M290,152.2 C538.9,216.0 797.7,297.8 880,213.5" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,143.6 C453.9,284.7 731.5,140.8 880,235.2" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,284.6 C395.2,241.5 605.2,213.2 880,181.4" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,267.3 C384.7,309.1 756.9,158.6 880,263.2" fill="none" stroke="#F5C451" stroke-opacity="0.41" stroke-width="1.1"/>
+<path d="M290,197.6 C406.8,307.3 761.2,118.8 880,265.8" fill="none" stroke="#F5C451" stroke-opacity="0.31" stroke-width="1.1"/>
+<path d="M290,184.2 C568.9,264.7 798.8,161.1 880,235.0" fill="none" stroke="#F5C451" stroke-opacity="0.33" stroke-width="1.1"/>
+<path d="M290,207.8 C476.5,99.7 746.0,300.4 880,255.9" fill="none" stroke="#F5C451" stroke-opacity="0.28" stroke-width="1.1"/>
+<path d="M290,252.7 C507.9,256.0 665.9,161.5 880,288.3" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,204.7 C437.2,305.6 626.9,239.4 880,279.4" fill="none" stroke="#F5C451" stroke-opacity="0.30" stroke-width="1.1"/>
+<path d="M290,152.5 C449.7,252.1 770.7,101.5 880,262.5" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,259.4 C568.4,176.7 673.3,171.1 880,191.3" fill="none" stroke="#F5C451" stroke-opacity="0.35" stroke-width="1.1"/>
+<path d="M290,145.0 C576.0,126.7 656.1,164.9 880,218.3" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,133.7 C578.9,295.7 623.8,289.9 880,172.4" fill="none" stroke="#F5C451" stroke-opacity="0.44" stroke-width="1.1"/>
+<path d="M290,155.4 C479.0,229.2 593.7,277.7 880,240.1" fill="none" stroke="#F5C451" stroke-opacity="0.44" stroke-width="1.1"/>
+<path d="M290,148.7 C518.6,273.8 664.1,296.1 880,248.2" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,278.5 C501.8,313.2 645.2,160.5 880,218.7" fill="none" stroke="#F5C451" stroke-opacity="0.24" stroke-width="1.1"/>
+<path d="M290,182.3 C589.2,313.7 712.0,184.2 880,245.2" fill="none" stroke="#F5C451" stroke-opacity="0.40" stroke-width="1.1"/>
+<path d="M290,175.4 C372.9,127.8 681.2,260.3 880,219.4" fill="none" stroke="#F5C451" stroke-opacity="0.35" stroke-width="1.1"/>
+<path d="M290,188.3 C507.1,120.6 785.1,333.2 880,284.1" fill="none" stroke="#F5C451" stroke-opacity="0.45" stroke-width="1.1"/>
+<path d="M290,277.2 C438.7,103.7 743.3,137.8 880,242.5" fill="none" stroke="#F5C451" stroke-opacity="0.43" stroke-width="1.1"/>
+<path d="M290,272.8 C402.7,142.0 734.2,326.5 880,263.4" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,256.5 C490.4,329.4 742.3,216.3 880,251.7" fill="none" stroke="#F5C451" stroke-opacity="0.22" stroke-width="1.1"/>
+<path d="M290,145.5 C439.6,111.7 786.5,338.1 880,173.8" fill="none" stroke="#F5C451" stroke-opacity="0.26" stroke-width="1.1"/>
+<path d="M290,272.4 C530.9,250.3 590.4,308.4 880,254.2" fill="none" stroke="#F5C451" stroke-opacity="0.37" stroke-width="1.1"/>
+<line x1="60" y1="378" x2="1140" y2="378" stroke="rgba(255,255,255,.1)"/>
+<text x="60" y="420" font-size="13" fill="#30C7DB" text-anchor="start" font-weight="600" letter-spacing="3">QNATIVE</text>
+<text x="60" y="446" font-size="15" fill="rgba(255,255,255,.72)" text-anchor="start" font-weight="400" letter-spacing="0">Les algorithmes appellent un petit jeu de commandes QISA ; le runtime transforme chaque commande en portes</text>
+<rect x="60" y="504" width="230" height="272" rx="16" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.18)"/>
+<text x="80" y="526" font-size="13" fill="rgba(255,255,255,.5)" text-anchor="start" font-weight="400" letter-spacing="0">Algorithmes</text>
+<text x="80" y="555" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Recherche</text>
+<text x="80" y="599" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Factorisation</text>
+<text x="80" y="643" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Optimisation</text>
+<text x="80" y="687" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Comptage</text>
+<text x="80" y="731" font-size="16" fill="#fff" text-anchor="start" font-weight="500" letter-spacing="0">Simulation</text>
+<path d="M290,550 C430,550 460,550 578,550" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,594 C430,594 460,594 578,594" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,638 C430,638 460,638 578,638" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,638 C430,638 460,550 578,550" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,682 C430,682 460,682 578,682" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M290,726 C430,726 460,726 578,726" fill="none" stroke="#9BA3F7" stroke-opacity=".55" stroke-width="1.6"/>
+<path d="M702,550 C790,550 770,574.0 880,574.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,550 C790,550 770,590.5 880,590.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,550 C790,550 770,607.1 880,607.1" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,623.6 880,623.6" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,640.2 880,640.2" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,594 C790,594 770,656.7 880,656.7" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,673.3 880,673.3" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,689.8 880,689.8" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,638 C790,638 770,706.4 880,706.4" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,722.9 880,722.9" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,739.5 880,739.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,682 C790,682 770,756.0 880,756.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,574.0 880,574.0" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,590.5 880,590.5" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<path d="M702,726 C790,726 770,607.1 880,607.1" fill="none" stroke="#30C7DB" stroke-opacity=".35" stroke-width="1.1"/>
+<rect x="578" y="535" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="555" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QSEARCH</text>
+<rect x="578" y="579" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="599" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QPERIOD</text>
+<rect x="578" y="623" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="643" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QMIN</text>
+<rect x="578" y="667" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="687" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QCOUNT</text>
+<rect x="578" y="711" width="124" height="30" rx="15" fill="#0E1336" stroke="#30C7DB" filter="url(#glow)"/>
+<text x="640" y="731" font-size="13" fill="#30C7DB" text-anchor="middle" font-weight="600" letter-spacing="0" font-family="JetBrains Mono, Menlo, monospace">QEVOLVE</text>
+<text x="640" y="490" font-size="13" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">Commandes QISA</text>
+<rect x="880" y="504" width="260" height="272" rx="16" fill="url(#qpu)" stroke="#30C7DB" stroke-opacity=".55"/>
+<text x="1010.0" y="538" font-size="18" fill="#fff" text-anchor="middle" font-weight="600" letter-spacing="0">QPU</text>
+<line x1="898" y1="572.0" x2="1122" y2="572.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="967.6666666666666" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1001.0" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1034.3333333333333" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1067.6666666666667" y="564.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="575.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<line x1="898" y1="620.0" x2="1122" y2="620.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="934.3333333333334" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="943.3333333333334" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">SX</text>
+<rect x="1001.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1034.3333333333333" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1067.6666666666667" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1076.6666666666667" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1101.0" y="612.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="623.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<line x1="898" y1="668.0" x2="1122" y2="668.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">H</text>
+<rect x="1034.3333333333333" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="1101.0" y="660.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="671.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<line x1="898" y1="716.0" x2="1122" y2="716.0" stroke="rgba(255,255,255,.18)"/>
+<rect x="901.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="910.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CZ</text>
+<rect x="967.6666666666666" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="976.6666666666666" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">X</text>
+<rect x="1001.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1010.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">CX</text>
+<rect x="1034.3333333333333" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1043.3333333333333" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RY</text>
+<rect x="1101.0" y="708.0" width="18" height="16" rx="3" fill="#0E1336" stroke="rgba(155,163,247,.6)"/>
+<text x="1110.0" y="719.5" font-size="7.5" fill="#9BA3F7" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace">RZ</text>
+<text x="1010.0" y="796" font-size="12.5" fill="rgba(255,255,255,.5)" text-anchor="middle" font-weight="400" letter-spacing="0">portes</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNWE3MzZlMS0xZTk1LTRmYTctOTZmMS1jNTZhNTEzZTlmODEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGJLGWXMe/lt9lTnptr/HOYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxOTM3OTNmOS0xMDAxLTQ5NDktYWMyYi1hZmE2YjdhYjc1ZjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo/AN3xttz0Inqhd7q2T2UpwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggrdS6UpLJogBEvndNsT0ChA2JJX1S4nL+tX5rIbaPadqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNB6Kmt5Crn8c7DPR2i72gkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINcDeiMs3B2rs5oU69bDlfjCfJ5uxxt8brlOOejXMORGZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVxaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY1YTczNmUxLTFlOTUtNGZhNy05NmYxLWM1NmE1MTNlOWY4MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYzMDRhYTMyLWRlZDItNGYyZC05NzdlLTc4M2Q4MmJjNjNiOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCt1LpSksmiAES+d02xPQKEDYklfVLicv61fmshto9p2qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgglmK6O5HXan7i264M/PDYZiUA994bTb8juo5Yhuyt2DqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggsVHL/1WZba3y4lBZ2UE5Kd/6Rra+XGISXGBfcW9YaUl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKVn8IInrwnStMh6mEQ8JNl9w+K0uDbAYKBHUxtBR/w4wnyzY1F8nQSUhxfvRhy3Ol86Z+U9f4vG+3GIdrzOKf4=</c2pa:manifest></metadata></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ONE ALGORITHM, SIX WAYS -->
+<section class="alt" id="six">
+  <div class="wrap">
+    <div class="eyebrow">La preuve</div>
+    <h2>Un algorithme. Six façons de l’écrire. Une réponse.</h2>
+    <p class="sub">L’algorithme de Shor : la période de 7<sup>x</sup> mod 15, qui donne les facteurs de 15. Le voici à six endroits où vit QNative.
+      Partout, vous écrivez seulement la fonction ; la même commande QISA, QPERIOD, construit l’oracle et trouve la période par la transformée de Fourier quantique. Aucune porte.</p>
+    <div class="grid6">
+
+      <div class="way">
+        <div class="bar"><span class="name">BASIQ</span><span>shor.baq</span></div>
+<pre><span class="k">QUBITS</span> 8
+<span class="q">PERIOD</span> 0 <span class="k">TO</span> 7 <span class="k">OF</span> 7 ^ X <span class="k">MOD</span> 15 <span class="k">INTO</span> R
+<span class="k">IF</span> R &gt; 0 <span class="k">THEN</span> H = 7 ^ (R / 2) <span class="k">MOD</span> 15
+P = GCD(H - 1, 15) : Q = GCD(H + 1, 15)
+<span class="k">IF</span> R &gt; 0 <span class="k">THEN PRINT</span> <span class="s">"15 = "</span>; P; <span class="s">" x "</span>; Q
+<span class="k">RUN</span> 1000 <span class="k">TIMES</span></pre>
+        <div class="res">environ 900 x  15 = 3 x 5</div>
+      </div>
+
+      <div class="way">
+        <div class="bar"><span class="name">Excel</span><span>Book1.xlsx</span></div>
+        <div class="fx"><b>fx</b>=QPERIOD("7^x mod 15", 8)</div>
+        <div style="padding:14px 16px;flex:1">
+          <table class="sheet">
+            <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            <tr><th>1</th><td>période</td><td>facteur</td><td>facteur</td></tr>
+            <tr><th>2</th><td>4</td><td>3</td><td>5</td></tr>
+            <tr><th>3</th><td></td><td colspan="2" style="color:var(--dim)">=GCD(7^(A2/2)-1, 15)</td></tr>
+          </table>
+        </div>
+        <div class="res">4 → 15 = 3 × 5</div>
+      </div>
+
+      <div class="way">
+        <div class="bar"><span class="name">SQL</span><span>psql</span></div>
+<pre><span class="k">CREATE EXTENSION</span> qnative;
+
+<span class="k">SELECT</span> r, gcd((7^(r/2))::bigint - 1, 15),
+          gcd((7^(r/2))::bigint + 1, 15)
+<span class="k">FROM</span> (<span class="k">SELECT</span> <span class="q">qperiod</span>(<span class="s">'7^x mod 15'</span>, 8) <span class="k">AS</span> r) t;</pre>
+        <div class="res"> r | gcd | gcd<br> 4 |   3 |   5</div>
+      </div>
+
+      <div class="way">
+        <div class="bar"><span class="name">JavaScript</span><span>app.js · navigateur ou Node</span></div>
+<pre><span class="k">import</span> { Library } <span class="k">from</span> <span class="s">"qnative-js"</span>;
+<span class="k">const</span> q = <span class="k">await</span> Library.load();
+
+<span class="k">const</span> r = q.<span class="q">QPERIOD</span>(<span class="s">"7^x mod 15"</span>, 8);</pre>
+        <div class="res">4</div>
+      </div>
+
+      <div class="way">
+        <div class="bar"><span class="name">Python</span><span>shor.py</span></div>
+<pre><span class="k">import</span> math, qnative
+
+r = qnative.<span class="q">period</span>(<span class="s">"7^x mod 15"</span>, 8)
+h = 7 ** (r // 2)
+math.gcd(h - 1, 15), math.gcd(h + 1, 15)</pre>
+        <div class="res">r = 4, (3, 5)</div>
+      </div>
+
+      <div class="way">
+        <div class="bar"><span class="name">C — une instruction</span><span>shor.c</span></div>
+<pre><span class="k">#include</span> <span class="s">"qarm.h"</span>
+
+<span class="c">/* 7^x mod 15, en C ordinaire */</span>
+<span class="k">static int</span> f(<span class="k">int</span> x) {
+    <span class="k">int</span> r = 1;
+    <span class="k">while</span> (x--) r = r * 7 % 15;
+    <span class="k">return</span> r;
+}
+
+<span class="k">int</span> r;
+<span class="q">qarm_period</span>(f, 8, &amp;r);   <span class="c">/* QPERIOD */</span></pre>
+        <div class="res">r = 4</div>
+      </div>
+
+    </div>
+    <p class="note"><b>Une commande, une réponse.</b> La fonction peut être n’importe quelle formule en x, comme <code>2^x mod 21</code> (période 6, donc 21 = 3 × 7).
+      QPERIOD vérifie sur la fonction la période trouvée avant de la renvoyer, donc Excel, SQL, JavaScript, Python et C donnent <code>4</code>.
+      BASIQ montre chaque tir : environ 9 sur 10 trouvent la période, les autres mesurent 0, ce qui ne dit rien. Pour 15, un ordinateur ordinaire est bien sûr plus rapide ; l’algorithme de Shor compte pour des nombres à des centaines de chiffres.</p>
+  </div>
+</section>
+
+<!-- 3b. COMPARE -->
+<section id="compare">
+  <div class="wrap">
+    <div class="eyebrow">Comparer</div>
+    <h2>La recherche de Grover, écrite de la façon habituelle et à la façon QNative</h2>
+    <p class="sub">Trouver l’élément 5 parmi huit. Chaque programme ci-dessous est complet et a été exécuté : sur un simulateur, chacun trouve 5 dans environ 945 exécutions sur 1000, car la recherche de Grover est probabiliste. BASIQ vérifie chaque tir et signale un échec par −1 ; la version C vérifie la réponse avec votre propre fonction.</p>
+    <div class="cmp">
+      <div class="way">
+        <div class="bar"><span class="name">Python</span><span>un SDK quantique typique</span></div>
+<pre>from quantum_sdk import QuantumCircuit, transpile, Simulator
+from quantum_sdk.library import PhaseOracleGate, grover_operator
+
+oracle = PhaseOracleGate(&quot;x0 &amp; ~x1 &amp; x2&quot;)  # marks 101 = 5
+grover = grover_operator(oracle)
+
+qc = QuantumCircuit(3)
+qc.h([0, 1, 2])
+qc.compose(grover.power(2), inplace=True)   # 2 rounds
+qc.measure_all()
+
+backend = Simulator()
+counts = backend.run(transpile(qc, backend), shots=1000).result().get_counts()
+print(&quot;found:&quot;, int(max(counts, key=counts.get), 2))</pre>
+        <div class="lines"><b>11</b>lignes, l’oracle et l’opérateur de Grover de la bibliothèque du SDK, plus un SDK à installer</div>
+      </div>
+      <div class="way">
+        <div class="bar"><span class="name">OpenQASM 3</span><span>grover.qasm</span></div>
+<pre>OPENQASM 3.0;
+include &quot;stdgates.inc&quot;;
+qubit[3] q;
+bit[3] c;
+h q;
+for int i in [0:1] {          // 2 Grover rounds
+  x q[1];                     // oracle: marks 101 = 5
+  h q[2]; ccx q[0], q[1], q[2]; h q[2];
+  x q[1];
+  h q; x q;                   // diffusion
+  h q[2]; ccx q[0], q[1], q[2]; h q[2];
+  x q; h q;
+}
+c = measure q;</pre>
+        <div class="lines"><b>14</b>lignes, plus un outil pour l’exécuter</div>
+      </div>
+      <div class="way">
+        <div class="bar"><span class="name">BASIQ</span><span>grover.baq</span></div>
+<pre>10 QUBITS 3
+20 SEARCH 0 TO 2 WHERE X = 5 INTO N
+30 IF N &lt; 0 THEN PRINT &quot;missed&quot; ELSE PRINT &quot;Found: &quot;; N
+40 RUN 1000 TIMES</pre>
+        <div class="lines"><b>1</b>ligne quantique, tourne dans le navigateur</div>
+      </div>
+      <div class="way us">
+        <div class="bar"><span class="name">C avec QNative</span><span>find.c</span></div>
+<pre>#include &lt;stdio.h&gt;
+#include &quot;qarm.h&quot;
+
+/* ce que l’on cherche : du C simple */
+static int marked(int x) { return x == 5; }
+
+int main(void)
+{
+    int x;
+    if (qarm_search(marked, 3, &amp;x))
+        printf(&quot;found: %d\n&quot;, x);
+}</pre>
+        <div class="lines"><b>1</b>ligne quantique, aucune porte</div>
+      </div>
+    </div>
+    <table class="diff">
+      <tr><th></th><th>Python SDK</th><th>OpenQASM</th><th>BASIQ</th><th>C avec QNative</th></tr>
+      <tr><td>Ce que vous écrivez</td><td>un circuit : l’oracle à partir d’une expression booléenne, l’opérateur de Grover de la bibliothèque</td><td>des portes, l’oracle à la main</td><td>seulement la condition</td><td class="us">seulement la condition, en C</td></tr>
+      <tr><td>Chercher 3 au lieu de 5</td><td>changer l’expression</td><td>changer les portes de l’oracle</td><td><code>WHERE X = 3</code></td><td class="us"><code>x == 3</code></td></tr>
+      <tr><td>Chercher parmi 256 éléments au lieu de 8</td><td>8 variables dans l’expression, 12 tours</td><td>un nouveau circuit, à la main</td><td><code>0 TO 7</code></td><td class="us">changer <code>3</code> en <code>8</code></td></tr>
+      <tr><td>Nombre de tours</td><td>à calculer vous-même</td><td>à calculer vous-même</td><td>le runtime choisit</td><td class="us">le runtime choisit</td></tr>
+      <tr><td>Pas d’ordinateur quantique sous la main</td><td>il faut le paquet du simulateur</td><td>il faut un simulateur</td><td>simulateur intégré</td><td class="us">le même binaire calcule la réponse de façon classique</td></tr>
+      <tr><td>Réponse vérifiée</td><td>par vous</td><td>par vous</td><td>à chaque tir, par la condition : un échec donne −1</td><td class="us">par votre propre fonction, automatiquement</td></tr>
+    </table>
+    <p class="note">Le code Python suit les SDK Python courants ; le nom de la bibliothèque est omis. La même recherche s’écrit <code>=QSEARCH("x = 5", 3)</code> dans Excel et <code>qsearch('x = 5', 3)</code> en SQL.</p>
+  </div>
+</section>
+
+<!-- 4. TWO FORMS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Deux formes, un jeu</div>
+    <h2>Un langage que vous écrivez. Une extension que porte votre processeur.</h2>
+    <p class="sub">QISA est le jeu d’instructions. BASIQ, C, Excel et SQL ne sont que des façons de l’écrire.</p>
+    <div class="two">
+      <div class="box">
+        <h3>Comme langage</h3>
+        <p style="color:var(--muted)">Écrivez des commandes quantiques sous forme de texte : une ligne de BASIQ, une formule dans une cellule, une requête.
+          Rien à compiler, rien à apprendre sur la puce.</p>
+        <ul>
+          <li>BASIQ : un BASIC quantique pour apprendre, dans le navigateur ou en un seul fichier</li>
+          <li>Des fonctions aux mêmes noms dans les tableurs, SQL, JavaScript, Python, C#, Java, Rust, Go</li>
+          <li>Des circuits en texte simple : <code>h 0; cx 0 1</code></li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Comme extension d’ISA</h3>
+        <p style="color:var(--muted)">Une instruction QISA est un paquet de 32 octets dans un programme AArch64 ou x86-64 ordinaire.
+          Un seul binaire, compilé avec votre compilateur habituel.</p>
+        <ul>
+          <li>Sur un processeur ordinaire, le paquet est sauté et le programme calcule la réponse de façon classique</li>
+          <li>Sous un runtime QISA, le même paquet tourne sur un simulateur ou un ordinateur quantique</li>
+          <li>Chaque réponse est vérifiée par le propre code du programme</li>
+        </ul>
+<pre><span class="c">B   .+32          ; un processeur ordinaire saute le paquet</span>
+<span class="q">"QARM"</span>  V=2  OP=<span class="s">0x11</span> <span class="c">; QSEARCH, pour un runtime QISA</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHAT IS IN QISA -->
+<section class="alt" id="instructions">
+  <div class="wrap">
+    <div class="eyebrow">QISA</div>
+    <h2>Tout ce dont un programme quantique a besoin, en 25 instructions</h2>
+    <p class="sub">Une spécification ouverte (Apache-2.0) avec des en-têtes, un programme de conformité, un runtime minimal et des exemples.</p>
+    <div class="stats">
+      <div class="stat"><b>25</b><span>instructions quantiques</span></div>
+      <div class="stat"><b>1</b><span>binaire pour processeur et runtime quantique</span></div>
+      <div class="stat"><b>20+</b><span>langages et plateformes</span></div>
+    </div>
+    <div class="fam">
+      <div class="box"><h3>Recherche et oracles</h3><p>Donnez une fonction ordinaire, obtenez la réponse.</p>
+        <div class="chips"><span class="chip">QSEARCH</span><span class="chip">QMIN</span><span class="chip">QCOUNT</span><span class="chip">QAMPEST</span><span class="chip">QPERIOD</span><span class="chip">QSIMON</span><span class="chip">QBV</span><span class="chip">QCOLLISION</span></div></div>
+      <div class="box"><h3>Variationnel</h3><p>Énergies et gradients pour VQE et QAOA.</p>
+        <div class="chips"><span class="chip">QVLOAD</span><span class="chip">QEXPECT</span><span class="chip">QEXPECTN</span><span class="chip">QGRAD</span><span class="chip">QSESSION</span><span class="chip">QVSAMPLE</span><span class="chip">QVFREE</span></div></div>
+      <div class="box"><h3>Évolution temporelle</h3><p>Systèmes quantiques fermés et ouverts, avec bornes d’erreur.</p>
+        <div class="chips"><span class="chip">QEVOLVE</span><span class="chip">QLINDBLAD</span></div></div>
+      <div class="box"><h3>Circuits</h3><p>Quand vous voulez des portes : la 1.6 ajoute paramètres, blocs, blocs contrôlés et inverses.</p>
+        <div class="chips"><span class="chip">QCIRC</span><span class="chip">QDCIRC</span><span class="chip">QRAND</span><span class="chip">QCONTROL</span><span class="chip">QADJOINT</span><span class="chip">QPHASE</span></div></div>
+      <div class="box"><h3>Tâches</h3><p>Envoyez du travail à une machine occupée et continuez.</p>
+        <div class="chips"><span class="chip">QSUBMIT</span><span class="chip">QPOLL</span><span class="chip">QWAIT</span></div></div>
+      <div class="box"><h3>Découverte</h3><p>Demandez quel matériel quantique est disponible, s’il y en a.</p>
+        <div class="chips"><span class="chip">QAVAIL</span><span class="chip">QCAPS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. WHERE IT RUNS -->
+<section id="where">
+  <div class="wrap">
+    <div class="eyebrow">Plateformes</div>
+    <h2>Où ça tourne</h2>
+    <p class="sub">Un seul cœur, le même jeu d’instructions, les mêmes réponses. Sur un simulateur partout ; sur de vrais ordinateurs quantiques via les bibliothèques natives.</p>
+    <table class="where">
+      <tr><th>Plateforme</th><th>Comment écrire QISA</th></tr>
+      <tr><td>Linux, macOS, Windows, FreeBSD<small>C et C++, AArch64 et x86-64</small></td><td>Instructions QISA en C, un seul binaire</td></tr>
+      <tr><td>Tableurs<small>Excel bureau et complément web</small></td><td>Formules : <code>=QSEARCH</code>, <code>=QVQE</code>, <code>=QAOA</code> …</td></tr>
+      <tr><td>Bases de données<small>PostgreSQL, DuckDB</small></td><td>Fonctions SQL</td></tr>
+      <tr><td>BASIQ<small>navigateur et ligne de commande</small></td><td>BASIC quantique</td></tr>
+      <tr><td>Python, C#, Java, Rust, Go<small>paquets</small></td><td>Les mêmes fonctions</td></tr>
+      <tr><td>Navigateur et Node.js<small>WebAssembly</small></td><td>Les mêmes fonctions</td></tr>
+      <tr><td>Microcontrôleurs et appareil de poche<small>Flipper Zero, ESP32, STM32, Arduino</small></td><td>Circuits sur l’appareil</td></tr>
+      <tr><td>Téléphones<small>Android, iOS</small></td><td>Les mêmes fonctions</td></tr>
+      <tr><td>Moteurs de jeu<small>Unity, Godot</small></td><td>Les mêmes fonctions</td></tr>
+      <tr><td>Science et ingénierie<small>MATLAB, codes CFD</small></td><td>Les mêmes fonctions</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 8. CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Commencez par une commande</h2>
+    <p class="sub" style="margin:0 auto 28px">Rien à installer : écrivez du BASIQ ou appelez les fonctions dans votre navigateur. Essai gratuit.</p>
+    <a class="btn" href="https://learn.qnative.site/basiq/" target="_blank" rel="noopener">Ouvrir BASIQ dans le navigateur</a>
+    <a class="btn ghost" href="https://docs.qnative.site/reference/isa.html" target="_blank" rel="noopener">Lire la spécification QISA</a>
+    <a class="btn ghost" href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Télécharger</a>
+  </div>
+</section>
+
+<footer class="footer-new">
+  <div class="wrap">
+    <div><a href="https://docs.qnative.site/" target="_blank" rel="noopener">Docs</a><a href="https://learn.qnative.site/" target="_blank" rel="noopener">Learn</a><a href="https://edu.qnative.site/" target="_blank" rel="noopener">Edu</a><a href="https://lab.qnative.site/" target="_blank" rel="noopener">Lab</a><a href="https://github.com/quantag/qnative-releases/releases/latest" target="_blank" rel="noopener">Télécharger</a><a href="https://github.com/quantag/qnative" target="_blank" rel="noopener">Spécification QISA</a><a href="privacy.html">Politique de confidentialité</a><a href="legal-notice.html">Mentions légales</a><a href="/fr/#contact">Contact</a><a href="#" data-cookie-settings>Paramètres des cookies</a></div>
+    <div>© 2000–<span class="year">2026</span> Quantag IT Solutions GmbH</div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js?v=6"></script>
+<script src="../assets/js/consent.js?v=2"></script>
+</body>
+</html>

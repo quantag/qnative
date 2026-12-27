@@ -12,8 +12,9 @@
 
   /* Ukrainian pages live under /uk/ with <html lang="uk">, German under /de/ with <html lang="de">;
      t(en, uk, de) picks the visitor's language. */
-  var UK = document.documentElement.lang === 'uk', DE = document.documentElement.lang === 'de';
-  function t(en, uk, de) { return UK ? uk : DE && de ? de : en; }
+  var LANG = document.documentElement.lang;
+  var LANG_NAME = { uk: 'Ukrainian', de: 'German', fr: 'French', es: 'Spanish', ar: 'Arabic' }[LANG];
+  function t(en, uk, de, fr, es, ar) { var v = { uk: uk, de: de, fr: fr, es: es, ar: ar }[LANG]; return v || en; }
 
   /* the language menu closes on a click elsewhere */
   document.addEventListener('click', function (e) {
@@ -37,7 +38,7 @@
   function paintToggle() {
     var light = root.dataset.theme === 'light';
     toggle.innerHTML = light ? '&#9790;' : '&#9788;';
-    toggle.title = light ? t('Switch to dark mode', 'Темна тема', 'Dunkles Design') : t('Switch to light mode', 'Світла тема', 'Helles Design');
+    toggle.title = light ? t('Switch to dark mode', 'Темна тема', 'Dunkles Design', 'Thème sombre', 'Tema oscuro', 'المظهر الداكن') : t('Switch to light mode', 'Світла тема', 'Helles Design', 'Thème clair', 'Tema claro', 'المظهر الفاتح');
   }
   if (toggle) {
     paintToggle();
@@ -74,7 +75,7 @@
       d.type = 'button';
       d.className = 'slider__indicator' + (i === 0 ? ' active' : '');
       d.setAttribute('role', 'tab');
-      d.setAttribute('aria-label', t('Slide ', 'Слайд ', 'Folie ') + (i + 1));
+      d.setAttribute('aria-label', t('Slide ', 'Слайд ', 'Folie ', 'Diapositive ', 'Diapositiva ', 'الشريحة ') + (i + 1));
       if (opts.scaled && i !== 0) d.style.transform = 'scale(' + Math.max(0.5, 1 - i * 0.1) + ')';
       d.addEventListener('click', function () { go(i, true); });
       bar.appendChild(d);
@@ -159,10 +160,10 @@
     var status = form.querySelector('.contact-us__form__status');
     var button = form.querySelector('button[type=submit]');
     var rules = {
-      firstName: function (v) { return !v ? t('First name is required', 'Вкажіть ім’я', 'Bitte Vornamen angeben') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen') : ''; },
-      lastName: function (v) { return !v ? t('Last name is required', 'Вкажіть прізвище', 'Bitte Nachnamen angeben') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen') : ''; },
-      email: function (v) { return !v ? t('Email is required', 'Вкажіть email', 'Bitte E-Mail angeben') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? t('Please enter a valid email address', 'Вкажіть правильну адресу email', 'Bitte eine gültige E-Mail-Adresse angeben') : ''; },
-      message: function (v) { return !v ? t('Message is required', 'Напишіть повідомлення', 'Bitte eine Nachricht schreiben') : v.length < 10 ? t('Message must be at least 10 characters', 'Повідомлення має містити щонайменше 10 символів', 'Die Nachricht muss mindestens 10 Zeichen haben') : ''; }
+      firstName: function (v) { return !v ? t('First name is required', 'Вкажіть ім’я', 'Bitte Vornamen angeben', 'Le prénom est obligatoire', 'Indique su nombre', 'الاسم الأول مطلوب') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen', 'Au moins 2 caractères', 'Al menos 2 caracteres', 'حرفان على الأقل') : ''; },
+      lastName: function (v) { return !v ? t('Last name is required', 'Вкажіть прізвище', 'Bitte Nachnamen angeben', 'Le nom est obligatoire', 'Indique sus apellidos', 'اسم العائلة مطلوب') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen', 'Au moins 2 caractères', 'Al menos 2 caracteres', 'حرفان على الأقل') : ''; },
+      email: function (v) { return !v ? t('Email is required', 'Вкажіть email', 'Bitte E-Mail angeben', 'L’e-mail est obligatoire', 'Indique su correo electrónico', 'البريد الإلكتروني مطلوب') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? t('Please enter a valid email address', 'Вкажіть правильну адресу email', 'Bitte eine gültige E-Mail-Adresse angeben', 'Saisissez une adresse e-mail valide', 'Indique una dirección de correo válida', 'أدخل عنوان بريد إلكتروني صالحًا') : ''; },
+      message: function (v) { return !v ? t('Message is required', 'Напишіть повідомлення', 'Bitte eine Nachricht schreiben', 'Le message est obligatoire', 'Escriba un mensaje', 'الرسالة مطلوبة') : v.length < 10 ? t('Message must be at least 10 characters', 'Повідомлення має містити щонайменше 10 символів', 'Die Nachricht muss mindestens 10 Zeichen haben', 'Le message doit comporter au moins 10 caractères', 'El mensaje debe tener al menos 10 caracteres', 'يجب أن تتكون الرسالة من 10 أحرف على الأقل') : ''; }
     };
     var submitted = false;
     function check(name) {
@@ -183,13 +184,13 @@
       if (!ok) return;
       var name = form.elements.firstName.value.trim() + ' ' + form.elements.lastName.value.trim();
       var body = form.elements.message.value.trim() + '\n\n--\n' + name + '\n' + form.elements.email.value.trim()
-               + (UK ? '\n(sent from the Ukrainian contact form on qnative.site)' : DE ? '\n(sent from the German contact form on qnative.site)' : '\n(sent from the contact form on qnative.site)');
+               + '\n(sent from the ' + (LANG_NAME ? LANG_NAME + ' ' : '') + 'contact form on qnative.site)';
       var href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('QNative: message from ' + name)
                + '&body=' + encodeURIComponent(body);
       window.location.href = href;
       status.className = 'contact-us__form__status ok';
       status.innerHTML = '';
-      status.appendChild(document.createTextNode(t('Your email app should open with the message ready to send. If it does not, write to ', 'Зараз відкриється ваша поштова програма з готовим листом. Якщо вона не відкрилася, напишіть на ', 'Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie an ')));
+      status.appendChild(document.createTextNode(t('Your email app should open with the message ready to send. If it does not, write to ', 'Зараз відкриється ваша поштова програма з готовим листом. Якщо вона не відкрилася, напишіть на ', 'Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie an ', 'Votre messagerie devrait s’ouvrir avec le message prêt à envoyer. Sinon, écrivez à ', 'Su aplicación de correo debería abrirse con el mensaje listo para enviar. Si no se abre, escriba a ', 'من المفترض أن يفتح تطبيق البريد لديك والرسالة جاهزة للإرسال. وإن لم يفتح، فاكتب إلى ')));
       var a = document.createElement('a');
       a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
       status.appendChild(a);

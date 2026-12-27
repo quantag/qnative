@@ -38,17 +38,19 @@ Copy the contents of `website/` to the web root of `qnative.site` (any static ho
 Cloudflare Pages). The contact form needs no server: it opens the visitor's email app with a prepared email to
 `info@quantag-it.com` (`CONTACT_EMAIL` in `assets/js/main.js`).
 
-## Ukrainian version
+## Translations
 
-`website/uk/` holds the Ukrainian pages (`https://qnative.site/uk/`). They are generated from the English pages:
+`website/uk/`, `de/`, `fr/`, `es/` and `ar/` hold the Ukrainian, German, French, Spanish and Arabic pages
+(`https://qnative.site/uk/` and so on). They are generated from the English pages:
 
 ```bash
-python3 i18n/build.py             # rebuild website/uk/ and website/de/ after changing an English page
+python3 i18n/build.py             # rebuild every translated page after changing an English page
 python3 i18n/build.py --check     # fails if a translated page is out of date
 ```
 
-The Ukrainian and German texts are in `i18n/uk.py` and `i18n/de.py` as (English, translated) pairs. When an English
-sentence changes, the build stops and prints the sentence, so you update its pair in both files. Every page has a
-language menu with flags in the header (`i18n/langmenu.py`, inline SVG) and
-`hreflang` links; `assets/js/main.js` and `assets/js/consent.js` pick their texts from `<html lang>`.
-Cyrillic subsets of Inter and JetBrains Mono are in `assets/fonts/`.
+The texts are in `i18n/<lang>.py` as (English, translated) pairs. When an English sentence changes, the build stops
+and prints the sentence, so you update its pair in every language file. Every page has a language menu with flags in
+the header (`i18n/langmenu.py`, inline SVG) and `hreflang` links; `assets/js/main.js` and `assets/js/consent.js` pick
+their texts from `<html lang>`. Cyrillic subsets of Inter and JetBrains Mono and Noto Sans Arabic are in `assets/fonts/`.
+The Arabic pages get `dir="rtl"`; the rules for them are at the end of `assets/css/style.css` (code and diagrams stay
+left to right).

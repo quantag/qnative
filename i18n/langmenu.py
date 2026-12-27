@@ -13,12 +13,23 @@ FLAG_SVG = {
     "de": ('<svg class="flag" viewBox="0 0 5 3" width="22" height="15" aria-hidden="true">'
            '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/>'
            '<rect y="2" width="5" height="1" fill="#FFCE00"/></svg>'),
+    "fr": ('<svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true">'
+           '<rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/>'
+           '<rect x="2" width="1" height="2" fill="#CE1126"/></svg>'),
+    "es": ('<svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true">'
+           '<rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>'),
+    # Arabic is spoken in many countries, so no national flag: the letter ain on green
+    "ar": ('<svg class="flag" viewBox="0 0 3 2" width="22" height="15" aria-hidden="true">'
+           '<rect width="3" height="2" fill="#007A3D"/>'
+           '<text x="1.5" y="1.55" font-size="1.5" text-anchor="middle" fill="#fff" '
+           'font-family="Noto Sans Arabic, Tahoma, sans-serif">ع</text></svg>'),
 }
-LANGS = (("en", "us", "English"), ("uk", "ua", "Українська"), ("de", "de", "Deutsch"))
-LABEL = {"en": "Language", "uk": "Мова", "de": "Sprache"}
+LANGS = (("en", "us", "English"), ("uk", "ua", "Українська"), ("de", "de", "Deutsch"),
+         ("fr", "fr", "Français"), ("es", "es", "Español"), ("ar", "ar", "العربية"))
+LABEL = {"en": "Language", "uk": "Мова", "de": "Sprache", "fr": "Langue", "es": "Idioma", "ar": "اللغة"}
 
 
-def langmenu(lang, hrefs, live=("en", "uk", "de")):
+def langmenu(lang, hrefs, live=("en", "uk", "de", "fr", "es", "ar")):
     """hrefs: {code: link to this page in that language}"""
     cur = next(l for l in LANGS if l[0] == lang)
     items = []
