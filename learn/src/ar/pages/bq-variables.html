@@ -1,0 +1,58 @@
+title: المتغيرات والأسئلة
+lead: المتغير صندوق له اسم يحمل عددًا. بالمتغيرات يتذكّر البرنامج الأشياء، وبـ INPUT يسألك عنها.
+
+<h2 id="a-box-with-a-name">صندوق له اسم</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> تضع العدد 5 في صندوق اسمه <code>APPLES</code>. وحيثما كتب البرنامج لاحقًا <code>APPLES</code>، يستخدم الحاسوب العدد الذي في داخله. ويمكن حذف كلمة <code>LET</code>: <code>APPLES = 5</code> تفعل الشيء نفسه.</p>
+<p>الأسماء مكوّنة من حروف وأرقام وتبدأ بحرف: <code>A</code>، <code>SCORE</code>، <code>M1</code>. والحروف الكبيرة والصغيرة سواء، فـ <code>score</code> و<code>SCORE</code> صندوق واحد. والمتغير الذي لم تُعطَ له قيمة قط يحمل 0.</p>
+<h2 id="changing-a-variable">تغيير متغير</h2>
+<p>علامة <code>=</code> في LET ليست <code>=</code> الرياضيات. معناها «احسب الطرف الأيمن، ثم ضع النتيجة في الصندوق الذي على اليسار». ولهذا فإن هذا السطر له معنى، مع أنه في الرياضيات لن يكون:</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>السطر 20 يأخذ 10 من الصندوق، ويضيف 1 ويعيد 11. والعدّ بهذه الطريقة من أكثر الأشياء شيوعًا في البرامج.</p>
+<h2 id="asking-with-input">السؤال بـ INPUT</h2>
+<p><code>INPUT</code> توقف البرنامج، وتعرض سؤالًا وتنتظر أن تكتب عددًا. ويذهب العدد إلى متغير.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>شغّله: يظهر حقل تحت المخرجات. اكتب عددًا واضغط Enter. النص بين علامتي الاقتباس هو السؤال؛ وتضيف BASIQ علامة استفهام. وفي BASIQ لا تحمل المتغيرات إلا أعدادًا، فـ INPUT تطلب عددًا.</p>
+<h2 id="a-small-calculator">آلة حاسبة صغيرة</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>جرّبها بـ 7 و2. ماذا يحدث إذا كان العدد الثاني 0؟</p>
+<h2 id="more-arithmetic">مزيد من الحساب</h2>
+<p>بعض الدوال المفيدة:</p>
+<ul>
+<li><code>INT(x)</code>: الجزء الصحيح، <code>INT(3.7)</code> هي 3.</li>
+<li><code>ABS(x)</code>: بلا إشارة، <code>ABS(-2)</code> هي 2.</li>
+<li><code>SQR(x)</code>: الجذر التربيعي، <code>SQR(16)</code> هي 4.</li>
+<li><code>a MOD b</code>: باقي القسمة، <code>17 MOD 5</code> هي 2.</li>
+<li><code>SIN(x)</code> و<code>COS(x)</code> لزاوية بالدرجات، و<code>PI</code>. ستقابلها مجددًا مع الكيوبتات.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+<h2 id="your-turn">دورك</h2>
+<p>اكتب برنامجًا يسأل عن ضلع مربع ويطبع مساحته ومحيطه.</p>
+<details class="answer"><summary>حل واحد</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+<h2 id="questions">أسئلة</h2>
+<div class="quiz" data-id="bq2-1" data-answer="8" data-type="number" data-tol="0">
+<p>ماذا يطبع هذا البرنامج؟ <code>10 N = 3</code>، <code>20 N = N + 5</code>، <code>30 PRINT N</code></p>
+<p class="quiz__why">السطر 20 يأخذ 3 من N، ويضيف 5 ويعيد 8.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-answer="0" data-type="number" data-tol="0">
+<p>السطر الوحيد في برنامج هو <code>10 PRINT TOTAL</code>. ماذا يطبع؟</p>
+<p class="quiz__why">المتغير الذي لم تُعطَ له قيمة قط يحمل 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-answer="3" data-type="number" data-tol="0">
+<p>ما <code>23 MOD 4</code>؟</p>
+<p class="quiz__why">23 = 5 * 4 + 3: الباقي 3.</p>
+</div>

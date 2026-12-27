@@ -1,0 +1,77 @@
+title: القرارات بـ IF
+lead: يصير البرنامج مثيرًا للاهتمام حين يفعل أشياء مختلفة في مواقف مختلفة. وIF ... THEN ... ELSE هي طريقته في اتخاذ القرار.
+
+<h2 id="if--then">IF ... THEN</h2>
+<pre class="baq">10 INPUT "What is the temperature outside"; T
+20 IF T &lt; 0 THEN PRINT "It is freezing. Take gloves."
+30 IF T &gt;= 25 THEN PRINT "Summer! Take water."
+40 PRINT "Have a nice day."</pre>
+<p>بعد <code>IF</code> يأتي <strong>شرط</strong>، شيء إما صحيح وإما خاطئ. حين يكون صحيحًا، تعمل التعليمات التي بعد <code>THEN</code>. وحين يكون خاطئًا، يتابع البرنامج بالسطر التالي. والسطر 40 يعمل في الحالتين.</p>
+<p>المقارنات هي:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>اكتب</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>يساوي</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>لا يساوي</td>
+</tr>
+<tr>
+<td><code>&lt;</code> و<code>&gt;</code></td>
+<td>أصغر من، أكبر من</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> و<code>&gt;=</code></td>
+<td>أصغر من أو يساوي، أكبر من أو يساوي</td>
+</tr>
+</tbody>
+</table>
+<h2 id="else-one-or-the-other">ELSE: هذا أو ذاك</h2>
+<pre class="baq">10 INPUT "Give me a whole number"; N
+20 IF N MOD 2 = 0 THEN PRINT N; " is even" ELSE PRINT N; " is odd"</pre>
+<p>مع <code>ELSE</code>، يعمل جزء واحد بالضبط من الجزأين. وIF كلها، مع THEN وELSE، تُكتب في سطر واحد.</p>
+<h2 id="several-statements-after-then">عدة تعليمات بعد THEN</h2>
+<p>النقطتان <code>:</code> تضعان عدة تعليمات في سطر واحد. وبعد THEN تعمل كلها، أو لا يعمل أي منها:</p>
+<pre class="baq">10 INPUT "Password (a number)"; P
+20 IF P = 1234 THEN PRINT "Welcome!" : PRINT "You have 3 new messages." ELSE PRINT "Wrong password."</pre>
+<h2 id="and-or-not">AND وOR وNOT</h2>
+<p>يمكن جمع الشروط. <code>AND</code> صحيحة حين يكون الجزآن صحيحين، و<code>OR</code> حين يكون أحدهما على الأقل صحيحًا، و<code>NOT</code> تقلب الصحيح خاطئًا والعكس.</p>
+<pre class="baq">10 INPUT "Your age"; AGE
+20 IF AGE &gt;= 13 AND AGE &lt;= 19 THEN PRINT "You are a teenager."
+30 IF AGE &lt; 6 OR AGE &gt;= 65 THEN PRINT "Free entry to the museum."
+40 IF NOT (AGE = 18) THEN PRINT "Not eighteen."</pre>
+<h2 id="a-secret-true-is-1">سر: الصحيح هو 1</h2>
+<p>بالنسبة إلى الحاسوب، الشرط عدد: 1 للصحيح و0 للخاطئ. ويمكنك طباعته:</p>
+<pre class="baq">10 PRINT 5 &gt; 3
+20 PRINT 5 &lt; 3</pre>
+<p>سيكون هذا مفيدًا لاحقًا، حين تعطي الكيوبتات المقيسة 0 و1.</p>
+<h2 id="your-turn">دورك</h2>
+<p>اكتب برنامجًا يسأل عن درجة اختبار من 0 إلى 100 ويطبع "passed" (ناجح) حين تكون 50 أو أكثر، و"try again" (حاول مجددًا) خلاف ذلك. ثم أضف: حين تكون الدرجة 90 أو أكثر، يطبع أيضًا "excellent" (ممتاز).</p>
+<details class="answer"><summary>حل واحد</summary>
+<pre class="baq">10 INPUT "Score"; S
+20 IF S &gt;= 50 THEN PRINT "passed" ELSE PRINT "try again"
+30 IF S &gt;= 90 THEN PRINT "excellent"</pre>
+</details>
+<h2 id="questions">أسئلة</h2>
+<div class="quiz" data-id="bq3-1" data-answer="1">
+<p>N تساوي 7. أي سطر يطبع شيئًا؟</p>
+<ol><li><code>IF N &gt; 7 THEN PRINT "yes"</code></li><li><code>IF N &gt;= 7 THEN PRINT "yes"</code></li><li><code>IF N &lt;&gt; 7 THEN PRINT "yes"</code></li></ol>
+<p class="quiz__why">7 ليست أكبر من 7، لكنها أكبر من أو تساوي 7. و<code>&lt;&gt;</code> تعني «لا يساوي»، وهي خاطئة لـ 7.</p>
+</div>
+<div class="quiz" data-id="bq3-2" data-answer="0" data-type="number" data-tol="0">
+<p>ماذا تطبع <code>PRINT 2 &gt; 3 OR 1 &gt; 2</code>؟</p>
+<p class="quiz__why">المقارنتان كلتاهما خاطئتان، فـ OR خاطئة أيضًا، والخاطئ يُطبع 0.</p>
+</div>
+<div class="quiz" data-id="bq3-3" data-answer="2">
+<p>A تساوي 1 وB تساوي 0. أي شرط صحيح؟</p>
+<ol><li><code>A = 1 AND B = 1</code></li><li><code>A = 0 OR B = 1</code></li><li><code>A = 1 AND NOT (B = 1)</code></li></ol>
+<p class="quiz__why">A = 1 صحيحة وB = 1 خاطئة، فـ NOT (B = 1) صحيحة، وصحيح AND صحيح صحيح.</p>
+</div>

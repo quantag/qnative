@@ -1,0 +1,75 @@
+title: الحلقات والصدفة
+lead: الحواسيب بارعة في فعل الشيء نفسه مرات كثيرة. FOR تكرر كتلة من الأسطر، وGOTO تقفز، وRND تُدخل الصدفة إلى البرنامج.
+
+<h2 id="for--next">FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> تضع I على 1 وتشغّل الأسطر حتى <code>NEXT</code>. وعند NEXT تكبر I بمقدار 1 وتعمل الأسطر مجددًا، حتى تكون I قد بلغت 5. ويمكن حذف المتغير الذي بعد NEXT.</p>
+<p><code>STEP</code> تغيّر مقدار زيادة I، وإلى الخلف أيضًا:</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p>تعليمة <code>PRINT</code> بلا شيء بعدها تُنهي السطر.</p>
+<h2 id="adding-up">الجمع</h2>
+<p>حلقة ومتغير معًا يجمعان الأشياء. هذا البرنامج يجمع الأعداد من 1 إلى 100، وهو المجموع الذي يُقال إن كارل فريدريش غاوس وجده في رأسه وهو صغير:</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+<h2 id="goto-and-end">GOTO وEND</h2>
+<p><code>GOTO 20</code> تقفز إلى السطر 20 وتتابع من هناك. ولهذا وُجدت أرقام الأسطر. ومع IF، تصنع GOTO حلقة تعمل إلى أن يحدث شيء:</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> توقف البرنامج. و<code>IF N &lt; 100 THEN 20</code> صيغة مختصرة لـ <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>GOTO إلى الخلف بلا مخرج تعمل إلى الأبد: <code>10 GOTO 10</code>. وفي المحرر، <strong>Stop</strong> يُنهي برنامجًا كهذا.</p>
+<h2 id="chance-rnd">الصدفة: RND</h2>
+<p><code>RND(6)</code> عدد صحيح من 1 إلى 6، كالنرد. و<code>RND</code> وحدها عدد بين 0 و1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>شغّله عدة مرات: الأعداد تتغير. لكنها ليست عشوائية حقًا. الحاسوب يحسبها بصيغة من قيمة ابتدائية، فالبداية نفسها ستعطي الأعداد نفسها مجددًا. وفي الفصل 6 ستقابل عشوائية من نوع مختلف.</p>
+<h2 id="a-game-guess-the-number">لعبة: خمّن العدد</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>كل ما في الفصول الأربعة الأولى موجود فيها: المتغيرات، وINPUT، وIF، وGOTO، وRND. وباستراتيجية ذكية، تنصيف ما تبقى في كل مرة، لا تحتاج أبدًا إلى أكثر من 7 محاولات.</p>
+<h2 id="your-turn">دورك</h2>
+<p>اكتب برنامجًا يرمي نردين 10 مرات ويطبع كل زوج ومجموعه. ثم اجعله يعدّ كم مرة كان المجموع 7.</p>
+<details class="answer"><summary>حل واحد</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+<h2 id="questions">أسئلة</h2>
+<div class="quiz" data-id="bq4-1" data-answer="4" data-type="number" data-tol="0">
+<p>بكم عدد تمر <code>FOR K = 1 TO 10 STEP 3</code>؟</p>
+<p class="quiz__why">K تكون 1 و4 و7 و10: أربعة أعداد. والتالي، 13، يتجاوز 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-answer="5050" data-type="number" data-tol="0">
+<p>ماذا يطبع برنامج «الجمع» مجموعًا؟</p>
+<p class="quiz__why">1 + 100، 2 + 99، ... تصنع 50 زوجًا من 101: 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>لماذا ليست RND عشوائية حقًا؟</p>
+<ol><li>تُحسب بصيغة من قيمة ابتدائية</li><li>لا تعطي إلا أعدادًا صحيحة</li><li>هي نفسها في كل برنامج</li></ol>
+<p class="quiz__why">الأعداد العشوائية للحاسوب تأتي من صيغة: من البداية نفسها، المتتالية نفسها. تبدو عشوائية، وهذا يكفي للألعاب.</p>
+</div>

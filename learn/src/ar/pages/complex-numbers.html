@@ -1,0 +1,49 @@
+title: الأعداد المركّبة
+lead: السعات الكمومية أعداد مركّبة. تحتاج إلى أربعة أمور عنها: كيف تجمعها وتضربها، والمرافق، والمقدار، والصيغة ذات الزاوية.
+
+<h2>لماذا نحتاج إليها</h2>
+<p>الاحتمال عدد بين 0 و1، والاحتمالات لا تفعل إلا أن تتجمع. أما ميكانيكا الكم فتعمل بـ<b>السعات</b>، وهذه يمكن أيضًا أن يلغي بعضها بعضًا.
+ولهذا تحتاج السعة إلى اتجاه إضافةً إلى المقدار. والعدد الذي له مقدار واتجاه في مستوى هو عدد مركّب.</p>
+
+<h2>الجبر</h2>
+<p>العدد المركّب هو <span class="math">z = a + bi</span>، حيث a وb حقيقيان و<span class="math">i² = −1</span>. العدد a هو الجزء الحقيقي وb الجزء التخيلي.</p>
+<div class="eq">(a + bi) + (c + di) = (a + c) + (b + d)i</div>
+<div class="eq">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</div>
+<p>مثال: <span class="math">(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i</span>.</p>
+<p><b>المرافق</b> يغيّر إشارة الجزء التخيلي: <span class="math">z* = a − bi</span>.
+و<b>المقدار</b> (المعامل) هو <span class="math">|z| = √(a² + b²)</span>، والاثنان مرتبطان:</p>
+<div class="eq">z z* = a² + b² = |z|²</div>
+<p>هذه هي الصيغة التي تستخدمها ميكانيكا الكم طوال الوقت: احتمال نتيجة ما هو <span class="math">|السعة|²</span>، عدد حقيقي لا يكون سالبًا أبدًا.</p>
+
+<h2>المستوى والزاوية</h2>
+<p>ارسم z بوصفه النقطة (a, b) في مستوى. بُعده عن الأصل هو r = |z|، وزاويته عن المحور الحقيقي هي φ، أي <b>الطور</b>. صيغة أويلر تربط الصورتين:</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sin φ,     z = r e<sup>iφ</sup></div>
+{{fig:complex-plane|العدد المركّب نقطة في المستوى: a وb إحداثياه، وr بُعده عن الأصل، وφ زاويته.}}
+<p>في هذه الصيغة يكون الضرب بسيطًا: تُضرب المقادير وتُجمع الزوايا.</p>
+<div class="eq">(r₁ e<sup>iφ₁</sup>)(r₂ e<sup>iφ₂</sup>) = r₁r₂ e<sup>i(φ₁ + φ₂)</sup></div>
+<p>إذن الضرب في <span class="math">e<sup>iφ</sup></span> دوران بزاوية φ يحفظ المقدار. قيم مفيدة:</p>
+<table class="data">
+  <tr><th>φ</th><td>0</td><td>π/4</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+  <tr><th>e<sup>iφ</sup></th><td>1</td><td>(1 + i)/√2</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+{{fig:unit-circle|الأعداد ذات المقدار 1 تقع على دائرة. الضرب في أحدها يدير المستوى بزاويته.}}
+<p>القيمة عند π هي سبب قدرة السعات على إلغاء بعضها: <span class="math">1 + e<sup>iπ</sup> = 0</span>.</p>
+
+<h2>أين ستصادف هذا</h2>
+<ul>
+  <li>البوابتان <code>s</code> و<code>t</code> تضربان سعة |1⟩ في <span class="math">i = e<sup>iπ/2</sup></span> وفي <span class="math">e<sup>iπ/4</sup></span>.</li>
+  <li>البوابة <code>z</code> تضربها في −1. هذا لا يغيّر أي احتمال، لكنه يغيّر ما تفعله البوابة التالية (<a href="qubit.html">الكيوبت</a>).</li>
+  <li><a href="fourier.html">تحويل فورييه</a> في الوحدة 6 مبني كليًا من الأعداد <span class="math">e<sup>2πik/N</sup></span>.</li>
+</ul>
+
+<h2>اختبر نفسك</h2>
+<ol class="tasks">
+  <li>احسب <span class="math">(2 + i)(2 − i)</span>.
+    <details class="answer"><summary>الإجابة</summary>4 − 2i + 2i − i² = 5. العدد مضروبًا في مرافقه هو |z|²، وهنا 2² + 1² = 5.</details></li>
+  <li>ما مقدار <span class="math">1 + i</span> وما طوره؟
+    <details class="answer"><summary>الإجابة</summary>المقدار √2، والطور π/4 (45°). إذن 1 + i = √2 e<sup>iπ/4</sup>.</details></li>
+  <li>سعة ما هي <span class="math">(1 + i)/2</span>. ما احتمال تلك النتيجة؟
+    <details class="answer"><summary>الإجابة</summary>|z|² = (1² + 1²)/4 = 1/2.</details></li>
+  <li>احسب <span class="math">i⁴</span> و<span class="math">(e<sup>iπ/4</sup>)²</span>.
+    <details class="answer"><summary>الإجابة</summary>i⁴ = 1: أربعة أرباع دورة. (e<sup>iπ/4</sup>)² = e<sup>iπ/2</sup> = i: ولهذا تصنع بوابتا T بوابة S.</details></li>
+</ol>

@@ -164,3 +164,17 @@ svg.circ { display: block; color: var(--fg); }
 }
 .content .foot__cookies { color: inherit; }
 ul.downloads { padding-left: 20px; } ul.downloads li { margin: 4px 0; }
+
+/* Arabic pages (/ar/, dir="rtl"): the text runs right to left; code, formulas, diagrams, charts and readouts stay left to right */
+html[dir="rtl"] * { letter-spacing: 0 !important; }
+html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] .math, html[dir="rtl"] .eq, html[dir="rtl"] svg, html[dir="rtl"] canvas,
+html[dir="rtl"] table.mx, html[dir="rtl"] textarea, html[dir="rtl"] input[type="number"], html[dir="rtl"] .bar, html[dir="rtl"] .readout, html[dir="rtl"] .big { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] pre, html[dir="rtl"] textarea { text-align: left; }
+html[dir="rtl"] .top__links { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .langmenu__list { right: auto; left: 0; }
+html[dir="rtl"] .side { padding: 28px 24px 40px 16px; }
+html[dir="rtl"] .level { margin-right: 0; margin-left: 10px; }
+html[dir="rtl"] .run { border-left: 1px solid var(--card-border); border-right: 4px solid var(--accent); }
+html[dir="rtl"] table.data th, html[dir="rtl"] table.data td { padding: 6px 0 6px 14px; text-align: right; }
+html[dir="rtl"] .pager__next { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] ul.downloads { padding-left: 0; padding-right: 20px; }
