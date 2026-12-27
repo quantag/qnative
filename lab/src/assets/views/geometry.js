@@ -73,18 +73,23 @@ function path(st, tr, pc) {
 }
 
 document.querySelectorAll('.gx-widget').forEach((box) => {
-  const w = widget(box, 'The state after each gate', ['Amplitudes', 'Path in 3D']);
+  const L = core.L;
+  const w = widget(box, L('The state after each gate', 'Стан після кожного гейта', 'Der Zustand nach jedem Gatter', 'L’état après chaque porte', 'El estado después de cada puerta', 'الحالة بعد كل بوابة'),
+    [L('Amplitudes', 'Амплітуди', 'Amplituden', 'Amplitudes', 'Amplitudes', 'السعات'), L('Path in 3D', 'Шлях у 3D', 'Pfad in 3D', 'Chemin en 3D', 'Trayectoria en 3D', 'المسار ثلاثي الأبعاد')]);
   let mode = 0, tr = null, mark = () => {}, rows = [];
   const legend = w.Q.el('p', 'note lab3d__legend');
-  legend.innerHTML = '<span class="lab3d__phase"></span> colour = phase from 0 to 2π (red 0, green 2π/3, blue 4π/3)';
+  legend.innerHTML = '<span class="lab3d__phase"></span>' + L(' colour = phase from 0 to 2π (red 0, green 2π/3, blue 4π/3)', ' колір = фаза від 0 до 2π (червоний 0, зелений 2π/3, синій 4π/3)', ' Farbe = Phase von 0 bis 2π (rot 0, grün 2π/3, blau 4π/3)', ' couleur = phase de 0 à 2π (rouge 0, vert 2π/3, bleu 4π/3)', ' color = fase de 0 a 2π (rojo 0, verde 2π/3, azul 4π/3)', ' اللون = الطور من 0 إلى 2π (الأحمر 0، والأخضر 2π/3، والأزرق 4π/3)');
   box.insertBefore(legend, w.err);
   function step(k) {
     mark(k);
     const s = tr.steps[k], amps = [];
     for (let i = 0; i < s.re.length; i++) { const p = s.re[i] * s.re[i] + s.im[i] * s.im[i]; if (p > 1e-9) amps.push([p, i]); }
     amps.sort((a, b) => b[0] - a[0]);
-    const list = amps.slice(0, 4).map(([p, i]) => `|${w.Q.outcome(i, tr.n)}⟩ ${Math.sqrt(p).toFixed(3)} at ${Math.round(((Math.atan2(s.im[i], s.re[i]) * 180) / Math.PI + 360) % 360)}°`);
-    w.at.textContent = (k ? `after gate ${k} (${s.label})` : 'before the first gate') + ': ' + list.join(', ') + (amps.length > 4 ? ` and ${amps.length - 4} more` : '');
+    const list = amps.slice(0, 4).map(([p, i]) => `|${w.Q.outcome(i, tr.n)}⟩ ${Math.sqrt(p).toFixed(3)} ${L('at', 'при', 'bei', 'à', 'a', 'عند')} ${Math.round(((Math.atan2(s.im[i], s.re[i]) * 180) / Math.PI + 360) % 360)}°`);
+    const more = amps.length - 4;
+    w.at.textContent = (k ? L(`after gate ${k} (${s.label})`, `після гейта ${k} (${s.label})`, `nach Gatter ${k} (${s.label})`, `après la porte ${k} (${s.label})`, `tras la puerta ${k} (${s.label})`, `بعد البوابة ${k} (${s.label})`)
+      : L('before the first gate', 'перед першим гейтом', 'vor dem ersten Gatter', 'avant la première porte', 'antes de la primera puerta', 'قبل البوابة الأولى')) + ': ' + list.join(', ')
+      + (more > 0 ? L(` and ${more} more`, ` і ще ${more}`, ` und ${more} weitere`, ` et ${more} autres`, ` y ${more} más`, ` و${more} أخرى`) : '');
   }
   const play = player(w, step, 400);
   function render() {
@@ -94,17 +99,28 @@ document.querySelectorAll('.gx-widget').forEach((box) => {
     try {
       tr = core.trajectory(w.ta.value, w.Q);
       rows = core.layers(tr, 64);
-      const size = 1 << tr.n, some = rows.length < size ? ` (the ${rows.length} of ${size} that get most probability)` : '';
+      const size = 1 << tr.n, r = rows.length, some = r < size ? L(` (the ${r} of ${size} that get most probability)`, ` (${r} з ${size}, що мають найбільшу ймовірність)`, ` (die ${r} von ${size} mit der größten Wahrscheinlichkeit)`, ` (les ${r} sur ${size} les plus probables)`, ` (los ${r} de ${size} con más probabilidad)`, ` (الـ ${r} من ${size} الأعلى احتمالًا)`) : '';
+      const n = tr.n, g = tr.steps.length - 1, R = 2 * size;
       if (mode === 0) {
         mark = amplitudes(w.st, tr, rows);
-        w.info.textContent = `${tr.n} qubits, ${tr.steps.length - 1} gates. Each column is the state after one gate, each row a basis state${some}; ` +
-          'height and size show the probability, colour the phase. The white line follows the most likely basis state. In a basis state the last digit is qubit 0. Drag to turn, scroll to zoom.';
+        w.info.textContent = L(
+          `${n} qubits, ${g} gates. Each column is the state after one gate, each row a basis state${some}; height and size show the probability, colour the phase. The white line follows the most likely basis state. In a basis state the last digit is qubit 0. Drag to turn, scroll to zoom.`,
+          `Кубітів: ${n}, гейтів: ${g}. Кожен стовпець — стан після одного гейта, кожен рядок — базисний стан${some}; висота й розмір показують імовірність, колір — фазу. Біла лінія йде за найімовірнішим базисним станом. У базисному стані остання цифра — кубіт 0. Перетягніть, щоб повернути, прокрутіть, щоб наблизити.`,
+          `${n} Qubits, ${g} Gatter. Jede Spalte ist der Zustand nach einem Gatter, jede Zeile ein Basiszustand${some}; Höhe und Größe zeigen die Wahrscheinlichkeit, die Farbe die Phase. Die weiße Linie folgt dem wahrscheinlichsten Basiszustand. In einem Basiszustand ist die letzte Ziffer Qubit 0. Ziehen zum Drehen, Scrollen zum Zoomen.`,
+          `${n} qubits, ${g} portes. Chaque colonne est l’état après une porte, chaque ligne un état de base${some} ; la hauteur et la taille montrent la probabilité, la couleur la phase. La ligne blanche suit l’état de base le plus probable. Dans un état de base, le dernier chiffre est le qubit 0. Faites glisser pour tourner, défilez pour zoomer.`,
+          `${n} cúbits, ${g} puertas. Cada columna es el estado tras una puerta, cada fila un estado de la base${some}; la altura y el tamaño muestran la probabilidad, el color la fase. La línea blanca sigue el estado de la base más probable. En un estado de la base, la última cifra es el cúbit 0. Arrastre para girar, desplace para acercar.`,
+          `الكيوبتات: ${n}، والبوابات: ${g}. كل عمود هو الحالة بعد بوابة واحدة، وكل صف حالة أساس${some}؛ الارتفاع والحجم يُظهران الاحتمال، واللون الطور. الخط الأبيض يتبع حالة الأساس الأرجح. وفي حالة الأساس الرقم الأخير هو الكيوبت 0. اسحب للتدوير، ومرّر للتكبير.`);
       } else {
         const pc = core.pca(tr);
         mark = path(w.st, tr, pc);
         const kept = Math.round(100 * pc.share.reduce((a, b) => a + b, 0));
-        w.info.textContent = `Each point is the whole state after one gate (${2 * size} real numbers), placed in 3D along the three directions in which this circuit moves the state most ` +
-          `(principal components; they hold ${kept}% of the movement). Close points are close states; a gate that changes nothing leaves the point where it was. Colour runs from blue at the start to red at the end.`;
+        w.info.textContent = L(
+          `Each point is the whole state after one gate (${R} real numbers), placed in 3D along the three directions in which this circuit moves the state most (principal components; they hold ${kept}% of the movement). Close points are close states; a gate that changes nothing leaves the point where it was. Colour runs from blue at the start to red at the end.`,
+          `Кожна точка — увесь стан після одного гейта (${R} дійсних чисел), розміщений у 3D уздовж трьох напрямків, у яких ця схема найбільше рухає стан (головні компоненти; на них припадає ${kept}% руху). Близькі точки — близькі стани; гейт, що нічого не змінює, лишає точку на місці. Колір іде від синього на початку до червоного в кінці.`,
+          `Jeder Punkt ist der ganze Zustand nach einem Gatter (${R} reelle Zahlen), in 3D entlang der drei Richtungen platziert, in denen dieser Schaltkreis den Zustand am stärksten bewegt (Hauptkomponenten; sie enthalten ${kept}% der Bewegung). Nahe Punkte sind nahe Zustände; ein Gatter, das nichts ändert, lässt den Punkt, wo er war. Die Farbe läuft von Blau am Anfang zu Rot am Ende.`,
+          `Chaque point est l’état entier après une porte (${R} nombres réels), placé en 3D selon les trois directions dans lesquelles ce circuit déplace le plus l’état (composantes principales ; elles contiennent ${kept} % du mouvement). Des points proches sont des états proches ; une porte qui ne change rien laisse le point où il était. La couleur va du bleu au début au rouge à la fin.`,
+          `Cada punto es el estado entero tras una puerta (${R} números reales), colocado en 3D según las tres direcciones en que este circuito más mueve el estado (componentes principales; contienen el ${kept} % del movimiento). Puntos cercanos son estados cercanos; una puerta que no cambia nada deja el punto donde estaba. El color va del azul al principio al rojo al final.`,
+          `كل نقطة هي الحالة كاملة بعد بوابة واحدة (${R} عددًا حقيقيًا)، موضوعة في الفضاء الثلاثي على طول الاتجاهات الثلاثة التي تحرّك فيها هذه الدارة الحالة أكثر من غيرها (المركّبات الرئيسية؛ وتحمل ${kept}% من الحركة). النقاط المتقاربة حالات متقاربة؛ والبوابة التي لا تغيّر شيئًا تترك النقطة حيث كانت. ويمتد اللون من الأزرق في البداية إلى الأحمر في النهاية.`);
       }
       w.slider.max = tr.steps.length - 1; w.slider.value = tr.steps.length - 1; step(tr.steps.length - 1);
     } catch (e) { w.err.textContent = e.message; }

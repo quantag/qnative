@@ -1,0 +1,12 @@
+title: Zustandsgeometrie
+lead: Was ein Schaltkreis mit dem Zustand macht, Gatter für Gatter: die Amplituden jedes Basiszustands nach jedem Gatter oder der ganze Zustand als Punkt, der sich durch den Raum bewegt. Berechnet in deinem Browser vom Simulator von QNative Learn, bis zu 10 Qubits.
+
+<p>Schaltkreise aus dem Katalog:</p>
+{{presets}}
+
+<div class="gx-widget" data-circuit="h 0; cx 0 1" data-what="der Zustand nach jedem Gatter" data-title="Bell-Paar: der Zustand nach jedem Gatter"></div>
+
+<h2>So liest du es</h2>
+<p><b>Amplituden.</b> Eine Spalte für jeden Schritt, eine Zeile für jeden Basiszustand (bis zu 64; bei mehr Qubits die 64 wahrscheinlichsten). Höhe und Größe eines Balkens zeigen die Wahrscheinlichkeit, seine Farbe die Phase. Die weiße Linie folgt dem wahrscheinlichsten Basiszustand: Bei der Grover-Suche steigt sie zur Antwort.</p>
+<p><b>Bahn in 3D.</b> Der Zustand von n Qubits sind 2·2<sup>n</sup> reelle Zahlen. Die Hauptkomponentenanalyse findet die drei Richtungen, in denen dieser Schaltkreis den Zustand am stärksten bewegt, und zeichnet jeden Schritt als Punkt darin. Die Seite sagt, wie viel der Bewegung die drei Richtungen erfassen; bei 100 % sind Abstände im Bild echte Abstände zwischen den Zuständen.</p>
+<p>Andere Ansichten desselben Schaltkreises: <a href="3d.html">auf dem Chip</a> und <a href="mbqc.html">als MBQC-Muster</a>.</p>

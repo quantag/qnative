@@ -1,0 +1,72 @@
+{
+ "families": {
+  "amp": "Amplitudenverstärkung",
+  "hidden": "Verborgene Struktur",
+  "sim": "Simulation von Quantensystemen",
+  "var": "Variationsalgorithmen",
+  "proto": "Protokolle und Zufall"
+ },
+ "levels": {
+  "one": "Ein QISA-Befehl",
+  "blocks": "Aus QISA-Bausteinen",
+  "gates": "Nur Gatter, noch kein QISA-Befehl"
+ },
+ "algorithms": {
+  "grover": {
+   "name": "Grover-Suche",
+   "note": "Ein markierter Zustand, gefunden durch Amplitudenverstärkung. Der Schaltkreis: 4 Kisten, der Preis in 11, eine Runde."
+  },
+  "amplitude-estimation": {
+   "name": "Amplitudenschätzung",
+   "note": "Eine Amplitude, durch Zählen ausgelesen, dann Statistik."
+  },
+  "deutsch-jozsa": {
+   "name": "Deutsch-Jozsa",
+   "note": "Konstant oder balanciert mit einer Abfrage. Der Schaltkreis: f(x) = x, eine balancierte Funktion; Qubit 0 liest 1."
+  },
+  "bernstein-vazirani": {
+   "name": "Bernstein-Vazirani",
+   "note": "Ein verborgener String s mit einer Abfrage. Der Schaltkreis: s = 11."
+  },
+  "simon": {
+   "name": "Simon-Algorithmus",
+   "note": "Eine verborgene XOR-Verschiebung; die Stichproben werden per Gauß-Elimination gelöst. Der Schaltkreis: s = 11, jede Stichprobe y hat y0 = y1."
+  },
+  "shor": {
+   "name": "Shor, Ordnungsfindung",
+   "note": "Eine Periode, die Fourier-Transformation, Kettenbrüche."
+  },
+  "phase-estimation": {
+   "name": "Phasenschätzung",
+   "note": "Eine Eigenphase, kontrollierte Zeitentwicklung, Auslesen der Phase."
+  },
+  "trotter": {
+   "name": "Trotter-Suzuki-Simulation",
+   "note": "Ein Hamiltonoperator, eine Produktformel, Observablen. Der Schaltkreis: ein Schritt einer Ising-Kette aus zwei Spins."
+  },
+  "vqe": {
+   "name": "VQE für die Chemie",
+   "note": "Eine Eigenenergie, ein Ansatz, Energiemessung und ein klassischer Optimierer; eine Heuristik."
+  },
+  "qaoa": {
+   "name": "QAOA",
+   "note": "Abwechselnd Kosten- und Mischer-Schaltkreise; eine Heuristik. Der Schaltkreis: eine Schicht für MaxCut auf einer Kante."
+  },
+  "bell": {
+   "name": "Bell-Paar und CHSH-Test",
+   "note": "Verschränkung: Korrelationen, die kein klassischer Plan erreicht."
+  },
+  "teleportation": {
+   "name": "Teleportation",
+   "note": "Ein Qubit, bewegt mit einem Bell-Paar und zwei klassischen Bits (im Schaltkreis mit aufgeschobener Messung)."
+  },
+  "random": {
+   "name": "Quanten-Zufallszahlen",
+   "note": "Gemessene Superpositionen: drei Qubits geben eine Zahl von 0 bis 7."
+  },
+  "qsvt": {
+   "name": "Quanten-Singulärwerttransformation",
+   "note": "Noch kein QISA-Befehl; mit Gattern geschrieben. Geplant zusammen mit der Qubitisierung."
+  }
+ }
+}

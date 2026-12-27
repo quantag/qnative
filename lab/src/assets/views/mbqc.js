@@ -51,21 +51,24 @@ function draw(st, pat) {
 }
 
 document.querySelectorAll('.mbqc-widget').forEach((box) => {
-  const w = widget(box, 'The circuit as a measurement pattern on a graph state', ['Draw']);
+  const L = core.L;
+  const w = widget(box, L('The circuit as a measurement pattern on a graph state', 'Схема як шаблон вимірювань на графовому стані', 'Der Schaltkreis als Messmuster auf einem Graphzustand', 'Le circuit comme motif de mesures sur un état de graphe', 'El circuito como patrón de mediciones sobre un estado de grafo', 'الدارة نمطَ قياسات على حالة رسم بياني'), [L('Draw', 'Намалювати', 'Zeichnen', 'Dessiner', 'Dibujar', 'ارسم')]);
   w.btns[0].classList.add('primary');
   let pat = null, meshes = [], shown = 0;
   function step(k) {
     shown = k;
     meshes.forEach((m, i) => { m.material.opacity = 1; m.scale.setScalar(1); m.material.emissive && m.material.emissive.setHex(0); });
     for (let s = 0; s < k; s++) meshes[pat.order[s]].material.opacity = 0.22;
-    if (k === 0) w.at.textContent = `0 of ${pat.order.length} measured`;
+    const M = pat.order.length;
+    if (k === 0) w.at.textContent = L(`0 of ${M} measured`, `виміряно 0 з ${M}`, `0 von ${M} gemessen`, `0 sur ${M} mesurés`, `0 de ${M} medidos`, `قِيس 0 من ${M}`);
     else {
       const v = pat.nodes[pat.order[k - 1]];
       meshes[v.id].material.opacity = 1;
       meshes[v.id].material.emissive.setHex(0x666666);
-      w.at.textContent = `${k} of ${pat.order.length} measured: qubit ${v.q} of the circuit, at angle ${core.angleText(v.angle)}`;
+      const a = core.angleText(v.angle);
+      w.at.textContent = L(`${k} of ${M} measured: qubit ${v.q} of the circuit, at angle ${a}`, `виміряно ${k} з ${M}: кубіт ${v.q} схеми, під кутом ${a}`, `${k} von ${M} gemessen: Qubit ${v.q} des Schaltkreises, unter dem Winkel ${a}`, `${k} sur ${M} mesurés : qubit ${v.q} du circuit, à l’angle ${a}`, `${k} de ${M} medidos: cúbit ${v.q} del circuito, con ángulo ${a}`, `قِيس ${k} من ${M}: الكيوبت ${v.q} من الدارة، بزاوية ${a}`);
     }
-    if (k === pat.order.length && k) w.at.textContent += '. The state is now on the outputs (green)';
+    if (k === M && k) w.at.textContent += L('. The state is now on the outputs (green)', '. Стан тепер на виходах (зелені)', '. Der Zustand liegt jetzt auf den Ausgängen (grün)', '. L’état est maintenant sur les sorties (vertes)', '. El estado está ahora en las salidas (verdes)', '. الحالة الآن على المخرجات (الخضراء)');
   }
   const play = player(w, step, 450);
   w.st.onFrame((t) => {
@@ -81,13 +84,40 @@ document.querySelectorAll('.mbqc-widget').forEach((box) => {
       w.slider.max = pat.order.length; w.slider.value = 0; step(0);
       const cz = pat.edges.filter((e) => e.kind === 'cz').length, other = pat.order.filter((v) => !core.isPauli(pat.nodes[v].angle)).length;
       const got = core.runPattern(pat), want = w.Q.state(w.Q.parse(w.ta.value));
-      const check = got ? `Checked in your browser: with every result 0 the pattern leaves exactly the circuit's state on the outputs (fidelity ${core.fidelity(want, got).toFixed(6)}).`
-        : 'The pattern is too large to check in the browser (more than 20 qubits alive at once).';
-      w.info.textContent = `A graph state of ${pat.nodes.length} qubits: ${many(pat.n, 'input', 'inputs')} (grey), ${pat.order.length} measured, ${many(pat.n, 'output', 'outputs')} (green); ` +
-        `${many(pat.edges.length - cz, 'edge carries', 'edges carry')} the qubits upwards, ${many(cz, 'edge', 'edges')} (violet) between qubits make the entanglement. ` +
-        `${many(pat.order.length - other, 'measurement is', 'measurements are')} Pauli (blue: the angle is a multiple of π/2): they need no earlier results and can all be made at once. ` +
-        (other ? `${many(other, 'measurement is', 'measurements are')} at other angles (orange): the sign of each depends on earlier results. ` : 'None needs earlier results. ') + `${check} ` +
-        'Drag to turn, scroll to zoom; Play shows the order of the measurements.';
+      const fid = got ? core.fidelity(want, got).toFixed(6) : '';
+      const check = got ? L(`Checked in your browser: with every result 0 the pattern leaves exactly the circuit's state on the outputs (fidelity ${fid}).`,
+        `Перевірено у вашому браузері: коли всі результати 0, шаблон лишає на виходах саме стан схеми (точність ${fid}).`,
+        `In Ihrem Browser geprüft: Mit allen Ergebnissen 0 hinterlässt das Muster genau den Zustand des Schaltkreises auf den Ausgängen (Treue ${fid}).`,
+        `Vérifié dans votre navigateur : avec tous les résultats à 0, le motif laisse exactement l’état du circuit sur les sorties (fidélité ${fid}).`,
+        `Comprobado en su navegador: con todos los resultados 0, el patrón deja exactamente el estado del circuito en las salidas (fidelidad ${fid}).`,
+        `تُحقِّق منه في متصفحك: حين تكون كل النتائج 0 يترك النمط حالة الدارة بالضبط على المخرجات (الدقة ${fid}).`)
+        : L('The pattern is too large to check in the browser (more than 20 qubits alive at once).', 'Шаблон завеликий для перевірки в браузері (понад 20 живих кубітів одночасно).',
+          'Das Muster ist zu groß, um es im Browser zu prüfen (mehr als 20 Qubits gleichzeitig aktiv).', 'Le motif est trop grand pour être vérifié dans le navigateur (plus de 20 qubits vivants à la fois).',
+          'El patrón es demasiado grande para comprobarlo en el navegador (más de 20 cúbits vivos a la vez).', 'النمط أكبر من أن يُتحقَّق منه في المتصفح (أكثر من 20 كيوبتًا حيًا في آن).');
+      const N = pat.nodes.length, n = pat.n, M = pat.order.length, wires = pat.edges.length - cz, pauli = M - other;
+      const drag = L('Drag to turn, scroll to zoom; Play shows the order of the measurements.', 'Перетягніть, щоб повернути, прокрутіть, щоб наблизити; «Відтворити» показує порядок вимірювань.',
+        'Ziehen zum Drehen, Scrollen zum Zoomen; Abspielen zeigt die Reihenfolge der Messungen.', 'Faites glisser pour tourner, défilez pour zoomer ; Lecture montre l’ordre des mesures.',
+        'Arrastre para girar, desplace para acercar; Reproducir muestra el orden de las mediciones.', 'اسحب للتدوير، ومرّر للتكبير؛ وزر التشغيل يُظهر ترتيب القياسات.');
+      w.info.textContent = L(
+        `A graph state of ${N} qubits: ${many(n, 'input', 'inputs')} (grey), ${M} measured, ${many(n, 'output', 'outputs')} (green); ` +
+        `${many(wires, 'edge carries', 'edges carry')} the qubits upwards, ${many(cz, 'edge', 'edges')} (violet) between qubits make the entanglement. ` +
+        `${many(pauli, 'measurement is', 'measurements are')} Pauli (blue: the angle is a multiple of π/2): they need no earlier results and can all be made at once. ` +
+        (other ? `${many(other, 'measurement is', 'measurements are')} at other angles (orange): the sign of each depends on earlier results. ` : 'None needs earlier results. '),
+        `Графовий стан, кубітів: ${N}. Входи: ${n} (сірі), виміряних: ${M}, виходи: ${n} (зелені). Ребер, що несуть кубіти вгору: ${wires}; ребер між кубітами, що створюють сплутаність (фіолетові): ${cz}. ` +
+        `Вимірювань Паулі (сині: кут кратний π/2): ${pauli}; їм не потрібні попередні результати, і їх можна зробити всі одразу. ` +
+        (other ? `Вимірювань під іншими кутами (помаранчеві): ${other}; знак кожного залежить від попередніх результатів. ` : 'Жодне не потребує попередніх результатів. '),
+        `Ein Graphzustand aus ${N} Qubits: Eingänge ${n} (grau), gemessen ${M}, Ausgänge ${n} (grün). Kanten, die die Qubits nach oben tragen: ${wires}; Kanten zwischen Qubits, die die Verschränkung erzeugen (violett): ${cz}. ` +
+        `Pauli-Messungen (blau: der Winkel ist ein Vielfaches von π/2): ${pauli}; sie brauchen keine früheren Ergebnisse und können alle zugleich erfolgen. ` +
+        (other ? `Messungen unter anderen Winkeln (orange): ${other}; das Vorzeichen jeder hängt von früheren Ergebnissen ab. ` : 'Keine braucht frühere Ergebnisse. '),
+        `Un état de graphe de ${N} qubits : entrées ${n} (gris), mesurés ${M}, sorties ${n} (vert). Arêtes qui portent les qubits vers le haut : ${wires} ; arêtes entre qubits qui créent l’intrication (violet) : ${cz}. ` +
+        `Mesures de Pauli (bleu : l’angle est un multiple de π/2) : ${pauli} ; elles n’ont besoin d’aucun résultat antérieur et peuvent toutes être faites à la fois. ` +
+        (other ? `Mesures à d’autres angles (orange) : ${other} ; le signe de chacune dépend de résultats antérieurs. ` : 'Aucune n’a besoin de résultats antérieurs. '),
+        `Un estado de grafo de ${N} cúbits: entradas ${n} (gris), medidos ${M}, salidas ${n} (verde). Aristas que llevan los cúbits hacia arriba: ${wires}; aristas entre cúbits que crean el entrelazamiento (violeta): ${cz}. ` +
+        `Mediciones de Pauli (azul: el ángulo es múltiplo de π/2): ${pauli}; no necesitan resultados anteriores y pueden hacerse todas a la vez. ` +
+        (other ? `Mediciones con otros ángulos (naranja): ${other}; el signo de cada una depende de resultados anteriores. ` : 'Ninguna necesita resultados anteriores. '),
+        `حالة رسم بياني من ${N} كيوبتًا: المدخلات ${n} (رمادية)، والمقيسة ${M}، والمخرجات ${n} (خضراء). الحواف التي تحمل الكيوبتات إلى الأعلى: ${wires}؛ والحواف بين الكيوبتات التي تصنع التشابك (بنفسجية): ${cz}. ` +
+        `قياسات باولي (زرقاء: الزاوية مضاعف لـ π/2): ${pauli}؛ لا تحتاج إلى نتائج سابقة ويمكن إجراؤها كلها معًا. ` +
+        (other ? `القياسات بزوايا أخرى (برتقالية): ${other}؛ إشارة كل منها تتوقف على نتائج سابقة. ` : 'لا يحتاج أي منها إلى نتائج سابقة. ')) + `${check} ${drag}`;
     } catch (e) { w.err.textContent = e.message; }
   }
   w.btns[0].addEventListener('click', render);

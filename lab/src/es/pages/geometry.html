@@ -1,0 +1,12 @@
+title: Geometría del estado
+lead: Qué hace un circuito con el estado, puerta a puerta: las amplitudes de cada estado de la base tras cada puerta, o el estado entero como un punto que se mueve por el espacio. Lo calcula en su navegador el simulador de QNative Learn, hasta 10 cúbits.
+
+<p>Circuitos del catálogo:</p>
+{{presets}}
+
+<div class="gx-widget" data-circuit="h 0; cx 0 1" data-what="el estado tras cada puerta" data-title="Par de Bell: el estado tras cada puerta"></div>
+
+<h2>Cómo leerlo</h2>
+<p><b>Amplitudes.</b> Una columna por paso, una fila por estado de la base (hasta 64; con más cúbits, los 64 más probables). La altura y el tamaño de una barra muestran la probabilidad; su color, la fase. La línea blanca sigue el estado de la base más probable: en la búsqueda de Grover sube hasta la respuesta.</p>
+<p><b>Trayectoria en 3D.</b> El estado de n cúbits son 2·2<sup>n</sup> números reales. El análisis de componentes principales encuentra las tres direcciones en que este circuito más mueve el estado y dibuja cada paso como un punto en ellas. La página indica qué parte del movimiento recogen las tres direcciones; al 100 %, las distancias del dibujo son distancias reales entre los estados.</p>
+<p>Otras vistas del mismo circuito: <a href="3d.html">en el chip</a> y <a href="mbqc.html">como patrón MBQC</a>.</p>
