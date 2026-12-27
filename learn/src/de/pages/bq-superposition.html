@@ -1,0 +1,68 @@
+title: Überlagerung und RUN
+lead: Das Hadamard-Gatter H bringt ein Qubit in eine Überlagerung von 0 und 1: eine Münze, die sich in der Luft dreht. Eine Messung lässt sie landen, und RUN zählt, wie sie über viele Läufe landet.
+
+<h2 id="h-a-coin-in-the-air">H: eine Münze in der Luft</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C</pre>
+<p>Nach <code>H 0</code> zeigt der Pfeil der Bloch-Kugel zum Äquator, auf halbem Weg zwischen 0 und 1. Der Text sagt P(1) = 0.5: Eine Messung liefert 1 mit Wahrscheinlichkeit ein halb. Führe das Programm mehrmals aus: Manchmal gibt es 0 aus, manchmal 1.</p>
+<p>Das Qubit ist vor der Messung nicht heimlich 0 oder heimlich 1, so wie eine Münze unter einem Becher. Die Quantenmechanik sagt, dass das Ergebnis erst entschieden wird, wenn das Qubit gemessen wird. Experimente seit den 1970er-Jahren, ausgezeichnet mit dem <a href="h-epr-bell.html">Nobelpreis für Physik 2022</a>, haben das bestätigt.</p>
+<h2 id="run-many-runs-at-once">RUN: viele Läufe auf einmal</h2>
+<p>Tausendmal auf Run zu drücken wäre mühsam. Die Anweisung <code>RUN</code> erledigt das für dich:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+50 RUN 1000 TIMES</pre>
+<p><code>RUN 1000 TIMES</code> führt alle Zeilen davor 1000-mal aus, jedes Mal von vorn, mit neuen Qubits und jeder Variablen auf 0. Es zeigt nicht jeden Lauf. Es sammelt, was jeder Lauf ausgegeben hat, und zeigt, wie oft jedes Ergebnis kam, das häufigste zuerst, zum Beispiel:</p>
+<pre class="out">1000 runs on the simulator:
+   511 x  Tails
+   489 x  Heads</pre>
+<p>Die Zahlen liegen nahe bei 500, aber selten genau bei 500, so wie 1000 echte Münzen selten genau 500-mal Kopf ergeben. Ein Lauf heißt <strong>Shot</strong>. Quantencomputer werden immer so benutzt: Ein Programm läuft viele Shots, und die Antwort steckt in den Zählungen.</p>
+<p>Die Regeln für RUN: Es steht allein in seiner Zeile, kommt höchstens einmal in einem Programm vor, und die Zeilen danach laufen einmal, nach der Tabelle. <code>RUN</code> ohne Zahl macht 1000 Shots.</p>
+<h2 id="interference-h-twice">Interferenz: zweimal H</h2>
+<p>Wäre H ein Münzwurf, wären zwei H hintereinander zwei Münzwürfe, und das Ergebnis wäre weiterhin zufällig. Probiere es aus:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 H 0
+50 SHOW 0
+60 MEASURE 0 INTO C
+70 PRINT C
+80 RUN 1000 TIMES</pre>
+<p>Alle 1000 Shots liefern 0. Das zweite H macht das erste rückgängig. Eine Überlagerung ist nicht „0 oder 1, wir wissen nicht, welches“. Sie ist ein Zustand mit eigener Richtung, und zwei H drehen den Pfeil zurück zum Nordpol. In der Sprache der Wellen löschen sich die beiden Wege zur 1 aus, und die beiden Wege zur 0 addieren sich. Das ist <strong>Interferenz</strong>, und jeder Quantenalgorithmus nutzt sie.</p>
+<h2 id="measuring-changes-the-qubit">Messen verändert das Qubit</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 H 0
+50 MEASURE 0 INTO B
+60 PRINT B
+70 RUN 1000 TIMES</pre>
+<p>Jetzt ist das Ergebnis der zweiten Messung wieder zufällig. Die Messung in Zeile 30 hat die Münze landen lassen, und die Interferenz der beiden H ist weg. Ein Qubit zu messen heißt nicht nur, es zu lesen: Es verändert es. Lösche Zeile 30 und führe das Programm zum Vergleich erneut aus.</p>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Schreibe ein Programm mit drei Qubits, die jeweils mit H in Überlagerung gebracht und gemessen werden, das die drei Ergebnisse als Zahl von 0 bis 7 ausgibt (A * 4 + B * 2 + C) und 800-mal läuft. Wie oft sollte jede Zahl ungefähr kommen?</p>
+<details class="answer"><summary>Eine Lösung</summary>
+<pre class="baq">10 QUBITS 3
+20 H 0 : H 1 : H 2
+30 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+40 PRINT A * 4 + B * 2 + C
+50 RUN 800 TIMES</pre>
+<p>Jede der 8 Zahlen kommt etwa 100-mal. Das ist ein Quantenwürfel mit acht Seiten. Das Spiel <a href="game-die.html">Quantenwürfel</a> macht daraus einen sechsseitigen.</p>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq6-1" data-answer="0.5" data-type="number" data-tol="0.001">
+<p>Wie groß ist nach <code>H 0</code> auf einem neuen Qubit die Wahrscheinlichkeit, 1 zu messen? Schreibe sie als Dezimalzahl.</p>
+<p class="quiz__why">H setzt das Qubit auf den Äquator der Bloch-Kugel: 0 und 1 mit Wahrscheinlichkeit je 0,5.</p>
+</div>
+<div class="quiz" data-id="bq6-2" data-answer="0" data-type="number" data-tol="0">
+<p>Ein Programm wendet <code>H 0</code> zweimal auf ein neues Qubit an und misst es mit RUN 1000 TIMES. Wie viele Shots liefern 1?</p>
+<p class="quiz__why">Das zweite H macht das erste rückgängig: Das Qubit ist wieder in 0, und jeder Shot liest 0.</p>
+</div>
+<div class="quiz" data-id="bq6-3" data-answer="1">
+<p>Was zeigt <code>RUN 1000 TIMES</code>?</p>
+<ol><li>Die Ausgabe jedes der 1000 Läufe</li><li>Wie oft jede verschiedene Ausgabe kam</li><li>Nur die Ausgabe des letzten Laufs</li></ol>
+<p class="quiz__why">RUN sammelt, was jeder Shot ausgegeben hat, und zählt die verschiedenen Ergebnisse.</p>
+</div>
