@@ -1,0 +1,49 @@
+title: Die Postulate
+lead: Die ganze Quantenmechanik folgt aus wenigen Regeln. Hier sind sie, jede in ihrer allgemeinen Form und in der Form eines Quantencomputers.
+
+<p>Physiklehrbücher formulieren die Regeln der Quantenmechanik als Postulate: Sie werden aus nichts Tieferem hergeleitet, sondern von jedem Experiment geprüft. Verschiedene Bücher zählen sie verschieden; hier sind es fünf.</p>
+
+<h2>1. Zustände</h2>
+<p>Der Zustand eines isolierten Systems ist ein Einheitsvektor |ψ⟩ in einem komplexen Hilbertraum. Vektoren, die sich nur um eine globale Phase unterscheiden, |ψ⟩ und e<sup>iθ</sup>|ψ⟩, beschreiben denselben physikalischen Zustand.</p>
+<p><b>Auf einem Quantencomputer:</b> Der Zustand von n Qubits ist ein Vektor aus 2<sup>n</sup> komplexen Amplituden, deren Betragsquadrate zusammen 1 ergeben.</p>
+
+<h2>2. Zusammengesetzte Systeme</h2>
+<p>Der Zustandsraum eines Systems aus zwei Teilen ist das Tensorprodukt ihrer Räume: 𝓗<sub>AB</sub> = 𝓗<sub>A</sub> ⊗ 𝓗<sub>B</sub>. Seine Dimension ist das Produkt der Dimensionen, wächst also exponentiell mit der Anzahl der Teile. Die meisten seiner Vektoren sind keine Produkte |a⟩ ⊗ |b⟩: Sie sind <a href="entanglement.html">verschränkt</a>.</p>
+<p><b>Auf einem Quantencomputer:</b> Zwei Qubits haben vier Amplituden, für 00, 01, 10 und 11; n Qubits 2<sup>n</sup> (<a href="tensor-product.html">Das Tensorprodukt</a>).</p>
+
+<h2>3. Entwicklung</h2>
+<p>Ein isoliertes System entwickelt sich durch einen unitären Operator: |ψ(t)⟩ = U(t)|ψ(0)⟩. In kontinuierlicher Zeit wird U vom Hamiltonoperator über die Schrödinger-Gleichung erzeugt, iħ d|ψ⟩/dt = H|ψ⟩.</p>
+<p><b>Auf einem Quantencomputer:</b> Ein Gatter ist eine unitäre Matrix, die auf den Zustand angewandt wird. Ein Schaltkreis ist ein Produkt solcher Matrizen (<a href="evolution.html">Zeitentwicklung und der Hamiltonoperator</a>).</p>
+
+<h2>4. Messung</h2>
+<p>Eine Observable ist ein hermitescher Operator A = Σ a<sub>k</sub> P<sub>k</sub>, wobei P<sub>k</sub> auf die Eigenvektoren zum Eigenwert a<sub>k</sub> projiziert. Eine Messung von A im Zustand |ψ⟩ liefert das Ergebnis a<sub>k</sub> mit Wahrscheinlichkeit</p>
+<div class="eq">p(k) = ⟨ψ|P<sub>k</sub>|ψ⟩</div>
+<p>(die Bornsche Regel) und hinterlässt das System im Zustand P<sub>k</sub>|ψ⟩ / √p(k).</p>
+<p><b>Auf einem Quantencomputer:</b> Eine Messung eines Qubits in der Rechenbasis liefert 0 mit Wahrscheinlichkeit |α|² und hinterlässt es in |0⟩, oder 1 mit Wahrscheinlichkeit |β|² und hinterlässt es in |1⟩. Den Schaltkreis viele Male auszuführen („Shots“) ergibt das Histogramm, das du unter jedem Schaltkreis in diesem Buch siehst (<a href="measurement.html">Messung</a>).</p>
+
+<h2>5. Identische Teilchen</h2>
+<p>Der Zustand mehrerer identischer Teilchen ist symmetrisch unter Vertauschung zweier Teilchen (Bosonen: Photonen, Helium-4-Atome) oder antisymmetrisch (Fermionen: Elektronen, Protonen, Neutronen). Aus der Antisymmetrie folgt Paulis Ausschließungsprinzip: Zwei Fermionen können keinen Zustand teilen.</p>
+<p><b>Auf einem Quantencomputer:</b> Qubits sind unterscheidbar, also gilt diese Regel für sie nicht direkt. Sie zählt, wenn ein Quantencomputer Elektronen simuliert: Antisymmetrische Fermionen auf Qubits abzubilden ist die Aufgabe der Jordan-Wigner-Transformation (<a href="fermion-mappings.html">Von Elektronen zu Qubits</a>).</p>
+
+<h2>Was die Postulate nicht sagen</h2>
+<p>Die Postulate sagen, was bei einer Messung geschieht, aber nicht, was eine Messung ist oder wo die unitäre Entwicklung von Postulat 3 aufhört und der Sprung von Postulat 4 beginnt. Das ist das <b>Messproblem</b>. Deutungen der Quantenmechanik (Kopenhagen, Viele-Welten, Bohmsche Mechanik, Kollapsmodelle, QBismus und andere) beantworten es verschieden, und bisher unterscheidet kein Experiment zwischen den gängigen, weil sie dieselben Vorhersagen machen. Die Theorie der Dekohärenz erklärt, warum der Sprung bei großen Systemen plötzlich und unumkehrbar aussieht: Das gemessene System verschränkt sich mit seiner Umgebung (<a href="noise.html">Rauschen und Fehlerkorrektur</a>).</p>
+
+<div class="quiz" data-id="post-1" data-answer="2">
+<p>Zwei Zustände unterscheiden sich nur um eine globale Phase, |ψ⟩ und −|ψ⟩. Kann irgendeine Messung sie unterscheiden?</p>
+<ol><li>Ja, eine Messung in der X-Basis</li><li>Ja, durch Interferenz mit einem anderen Qubit</li><li>Nein: Sie sind derselbe physikalische Zustand</li></ol>
+<p class="quiz__why">Alle Wahrscheinlichkeiten ⟨ψ|P|ψ⟩ bleiben bei einer globalen Phase unverändert. Physikalisch sind nur relative Phasen zwischen Komponenten.</p>
+</div>
+<div class="quiz" data-id="post-2" data-type="number" data-answer="32" data-tol="0">
+<p>Welche Dimension hat der Zustandsraum von 5 Qubits?</p>
+<p class="quiz__why">2 × 2 × 2 × 2 × 2 = 2<sup>5</sup> = 32.</p>
+</div>
+<div class="quiz" data-id="post-3" data-answer="0">
+<p>Ein Qubit in (|0⟩ + |1⟩)/√2 wird gemessen und liefert 1. In welchem Zustand ist es direkt nach der Messung?</p>
+<ol><li>|1⟩</li><li>(|0⟩ + |1⟩)/√2</li><li>|0⟩</li><li>(|0⟩ − |1⟩)/√2</li></ol>
+<p class="quiz__why">Nach Postulat 4 wird der Zustand zur normierten Projektion auf das Ergebnis: |1⟩. Eine zweite Messung liefert wieder 1.</p>
+</div>
+<div class="quiz" data-id="post-4" data-answer="1">
+<p>Welches Postulat liefert Paulis Ausschließungsprinzip?</p>
+<ol><li>Entwicklung</li><li>Identische Teilchen: Fermionenzustände sind antisymmetrisch</li><li>Messung</li><li>Zusammengesetzte Systeme</li></ol>
+<p class="quiz__why">Ein antisymmetrischer Zustand zweier Fermionen im selben Einteilchenzustand ist null.</p>
+</div>

@@ -1,0 +1,56 @@
+title: Skalarprodukte, Projektoren und Basiswechsel
+lead: Das Skalarprodukt misst, wie stark sich zwei Zustände überlappen. Mit ihm kommen Projektoren, die Vollständigkeitsrelation und die Regel für den Basiswechsel, die Alltagswerkzeuge jeder quantenmechanischen Rechnung.
+
+<h2>Das Skalarprodukt in n Dimensionen</h2>
+<p>Ein Zustand von n Qubits ist ein Vektor mit N = 2<sup>n</sup> komplexen Einträgen. Das Skalarprodukt zweier solcher Vektoren verallgemeinert den Fall mit zwei Einträgen aus <a href="vectors.html">Vektoren und Dirac-Notation</a>:</p>
+<div class="eq">⟨ψ|φ⟩ = ψ<sub>0</sub>* φ<sub>0</sub> + ψ<sub>1</sub>* φ<sub>1</sub> + … + ψ<sub>N−1</sub>* φ<sub>N−1</sub></div>
+<p>Es hat drei Eigenschaften, und jeder Raum mit einem solchen Produkt (und ohne Löcher, eine technische Bedingung) ist ein <b>Hilbertraum</b>:</p>
+<ul>
+  <li>Konjugierte Symmetrie: ⟨φ|ψ⟩ = ⟨ψ|φ⟩*.</li>
+  <li>Linearität im Ket: ⟨ψ|(a|φ⟩ + b|χ⟩) = a⟨ψ|φ⟩ + b⟨ψ|χ⟩.</li>
+  <li>Positivität: ⟨ψ|ψ⟩ ≥ 0, und 0 nur für den Nullvektor.</li>
+</ul>
+<p>Die Konjugation ist wesentlich. Ohne sie wäre die „Länge“ von (( 1; i )) gleich 1 + i² = 0.</p>
+
+<h2>Die Cauchy-Schwarz-Ungleichung</h2>
+<div class="eq">|⟨ψ|φ⟩|² ≤ ⟨ψ|ψ⟩ ⟨φ|φ⟩</div>
+<p>Für normierte Zustände besagt das |⟨ψ|φ⟩|² ≤ 1, und deshalb ist der Überlapp eine Wahrscheinlichkeit. Gleichheit gilt genau dann, wenn die beiden Vektoren Vielfache voneinander sind: derselbe physikalische Zustand. Die Unschärferelation im nächsten Modul ist Cauchy-Schwarz, angewandt auf zwei Operatoren.</p>
+
+<h2>Äußere Produkte und Projektoren</h2>
+<p>Ein Ket mal ein Bra, in dieser Reihenfolge, ist eine Matrix: das <b>äußere Produkt</b>.</p>
+<div class="eq">|0⟩⟨0| = [[1 0; 0 0]]   |1⟩⟨1| = [[0 0; 0 1]]   |0⟩⟨1| = [[0 1; 0 0]]</div>
+<p>Für ein normiertes |φ⟩ ist die Matrix P = |φ⟩⟨φ| der <b>Projektor</b> auf |φ⟩: P|ψ⟩ = |φ⟩⟨φ|ψ⟩ behält den Anteil von |ψ⟩ entlang |φ⟩ und verwirft den Rest. Zweimal projizieren ist dasselbe wie einmal, P² = P. Eine Messung wird in der Quantenmechanik durch Projektoren beschrieben: Die Wahrscheinlichkeit des Ergebnisses φ ist ⟨ψ|P|ψ⟩ = |⟨φ|ψ⟩|², und danach ist der Zustand P|ψ⟩, normiert.</p>
+
+<h2>Vollständigkeit</h2>
+<p>Für jede Orthonormalbasis |e<sub>0</sub>⟩, …, |e<sub>N−1</sub>⟩ addieren sich die Projektoren zur Identität:</p>
+<div class="eq">Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>| = I</div>
+<p>Diese „Zerlegung der Eins“ ist der meistbenutzte Trick der Quantenmechanik: Füge sie irgendwo ein, und ein Vektor zerfällt in seine Komponenten, |ψ⟩ = Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>|ψ⟩. Aus demselben Grund addieren sich die Wahrscheinlichkeiten einer Messung zu 1: Σ |⟨e<sub>k</sub>|ψ⟩|² = ⟨ψ|I|ψ⟩ = 1.</p>
+
+<h2>Basiswechsel</h2>
+<p>Derselbe Zustand hat in verschiedenen Basen verschiedene Komponenten. In der Basis |+⟩ = (|0⟩ + |1⟩)/√2, |−⟩ = (|0⟩ − |1⟩)/√2 sind die Komponenten von |ψ⟩ = α|0⟩ + β|1⟩</p>
+<div class="eq">⟨+|ψ⟩ = (α + β)/√2   ⟨−|ψ⟩ = (α − β)/√2</div>
+<p>Die Matrix, die alte Komponenten in neue verwandelt, hat die Bras der neuen Basis als Zeilen. Für die ±-Basis ist es die Hadamard-Matrix H. Deshalb misst ein Quantencomputer, der nur in der Rechenbasis messen kann, in der X-Basis, indem er zuerst H anwendet.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="|−⟩ in der X-Basis gemessen: immer der zweite Basiszustand"></div>
+<p>Die ersten beiden Gatter präparieren |−⟩ = Z H|0⟩. Das letzte H wechselt in die ±-Basis, in der |−⟩ der zweite Basisvektor ist: Das Ergebnis ist immer 1.</p>
+
+<h2>Gram-Schmidt</h2>
+<p>Aus jeder Menge unabhängiger Vektoren lässt sich eine Orthonormalbasis bauen: Nimm den ersten und normiere ihn; ziehe vom zweiten seine Projektion auf den ersten ab und normiere; ziehe vom dritten seine Projektionen auf die ersten beiden ab; und so weiter. In der Quantenchemie werden so überlappende Orbitale in eine orthonormale Menge verwandelt, bevor sie zu Qubits werden (Modul 7).</p>
+
+<div class="quiz" data-id="ip-1" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Wie groß ist |⟨+|0⟩|², die Wahrscheinlichkeit, im Zustand |+⟩ den Zustand |0⟩ zu finden?</p>
+<p class="quiz__why">⟨+|0⟩ = 1/√2, also ist die Wahrscheinlichkeit ½.</p>
+</div>
+<div class="quiz" data-id="ip-2" data-answer="1">
+<p>Was davon gilt für jeden Projektor P = |φ⟩⟨φ| mit normiertem |φ⟩?</p>
+<ol><li>P ist unitär</li><li>P² = P</li><li>P hat die Determinante 1</li><li>P = I</li></ol>
+<p class="quiz__why">P² = |φ⟩⟨φ|φ⟩⟨φ| = |φ⟩⟨φ|, weil ⟨φ|φ⟩ = 1. Ein Projektor in zwei Dimensionen hat die Eigenwerte 1 und 0, ist also weder unitär noch von Determinante 1.</p>
+</div>
+<div class="quiz" data-id="ip-3" data-type="number" data-answer="0" data-tol="0">
+<p>Wie groß ist das „Längenquadrat“ des Vektors (( 1; i )), wenn man das Konjugieren vergisst, also 1·1 + i·i?</p>
+<p class="quiz__why">1 + i² = 0: Ein Vektor ungleich null hätte die Länge null. Mit Konjugation 1 + (−i)(i) = 2.</p>
+</div>
+<div class="quiz" data-id="ip-4" data-answer="0">
+<p>Welche Komponenten hat |1⟩ in der ±-Basis?</p>
+<ol><li>1/√2 und −1/√2</li><li>1/√2 und 1/√2</li><li>0 und 1</li><li>1 und 0</li></ol>
+<p class="quiz__why">⟨+|1⟩ = 1/√2 und ⟨−|1⟩ = −1/√2, also |1⟩ = (|+⟩ − |−⟩)/√2.</p>
+</div>

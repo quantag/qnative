@@ -1,0 +1,49 @@
+title: Unschärfe
+lead: Zwei Observablen, die nicht kommutieren, können nicht beide scharf sein. Die Unschärferelation folgt in drei Zeilen aus den Regeln, die du schon kennst, und ein Qubit zeigt sie in ihrer einfachsten Form.
+
+<h2>Streuung einer Messung</h2>
+<p>Miss eine Observable A viele Male am selben Zustand |ψ⟩. Der Mittelwert ist ⟨A⟩ = ⟨ψ|A|ψ⟩. Die Streuung ist die Standardabweichung</p>
+<div class="eq">ΔA = √( ⟨A²⟩ − ⟨A⟩² )</div>
+<p>ΔA = 0 gilt genau dann, wenn |ψ⟩ ein Eigenvektor von A ist: Dann liefert jede Messung dasselbe Ergebnis.</p>
+
+<h2>Die Robertson-Relation</h2>
+<p>Für je zwei Observablen A und B und jeden Zustand gilt</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨[A, B]⟩|</div>
+<p>wobei [A, B] = AB − BA der Kommutator ist. Howard Robertson bewies sie 1929. Der Beweis ist die Cauchy-Schwarz-Ungleichung aus <a href="inner-product.html">Skalarprodukte, Projektoren und Basiswechsel</a>, angewandt auf die Vektoren (A − ⟨A⟩)|ψ⟩ und (B − ⟨B⟩)|ψ⟩, deren Längen ΔA und ΔB sind.</p>
+<p>Für Ort und Impuls ist [x, p] = iħ, und die Relation wird zu Heisenbergs Δx · Δp ≥ ħ/2. Kommutieren A und B, ist die rechte Seite null: Es gibt Zustände, in denen beide scharf sind, ihre gemeinsamen Eigenvektoren.</p>
+
+<h2>Die Unschärfe eines Qubits</h2>
+<p>Die Pauli-Matrizen kommutieren nicht: [X, Z] = −2iY. Für ein Qubit liefert Robertson ΔX · ΔZ ≥ |⟨Y⟩|. Für Qubits gilt eine stärkere und einfachere Aussage:</p>
+<div class="eq">⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1</div>
+<p>Die drei Mittelwerte sind die Koordinaten des Bloch-Vektors (<a href="bloch-sphere.html">Die Bloch-Kugel</a>), und seine Länge ist höchstens 1. Ist ⟨Z⟩ = ±1 (scharf in der Z-Basis), dann ist ⟨X⟩ = ⟨Y⟩ = 0: völlig zufällig in der X- und der Y-Basis. Kippe den Zustand, und du tauschst Schärfe in Z gegen Schärfe in X.</p>
+<div class="qsim" data-circuit="ry 0 pi/4" data-title="Um 45° gekippt: teilweise scharf in Z"></div>
+<div class="qsim" data-circuit="ry 0 pi/4; h 0" data-title="Derselbe Zustand, in der X-Basis gemessen"></div>
+<p>In der Z-Basis liefert dieser Zustand 0 mit Wahrscheinlichkeit cos²(22,5°) ≈ 85 %; in der X-Basis ebenfalls 85 % für 0. Keine der beiden ist scharf. Setze den Winkel auf 0, und Z wird scharf, während X zur Münze wird; setze ihn auf pi/2, und es ist umgekehrt.</p>
+
+<h2>Energie und Zeit</h2>
+<p>Oft wird eine Relation ΔE · Δt ≳ ħ/2 zitiert, aber die Zeit ist in der Quantenmechanik keine Observable, und die Relation hat eine andere Bedeutung: Ein Zustand, der sich in der Zeit Δt merklich ändert, muss eine Energiestreuung von mindestens etwa ħ/(2Δt) haben (Mandelstam und Tamm, 1945). Für einen Quantencomputer setzt das eine Geschwindigkeitsgrenze: Ein Gatter, das ein Qubit in der Zeit t umklappt, braucht eine Ansteuerung mit einer Energie der Größenordnung ħ/t. Es erklärt auch, warum kurzlebige angeregte Zustände breite Spektrallinien haben.</p>
+
+<h2>Was Unschärfe nicht ist</h2>
+<ul>
+  <li>Sie ist keine Störung durch eine ungeschickte Messung. Heisenbergs erste Erklärung benutzte ein Mikroskop, das dem Elektron einen Stoß versetzt, aber die Relation gilt für den Zustand selbst, vor jeder Messung.</li>
+  <li>Sie ist keine Unkenntnis eines verborgenen scharfen Werts. Die Experimente zur Bellschen Ungleichung schließen solche Werte aus (<a href="h-epr-bell.html">EPR, Bell und die Experimente</a>).</li>
+</ul>
+
+<div class="quiz" data-id="unc-1" data-answer="1">
+<p>Wann können zwei Observablen in irgendeinem Zustand gleichzeitig scharf sein?</p>
+<ol><li>Nie</li><li>Wenn sie kommutieren; dann haben sie gemeinsame Eigenvektoren</li><li>Nur für Ort und Impuls</li><li>Wenn ihre Eigenwerte gleich sind</li></ol>
+<p class="quiz__why">Kommutierende hermitesche Operatoren haben eine gemeinsame Basis aus Eigenvektoren, und in jedem davon sind beide scharf.</p>
+</div>
+<div class="quiz" data-id="unc-2" data-type="number" data-answer="0" data-tol="0">
+<p>Ein Qubit ist in |0⟩. Wie groß ist ⟨X⟩?</p>
+<p class="quiz__why">|0⟩ = (|+⟩ + |−⟩)/√2: Ergebnisse +1 und −1 mit gleicher Wahrscheinlichkeit, also ⟨X⟩ = 0.</p>
+</div>
+<div class="quiz" data-id="unc-3" data-type="number" data-answer="0.8" data-tol="0.001">
+<p>Ein Qubit hat ⟨Z⟩ = 0,6 und ⟨Y⟩ = 0 und ist in einem reinen Zustand (Bloch-Vektor der Länge 1). Wie groß ist |⟨X⟩|?</p>
+<p class="quiz__why">⟨X⟩² = 1 − 0,36 − 0 = 0,64, also |⟨X⟩| = 0,8.</p>
+</div>
+<div class="quiz" data-id="unc-4" data-answer="2">
+<p>Woraus folgt Δx · Δp ≥ ħ/2?</p>
+<ol><li>Aus der endlichen Größe von Mikroskopen</li><li>Aus der speziellen Relativitätstheorie</li><li>Aus dem Kommutator [x, p] = iħ und der Cauchy-Schwarz-Ungleichung</li><li>Allein aus der Bornschen Regel</li></ol>
+<p class="quiz__why">Es ist die Robertson-Relation für x und p.</p>
+</div>
