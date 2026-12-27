@@ -1,0 +1,62 @@
+title: Sur un vrai ordinateur quantique
+lead: Jusqu’ici, chaque programme de ce livre s’est exécuté sur un simulateur, un calcul exact dans votre navigateur. Une ligne en tête envoie le même programme à un ordinateur quantique d’IBM Quantum.
+
+<h2 id="what-you-need">Ce qu’il vous faut</h2>
+<ol>
+<li>Un compte IBM Cloud gratuit avec une instance d’IBM Quantum Platform, offre « Open ». Elle donne un temps limité d’ordinateur quantique par mois, suffisant pour les petits programmes de ce livre.</li>
+<li>Votre <strong>clé API</strong> et le <strong>CRN</strong> de votre instance, tous deux sur le tableau de bord de <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. La page <a href="ibm.html">Exécuter sur IBM Quantum</a> explique où les trouver.</li>
+</ol>
+<h2 id="the-config-line">La ligne CONFIG</h2>
+<pre><code>10 CONFIG QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::"</code></pre>
+<p><code>CONFIG</code> indique où <code>RUN</code> s’exécute. <code>QPU=IBM</code> signifie IBM Quantum, <code>QPU=SIM</code> (la valeur par défaut) le simulateur. KEY et CRN sont votre compte, et <code>DEVICE="ibm_marrakesh"</code> choisit un autre appareil que celui par défaut. Le programme entier, réglages compris, reste un seul fichier <code>.baq</code>.</p>
+<p>Mettez vos propres valeurs dans le programme ci-dessous et appuyez sur Run. Une tâche peut attendre quelques minutes dans la file d’IBM ; l’éditeur affiche sa progression.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="your API key", CRN="your CRN"
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT A; B
+80 RUN 1000 TIMES</pre>
+<p>La clé ne va qu’à IBM : de votre navigateur vers iam.cloud.ibm.com pour un jeton et vers quantum.cloud.ibm.com pour la tâche. Ne partagez pas un fichier de programme qui contient encore votre clé. Si votre navigateur ne peut pas joindre IBM, le programme <code>basiq</code> de la version de QNative exécute le même fichier sur votre ordinateur.</p>
+<h2 id="reading-the-result">Lire le résultat</h2>
+<p>Un résultat venu d’IBM nomme l’appareil et la tâche, on peut donc toujours le distinguer d’une simulation et le retrouver dans votre compte IBM :</p>
+<pre class="out">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
+   489 x  00
+   478 x  11
+    19 x  01
+    14 x  10</pre>
+<p>(Les nombres sont ici une illustration.) Les résultats qui selon le simulateur n’arrivent jamais, comme 01 et 10 pour les jumeaux, sont le <strong>bruit</strong> de l’appareil : les vrais qubits sont perturbés par leur environnement, et portes et mesures font de petites erreurs. Quelques pour cent sont normaux pour de petits programmes ; les programmes plus longs accumulent davantage de bruit. C’est le principal problème sur lequel travaille aujourd’hui le calcul quantique.</p>
+<h2 id="what-a-device-can-do">Ce qu’un appareil sait faire</h2>
+<p>Le programme s’exécute sur la puce comme un seul circuit dynamique : les portes, les mesures en cours de route, et les portes choisies par <code>IF</code> sur une mesure. Tout ce que le programme affiche est calculé après coup, pour chaque shot, à partir des bits que l’appareil a mesurés. Comme la puce ne peut pas s’arrêter au milieu d’un shot pour attendre le reste du BASIC, trois règles valent pour les lignes avant RUN, et l’éditeur indique la ligne quand l’une est enfreinte :</p>
+<ol>
+<li><strong>Une porte ne dépend de mesures qu’à travers IF</strong> : <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, ou <code>IF A = 1 AND B = 0 THEN ...</code> sur des variables mesurées l’une après l’autre.</li>
+<li><strong>Un IF sur une mesure choisit des portes ou affiche, pas les deux, et ne saute pas avec GOTO.</strong> PRINT et les calculs avec des valeurs mesurées sont libres.</li>
+<li><strong>Les numéros de qubit, les angles, FOR et GOTO ne dépendent pas de mesures</strong>, et MEASURE ne se trouve pas à l’intérieur d’un IF sur une mesure.</li>
+</ol>
+<p>Tout ce que contiennent les chapitres de ce livre respecte ces règles, téléportation comprise. Un programme qui en enfreint une s’exécute quand même sur le simulateur.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="k", CRN="c"
+20 QUBITS 2
+30 MEASURE 0 INTO A
+40 RY 1, A * 90
+50 MEASURE 1 INTO B
+60 RUN 10 TIMES</pre>
+<p>Celui-ci est refusé avant tout envoi : « line 40: on a device, an angle cannot come from a measurement » (sur un appareil, un angle ne peut pas venir d’une mesure).</p>
+<h2 id="what-happens-on-the-way">Ce qui se passe en chemin</h2>
+<p>Les puces d’IBM n’exécutent que leurs quelques portes propres, sur des qubits reliés entre eux. Avant l’envoi d’une tâche, QNative compile le programme pour l’appareil : il choisit des qubits bien calibrés et connectés, et réécrit H, CNOT et les rotations en portes natives de l’appareil. Le <a href="compiling.html">chapitre sur la compilation</a> le montre sur un exemple. Le bouton « Compile to QISA » de l’<a href="basiq/">éditeur</a> montre le programme sous forme d’instructions QNative avant cette étape.</p>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq11-1" data-answer="1">
+<p>Un programme des jumeaux sur IBM Quantum donne 19 fois 01. Quelle est la raison la plus probable ?</p>
+<ol><li>Les qubits n’étaient pas intriqués</li><li>Le bruit de l’appareil</li><li>Une erreur dans BASIQ</li></ol>
+<p class="quiz__why">Le simulateur ne donne jamais 01 pour les jumeaux. Quelques pour cent de tels résultats sur du vrai matériel viennent du bruit.</p>
+</div>
+<div class="quiz" data-id="bq11-2" data-answer="2">
+<p>Quelle ligne peut s’exécuter sur IBM Quantum après <code>MEASURE 0 INTO A</code> ?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">Sur un appareil, une mesure ne peut qu’activer ou désactiver une porte.</p>
+</div>
+<div class="quiz" data-id="bq11-3" data-answer="0">
+<p>Comment distinguer un résultat d’IBM Quantum d’une simulation ?</p>
+<ol><li>Il nomme l’appareil et la tâche</li><li>Il a toujours plus de shots</li><li>Il est toujours à 50:50</li></ol>
+<p class="quiz__why">Chaque tableau indique où il s’est exécuté : « on the simulator », ou IBM Quantum avec l’appareil et le numéro de tâche.</p>
+</div>

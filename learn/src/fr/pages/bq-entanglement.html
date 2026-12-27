@@ -1,0 +1,79 @@
+title: L’intrication
+lead: Deux qubits peuvent être liés de sorte que chacun, seul, soit un parfait tirage à pile ou face, et que pourtant ils soient toujours d’accord. Einstein trouvait cela effrayant. En BASIQ, cela tient en deux lignes.
+
+<h2 id="cnot-a-gate-on-two-qubits">CNOT : une porte sur deux qubits</h2>
+<p><code>CNOT c, t</code> (NON contrôlé, aussi écrit <code>CX</code>) retourne le qubit <strong>cible</strong> t quand le qubit de <strong>contrôle</strong> c vaut 1, et le laisse tranquille quand c vaut 0.</p>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 CNOT 0, 1
+40 MEASURE 0 INTO A : MEASURE 1 INTO B
+50 PRINT A; B</pre>
+<p>Le qubit 0 vaut 1, donc le qubit 1 est retourné : le programme affiche 11. Supprimez la ligne 20 et il affiche 00. Jusqu’ici, CNOT est le « si » de la logique ordinaire.</p>
+<h2 id="twins">Des jumeaux</h2>
+<p>Mettez maintenant d’abord le contrôle en superposition :</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 MEASURE 0 INTO A
+50 MEASURE 1 INTO B
+60 PRINT "Alice: "; A; "  Bob: "; B
+70 RUN 1000 TIMES</pre>
+<pre class="out">1000 runs on the simulator:
+   512 x  Alice: 0  Bob: 0
+   488 x  Alice: 1  Bob: 1</pre>
+<p>Le qubit d’Alice donne 0 ou 1 au hasard, et le qubit de Bob donne toujours la même chose. Les résultats 01 et 10 ne sortent jamais. Les deux qubits sont <strong>intriqués</strong> : ils n’ont plus d’états propres, seulement un état commun, appelé état de Bell.</p>
+<h2 id="no-arrow-for-one-twin">Pas de flèche pour un jumeau</h2>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 SHOW
+50 SHOW 0
+60 SHOW 1</pre>
+<p><code>SHOW</code> montre la paire : 00 et 11, moitié-moitié. <code>SHOW 0</code> montre le qubit 0 seul, et sa flèche a une longueur 0 : elle ne pointe nulle part. Une moitié d’une paire intriquée n’a pas de direction propre. Toute l’information est dans la paire.</p>
+<h2 id="is-it-just-a-hidden-agreement">N’est-ce qu’un accord caché ?</h2>
+<p>Deux gants dans deux boîtes sont aussi « toujours d’accord » : ouvrez-en une, trouvez un gant gauche, et vous savez que l’autre est un droit. L’intrication est-elle la même chose ? Non. En 1964, John Bell a montré que des mesures à des angles différents permettent de les distinguer : des qubits intriqués sont d’accord plus souvent que ne le permet n’importe quel accord caché. Le <a href="game-chsh.html">jeu CHSH</a> vous permet de l’essayer. Avec des gants, le résultat est fixé d’avance ; avec des qubits, non.</p>
+<h2 id="three-and-more">Trois et plus</h2>
+<pre class="baq">10 QUBITS 3
+20 H 0
+30 CNOT 0, 1
+40 CNOT 1, 2
+50 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+60 PRINT A; B; C
+70 RUN 1000 TIMES</pre>
+<p>Trois qubits toujours d’accord : 000 ou 111, jamais autre chose. C’est un état GHZ, du nom de Greenberger, Horne et Zeilinger. Avec une boucle, il grandit jusqu’à la taille que permet l’ordinateur.</p>
+<h2 id="more-gates-on-two-qubits">D’autres portes sur deux qubits</h2>
+<ul>
+<li><code>CZ a, b</code> change la phase quand les deux qubits valent 1. Elle est symétrique : peu importe lequel est le contrôle.</li>
+<li><code>SWAP a, b</code> échange les états de deux qubits.</li>
+</ul>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 SWAP 0, 1
+40 MEASURE 0 INTO A : MEASURE 1 INTO B
+50 PRINT A; B</pre>
+<h2 id="your-turn">À vous</h2>
+<p>Créez une paire toujours en <em>désaccord</em> : quand Alice lit 0, Bob lit 1, et inversement. Une porte de plus que pour les jumeaux suffit.</p>
+<details class="answer"><summary>Une solution</summary>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 X 1
+50 MEASURE 0 INTO A : MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq8-1" data-answer="0" data-type="number" data-tol="0">
+<p>Le programme des jumeaux s’exécute 1000 fois. Dans combien de shots Alice lit-elle 0 et Bob 1 ?</p>
+<p class="quiz__why">L’état de Bell ne contient que 00 et 11. Les résultats 01 et 10 ne sortent jamais.</p>
+</div>
+<div class="quiz" data-id="bq8-2" data-answer="1">
+<p>Le qubit 0 vaut 0 et le qubit 1 vaut 1. Que valent-ils après <code>CNOT 0, 1</code> ?</p>
+<ol><li>1 et 1</li><li>0 et 1</li><li>0 et 0</li></ol>
+<p class="quiz__why">Le contrôle, le qubit 0, vaut 0 : rien n’est retourné.</p>
+</div>
+<div class="quiz" data-id="bq8-3" data-answer="2">
+<p>Que montre SHOW 0 pour un qubit d’une paire intriquée ?</p>
+<ol><li>Une flèche vers le pôle nord</li><li>Une flèche vers l’équateur</li><li>Une flèche de longueur 0</li></ol>
+<p class="quiz__why">Une moitié d’une paire de Bell n’a pas de direction propre : son vecteur de Bloch est nul.</p>
+</div>

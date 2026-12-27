@@ -1,0 +1,59 @@
+title: Mesurer, puis décider : la téléportation
+lead: Un programme peut mesurer un qubit en cours de route et choisir ses portes suivantes d’après le résultat. Grâce à cela, Alice peut envoyer à Bob l’état d’un qubit avec deux bits ordinaires et une paire intriquée.
+
+<h2 id="if-on-a-measurement">IF sur une mesure</h2>
+<p>Une valeur mesurée est une variable ordinaire, donc un IF peut décider quelle porte vient ensuite :</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 MEASURE 0 INTO A
+40 IF A = 1 THEN X 1
+50 MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+<p>Le qubit 1 recopie la pièce du qubit 0 : le résultat est 00 ou 11. La différence avec les jumeaux du chapitre sur l’<a href="bq-entanglement.html">intrication</a>, c’est qu’ici le qubit 0 est mesuré d’abord et que la porte sur le qubit 1 est choisie ensuite. Sur un ordinateur quantique, cela s’appelle <strong>feed-forward</strong> ou circuit dynamique : la puce mesure, un contrôleur électronique lit le bit et décide en quelques microsecondes s’il applique la porte, pendant que les autres qubits attendent.</p>
+<h2 id="teleportation">La téléportation</h2>
+<p>Alice a un qubit dans un certain état, ici créé avec <code>RY 0, 60</code>. Elle veut que Bob ait cet état. Elle ne peut pas le mesurer et envoyer le résultat : une mesure ne donne que 0 ou 1 et détruit le reste. La téléportation quantique, découverte en 1993, y parvient avec une paire intriquée :</p>
+<pre class="baq">10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</pre>
+<p>Pas à pas :</p>
+<ol>
+<li><strong>Ligne 30.</strong> Le qubit 0 est l’état d’Alice. Personne n’a besoin de le connaître ; les 60 degrés servent seulement à vérifier le résultat.</li>
+<li><strong>Ligne 40.</strong> Les qubits 1 et 2 deviennent une paire intriquée. Le qubit 1 est la moitié d’Alice, le qubit 2 celle de Bob, qui peut être loin.</li>
+<li><strong>Lignes 50 et 60.</strong> Alice intrique son état avec sa moitié de la paire et mesure ses deux qubits. Elle obtient deux bits, M1 et M2, chacun 0 ou 1 au hasard. L’état de son qubit a maintenant disparu de son côté.</li>
+<li><strong>Lignes 70 et 80.</strong> Alice envoie les deux bits à Bob par un canal ordinaire, un appel téléphonique ou une radio. Selon leur valeur, Bob applique X, Z, les deux ou rien. Après cela, son qubit est exactement dans l’état d’Alice.</li>
+<li><strong>Lignes 90 à 110.</strong> Une vérification : tourner le qubit de Bob de −60 degrés doit donner 0 si l’état est arrivé.</li>
+</ol>
+<p>Sur le simulateur, chacun des 1000 shots affiche « arrived » (arrivé). Supprimez la ligne 70 ou 80 et voyez combien sont perdus (« lost »).</p>
+<h2 id="what-teleportation-is-not">Ce que la téléportation n’est pas</h2>
+<p>Rien ne voyage plus vite que la lumière. Le qubit de Bob est inutile tant que les deux bits ne sont pas arrivés, et ils ne voyagent pas plus vite que n’importe quel message. L’original d’Alice est détruit par sa mesure, donc l’état est déplacé, pas copié : le <a href="no-cloning.html">théorème de non-clonage</a> interdit les copies. Et seul un état est envoyé, jamais de la matière. La téléportation sert dans les réseaux quantiques et à l’intérieur des ordinateurs quantiques pour déplacer des états entre des qubits qui ne sont pas voisins.</p>
+<p>Le jeu <a href="game-teleport.html">Téléportation</a> vous fait jouer Bob, en choisissant vous-même les corrections.</p>
+<h2 id="your-turn">À vous</h2>
+<p>Téléportez un autre état : remplacez les deux 60 des lignes 30 et 90 par 140 (et −140). Arrive-t-il toujours dans tous les shots ? Changez maintenant seulement la ligne 30 en 140 et laissez la ligne 90 à −60. Quelle fraction arrive à peu près ?</p>
+<details class="answer"><summary>Réponse</summary>
+<p>Avec des angles assortis, chaque shot arrive, quel que soit l’angle. Avec 140 et −60, le qubit de Bob est tourné de 80 degrés depuis 0, donc il lit 0 avec la probabilité cos²(40°) ≈ 0,59 : environ 590 shots affichent « arrived ».</p>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq10-1" data-answer="2" data-type="number" data-tol="0">
+<p>Combien de bits ordinaires Alice envoie-t-elle à Bob lors de la téléportation ?</p>
+<p class="quiz__why">M1 et M2 : deux bits, quel que soit l’état.</p>
+</div>
+<div class="quiz" data-id="bq10-2" data-answer="2">
+<p>Pourquoi la téléportation ne peut-elle pas envoyer un message plus vite que la lumière ?</p>
+<ol><li>Parce que les qubits sont trop lents</li><li>Parce que l’intrication se rompt sur de longues distances</li><li>Parce que Bob a besoin des deux bits d’Alice, qui voyagent comme un message ordinaire</li></ol>
+<p class="quiz__why">Sans les corrections, le qubit de Bob est aléatoire. Les bits qui lui indiquent les corrections ne voyagent pas plus vite que la lumière.</p>
+</div>
+<div class="quiz" data-id="bq10-3" data-answer="0">
+<p>Après la téléportation, que reste-t-il de l’état original d’Alice de son côté ?</p>
+<ol><li>Rien : sa mesure l’a détruit</li><li>Une copie</li><li>La moitié</li></ol>
+<p class="quiz__why">L’état est déplacé, pas copié. La mécanique quantique interdit de copier un état inconnu.</p>
+</div>
