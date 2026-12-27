@@ -1,0 +1,46 @@
+title: Rauschen und Fehlerkorrektur
+lead: Echte Qubits machen Fehler, millionenfach häufiger als Transistoren. Diese Lektion benennt die Fehler, zeigt, wie sie einen Schaltkreis begrenzen, und stellt die Idee vor, die große Quantencomputer trotzdem möglich macht.
+
+<h2>Woher die Fehler kommen</h2>
+<table class="data">
+  <tr><th>Fehler</th><th>was passiert</th><th>gemessen durch</th></tr>
+  <tr><td>Relaxation</td><td>ein Qubit in |1⟩ verliert seine Energie und fällt nach |0⟩</td><td>die Zeit T1</td></tr>
+  <tr><td>Dephasierung</td><td>die relative Phase einer Superposition driftet zufällig</td><td>die Zeit T2</td></tr>
+  <tr><td>Gatterfehler</td><td>ein Puls dreht den Zustand etwas zu weit oder stört einen Nachbarn</td><td>Fehler pro Gatter</td></tr>
+  <tr><td>Auslesefehler</td><td>eine 1 wird als 0 gemeldet oder umgekehrt</td><td>Fehler pro Messung</td></tr>
+  <tr><td>Übersprechen, Leckage, Verlust</td><td>Qubits stören einander, verlassen die zwei Niveaus oder verschwinden</td><td>hängt von der Plattform ab</td></tr>
+</table>
+<p>Die ersten beiden sind <a href="superposition.html">Dekohärenz</a>: Die Umgebung erfährt etwas über das Qubit. Auf der <a href="bloch-sphere.html">Bloch-Kugel</a> schrumpft der Pfeil zur Achse hin und driftet dann zum Nordpol.</p>
+
+<h2>Wie sich Fehler summieren</h2>
+<p>Wenn jedes Gatter mit der Wahrscheinlichkeit p fehlschlägt, läuft ein Schaltkreis aus N Gattern mit der Wahrscheinlichkeit</p>
+<div class="eq">(1 − p)<sup>N</sup> ≈ e<sup>−pN</sup></div>
+<p>ganz ohne Fehler durch. Mit p = 0,001 gelingen tausend Gatter in 37 % der Fälle und zehntausend fast nie. Nützliche Algorithmen brauchen Millionen bis Milliarden Gatter. Bessere Qubits allein schließen diese Lücke nicht.</p>
+<p><b>Fehlerminderung</b> hilft ein wenig: Man führt Varianten des Schaltkreises aus und korrigiert die Mittelwerte nachträglich. Das kostet viel mehr Durchläufe und skaliert nicht auf lange Schaltkreise. Die eigentliche Antwort ist Fehlerkorrektur.</p>
+
+<h2>Die Idee der Fehlerkorrektur</h2>
+<p>Klassisch schützt man ein Bit, indem man es wiederholt, 0 als 000 und 1 als 111, und die Mehrheit nimmt. Drei Hindernisse scheinen das für Qubits zu verbieten: Ein Zustand <a href="no-cloning.html">lässt sich nicht kopieren</a>, ihn zu messen zerstört ihn, und Fehler sind kontinuierlich statt einfacher Umklappungen. Alle drei lassen sich umgehen.</p>
+<p>Der <b>Bitflip-Code</b> speichert ein Qubit in dreien. Zwei CX-Gatter machen aus <span class="math">α|0⟩ + β|1⟩</span> den verschränkten Zustand</p>
+<div class="eq">α|000⟩ + β|111⟩</div>
+<p>Das sind keine drei Kopien. Nehmen wir nun an, ein X-Fehler trifft eines der drei. Man kann herausfinden, welches, ohne α oder β zu erfahren, indem man nur fragt, ob benachbarte Qubits übereinstimmen. Diese Ja-Nein-Fragen heißen das <b>Syndrom</b>. Die Antwort nennt das umgeklappte Qubit, und es wird zurückgeklappt.</p>
+<p>Im Schaltkreis unten hält Qubit 0 einen Zustand mit 23 % Wahrscheinlichkeit für 1. Die Zeilen 2 und 3 kodieren ihn, Zeile 4 ist der Fehler, die Zeilen 5 und 6 dekodieren, und das letzte Gatter repariert Qubit 0, wenn beide Helfer melden, dass es getroffen wurde. Die 23 % überleben. Verschiebe den Fehler auf ein anderes Qubit oder entferne ihn.</p>
+<div class="qsim" data-circuit="ry 0 1.0; cx 0 1; cx 0 2; x 0; cx 0 1; cx 0 2; ccx 1 2 0" data-title="Hier ausführen: das letzte Bit jedes Ergebnisses ist Qubit 0"></div>
+<p>Ein Code gegen Phasenfehler ist dieselbe Konstruktion in der Basis |+⟩, |−⟩. Die Kombination beider schützt gegen jeden Fehler auf einem Qubit, weil jeder Fehler eine Kombination aus Bitflip, Phasenflip und beidem ist. Erst die Messung des Syndroms macht aus einem kleinen kontinuierlichen Fehler einen dieser Fehler oder gar keinen.</p>
+
+<h2>Die Schwelle</h2>
+<p>Fehlerkorrektur fügt Qubits und Gatter hinzu, die selbst fehlerhaft sind. Sie hilft nur, wenn die physikalische Fehlerrate unter einer <b>Schwelle</b> liegt, rund ein Prozent für den besten bekannten Code, den Oberflächencode. Darunter wird das logische Qubit mit wachsendem Code immer besser, und zwar exponentiell.</p>
+<p>Der Preis ist die Größe. Je nach Fehlerraten und Code braucht ein gutes logisches Qubit etwa hundert bis einige tausend physikalische Qubits, und ein großer Algorithmus braucht hunderte oder tausende logische Qubits.</p>
+<p>Experimente haben die Linie überschritten: Logische Qubits, deren Fehler sinkt, wenn der Code wächst, wurden auf mehreren Plattformen gezeigt. Daraus Maschinen mit vielen logischen Qubits zu machen, ist die zentrale technische Aufgabe des Gebiets. <a href="stabilizers.html">Modul 8</a> geht auf die Codes ein.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Funktion <a href="https://docs.qnative.site/functions/qec.html">QEC</a> führt fehlerkorrigierende Codes aus und meldet logische Fehlerraten, sodass du eine Schwelle mit deinen eigenen Zahlen sehen kannst.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Jedes Gatter schlägt mit der Wahrscheinlichkeit 0,005 fehl. Wie groß ist die Chance, dass ein Schaltkreis aus 200 Gattern fehlerfrei bleibt?
+    <details class="answer"><summary>Antwort</summary>0,995²⁰⁰ ≈ e⁻¹ ≈ 37 %.</details></li>
+  <li>Warum verletzt <span class="math">α|000⟩ + β|111⟩</span> das No-Cloning-Theorem nicht?
+    <details class="answer"><summary>Antwort</summary>Drei Kopien wären das Produkt (α|0⟩ + β|1⟩)⊗3, das acht Terme hat. Der kodierte Zustand ist verschränkt und hat zwei.</details></li>
+  <li>Im Bitflip-Code treffen X-Fehler zwei der drei Qubits. Was passiert?
+    <details class="answer"><summary>Antwort</summary>Die Mehrheit ist jetzt falsch. Die Korrektur klappt auch das dritte Qubit um, und der logische Zustand ist umgeklappt: ein unentdeckter logischer Fehler. Der Code behandelt nur einen Fehler auf einmal.</details></li>
+</ol>

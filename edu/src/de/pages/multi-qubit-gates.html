@@ -1,0 +1,41 @@
+title: Gatter auf vielen Qubits und universelle Sätze
+lead: Eine Handvoll Gatter reicht, um jede Quantenrechnung aufzubauen. Diese Lektion ergänzt die Gatter mit mehr als einer Steuerung, zeigt, wie Gatter aus anderen Gattern entstehen, und sagt, welche Sätze vollständig sind.
+
+<h2>Gesteuerte Gatter</h2>
+<p>Ein <b>gesteuertes</b> Gatter wendet ein Ein-Qubit-Gatter U nur in dem Teil des Zustands auf das Ziel an, in dem die Steuerung 1 ist. CX ist das gesteuerte X, CZ das gesteuerte Z. Als Matrix, mit der Steuerung als erstem Qubit:</p>
+<div class="eq">gesteuertes U = [[I 0; 0 U]]</div>
+<p>Die Steuerung wird nicht gemessen. Ist sie in einer Superposition, geschieht beides in Superposition, und die beiden Qubits werden <a href="entanglement.html">verschränkt</a>.</p>
+<p>CZ hat eine angenehme Eigenschaft: Es ändert nur das Vorzeichen von |11⟩, deshalb ist es egal, welches Qubit Steuerung heißt.</p>
+
+<h2>Gatter aus Gattern bauen</h2>
+<p>Weil <span class="math">HZH = X</span> gilt, ist ein CZ zwischen zwei H-Gattern auf dem Ziel ein CX. Geräte, deren natives Zwei-Qubit-Gatter CZ ist, bilden jedes CX auf diese Weise:</p>
+<div class="qsim" data-circuit="x 0; h 1; cz 0 1; h 1" data-title="Hier ausführen: H, CZ, H wirkt wie cx 0 1"></div>
+<p>Drei CX-Gatter in wechselnder Richtung tauschen die Zustände zweier Qubits. Das ist das SWAP-Gatter, und genau das fügt ein Compiler ein, wenn zwei Qubits keine Nachbarn sind:</p>
+<div class="qsim" data-circuit="x 0; cx 0 1; cx 1 0; cx 0 1" data-title="Hier ausführen: die 1 wandert von Qubit 0 zu Qubit 1"></div>
+
+<h2>Das Toffoli-Gatter</h2>
+<p><code>ccx</code>, das Toffoli-Gatter, klappt das Ziel nur um, wenn beide Steuerungen 1 sind. Auf Basiszuständen berechnet es das UND zweier Bits in ein drittes. Damit, und mit X als NICHT, lässt sich jede klassische Logikschaltung auf einem Quantencomputer ausführen, und zwar umkehrbar. So werden die Arithmetik im Shor-Algorithmus und die Orakel des Grover-Algorithmus gebaut.</p>
+<div class="qsim" data-circuit="x 0; x 1; ccx 0 1 2" data-title="Hier ausführen: entferne eines der X-Gatter, und das Ziel bleibt 0"></div>
+<p>Kein Gerät hat ein natives Toffoli-Gatter. Es wird in Ein- und Zwei-Qubit-Gatter übersetzt: Die Standardform verwendet 6 CX-Gatter und 7 T-Gatter. Gatter mit mehr Steuerungen kosten noch mehr, deshalb zählt die Anzahl der Steuerungen in jeder Abschätzung.</p>
+
+<h2>Universelle Sätze</h2>
+<p>Ein Satz von Gattern ist <b>universell</b>, wenn sich jede unitäre Abbildung auf beliebig vielen Qubits daraus bauen lässt, mit jeder gewünschten Genauigkeit.</p>
+<ul>
+  <li><b>Alle Ein-Qubit-Drehungen plus CX</b> ist universell, und zwar exakt. In diesem Satz werden Schaltkreise üblicherweise geschrieben.</li>
+  <li><b>H, T und CX</b> ist ebenfalls universell, obwohl der Satz endlich ist. Drehungen um beliebige Winkel werden durch lange Wörter aus H und T angenähert, und die Länge wächst nur langsam mit der Genauigkeit (der Satz von Solovay-Kitaev).</li>
+</ul>
+<p>Verschränkende Gatter sind unverzichtbar: Ohne sie sind n Qubits n getrennte Pfeile, und das ist leicht zu simulieren.</p>
+
+<h2>Clifford-Gatter, und warum T besonders ist</h2>
+<p>Die Gatter H, S und CX erzeugen die <b>Clifford-Gruppe</b>. Schaltkreise nur aus ihnen können große verschränkte Zustände erzeugen und lassen sich trotzdem effizient auf einem klassischen Computer simulieren (der Satz von Gottesman-Knill). Die ganze Quantenkraft kommt erst durch ein Gatter außerhalb der Gruppe hinzu, etwa T.</p>
+<p>Das zählt in der Praxis. In fehlerkorrigierten Maschinen sind Clifford-Gatter billig und T-Gatter teuer, deshalb gibt man die Kosten eines großen Algorithmus als seine <b>T-Anzahl</b> an.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Was macht <code>cz 0 1</code> mit dem Zustand |+⟩|+⟩? Ist das Ergebnis verschränkt?
+    <details class="answer"><summary>Antwort</summary>Es ergibt (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2. Der Produkttest aus Lektion 1.5 schlägt fehl: ¼ · (−¼) ≠ ¼ · ¼. Er ist verschränkt.</details></li>
+  <li>Wie viele CX-Gatter kostet ein SWAP, und wie viel ein SWAP auf einem Gerät, dessen natives Gatter CZ ist?
+    <details class="answer"><summary>Antwort</summary>Drei CX. Mit CZ: drei CZ und H-Gatter drumherum.</details></li>
+  <li>Ist der Satz {H, S, CX} universell?
+    <details class="answer"><summary>Antwort</summary>Nein. Er erzeugt nur Clifford-Schaltkreise. Mit T wird er universell.</details></li>
+</ol>

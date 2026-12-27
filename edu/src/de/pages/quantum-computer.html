@@ -1,0 +1,51 @@
+title: Was einen Quantencomputer ausmacht
+lead: Ein Quantencomputer ist eine Menge von Qubits, die sich präparieren, durch Gatter verändern und messen lassen und lange genug ungestört bleiben, um eine Rechnung zu beenden. Diese Lektion zeigt, was das verlangt und wofür eine solche Maschine gut ist.
+
+<h2>Das Modell</h2>
+<p>Fast alle Quantencomputer folgen dem <b>Schaltkreismodell</b>, und der Rest dieses Kurses auch:</p>
+<ol>
+  <li>beginne mit n Qubits, alle im Zustand |0⟩;</li>
+  <li>wende eine Folge von Gattern an, jedes eine unitäre Matrix, die auf ein oder zwei Qubits wirkt;</li>
+  <li>miss die Qubits und erhalte n klassische Bits;</li>
+  <li>wiederhole das viele Male, denn ein Durchlauf liefert eine einzige zufällige Stichprobe.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Hier ausführen: ein ganzes Quantenprogramm in drei Gattern"></div>
+<p>Zwischen dem ersten und dem dritten Schritt ist der Zustand ein Vektor mit 2<sup>n</sup> Amplituden (<a href="tensor-product.html">das Tensorprodukt</a>). Der Computer zeigt diesen Vektor nie. Ein Algorithmus muss die Amplituden so anordnen, dass die wenigen Bits, die man tatsächlich erhält, die gewünschten sind.</p>
+
+<h2>Fünf Anforderungen</h2>
+<p>Im Jahr 2000 listete der Physiker David DiVincenzo auf, was ein physikalisches System braucht, um als Quantencomputer zu dienen. Die Liste prägt das Gebiet bis heute:</p>
+<table class="data">
+  <tr><th></th><th>Anforderung</th><th>was sie in der Praxis bedeutet</th></tr>
+  <tr><td>1</td><td>Skalierbare Qubits</td><td>gut definierte Zwei-Zustands-Systeme und ein Weg, viele davon herzustellen</td></tr>
+  <tr><td>2</td><td>Initialisierung</td><td>alle Qubits lassen sich vor einem Durchlauf in |0⟩ bringen</td></tr>
+  <tr><td>3</td><td>Lange Kohärenz</td><td>der Zustand überlebt viel länger, als ein Gatter dauert</td></tr>
+  <tr><td>4</td><td>Ein universeller Satz von Gattern</td><td>Ein-Qubit-Drehungen und mindestens ein verschränkendes Zwei-Qubit-Gatter</td></tr>
+  <tr><td>5</td><td>Messung</td><td>jedes Qubit kann einzeln ausgelesen werden</td></tr>
+</table>
+<p>Die Anforderungen 3 und 4 ziehen in entgegengesetzte Richtungen. Ein Qubit, das sich leicht steuern lässt, ist an die Außenwelt gekoppelt, und gerade die Außenwelt zerstört seinen Zustand. Jede Art von Hardware in der <a href="hardware.html">nächsten Lektion</a> ist ein anderer Kompromiss zwischen beiden.</p>
+
+<h2>Wofür er gut ist</h2>
+<p>Ein Quantencomputer ist kein schnellerer Computer. Für die meisten Alltagsaufgaben bringt er gar keinen Gewinn. Er ist eine andere Art von Maschine, die bei manchen Problemen mit der richtigen Struktur schneller ist:</p>
+<ul>
+  <li><b>Simulation von Quantensystemen</b>: Moleküle, Materialien, Magnete. Das ist der ursprüngliche Zweck und die wahrscheinlichste erste Anwendung (Module 6 und <a href="molecular-hamiltonian.html">7</a>).</li>
+  <li><b>Faktorisierung und diskrete Logarithmen</b>: der Shor-Algorithmus, exponentiell schneller als die besten bekannten klassischen Verfahren, und der Grund, warum die Kryptografie umgestellt wird.</li>
+  <li><b>Suche und Optimierung</b>: Der Grover-Algorithmus bringt einen quadratischen Gewinn. Ob heuristische Verfahren mehr bringen, ist eine offene Frage.</li>
+</ul>
+<p>Das verbreitete Bild „er probiert alle Antworten gleichzeitig aus“ ist falsch. Eine Superposition über alle Antworten liefert bei der Messung eine zufällige Antwort. Der Gewinn entsteht durch Interferenz, und nur Probleme mit nutzbarer Struktur erlauben sie.</p>
+
+<h2>Der klassische Computer drumherum</h2>
+<p>Kein Quantencomputer arbeitet allein. Ein klassischer Computer übersetzt den Schaltkreis in die Gatter des Geräts, sendet die Steuerpulse, sammelt die Ergebnisse und entscheidet oft, was als Nächstes läuft. Programme wie <a href="vqe.html">VQE</a> sind Schleifen zwischen beiden. Ein Quantenprozessor ist deshalb am besten als Beschleuniger neben einem gewöhnlichen Prozessor zu verstehen, so wie eine Grafikkarte.</p>
+
+<h2>Zwei Epochen</h2>
+<p><b>Verrauschte Geräte.</b> Heutige Maschinen haben einige zehn bis einige tausend physikalische Qubits, und jedes Gatter schlägt mit einer Wahrscheinlichkeit zwischen etwa eins zu hundert und eins zu zehntausend fehl. Ein Schaltkreis aus einigen tausend Gattern ist an der Grenze dessen, was noch ein Signal liefert.</p>
+<p><b>Fehlertolerante Geräte.</b> Mit <a href="noise.html">Fehlerkorrektur</a> bilden viele physikalische Qubits ein logisches Qubit, dessen Fehler so selten wie nötig gemacht werden können. Die bekannten Algorithmen mit nachgewiesenem Vorteil, darunter der von Shor, brauchen das. Die ersten logischen Qubits, die ihre physikalischen Bestandteile übertreffen, wurden in Laboren gezeigt, und große Maschinen dieser Art sind das Ziel der Hardware-Fahrpläne.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Ein Gerät hat hervorragende Qubits, aber je zwei davon lassen sich nur gemeinsam messen, nie einzeln. Welche Anforderung ist verletzt?
+    <details class="answer"><summary>Antwort</summary>Die fünfte: die Messung einzelner Qubits.</details></li>
+  <li>Ein Gatter dauert 50 Nanosekunden, und der Zustand überlebt 100 Mikrosekunden. Wie viele Gatter passen ungefähr hinein?
+    <details class="answer"><summary>Antwort</summary>100 µs / 50 ns = 2000 hintereinander. In der Praxis weniger, weil sich Fehler lange vor dem Ende aufsummieren.</details></li>
+  <li>Warum löst eine Superposition aller 2<sup>n</sup> Eingaben nicht jedes Suchproblem auf einmal?
+    <details class="answer"><summary>Antwort</summary>Eine Messung liefert eine zufällige Eingabe. Ohne Interferenz, die die Amplitude der richtigen Antwort vergrößert, ist nichts gewonnen.</details></li>
+</ol>
