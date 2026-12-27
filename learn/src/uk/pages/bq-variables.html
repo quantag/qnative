@@ -1,0 +1,58 @@
+title: Змінні та запитання
+lead: Змінна — це скринька з ім’ям, у якій лежить число. Зі змінними програма запам’ятовує речі, а з INPUT — запитує їх у вас.
+
+<h2 id="a-box-with-a-name">Скринька з ім’ям</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> кладе число 5 у скриньку з назвою <code>APPLES</code> («яблука»). Скрізь, де програма далі пише <code>APPLES</code>, комп’ютер використовує число зі скриньки. Слово <code>LET</code> можна не писати: <code>APPLES = 5</code> робить те саме.</p>
+<p>Імена складаються з латинських літер і цифр і починаються з літери: <code>A</code>, <code>SCORE</code>, <code>M1</code>. Великі й малі літери не розрізняються, тож <code>score</code> і <code>SCORE</code> — одна скринька. Змінна, якій ніколи не надавали значення, містить 0.</p>
+<h2 id="changing-a-variable">Зміна змінної</h2>
+<p><code>=</code> в LET — не <code>=</code> математики. Воно означає «обчисли праву частину, потім поклади результат у скриньку зліва». Тож цей рядок має сенс, хоча в математиці не мав би:</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>Рядок 20 бере 10 зі скриньки, додає 1 і кладе назад 11. Такий підрахунок — одна з найпоширеніших речей у програмах.</p>
+<h2 id="asking-with-input">Запитання з INPUT</h2>
+<p><code>INPUT</code> зупиняє програму, показує запитання і чекає, поки ви введете число. Число потрапляє в змінну.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>Запустіть: під результатом з’явиться поле. Введіть число і натисніть Enter. Текст у лапках — запитання; BASIQ додає знак питання. У BASIQ змінні містять лише числа, тож INPUT просить число.</p>
+<h2 id="a-small-calculator">Маленький калькулятор</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>Спробуйте з 7 і 2. Що станеться, якщо друге число — 0?</p>
+<h2 id="more-arithmetic">Більше арифметики</h2>
+<p>Кілька корисних функцій:</p>
+<ul>
+<li><code>INT(x)</code>: ціла частина, <code>INT(3.7)</code> дорівнює 3.</li>
+<li><code>ABS(x)</code>: без знака, <code>ABS(-2)</code> дорівнює 2.</li>
+<li><code>SQR(x)</code>: квадратний корінь, <code>SQR(16)</code> дорівнює 4.</li>
+<li><code>a MOD b</code>: остача від ділення, <code>17 MOD 5</code> дорівнює 2.</li>
+<li><code>SIN(x)</code> і <code>COS(x)</code> кута в градусах, і <code>PI</code>. Ви знову зустрінете їх із кубітами.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+<h2 id="your-turn">Ваша черга</h2>
+<p>Напишіть програму, що запитує сторону квадрата і друкує його площу та периметр.</p>
+<details class="answer"><summary>Один із розв’язків</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+<h2 id="questions">Запитання</h2>
+<div class="quiz" data-id="bq2-1" data-answer="8" data-type="number" data-tol="0">
+<p>Що надрукує ця програма? <code>10 N = 3</code>, <code>20 N = N + 5</code>, <code>30 PRINT N</code></p>
+<p class="quiz__why">Рядок 20 бере 3 з N, додає 5 і кладе назад 8.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-answer="0" data-type="number" data-tol="0">
+<p>Єдиний рядок програми — <code>10 PRINT TOTAL</code>. Що вона надрукує?</p>
+<p class="quiz__why">Змінна, якій ніколи не надавали значення, містить 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-answer="3" data-type="number" data-tol="0">
+<p>Чому дорівнює <code>23 MOD 4</code>?</p>
+<p class="quiz__why">23 = 5 * 4 + 3: остача 3.</p>
+</div>

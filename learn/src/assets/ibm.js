@@ -6,6 +6,9 @@
 (function () {
   'use strict';
   var API_VERSION = '2026-04-15';
+  /* Ukrainian pages (under /uk/) have <html lang="uk">; U(en, uk) picks the text */
+  var UK = document.documentElement.lang === 'uk';
+  function U(en, uk) { return UK ? uk : en; }
   var KEY = 'learn-ibm';
   function load() {
     try { return JSON.parse(sessionStorage.getItem(KEY) || localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
@@ -21,8 +24,9 @@
 
   var token = null;
   function blocked(where, e) {
-    return new Error('The browser could not reach ' + where + ' (' + (e && e.message || e) + '). If your key is right, IBM does not accept requests ' +
-      'from web pages here (CORS); this site then needs its relay, which is not set up yet.');
+    return new Error(U('The browser could not reach ', 'Браузер не зміг зв’язатися з ') + where + ' (' + (e && e.message || e) + U('). If your key is right, IBM does not accept requests ' +
+      'from web pages here (CORS); this site then needs its relay, which is not set up yet.', '). Якщо ключ правильний, IBM не приймає тут запитів ' +
+      'з вебсторінок (CORS); тоді цьому сайту потрібен ретранслятор, який ще не налаштовано.'));
   }
   function iam(cfg) {
     if (token && token.until > Date.now()) return Promise.resolve(token.value);
@@ -31,7 +35,7 @@
       body: 'grant_type=' + encodeURIComponent('urn:ibm:params:oauth:grant-type:apikey') + '&apikey=' + encodeURIComponent(cfg.apikey)
     }).catch(function (e) { throw blocked('iam.cloud.ibm.com', e); }).then(function (r) {
       return r.json().then(function (j) {
-        if (!r.ok) throw new Error('IBM Cloud refused the API key: ' + (j.errorMessage || r.status));
+        if (!r.ok) throw new Error(U('IBM Cloud refused the API key: ', 'IBM Cloud відхилив ключ API: ') + (j.errorMessage || r.status));
         token = { value: j.access_token, until: Date.now() + 1000 * ((j.expires_in || 3600) - 120) };
         return token.value;
       });
@@ -46,7 +50,7 @@
         .then(function (r) {
           return r.text().then(function (s) {
             var j = null; try { j = JSON.parse(s); } catch (e) {}
-            if (!r.ok) throw new Error('IBM Quantum answered ' + r.status + ' to ' + method + ' ' + path + ': ' + ((j && (j.errors && j.errors[0] && j.errors[0].message || j.message)) || s.slice(0, 200)));
+            if (!r.ok) throw new Error(U('IBM Quantum answered ', 'IBM Quantum відповів ') + r.status + U(' to ', ' на ') + method + ' ' + path + ': ' + ((j && (j.errors && j.errors[0] && j.errors[0].message || j.message)) || s.slice(0, 200)));
             return j;
           });
         });
@@ -66,7 +70,7 @@
       var w = st.trim().split(/[\s,]+/).filter(Boolean);
       if (!w.length || /^(gate|op|operation)$/.test(w[0])) return;
       var g = w[0] === 'cnot' ? 'cx' : w[0] === 'toffoli' ? 'ccx' : w[0], kind = NAMES[g];
-      if (!kind) throw new Error('"' + g + '" does not run on IBM from this page yet; the simulator runs it');
+      if (!kind) throw new Error('"' + g + U('" does not run on IBM from this page yet; the simulator runs it', '" ще не запускається на IBM із цієї сторінки; симулятор його запускає'));
       if (kind === 1 || kind === 2) Q.qubits(w[1]).forEach(function (q) {
         gates.push(kind === 1 ? [g, q] : [g, q, Q.number(w[2])]); n = Math.max(n, q + 1);
       });
@@ -76,7 +80,7 @@
   }
   var lib = null, devices = {};
   function library() {
-    if (!lib) lib = import(new URL('assets/qarm/libqarm.js', document.baseURI).href).then(function (m) {
+    if (!lib) lib = import(new URL((UK ? '../' : '') + 'assets/qarm/libqarm.js', document.baseURI).href).then(function (m) {
       return m.Library.load().then(function (q) { q.onMessage(function () {}); return { q: q, Library: m.Library }; });
     });
     return lib;
@@ -84,29 +88,29 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function runOnIBM(text, shots, say) {
     var cfg = load(), dev = cfg.device || 'ibm_fez', circ, L, id;
-    if (!cfg.apikey || !cfg.crn) return Promise.reject(new Error('Connect your IBM Quantum account first, on the page Run on IBM Quantum.'));
+    if (!cfg.apikey || !cfg.crn) return Promise.reject(new Error(U('Connect your IBM Quantum account first, on the page Run on IBM Quantum.', 'Спершу підключіть свій обліковий запис IBM Quantum на сторінці «Запуск на IBM Quantum».')));
     try { circ = gatesOf(text); } catch (e) { return Promise.reject(e); }
-    say('Loading the compiler…');
+    say(U('Loading the compiler…', 'Завантаження компілятора…'));
     return library().then(function (x) {
       L = x;
       if (devices[dev]) return devices[dev];
-      say('Asking IBM for the layout and calibration of ' + dev + '…');
+      say(U('Asking IBM for the layout and calibration of ', 'Запит до IBM про топологію і калібрування ') + dev + '…');
       return Promise.all([api(cfg, 'GET', '/backends/' + dev + '/configuration'), api(cfg, 'GET', '/backends/' + dev + '/properties')])
         .then(function (r) { devices[dev] = r; return r; });
     }).then(function (r) {
       var job = L.q.ibmJob(circ.qubits, circ.gates, { shots: shots, device: dev, configuration: r[0], properties: r[1] });
-      say('Sending the job (' + job.twoQubitGates + ' two-qubit gates on the device)…');
+      say(U('Sending the job (' + job.twoQubitGates + ' two-qubit gates on the device)…', 'Надсилання задачі (двокубітних гейтів на пристрої: ' + job.twoQubitGates + ')…'));
       return api(cfg, 'POST', '/jobs', job.body);
     }).then(function (j) {
       id = j && j.id;
-      if (!id) throw new Error('IBM did not return a job number');
+      if (!id) throw new Error(U('IBM did not return a job number', 'IBM не повернув номер задачі'));
       var t0 = Date.now();
       function poll() {
         return api(cfg, 'GET', '/jobs/' + id).then(function (s) {
           var st = (s.state && s.state.status) || s.status || '';
           if (/^completed$/i.test(st)) return;
-          if (/^(failed|cancelled)$/i.test(st)) throw new Error('Job ' + id + ': ' + st + ((s.state && s.state.reason) ? ': ' + s.state.reason : ''));
-          say('Job ' + id + ' on ' + dev + ': ' + (st || 'waiting').toLowerCase() + ', ' + Math.round((Date.now() - t0) / 1000) + ' s. The page can stay open; jobs may queue for minutes.');
+          if (/^(failed|cancelled)$/i.test(st)) throw new Error(U('Job ', 'Задача ') + id + ': ' + st + ((s.state && s.state.reason) ? ': ' + s.state.reason : ''));
+          say(U('Job ', 'Задача ') + id + U(' on ', ' на ') + dev + ': ' + (st || U('waiting', 'очікування')).toLowerCase() + ', ' + Math.round((Date.now() - t0) / 1000) + U(' s. The page can stay open; jobs may queue for minutes.', ' с. Сторінку можна лишити відкритою; задачі можуть чекати в черзі хвилинами.'));
           return wait(4000).then(poll);
         });
       }
@@ -120,8 +124,8 @@
   document.querySelectorAll('.qsim').forEach(function (box) {
     var row = box.querySelector('.row'), ta = box.querySelector('textarea'), shotsIn = box.querySelector('input[type=number]');
     if (!row || !ta) return;
-    var b = el('button', '', 'Run on IBM'), out = el('div', 'ibm-out');
-    b.type = 'button'; b.title = 'Run this circuit on a real IBM quantum computer with your own account';
+    var b = el('button', '', U('Run on IBM', 'Запустити на IBM')), out = el('div', 'ibm-out');
+    b.type = 'button'; b.title = U('Run this circuit on a real IBM quantum computer with your own account', 'Запустити цю схему на справжньому квантовому комп’ютері IBM через ваш обліковий запис');
     row.insertBefore(b, row.children[1] || null); box.appendChild(out);
     b.addEventListener('click', function () {
       var shots = Math.max(1, Math.min(4000, +(shotsIn && shotsIn.value) || 1000));
@@ -129,8 +133,8 @@
       var status = el('p', 'note'); out.appendChild(status);
       runOnIBM(ta.value, shots, function (t) { status.textContent = t; }).then(function (r) {
         out.textContent = '';
-        var head = el('p'); head.appendChild(el('span', 'badge badge--hw', r.device + ' · job ' + r.job));
-        head.appendChild(document.createTextNode(' ' + shots + ' shots on IBM hardware. Results that the simulator says never happen are noise.'));
+        var head = el('p'); head.appendChild(el('span', 'badge badge--hw', r.device + U(' · job ', ' · задача ') + r.job));
+        head.appendChild(document.createTextNode(U(' ' + shots + ' shots on IBM hardware. Results that the simulator says never happen are noise.', ' Пострілів на обладнанні IBM: ' + shots + '. Результати, яких за симулятором не буває, — це шум.')));
         out.appendChild(head);
         var bars = el('div', 'bars');
         Object.keys(r.counts).sort(function (a, c) { return r.counts[c] - r.counts[a]; }).slice(0, 32).forEach(function (k) {
@@ -144,14 +148,14 @@
       }).catch(function (e) {
         out.textContent = '';
         var p = el('p', 'err', e.message + ' ');
-        if (/Connect your IBM/.test(e.message)) { var a = el('a', '', 'Connect it'); a.href = 'ibm.html'; p.appendChild(a); }
+        if (/Connect your IBM|Спершу підключіть/.test(e.message)) { var a = el('a', '', U('Connect it', 'Підключити')); a.href = 'ibm.html'; p.appendChild(a); }
         out.appendChild(p);
       }).then(function () { b.disabled = false; });
     });
   });
   document.querySelectorAll('.ibm-connect').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', 'Your IBM Quantum account'));
+    box.appendChild(el('div', 'widget__title', U('Your IBM Quantum account', 'Ваш обліковий запис IBM Quantum')));
     var cfg = load();
     function field(label, name, type, placeholder) {
       var row = el('div', 'row'), lab = el('label', '', label), input = el('input');
@@ -160,40 +164,40 @@
       lab.style.cssText = 'display:block;width:100%'; lab.appendChild(el('br')); lab.appendChild(input); row.appendChild(lab); box.appendChild(row);
       return input;
     }
-    var key = field('API key', 'apikey', 'password', 'IBM Cloud API key');
-    var crn = field('Instance CRN', 'crn', 'text', 'crn:v1:bluemix:public:quantum-computing:...');
-    var device = field('Device for your runs: any IBM Heron device of your instance, such as ibm_fez or ibm_marrakesh', 'device', 'text', 'ibm_fez');
+    var key = field(U('API key', 'Ключ API'), 'apikey', 'password', U('IBM Cloud API key', 'Ключ API IBM Cloud'));
+    var crn = field(U('Instance CRN', 'CRN екземпляра'), 'crn', 'text', 'crn:v1:bluemix:public:quantum-computing:...');
+    var device = field(U('Device for your runs: any IBM Heron device of your instance, such as ibm_fez or ibm_marrakesh', 'Пристрій для запусків: будь-який пристрій IBM Heron вашого екземпляра, наприклад ibm_fez або ibm_marrakesh'), 'device', 'text', 'ibm_fez');
     if (!device.value) device.value = 'ibm_fez';
-    var rrow = el('div', 'row'), rlab = el('label', '', 'Region '), region = el('select');
+    var rrow = el('div', 'row'), rlab = el('label', '', U('Region ', 'Регіон ')), region = el('select');
     [['us-east', 'us-east (Washington DC)'], ['eu-de', 'eu-de (Frankfurt)']].forEach(function (o) {
       var op = el('option', '', o[1]); op.value = o[0]; region.appendChild(op);
     });
     region.value = cfg.region || 'us-east'; rlab.appendChild(region); rrow.appendChild(rlab);
     var remLab = el('label', ''), rem = el('input'); rem.type = 'checkbox'; rem.checked = !!localStorage.getItem(KEY);
-    remLab.appendChild(rem); remLab.appendChild(document.createTextNode(' Remember on this device')); rrow.appendChild(remLab);
+    remLab.appendChild(rem); remLab.appendChild(document.createTextNode(U(' Remember on this device', ' Запам’ятати на цьому пристрої'))); rrow.appendChild(remLab);
     box.appendChild(rrow);
-    var row = el('div', 'row'), test = el('button', 'primary', 'Save and test the connection'), del = el('button', '', 'Forget my key');
+    var row = el('div', 'row'), test = el('button', 'primary', U('Save and test the connection', 'Зберегти й перевірити з’єднання')), del = el('button', '', U('Forget my key', 'Забути мій ключ'));
     row.appendChild(test); row.appendChild(del); box.appendChild(row);
     var out = el('div', 'readout'), err = el('div', 'err');
     box.appendChild(out); box.appendChild(err);
     test.addEventListener('click', function () {
       var c = { apikey: key.value.trim(), crn: crn.value.trim(), region: region.value, device: device.value.trim() || 'ibm_fez' };
       out.textContent = ''; err.textContent = '';
-      if (!c.apikey || !c.crn) { err.textContent = 'Enter the API key and the CRN of your instance.'; return; }
+      if (!c.apikey || !c.crn) { err.textContent = U('Enter the API key and the CRN of your instance.', 'Введіть ключ API і CRN вашого екземпляра.'); return; }
       save(c, rem.checked); token = null; test.disabled = true;
-      out.textContent = 'Asking IBM Cloud for an access token…';
+      out.textContent = U('Asking IBM Cloud for an access token…', 'Запит токена доступу в IBM Cloud…');
       api(c, 'GET', '/backends').then(function (j) {
         var list = (j && (j.devices || j.backends)) || [];
-        out.textContent = 'Connected. Devices of your instance:';
+        out.textContent = U('Connected. Devices of your instance:', 'Підключено. Пристрої вашого екземпляра:');
         var ul = el('ul');
         list.forEach(function (d) {
           var name = typeof d === 'string' ? d : (d.name || d.backend_name), st = d.status && (d.status.name || d.status);
-          ul.appendChild(el('li', '', name + (st ? ' (' + st + ')' : '') + (d.qubits ? ', ' + d.qubits + ' qubits' : '')));
+          ul.appendChild(el('li', '', name + (st ? ' (' + st + ')' : '') + (d.qubits ? ', ' + d.qubits + U(' qubits', ' кубітів') : '')));
         });
         out.appendChild(ul);
       }).catch(function (e) { out.textContent = ''; err.textContent = e.message; })
         .then(function () { test.disabled = false; });
     });
-    del.addEventListener('click', function () { forget(); token = null; key.value = ''; crn.value = ''; device.value = 'ibm_fez'; rem.checked = false; out.textContent = 'Forgotten.'; err.textContent = ''; });
+    del.addEventListener('click', function () { forget(); token = null; key.value = ''; crn.value = ''; device.value = 'ibm_fez'; rem.checked = false; out.textContent = U('Forgotten.', 'Забуто.'); err.textContent = ''; });
   });
 })();

@@ -1,0 +1,77 @@
+title: Рішення з IF
+lead: Програма стає цікавою, коли робить різне в різних ситуаціях. IF ... THEN ... ELSE — це те, як вона вирішує.
+
+<h2 id="if--then">IF ... THEN</h2>
+<pre class="baq">10 INPUT "What is the temperature outside"; T
+20 IF T &lt; 0 THEN PRINT "It is freezing. Take gloves."
+30 IF T &gt;= 25 THEN PRINT "Summer! Take water."
+40 PRINT "Have a nice day."</pre>
+<p>Після <code>IF</code> іде <strong>умова</strong>, щось, що або істинне, або хибне. Коли вона істинна, виконуються інструкції після <code>THEN</code>. Коли хибна, програма переходить до наступного рядка. Рядок 40 виконується в будь-якому разі.</p>
+<p>Порівняння:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Пишіть</th>
+<th>Означає</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>дорівнює</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>не дорівнює</td>
+</tr>
+<tr>
+<td><code>&lt;</code> і <code>&gt;</code></td>
+<td>менше, більше</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> і <code>&gt;=</code></td>
+<td>менше або дорівнює, більше або дорівнює</td>
+</tr>
+</tbody>
+</table>
+<h2 id="else-one-or-the-other">ELSE: одне або інше</h2>
+<pre class="baq">10 INPUT "Give me a whole number"; N
+20 IF N MOD 2 = 0 THEN PRINT N; " is even" ELSE PRINT N; " is odd"</pre>
+<p>З <code>ELSE</code> виконується рівно одна з двох частин. Увесь IF, з THEN і ELSE, записують в одному рядку.</p>
+<h2 id="several-statements-after-then">Кілька інструкцій після THEN</h2>
+<p>Двокрапка <code>:</code> ставить кілька інструкцій в один рядок. Після THEN виконуються або всі, або жодна:</p>
+<pre class="baq">10 INPUT "Password (a number)"; P
+20 IF P = 1234 THEN PRINT "Welcome!" : PRINT "You have 3 new messages." ELSE PRINT "Wrong password."</pre>
+<h2 id="and-or-not">AND, OR, NOT</h2>
+<p>Умови можна поєднувати. <code>AND</code> істинне, коли обидві частини істинні, <code>OR</code> — коли істинна хоча б одна, а <code>NOT</code> перетворює істину на хибність і навпаки.</p>
+<pre class="baq">10 INPUT "Your age"; AGE
+20 IF AGE &gt;= 13 AND AGE &lt;= 19 THEN PRINT "You are a teenager."
+30 IF AGE &lt; 6 OR AGE &gt;= 65 THEN PRINT "Free entry to the museum."
+40 IF NOT (AGE = 18) THEN PRINT "Not eighteen."</pre>
+<h2 id="a-secret-true-is-1">Секрет: істина — це 1</h2>
+<p>Для комп’ютера умова — це число: 1 для істини і 0 для хибності. Його можна надрукувати:</p>
+<pre class="baq">10 PRINT 5 &gt; 3
+20 PRINT 5 &lt; 3</pre>
+<p>Це знадобиться пізніше, коли виміряні кубіти даватимуть 0 і 1.</p>
+<h2 id="your-turn">Ваша черга</h2>
+<p>Напишіть програму, що запитує бал за тест від 0 до 100 і друкує «passed», коли він 50 або більше, і «try again» в іншому разі. Потім додайте: коли бал 90 або більше, вона ще друкує «excellent».</p>
+<details class="answer"><summary>Один із розв’язків</summary>
+<pre class="baq">10 INPUT "Score"; S
+20 IF S &gt;= 50 THEN PRINT "passed" ELSE PRINT "try again"
+30 IF S &gt;= 90 THEN PRINT "excellent"</pre>
+</details>
+<h2 id="questions">Запитання</h2>
+<div class="quiz" data-id="bq3-1" data-answer="1">
+<p>N дорівнює 7. Який рядок щось надрукує?</p>
+<ol><li><code>IF N &gt; 7 THEN PRINT "yes"</code></li><li><code>IF N &gt;= 7 THEN PRINT "yes"</code></li><li><code>IF N &lt;&gt; 7 THEN PRINT "yes"</code></li></ol>
+<p class="quiz__why">7 не більше за 7, але більше або дорівнює 7. <code>&lt;&gt;</code> означає «не дорівнює», а для 7 це хибно.</p>
+</div>
+<div class="quiz" data-id="bq3-2" data-answer="0" data-type="number" data-tol="0">
+<p>Що надрукує <code>PRINT 2 &gt; 3 OR 1 &gt; 2</code>?</p>
+<p class="quiz__why">Обидва порівняння хибні, тож OR теж хибне, а хибність друкується як 0.</p>
+</div>
+<div class="quiz" data-id="bq3-3" data-answer="2">
+<p>A дорівнює 1, B дорівнює 0. Яка умова істинна?</p>
+<ol><li><code>A = 1 AND B = 1</code></li><li><code>A = 0 OR B = 1</code></li><li><code>A = 1 AND NOT (B = 1)</code></li></ol>
+<p class="quiz__why">A = 1 істинне, а B = 1 хибне, тож NOT (B = 1) істинне, а істина AND істина — істина.</p>
+</div>
