@@ -1,0 +1,49 @@
+title: Komplexe Zahlen
+lead: Quantenamplituden sind komplexe Zahlen. Sie brauchen vier Dinge über sie: wie man addiert und multipliziert, die Konjugation, den Betrag und die Form mit einem Winkel.
+
+<h2>Warum man sie braucht</h2>
+<p>Eine Wahrscheinlichkeit ist eine Zahl zwischen 0 und 1, und Wahrscheinlichkeiten können sich nur addieren. Die Quantenmechanik arbeitet mit <b>Amplituden</b>, die sich auch gegenseitig aufheben können.
+Dafür braucht eine Amplitude neben einem Betrag auch eine Richtung. Eine Zahl mit Betrag und Richtung in einer Ebene ist eine komplexe Zahl.</p>
+
+<h2>Die Algebra</h2>
+<p>Eine komplexe Zahl ist <span class="math">z = a + bi</span>, wobei a und b reell sind und <span class="math">i² = −1</span>. Die Zahl a ist der Realteil, b der Imaginärteil.</p>
+<div class="eq">(a + bi) + (c + di) = (a + c) + (b + d)i</div>
+<div class="eq">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</div>
+<p>Beispiel: <span class="math">(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i</span>.</p>
+<p>Die <b>Konjugation</b> ändert das Vorzeichen des Imaginärteils: <span class="math">z* = a − bi</span>.
+Der <b>Betrag</b> ist <span class="math">|z| = √(a² + b²)</span>, und beide hängen zusammen:</p>
+<div class="eq">z z* = a² + b² = |z|²</div>
+<p>Diese Formel benutzt die Quantenmechanik ständig: Die Wahrscheinlichkeit eines Ergebnisses ist <span class="math">|Amplitude|²</span>, eine reelle Zahl, die nie negativ ist.</p>
+
+<h2>Die Ebene und der Winkel</h2>
+<p>Zeichnen Sie z als Punkt (a, b) in einer Ebene. Sein Abstand vom Ursprung ist r = |z|, sein Winkel zur reellen Achse ist φ, die <b>Phase</b>. Die Eulersche Formel verbindet beide Bilder:</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sin φ,     z = r e<sup>iφ</sup></div>
+{{fig:complex-plane|Eine komplexe Zahl ist ein Punkt in der Ebene: a und b sind ihre Koordinaten, r ihr Abstand vom Ursprung, φ ihr Winkel.}}
+<p>In dieser Form ist die Multiplikation einfach: Beträge multiplizieren sich, Winkel addieren sich.</p>
+<div class="eq">(r₁ e<sup>iφ₁</sup>)(r₂ e<sup>iφ₂</sup>) = r₁r₂ e<sup>i(φ₁ + φ₂)</sup></div>
+<p>Die Multiplikation mit <span class="math">e<sup>iφ</sup></span> ist also eine Drehung um φ, die den Betrag erhält. Nützliche Werte:</p>
+<table class="data">
+  <tr><th>φ</th><td>0</td><td>π/4</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+  <tr><th>e<sup>iφ</sup></th><td>1</td><td>(1 + i)/√2</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+{{fig:unit-circle|Die Zahlen vom Betrag 1 liegen auf einem Kreis. Die Multiplikation mit einer von ihnen dreht die Ebene um ihren Winkel.}}
+<p>Der Wert bei π ist der Grund, warum sich Amplituden aufheben können: <span class="math">1 + e<sup>iπ</sup> = 0</span>.</p>
+
+<h2>Wo Ihnen das begegnet</h2>
+<ul>
+  <li>Die Gatter <code>s</code> und <code>t</code> multiplizieren die Amplitude von |1⟩ mit <span class="math">i = e<sup>iπ/2</sup></span> und mit <span class="math">e<sup>iπ/4</sup></span>.</li>
+  <li>Das Gatter <code>z</code> multipliziert sie mit −1. Das ändert keine Wahrscheinlichkeit, aber es ändert, was das nächste Gatter tut (<a href="qubit.html">das Qubit</a>).</li>
+  <li>Die <a href="fourier.html">Fouriertransformation</a> aus Modul 6 ist ganz aus den Zahlen <span class="math">e<sup>2πik/N</sup></span> gebaut.</li>
+</ul>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Berechnen Sie <span class="math">(2 + i)(2 − i)</span>.
+    <details class="answer"><summary>Lösung</summary>4 − 2i + 2i − i² = 5. Eine Zahl mal ihre Konjugierte ist |z|², hier 2² + 1² = 5.</details></li>
+  <li>Welchen Betrag und welche Phase hat <span class="math">1 + i</span>?
+    <details class="answer"><summary>Lösung</summary>Betrag √2, Phase π/4 (45°). Also 1 + i = √2 e<sup>iπ/4</sup>.</details></li>
+  <li>Eine Amplitude ist <span class="math">(1 + i)/2</span>. Wie groß ist die Wahrscheinlichkeit dieses Ergebnisses?
+    <details class="answer"><summary>Lösung</summary>|z|² = (1² + 1²)/4 = 1/2.</details></li>
+  <li>Berechnen Sie <span class="math">i⁴</span> und <span class="math">(e<sup>iπ/4</sup>)²</span>.
+    <details class="answer"><summary>Lösung</summary>i⁴ = 1: vier Vierteldrehungen. (e<sup>iπ/4</sup>)² = e<sup>iπ/2</sup> = i: Deshalb ergeben zwei T-Gatter ein S-Gatter.</details></li>
+</ol>
