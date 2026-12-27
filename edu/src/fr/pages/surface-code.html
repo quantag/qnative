@@ -1,0 +1,51 @@
+title: Le code de surface
+lead: Le code correcteur d’erreurs autour duquel sont construites la plupart des feuilles de route du matériel. Les qubits sont posés sur une grille plane, chaque vérification ne fait intervenir que des voisins, et il tolère des taux d’erreur que les vraies machines peuvent atteindre.
+
+<h2>La disposition</h2>
+<p>Les qubits de données sont aux coins d’un échiquier. Chaque case est un <a href="stabilizers.html">stabilisateur</a> des qubits à ses coins : les cases d’une couleur mesurent le produit des Z, celles de l’autre couleur le produit des X. Le long des bords, il y a des vérifications sur deux qubits.</p>
+{{fig:surface-code|Le code de surface de distance 3. Neuf qubits de données, quatre vérifications Z et quatre vérifications X. Dans le matériel, chaque vérification a son propre qubit auxiliaire au milieu de sa case : 17 qubits pour un qubit logique.}}
+<p>Une vérification Z et une vérification X qui se chevauchent partagent toujours deux qubits, elles commutent donc, et toutes les vérifications peuvent être mesurées ensemble. Chaque vérification demande quatre portes CX vers ses voisins et une mesure, exactement comme dans les <a href="stabilizers.html">circuits de parité</a> de la leçon précédente. Un tel balayage de toutes les vérifications est un <b>tour</b>, et les tours se répètent sans fin tant que l’ordinateur fonctionne.</p>
+
+<h2>Comment les erreurs apparaissent</h2>
+<p>Une erreur X sur un qubit de données inverse les vérifications Z voisines. Une erreur Z inverse les vérifications X. Une chaîne d’erreurs est silencieuse sur sa longueur et n’inverse que les vérifications à ses deux extrémités. Le syndrome est donc un ensemble de points, et la tâche du <b>décodeur</b>, un programme classique, est de deviner quelles chaînes les ont produits. La méthode standard apparie les points par la plus courte longueur totale (appariement de poids minimal).</p>
+<p>Les mesures des vérifications sont elles aussi imparfaites. C’est pourquoi on répète les tours : une vérification qui change d’un tour à l’autre marque un événement, et le décodeur apparie les événements dans l’espace et dans le temps.</p>
+
+<h2>Qubit logique et distance</h2>
+<p>Avec d × d qubits de données, il y a d² − 1 vérifications, il reste donc exactement un qubit logique. Son X logique est une ligne d’opérateurs X d’un bord au bord opposé, et son Z logique une ligne de Z dans l’autre direction. Les deux touchent d qubits : d est la <b>distance</b>.</p>
+<p>Une chaîne d’erreurs est inoffensive tant que le décodeur l’apparie correctement. Elle devient une erreur logique quand les erreurs et la correction forment ensemble une ligne qui traverse toute la plaque. Il faut pour cela environ d/2 erreurs aux mauvais endroits.</p>
+
+<h2>Le seuil</h2>
+<p>Si le taux d’erreur physique p est sous un seuil d’environ 1 %, une plaque plus grande est exponentiellement meilleure. Grossièrement,</p>
+<div class="eq">erreur logique par tour ≈ 0,1 · (p / p<sub>seuil</sub>)<sup>(d+1)/2</sup></div>
+<table class="data">
+  <tr><th>p = 0,1 %</th><th>qubits physiques</th><th>erreur logique par tour, environ</th></tr>
+  <tr><td>d = 3</td><td>17</td><td>10⁻³</td></tr>
+  <tr><td>d = 11</td><td>241</td><td>10⁻⁷</td></tr>
+  <tr><td>d = 25</td><td>1 249</td><td>10⁻¹⁴</td></tr>
+</table>
+<p>Le nombre de qubits physiques est 2d² − 1. Un algorithme à des milliards d’opérations demande quelque chose comme la dernière ligne pour chaque qubit logique, d’où les estimations d’un million de qubits physiques.</p>
+<p>En 2024, une expérience sur un processeur supraconducteur a montré cette loi en pratique : en passant de la distance 3 à 5 puis à 7, le taux d’erreur logique a baissé d’environ un facteur deux à chaque étape, et le qubit logique a vécu plus longtemps que son meilleur qubit physique.</p>
+
+<h2>Calculer avec lui</h2>
+<ul>
+  <li><b>La chirurgie de réseau.</b> Deux plaques sont fusionnées le long d’un bord en mesurant des vérifications à travers l’écart, puis séparées à nouveau. Cela mesure un opérateur logique conjoint et donne la CX logique.</li>
+  <li><b>Les portes de Clifford</b> sont relativement bon marché.</li>
+  <li><b>La porte T</b> ne peut pas se faire directement. On l’applique en consommant un <b>état magique</b> préparé spécialement, et préparer de bons états magiques (distillation ou culture) occupe une large part de la machine.</li>
+</ul>
+<p>Le code de surface n’est pas le seul candidat. Les codes à connexions à longue portée, les codes quantiques LDPC, stockent de nombreux qubits logiques dans un bloc avec moins de qubits physiques chacun, et les plateformes capables de déplacer des qubits ou de relier des qubits éloignés sont conçues pour s’en servir.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La fonction <a href="https://docs.qnative.site/functions/qec.html">QEC</a> (en anglais) exécute un code avec bruit sur le simulateur, le décode et renvoie le taux d’erreur logique. Le code de surface de distance 3 à p = 0,1 %, et un code de répétition à deux distances pour voir le seuil à l’œuvre :</p>
+<pre><code>=QEC("surface", 3, , 0.001, 100000)
+=QEC("repetition", 3, , 0.01)
+=QEC("repetition", 5, , 0.01)</code></pre></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Combien de qubits physiques utilise une plaque de code de surface de distance 7 ?
+    <details class="answer"><summary>Réponse</summary>2 · 49 − 1 = 97.</details></li>
+  <li>Deux erreurs X sont sur des qubits de données voisins qui partagent une vérification Z. Que montre cette vérification ?
+    <details class="answer"><summary>Réponse</summary>Rien : elle est inversée deux fois. Seules les vérifications aux deux extrémités de la chaîne se déclenchent.</details></li>
+  <li>Le taux d’erreur physique est de 2 %, au-dessus du seuil. Que se passe-t-il quand on agrandit la plaque ?
+    <details class="answer"><summary>Réponse</summary>Le qubit logique empire : plus de qubits apportent plus d’erreurs que le code ne peut en retirer.</details></li>
+</ol>

@@ -1,0 +1,41 @@
+title: Anyons et qubits topologiques
+lead: L’idée la plus ambitieuse pour construire un ordinateur quantique : stocker l’information dans une propriété de la matière qu’aucune perturbation locale ne peut changer, et calculer en faisant tourner des particules les unes autour des autres. C’est aussi la moins prouvée.
+
+<h2>La topologie</h2>
+<p>La topologie est la partie de la géométrie qui ne change pas quand on étire et qu’on plie. Un nœud reste un nœud, quelle que soit la façon dont on tire la corde. Le nombre de fois qu’une boucle s’enroule autour d’une autre est un nombre entier, et une petite poussée ne peut pas le changer.</p>
+<p>L’idée du calcul quantique topologique est de stocker l’information quantique dans de telles propriétés. Le bruit agit localement et par petites quantités. Une information qu’aucune action locale ne peut lire ni changer est protégée par la physique, avant toute correction d’erreurs.</p>
+
+<h2>Les anyons</h2>
+<p>En trois dimensions, toute particule est un boson ou un fermion : échanger deux particules identiques multiplie l’état par +1 ou par −1. Dans un système plat, à deux dimensions, une troisième sorte est possible. Les trajectoires de deux particules qui tournent l’une autour de l’autre ne peuvent pas être démêlées dans un plan, et l’état peut se souvenir de la façon dont elles sont passées.</p>
+<ul>
+  <li>Pour les <b>anyons abéliens</b>, un échange multiplie l’état par une phase e<sup>iφ</sup> qui n’est ni +1 ni −1.</li>
+  <li>Pour les <b>anyons non abéliens</b>, un ensemble de particules à des positions fixes a plusieurs états de même énergie, et un échange applique une <b>matrice unitaire</b> à cet espace. Des ordres d’échanges différents donnent des matrices différentes.</li>
+</ul>
+{{fig:braiding|Les trajectoires de quatre anyons dans le temps. Échanger deux d’entre eux tord leurs trajectoires en une tresse. La porte ne dépend que du motif de la tresse, pas des trajectoires exactes.}}
+<p>Les anyons ne sont pas des particules élémentaires. Ce sont des excitations collectives de nombreux électrons, dans des systèmes comme l’effet Hall quantique fractionnaire.</p>
+
+<h2>Calculer en tressant</h2>
+<ol>
+  <li><b>Les qubits</b> sont stockés dans l’état commun de plusieurs anyons non abéliens. L’information n’est en aucun endroit précis, donc aucune mesure locale ne la révèle.</li>
+  <li><b>Les portes</b> sont des échanges. Faire tourner les anyons les uns autour des autres dessine une tresse dans l’espace et le temps, et la tresse est la porte. Les tremblements des trajectoires n’ont pas d’importance.</li>
+  <li><b>La mesure</b> se fait en rapprochant deux anyons et en regardant ce en quoi ils se combinent.</li>
+</ol>
+<p>Les portes possibles dépendent du type d’anyon. Le type non abélien le plus simple, lié aux <b>modes zéro de Majorana</b>, ne donne par tressage que des portes de Clifford, et doit être complété par des <a href="surface-code.html">états magiques</a>. Un type plus riche, les anyons de Fibonacci, serait universel par le seul tressage.</p>
+
+<h2>Le lien avec le code de surface</h2>
+<p>Le code de surface est la même idée faite avec des qubits ordinaires. Ses mots de code forment un état à ordre topologique, décrit pour la première fois par Alexei Kitaev sous le nom de code torique. Les extrémités des chaînes d’erreurs s’y comportent comme des anyons abéliens, et une erreur logique est un tel anyon qui traverse toute la plaque. Dans le code de surface, la protection est maintenue activement, en mesurant des vérifications. Un matériau topologique la fournirait passivement, grâce à un gap d’énergie.</p>
+<p>Cela permet aussi de simuler des anyons. Des processeurs à qubits supraconducteurs et à ions piégés ont préparé des états à ordre topologique non abélien et tressé leurs excitations. Ces expériences démontrent les mathématiques. Elles n’apportent pas la protection passive, puisque les qubits sous-jacents sont des qubits bruités ordinaires.</p>
+
+<h2>Où en est-on</h2>
+<p>Le principal effort matériel porte sur les modes zéro de Majorana aux extrémités de nanofils supraconducteurs, poursuivi surtout par Microsoft. Il a une histoire difficile : un article influent de 2018 qui annonçait leur signature a été rétracté, et des annonces ultérieures d’un qubit topologique, dont un processeur présenté en 2025, ont été contestées par d’autres physiciens. Un qubit avec une protection topologique démontrée, au sens de cette leçon, n’existe pas encore.</p>
+<p>S’il peut être construit, la récompense est grande : des qubits avec des taux d’erreur très bas dès le départ, et donc bien moins de surcoût pour la correction d’erreurs. D’ici là, cette approche est un pari à long terme, et les machines des prochaines années seront construites avec les plateformes de la <a href="hardware.html">leçon 3.4</a> et des codes comme le code de surface.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Pourquoi les anyons sont-ils possibles en deux dimensions et pas en trois ?
+    <details class="answer"><summary>Réponse</summary>En trois dimensions, une boucle d’une particule autour d’une autre peut être soulevée par-dessus et réduite à rien, donc deux échanges doivent équivaloir à ne rien faire, ce qui ne laisse que +1 et −1. Dans un plan, la boucle ne peut pas être supprimée.</details></li>
+  <li>Qu’est-ce qui rend robuste une porte réalisée par tressage ?
+    <details class="answer"><summary>Réponse</summary>Elle ne dépend que de la topologie de la tresse, que de petites erreurs sur les trajectoires ne changent pas.</details></li>
+  <li>Le tressage de modes zéro de Majorana suffit-il pour le calcul quantique universel ?
+    <details class="answer"><summary>Réponse</summary>Non. Il donne des portes de Clifford. Il faut ajouter une porte hors de Clifford, par exemple avec des états magiques.</details></li>
+</ol>
