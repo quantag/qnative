@@ -1,0 +1,50 @@
+title: Le hamiltonien moléculaire
+lead: La chimie est la mécanique quantique des électrons qui se déplacent autour des noyaux. Cette leçon pose le problème pour lequel on attend en premier l’aide des ordinateurs quantiques : l’énergie des électrons d’une molécule.
+
+<h2>Ce que les chimistes veulent savoir</h2>
+<p>Ces deux molécules vont-elles réagir ? À quelle vitesse ? Quelle forme prend cette molécule, de quelle couleur est-elle, avec quelle force se lie-t-elle à cette protéine ? Presque toutes ces questions se ramènent à des <b>énergies</b> : celle de la molécule dans son état le plus bas, dans des états excités et le long du chemin d’une réaction. Une différence d’énergie de quelques millièmes de hartree décide si une réaction se fait en une seconde ou en un an.</p>
+
+<h2>Le hamiltonien</h2>
+<p>Les noyaux sont des milliers de fois plus lourds que les électrons et se déplacent lentement. Dans l’<b>approximation de Born-Oppenheimer</b>, on les tient immobiles à des positions choisies et on résout pour les électrons seuls. Leur énergie est l’observable</p>
+<div class="eq">H = (énergie cinétique des électrons) + (attraction des noyaux) + (répulsion entre électrons) + (répulsion entre noyaux)</div>
+<p>Le dernier terme est une constante pour des noyaux fixes. La plus petite valeur propre de H est l’<b>énergie de l’état fondamental</b> de la molécule dans cette géométrie (<a href="eigenvalues.html">leçon 1.4</a>). Répétez pour de nombreuses géométries et vous obtenez la surface d’énergie sur laquelle se joue la chimie.</p>
+{{fig:energy-curve|L’énergie d’une molécule diatomique en fonction de la distance entre les deux atomes. Le minimum est la longueur de liaison et sa profondeur l’énergie de liaison. L’approximation de Hartree-Fock de la leçon suivante est bonne près du minimum et échoue quand la liaison est étirée.}}
+
+<h2>Pourquoi c’est difficile</h2>
+<p>Sans la répulsion entre électrons, le problème se séparerait en un petit problème par électron. Avec elle, le mouvement de chaque électron dépend de la position de tous les autres. L’état de N électrons répartis sur M orbitales vit dans un espace dont la taille croît comme le nombre de façons de les placer, c’est-à-dire exponentiellement :</p>
+<table class="data">
+  <tr><th>système</th><th>spin-orbitales</th><th>taille de l’espace</th></tr>
+  <tr><td>H₂, plus petite base</td><td>4</td><td>6 états à deux électrons</td></tr>
+  <tr><td>eau, plus petite base</td><td>14</td><td>environ 1 000</td></tr>
+  <tr><td>50 électrons dans 100 spin-orbitales</td><td>100</td><td>environ 10²⁹</td></tr>
+</table>
+<p>La chimie classique dispose d’approximations astucieuses : Hartree-Fock, la théorie de la fonctionnelle de la densité, les clusters couplés. Elles marchent très bien pour la plupart des molécules. Elles peinent là où beaucoup d’électrons sont fortement intriqués entre eux : liaisons étirées, métaux de transition, centres actifs de certaines enzymes et de certains catalyseurs. Ces systèmes <b>fortement corrélés</b> sont ceux où l’on attend qu’un ordinateur quantique fasse la différence.</p>
+
+<h2>Pourquoi un ordinateur quantique convient</h2>
+<p>La difficulté est que l’état a un nombre exponentiel d’amplitudes. Un ordinateur quantique contient naturellement un tel état : n qubits portent 2<sup>n</sup> amplitudes (<a href="tensor-product.html">leçon 1.5</a>). Un qubit par spin-orbitale suffit pour représenter n’importe quel état des électrons. C’est l’argument de Feynman de la <a href="evolution.html">leçon 2.4</a>, appliqué aux molécules.</p>
+
+<h2>Unités et précision</h2>
+<ul>
+  <li>Les énergies se donnent en <b>hartree</b> (Ha). Un hartree vaut 27,2 électronvolts, ou 627,5 kcal/mol.</li>
+  <li>La <b>précision chimique</b> est de 1 kcal/mol, environ 1,6 mHa. Les vitesses de réaction à température ambiante changent d’un facteur cinq par kcal/mol, donc des résultats moins bons ont un intérêt limité.</li>
+  <li>L’énergie totale de l’eau est d’environ −75 Ha. La précision chimique est donc une erreur relative de deux cent-millièmes.</li>
+</ul>
+
+<h2>Le chemin de ce module</h2>
+<ol>
+  <li>Choisir des orbitales et trouver le meilleur état à une seule configuration : <a href="hartree-fock.html">Hartree-Fock</a>.</li>
+  <li>Écrire H avec ces orbitales et le <a href="fermion-mappings.html">transposer sur des qubits</a>.</li>
+  <li>Préparer un état d’essai avec un <a href="uccsd.html">ansatz</a> et minimiser son énergie avec <a href="vqe.html">VQE</a>.</li>
+  <li>Garder la taille petite avec un <a href="active-space.html">espace actif</a>.</li>
+  <li><a href="molecules.html">Trois molécules</a>, pas à pas.</li>
+</ol>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Convertissez la précision chimique, 1,6 mHa, en électronvolts.
+    <details class="answer"><summary>Réponse</summary>0,0016 × 27,2 ≈ 0,043 eV.</details></li>
+  <li>Que fixe l’approximation de Born-Oppenheimer, et que reste-t-il à résoudre ?
+    <details class="answer"><summary>Réponse</summary>Les positions des noyaux sont fixées. Il reste le problème quantique des électrons, une fois pour chaque géométrie.</details></li>
+  <li>Combien de qubits représentent les électrons d’une molécule décrite avec 20 orbitales spatiales ?
+    <details class="answer"><summary>Réponse</summary>40 : chaque orbitale spatiale contient un électron de spin haut et un de spin bas, il y a donc 40 spin-orbitales.</details></li>
+</ol>
