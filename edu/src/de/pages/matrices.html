@@ -1,0 +1,38 @@
+title: Matrizen als Abbildungen
+lead: Eine Matrix macht aus einem Vektor einen anderen. In einem Quantencomputer ist jedes Gatter eine Matrix, und einen Schaltkreis auszuführen heißt, der Reihe nach mit Matrizen zu multiplizieren.
+
+<h2>Eine Matrix wirkt auf einen Vektor</h2>
+<p>Eine 2×2-Matrix mal eine Spalte ergibt eine Spalte. Jeder Eintrag des Ergebnisses ist eine Zeile der Matrix mal die Spalte:</p>
+<div class="eq">[[a b; c d]] (( x; y )) = (( ax+by; cx+dy ))</div>
+<p>Die Spalten einer Matrix sagen, was sie mit der Basis macht: Die erste Spalte ist das Bild von |0⟩, die zweite das Bild von |1⟩. Für das Gatter X:</p>
+<div class="eq">X = [[0 1; 1 0]]    X|0⟩ = |1⟩,   X|1⟩ = |0⟩</div>
+{{fig:matrix-h|Eine Matrix ist bekannt, wenn man weiß, was sie mit den Basisvektoren macht. Das Gatter H schickt |0⟩ nach |+⟩ und |1⟩ nach |−⟩.}}
+<p>Die Wirkung ist <b>linear</b>: <span class="math">A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩</span>. Wer weiß, was ein Gatter mit den Basiszuständen macht, weiß, was es mit jedem Zustand macht.</p>
+
+<h2>Matrizen multiplizieren</h2>
+<p>Erst A und dann B anzuwenden ist eine einzige Matrix, das Produkt BA. Der Eintrag in Zeile r und Spalte c des Produkts ist Zeile r der linken Matrix mal Spalte c der rechten.</p>
+<div class="eq">Z X = [[1 0; 0 −1]] [[0 1; 1 0]] = [[0 1; −1 0]]</div>
+<div class="eq">X Z = [[0 1; 1 0]] [[1 0; 0 −1]] = [[0 −1; 1 0]]</div>
+<p>Zwei Dinge fallen auf. Die Reihenfolge zählt: <span class="math">ZX = −XZ</span>, die Matrizen <b>kommutieren</b> nicht.
+Und die Schreibreihenfolge ist der zeitlichen entgegengesetzt: In <span class="math">BA|ψ⟩</span> wirkt A zuerst. Ein Schaltkreis wird von links nach rechts gelesen, seine Formel von rechts nach links.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="Hier ausführen: H, dann Z, dann H ist die Matrix HZH = X"></div>
+
+<h2>Die Einheitsmatrix und die Inverse</h2>
+<p>Die Einheitsmatrix I ändert nichts. Die Inverse von A macht A rückgängig: <span class="math">A⁻¹A = I</span>. Für die Gatter dieser Lektion gilt <span class="math">XX = I</span> und <span class="math">ZZ = I</span>: Jedes ist seine eigene Inverse.</p>
+
+<h2>Die konjugiert Transponierte</h2>
+<p>Das <b>Dagger</b> einer Matrix, A†, ist ihre Transponierte mit jedem Eintrag konjugiert: Zeilen werden Spalten, und aus i wird −i.</p>
+<div class="eq">S = [[1 0; 0 i]]    S† = [[1 0; 0 −i]]</div>
+<p>Diese Operation macht aus einem Ket ein Bra: <span class="math">(|ψ⟩)† = ⟨ψ|</span>, und <span class="math">(A|ψ⟩)† = ⟨ψ|A†</span>. Die nächste Lektion benutzt sie, um zu sagen, welche Matrizen als Gatter erlaubt sind.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Berechnen Sie <span class="math">H|1⟩</span> für <span class="math">H = 1/√2 (1 1; 1 −1)</span>.
+    <details class="answer"><summary>Lösung</summary>Die zweite Spalte von H: (1, −1)/√2 = |−⟩.</details></li>
+  <li>Berechnen Sie die Matrix <span class="math">HH</span>.
+    <details class="answer"><summary>Lösung</summary>½ (1+1, 1−1; 1−1, 1+1) = I. H macht sich selbst rückgängig.</details></li>
+  <li>Ein Schaltkreis wendet S und dann H an. Welches Produkt beschreibt ihn, HS oder SH?
+    <details class="answer"><summary>Lösung</summary>HS: Die Matrix neben dem Zustand wirkt zuerst.</details></li>
+  <li>Berechnen Sie das Dagger von <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Lösung</summary>Transponieren: (0 i; −i 0). Konjugieren: (0 −i; i 0). Also ist Y† = Y.</details></li>
+</ol>

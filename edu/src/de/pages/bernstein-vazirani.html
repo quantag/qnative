@@ -1,0 +1,43 @@
+title: Der Bernstein-Vazirani-Algorithmus
+lead: Eine verborgene Zeichenkette aus n Bits wird mit einer Frage statt mit n gefunden. Es ist der Deutsch-Jozsa-Schaltkreis, anders gelesen, und das klarste Beispiel für den Phasenrückstoß.
+
+<h2>Das Problem</h2>
+<p>Eine Blackbox enthält eine geheime Zeichenkette s aus n Bits. Zu einem x liefert sie die Parität der Bits von x an den Stellen, an denen s eine 1 hat:</p>
+<div class="eq">f(x) = s·x = s₀x₀ XOR s₁x₁ XOR … XOR s<sub>n−1</sub>x<sub>n−1</sub></div>
+<p>Klassisch findet man s mit n Fragen: Die Eingaben 100…0, 010…0 und so weiter verraten jeweils ein Bit, und keine Strategie ist besser. Der Quantenalgorithmus fragt einmal.</p>
+
+<h2>Phasenrückstoß</h2>
+<p>Orakel werden meist als „addiere f(x) zu einem Hilfsqubit“ gebaut: <span class="math">|x⟩|y⟩ → |x⟩|y XOR f(x)⟩</span>. Für dieses f ist das ein CX von jedem Qubit, an dessen Stelle s eine 1 hat, auf das Hilfsqubit.</p>
+<p>Bereite das Hilfsqubit in <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span> vor. Umklappen macht aus |−⟩ den Zustand −|−⟩. Immer wenn f(x) = 1 ist, erhält der Zustand also ein Minuszeichen, und das Hilfsqubit selbst ändert sich nicht:</p>
+<div class="eq">|x⟩|−⟩  →  (−1)<sup>f(x)</sup> |x⟩|−⟩</div>
+<p>Das Vorzeichen wurde auf die Eingabe „zurückgestoßen“. Ein CX scheint auf sein Ziel zu wirken, und hier hat es nur seine Steuerung verändert. So wird aus dem Bit-Orakel das Phasenorakel der <a href="deutsch-jozsa.html">vorigen Lektion</a>.</p>
+
+<h2>Der Algorithmus</h2>
+<ol>
+  <li>Bringe das Hilfsqubit in |−⟩: X, dann H. Wende H auf die n Eingabequbits an.</li>
+  <li>Wende das Orakel einmal an.</li>
+  <li>Wende H auf die Eingabequbits an und miss sie. Das Ergebnis ist s.</li>
+</ol>
+<p><b>Warum.</b> Nach dem Orakel ist jedes Eingabequbit i im Zustand <span class="math">(|0⟩ + (−1)<sup>s<sub>i</sub></sup>|1⟩)/√2</span>: |+⟩, wo s eine 0 hat, und |−⟩, wo s eine 1 hat. Das letzte H macht aus |+⟩ eine 0 und aus |−⟩ eine 1. Die Qubits sind nie miteinander verschränkt, und jedes liest einfach sein eigenes Bit von s aus.</p>
+
+<h2>Ausführen</h2>
+<p>Das Geheimnis ist s = 101, mit Qubit 0 an letzter Stelle. Die Qubits 0 bis 2 sind die Eingabe, Qubit 3 ist das Hilfsqubit. Das Orakel sind die beiden CX-Gatter in der Mitte.</p>
+<div class="qsim" data-circuit="x 3; h 0-3; cx 0 3; cx 2 3; h 0-3" data-title="Hier ausführen: die letzten drei Bits des Ergebnisses sind das Geheimnis"></div>
+<p>Das Ergebnis ist 1101: das Hilfsqubit, wieder bei 1, und dann 101. Ändere das Orakel, zum Beispiel auf <code>cx 1 3</code> allein, und das Ergebnis folgt.</p>
+
+<h2>Auf echten Geräten</h2>
+<p>Dieser Schaltkreis ist ein beliebter Maßstab. Die richtige Antwort ist eine einzige bekannte Zeichenkette, der Anteil der Durchläufe, die sie liefern, ist also direkt eine Punktzahl, und der Schaltkreis lässt sich so breit machen wie das Gerät. Seine CX-Gatter treffen sich alle an einem Hilfsqubit, deshalb muss der Compiler sie auf einem Chip <a href="compiling.html">routen</a>, und die Punktzahl sinkt mit der Anzahl der Einsen in s.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<pre><code>=QCOUNTS("x 3; h 0-3; cx 0 3; cx 2 3; h 0-3", 1000)</code></pre>
+<p>Auf dem Simulator liefert jeder Durchlauf 1101. Auf einem Gerät ist der Anteil von 1101 die Punktzahl.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Schreibe das Orakel für s = 011 auf drei Eingabequbits mit dem Hilfsqubit auf Qubit 3.
+    <details class="answer"><summary>Antwort</summary><code>cx 0 3; cx 1 3</code>: Die Einsen von s stehen an den Stellen 0 und 1.</details></li>
+  <li>Das Hilfsqubit bleibt in |0⟩ statt in |−⟩. Was misst der Schaltkreis an den Eingabequbits?
+    <details class="answer"><summary>Antwort</summary>Kein Vorzeichen wird eindeutig zurückgestoßen: Das Hilfsqubit verschränkt sich stattdessen mit der Eingabe. Die Eingabequbits liefern dann nur in der Hälfte der Fälle s und sonst 00…0.</details></li>
+  <li>Wie viele Zwei-Qubit-Gatter braucht der Schaltkreis für ein Geheimnis aus 20 Bits mit 7 Einsen?
+    <details class="answer"><summary>Antwort</summary>Sieben, vor dem Routing.</details></li>
+</ol>

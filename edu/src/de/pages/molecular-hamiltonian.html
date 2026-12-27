@@ -1,0 +1,50 @@
+title: Der molekulare Hamiltonoperator
+lead: Chemie ist die Quantenmechanik von Elektronen, die sich um Kerne bewegen. Diese Lektion formuliert das Problem, bei dem Quantencomputer voraussichtlich zuerst helfen werden: die Energie der Elektronen eines Moleküls.
+
+<h2>Was Chemiker wissen wollen</h2>
+<p>Reagieren diese beiden Moleküle miteinander? Wie schnell? Welche Form nimmt dieses Molekül an, welche Farbe hat es, wie stark bindet es an jenes Protein? Fast alle solchen Fragen laufen auf <b>Energien</b> hinaus: des Moleküls in seinem niedrigsten Zustand, in angeregten Zuständen und entlang des Wegs einer Reaktion. Ein Energieunterschied von wenigen Tausendstel Hartree entscheidet, ob eine Reaktion in einer Sekunde oder in einem Jahr abläuft.</p>
+
+<h2>Der Hamiltonoperator</h2>
+<p>Kerne sind tausendfach schwerer als Elektronen und bewegen sich langsam. In der <b>Born-Oppenheimer-Näherung</b> werden sie an gewählten Positionen festgehalten, und man löst nur für die Elektronen. Ihre Energie ist die Observable</p>
+<div class="eq">H = (kinetische Energie der Elektronen) + (Anziehung zu den Kernen) + (Abstoßung zwischen Elektronen) + (Abstoßung zwischen Kernen)</div>
+<p>Der letzte Term ist für feste Kerne eine Konstante. Der kleinste Eigenwert von H ist die <b>Grundzustandsenergie</b> des Moleküls in dieser Geometrie (<a href="eigenvalues.html">Lektion 1.4</a>). Wiederholt man das für viele Geometrien, erhält man die Energiefläche, auf der sich Chemie abspielt.</p>
+{{fig:energy-curve|Die Energie eines zweiatomigen Moleküls in Abhängigkeit vom Abstand der Atome. Das Minimum ist die Bindungslänge, seine Tiefe die Bindungsenergie. Die Hartree-Fock-Näherung der nächsten Lektion ist nahe dem Minimum gut und versagt, wenn die Bindung gedehnt wird.}}
+
+<h2>Warum es schwer ist</h2>
+<p>Ohne die Abstoßung zwischen den Elektronen würde das Problem in ein kleines Problem pro Elektron zerfallen. Mit ihr hängt die Bewegung jedes Elektrons davon ab, wo alle anderen sind. Der Zustand von N Elektronen, verteilt auf M Orbitale, lebt in einem Raum, dessen Größe wie die Anzahl der Möglichkeiten wächst, sie zu platzieren, also exponentiell:</p>
+<table class="data">
+  <tr><th>System</th><th>Spinorbitale</th><th>Größe des Raums</th></tr>
+  <tr><td>H₂, kleinste Basis</td><td>4</td><td>6 Zustände mit zwei Elektronen</td></tr>
+  <tr><td>Wasser, kleinste Basis</td><td>14</td><td>etwa 1.000</td></tr>
+  <tr><td>50 Elektronen in 100 Spinorbitalen</td><td>100</td><td>etwa 10²⁹</td></tr>
+</table>
+<p>Die klassische Chemie hat geschickte Näherungen: Hartree-Fock, Dichtefunktionaltheorie, Coupled Cluster. Sie funktionieren für die meisten Moleküle sehr gut. Schwierig wird es dort, wo viele Elektronen stark miteinander verschränkt sind: gedehnte Bindungen, Übergangsmetalle, die aktiven Zentren mancher Enzyme und Katalysatoren. Bei diesen <b>stark korrelierten</b> Systemen erwartet man, dass ein Quantencomputer etwas bewirkt.</p>
+
+<h2>Warum ein Quantencomputer passt</h2>
+<p>Die Schwierigkeit besteht darin, dass der Zustand exponentiell viele Amplituden hat. Ein Quantencomputer hält einen solchen Zustand ganz natürlich: n Qubits tragen 2<sup>n</sup> Amplituden (<a href="tensor-product.html">Lektion 1.5</a>). Ein Qubit pro Spinorbital reicht, um jeden Zustand der Elektronen darzustellen. Das ist Feynmans Argument aus <a href="evolution.html">Lektion 2.4</a>, auf Moleküle angewendet.</p>
+
+<h2>Einheiten und Genauigkeit</h2>
+<ul>
+  <li>Energien werden in <b>Hartree</b> (Ha) angegeben. Ein Hartree sind 27,2 Elektronenvolt oder 627,5 kcal/mol.</li>
+  <li><b>Chemische Genauigkeit</b> ist 1 kcal/mol, etwa 1,6 mHa. Reaktionsgeschwindigkeiten bei Raumtemperatur ändern sich pro kcal/mol um einen Faktor fünf, deshalb sind schlechtere Ergebnisse nur begrenzt brauchbar.</li>
+  <li>Die Gesamtenergie von Wasser beträgt etwa −75 Ha. Chemische Genauigkeit ist also ein relativer Fehler von zwei Teilen in hunderttausend.</li>
+</ul>
+
+<h2>Der Weg durch dieses Modul</h2>
+<ol>
+  <li>Orbitale wählen und den besten Zustand aus einer einzigen Konfiguration finden: <a href="hartree-fock.html">Hartree-Fock</a>.</li>
+  <li>H in diesen Orbitalen schreiben und <a href="fermion-mappings.html">auf Qubits abbilden</a>.</li>
+  <li>Einen Versuchszustand mit einem <a href="uccsd.html">Ansatz</a> vorbereiten und seine Energie mit <a href="vqe.html">VQE</a> minimieren.</li>
+  <li>Es mit einem <a href="active-space.html">aktiven Raum</a> klein halten.</li>
+  <li><a href="molecules.html">Drei Moleküle</a>, Schritt für Schritt.</li>
+</ol>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Rechne die chemische Genauigkeit, 1,6 mHa, in Elektronenvolt um.
+    <details class="answer"><summary>Antwort</summary>0,0016 × 27,2 ≈ 0,043 eV.</details></li>
+  <li>Was hält die Born-Oppenheimer-Näherung fest, und was bleibt zu lösen?
+    <details class="answer"><summary>Antwort</summary>Die Positionen der Kerne sind festgehalten. Das Quantenproblem der Elektronen bleibt, einmal für jede Geometrie.</details></li>
+  <li>Wie viele Qubits stellen die Elektronen eines Moleküls dar, das mit 20 räumlichen Orbitalen beschrieben wird?
+    <details class="answer"><summary>Antwort</summary>40: Jedes räumliche Orbital nimmt ein Elektron mit Spin nach oben und eines mit Spin nach unten auf, es gibt also 40 Spinorbitale.</details></li>
+</ol>

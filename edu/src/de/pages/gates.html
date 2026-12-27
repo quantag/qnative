@@ -1,0 +1,37 @@
+title: Gatter und Matrizen
+lead: Ein Gatter ist eine kleine Matrix. Ein Gatter anzuwenden heißt, den Zustand mit dieser Matrix zu multiplizieren. Mehr Mathematik braucht ein Schaltkreis nicht.
+
+<h2><span class="level level--1">1 Minute</span>Gatter sind die Befehle</h2>
+<p>Ein Quantenprogramm ist eine Liste von Gattern, die nacheinander auf Qubits angewendet werden, die alle bei 0 beginnen. In QNative ist jedes Gatter eine kurze Anweisung:</p>
+<pre><code>x 0        Qubit 0 umklappen
+h 0        Qubit 0 in eine gleiche Mischung aus 0 und 1 bringen
+ry 0 0.5   Qubit 0 um 0,5 Radiant drehen
+cx 0 1     Qubit 1 umklappen, wenn Qubit 0 gleich 1 ist</code></pre>
+<p>Anders als die Gatter eines gewöhnlichen Prozessors lässt sich jedes Quantengatter rückgängig machen: Bis zur Messung geht keine Information verloren.</p>
+<div class="qsim" data-circuit="x 0; h 1" data-title="Hier ausführen: Gatter ändern und erneut ausführen"></div>
+<p>Das Ergebnis wird mit Qubit 0 an letzter Stelle geschrieben, <code>01</code> bedeutet also: Qubit 0 lieferte 1 und Qubit 1 lieferte 0.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Multiplizieren</h2>
+<p>Der Zustand eines Qubits ist eine Spalte aus zwei Amplituden, und ein Gatter auf einem Qubit ist eine 2×2-Matrix:</p>
+<div class="eq">X = [[0 1; 1 0]]  Z = [[1 0; 0 −1]]  H = 1/√2 [[1 1; 1 −1]]</div>
+<p>X vertauscht die beiden Amplituden. Z ändert das Vorzeichen der zweiten. H auf |0⟩:</p>
+<div class="eq">H|0⟩ = 1/√2 [[1 1; 1 −1]] (( 1; 0 )) = 1/√2 (( 1; 1 )) = |+⟩</div>
+<p>Wendet man H noch einmal an, multipliziert man noch einmal mit H. In der zweiten Zeile ist 1 − 1 = 0: Die beiden Wege nach |1⟩ heben sich auf, und das Qubit ist wieder bei |0⟩.
+Dieses Aufheben ist Interferenz, und jeder Quantenalgorithmus ist eine Art, sie so einzurichten, dass sich falsche Antworten aufheben.</p>
+<p>Gatter sind <b>unitär</b>: Die Matrix mal ihre konjugiert Transponierte ergibt die Einheitsmatrix. Das sorgt dafür, dass sich die Wahrscheinlichkeiten zu eins addieren, und deshalb lässt sich ein Gatter immer rückgängig machen.</p>
+<h3>Zwei Qubits</h3>
+<p>Zwei Qubits haben vier Amplituden, für 00, 01, 10 und 11, also ist ein Gatter auf zwei Qubits eine 4×4-Matrix. Mit den Ergebnissen in dieser Reihenfolge und der Steuerung auf Qubit 0 ist CX:</p>
+<div class="eq">CX = [[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]]</div>
+<p>Es vertauscht die Amplituden von 01 und 11: die beiden Ergebnisse, bei denen Qubit 0 gleich 1 ist.</p>
+
+<h2><span class="level level--3">Profi</span>Von deinen Gattern zu den Gattern des Geräts</h2>
+<ul>
+  <li><b>Ein Gerät hat wenige native Gatter.</b> Die Heron-Prozessoren von IBM zum Beispiel führen CZ, √X, X und Drehungen um z aus. Alles andere schreibt ein Compiler (Transpiler) in diese um.</li>
+  <li><b>Zwei-Qubit-Gatter sind die teuren.</b> Sie sind etwa zehnmal ungenauer als Ein-Qubit-Gatter und wirken nur zwischen benachbarten Qubits.
+  Ein <code>cx</code> zwischen entfernten Qubits kostet zusätzliche Swaps. Anzahl und Tiefe der Zwei-Qubit-Gatter sind die Zahlen, auf die man achten sollte.</li>
+  <li><b>Ein universeller Satz ist klein.</b> H, T und CX können jeden Schaltkreis annähern. Schaltkreise nur aus H, S, CX und den Pauli-Gattern (Clifford-Schaltkreise) lassen sich auf einem Laptop schnell simulieren, die Kraft liegt also im Rest.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Liste der Gatter und wie man sie schreibt steht auf einer Seite: <a href="https://docs.qnative.site/functions/language.html">Schaltkreise und Hamiltonoperatoren</a> (auf Englisch).
+Wie ein Schaltkreis für ein Gerät umgeschrieben wird, zeigt der <a href="https://docs.qnative.site/runtimes/transpiler.html">Transpiler</a>.</p></div>

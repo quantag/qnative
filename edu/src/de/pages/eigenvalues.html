@@ -1,0 +1,48 @@
+title: Eigenwerte, hermitesche und unitäre Matrizen
+lead: Zwei Familien von Matrizen bestimmen die Quantenmechanik. Unitäre Matrizen sind das, was man mit einem Zustand tun kann. Hermitesche Matrizen sind das, was man messen kann, und ihre Eigenwerte sind die Ergebnisse.
+
+<h2>Eigenvektoren und Eigenwerte</h2>
+<p>Die meisten Vektoren ändern ihre Richtung, wenn eine Matrix auf sie wirkt. Ein <b>Eigenvektor</b> nicht: Die Matrix multipliziert ihn nur mit einer Zahl, seinem <b>Eigenwert</b> λ.</p>
+<div class="eq">A|v⟩ = λ|v⟩</div>
+<p>Für Z lassen sich die Eigenvektoren direkt ablesen:</p>
+<div class="eq">Z|0⟩ = +1·|0⟩     Z|1⟩ = −1·|1⟩</div>
+<p>Für X sind es die Vektoren |+⟩ und |−⟩ aus den vorigen Lektionen: <span class="math">X|+⟩ = |+⟩</span> und <span class="math">X|−⟩ = −|−⟩</span>.</p>
+{{fig:eigen|Die Matrix Z lässt |0⟩, wo es ist, und dreht |1⟩ um: Beide bleiben auf ihrer eigenen Geraden, also sind sie Eigenvektoren, mit den Eigenwerten +1 und −1. Jeder andere Vektor v ändert seine Richtung.}}
+<p>Allgemein findet man Eigenwerte, indem man <span class="math">det(A − λI) = 0</span> löst. Für eine 2×2-Matrix (a b; c d) ist die Determinante ad − bc, also für X:</p>
+<div class="eq">det [[−λ 1; 1 −λ]] = λ² − 1 = 0,   λ = ±1</div>
+
+<h2>Hermitesche Matrizen: was man messen kann</h2>
+<p>Eine Matrix ist <b>hermitesch</b>, wenn sie gleich ihrem eigenen Dagger ist: <span class="math">A† = A</span>. Hermitesche Matrizen haben zwei Eigenschaften, die sie zu den richtigen Objekten für Messungen machen:</p>
+<ul>
+  <li>ihre Eigenwerte sind reelle Zahlen, wie es die Anzeige eines Messgeräts sein muss;</li>
+  <li>Eigenvektoren zu verschiedenen Eigenwerten sind orthogonal, also bilden sie eine Basis.</li>
+</ul>
+<p>Eine messbare Größe, eine <b>Observable</b>, ist eine hermitesche Matrix. Eine Messung liefert einen ihrer Eigenwerte und lässt das System im zugehörigen Eigenvektor zurück.
+Die Matrizen X, Y und Z sind hermitesch, jede mit den Eigenwerten +1 und −1. Die Energie eines Systems ist die Observable namens <b>Hamiltonoperator</b>, und seinen kleinsten Eigenwert zu finden ist die Aufgabe von <a href="vqe.html">VQE</a>.</p>
+<p>Das mittlere Ergebnis vieler Messungen von A im Zustand |ψ⟩ ist der <b>Erwartungswert</b>:</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩</div>
+<p>Für Z im Zustand α|0⟩ + β|1⟩ ergibt das <span class="math">|α|² − |β|²</span>: plus eins mal die Wahrscheinlichkeit von 0, minus eins mal die Wahrscheinlichkeit von 1.</p>
+
+<h2>Unitäre Matrizen: was man tun kann</h2>
+<p>Eine Matrix ist <b>unitär</b>, wenn ihr Dagger ihre Inverse ist:</p>
+<div class="eq">U†U = I</div>
+<p>Eine unitäre Matrix erhält Skalarprodukte und damit Längen: Hat |ψ⟩ die Länge 1, so auch U|ψ⟩. Die Wahrscheinlichkeiten summieren sich nach dem Gatter weiterhin zu eins. Deshalb ist jedes Quantengatter eine unitäre Matrix, und deshalb lässt sich jedes Gatter durch Anwenden von U† rückgängig machen.</p>
+<p>Die Eigenwerte einer unitären Matrix sind Zahlen vom Betrag 1, von der Form <span class="math">e<sup>iφ</sup></span>. Der Algorithmus, der den Winkel φ liest, die Phasenschätzung, ist der Kern von Shors Algorithmus.</p>
+<p>X, Y, Z und H sind zugleich hermitesch und unitär, was selten ist. S und T sind nur unitär:</p>
+<div class="eq">S†S = [[1 0; 0 −i]] [[1 0; 0 i]] = [[1 0; 0 1]]</div>
+<div class="qsim" data-circuit="h 0; s 0; sdg 0; h 0" data-title="Hier ausführen: sdg ist das Dagger von s, also kehrt der Schaltkreis zu 0 zurück"></div>
+
+<h2>Von der einen zur anderen</h2>
+<p>Die beiden Familien hängen zusammen. Ist H hermitesch, dann ist <span class="math">U = e<sup>−iHt</sup></span> unitär. So verändert sich ein System mit dem Hamiltonoperator H in der Zeit t, und daher kommen die Drehgatter: <code>rz</code> um den Winkel θ ist <span class="math">e<sup>−iθZ/2</sup></span>.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Bestimmen Sie die Eigenwerte von <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Lösung</summary>det(Y − λI) = λ² − (−i)(i) = λ² − 1 = 0, also λ = ±1.</details></li>
+  <li>Ist <span class="math">S = (1 0; 0 i)</span> hermitesch?
+    <details class="answer"><summary>Lösung</summary>Nein: S† hat −i, wo S i hat. Seine Eigenwerte 1 und i sind nicht beide reell.</details></li>
+  <li>Wie groß ist ⟨X⟩ im Zustand |0⟩ und im Zustand |+⟩?
+    <details class="answer"><summary>Lösung</summary>⟨0|X|0⟩ = ⟨0|1⟩ = 0: Die Ergebnisse +1 und −1 kommen gleich oft. ⟨+|X|+⟩ = 1: Das Ergebnis ist immer +1.</details></li>
+  <li>Warum kann die Matrix (1 1; 0 1) kein Quantengatter sein?
+    <details class="answer"><summary>Lösung</summary>Sie ist nicht unitär: Sie schickt |1⟩ nach (1, 1), das die Länge √2 hat, also würden sich die Wahrscheinlichkeiten nicht mehr zu eins summieren.</details></li>
+</ol>

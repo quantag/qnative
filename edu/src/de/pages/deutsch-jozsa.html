@@ -1,0 +1,44 @@
+title: Der Deutsch-Jozsa-Algorithmus
+lead: Der erste Algorithmus, bei dem ein Quantencomputer nachweislich weniger Fragen braucht als ein klassischer. Das Problem ist künstlich. Die beiden Tricks darin, nach allen Eingaben gleichzeitig zu fragen und der Phasenrückstoß, stecken in jedem folgenden Algorithmus.
+
+<h2>Das Problem</h2>
+<p>Jemand gibt dir eine Funktion f, die n Bits nimmt und ein Bit liefert, als Blackbox, auch <b>Orakel</b> genannt: Du kannst nach f(x) fragen und sonst nichts. Dir wird versprochen, dass f von einer von zwei Arten ist:</p>
+<ul>
+  <li><b>konstant</b>: dieselbe Antwort für jede Eingabe, oder</li>
+  <li><b>balanciert</b>: 0 für genau die Hälfte der Eingaben und 1 für die andere Hälfte.</li>
+</ul>
+<p>Welche Art ist es? Klassisch musst du, um sicher zu sein, unter Umständen mehr als die Hälfte aller Eingaben abfragen: im schlimmsten Fall 2<sup>n−1</sup> + 1 Fragen. Der Quantenalgorithmus fragt <b>einmal</b>.</p>
+
+<h2>Das Phasenorakel</h2>
+<p>Ein Quantenorakel muss unitär sein, es kann also nicht einfach f(x) ausgeben. Eine bequeme Form schreibt die Antwort in das Vorzeichen der Amplitude:</p>
+<div class="eq">|x⟩  →  (−1)<sup>f(x)</sup> |x⟩</div>
+<p>Auf einem einzelnen Basiszustand ist das eine globale Phase und bewirkt nichts Sichtbares. Auf einer Superposition aller Eingaben markiert es jedes x mit seinem eigenen Vorzeichen, in einer einzigen Anwendung.</p>
+
+<h2>Der Algorithmus</h2>
+<ol>
+  <li>Wende H auf alle n Qubits an: eine gleiche Superposition aller 2<sup>n</sup> Eingaben.</li>
+  <li>Wende das Orakel einmal an.</li>
+  <li>Wende erneut H auf alle Qubits an und miss.</li>
+</ol>
+<p>Ist das Ergebnis lauter Nullen, ist f konstant. Alles andere bedeutet balanciert.</p>
+<p><b>Warum.</b> Die letzten H-Gatter bringen die Amplitude des Ergebnisses 00…0 auf den Mittelwert aller Vorzeichen:</p>
+<div class="eq">Amplitude von |00…0⟩ = (1/2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup>f(x)</sup></div>
+<p>Bei konstantem f sind alle Vorzeichen gleich und die Summe ist ±1: Das Ergebnis ist sicher. Bei balanciertem f heben sich Plus- und Minuszeichen genau auf: Das Ergebnis 00…0 erscheint nie. Hier rechnet die Interferenz.</p>
+
+<h2>Ausführen</h2>
+<p>Eine balancierte Funktion auf drei Bits: f(x) = x₀ XOR x₂. Ihr Phasenorakel ist ein Z auf Qubit 0 und ein Z auf Qubit 2.</p>
+<div class="qsim" data-circuit="h 0-2; z 0; z 2; h 0-2" data-title="Hier ausführen: balanciert, also ist das Ergebnis nicht 000"></div>
+<p>Eine konstante Funktion hat ein Orakel, das nichts tut (f = 0) oder jedes Vorzeichen umdreht (f = 1), was eine globale Phase ist. Lösche die beiden Z-Gatter und führe erneut aus: Das Ergebnis wird 000.</p>
+
+<h2>Was er wert ist</h2>
+<p>Die Beschleunigung geht von exponentiell vielen Fragen auf eine, aber nur, wenn man Sicherheit verlangt. Ein klassischer Computer, der einige zufällige Eingaben abfragt, erhält mit hoher Wahrscheinlichkeit die richtige Antwort. Dieser Algorithmus hat also keinen praktischen Nutzen. Sein Wert ist historisch und didaktisch: Er war 1992 der erste Beweis, dass das Quantenmodell das klassische schlagen kann, und er führte direkt zum Algorithmus von Simon und dann zu dem von Shor.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele klassische Fragen garantieren für n = 10 die Antwort?
+    <details class="answer"><summary>Antwort</summary>2⁹ + 1 = 513.</details></li>
+  <li>Wie lautet das Phasenorakel von f(x) = x₁?
+    <details class="answer"><summary>Antwort</summary>Ein Z-Gatter auf Qubit 1: Es dreht das Vorzeichen genau dort um, wo dieses Bit 1 ist.</details></li>
+  <li>Die Funktion ist weder konstant noch balanciert. Was kann der Algorithmus liefern?
+    <details class="answer"><summary>Antwort</summary>Alles: Die Amplitude von 00…0 liegt zwischen 0 und 1. Das Versprechen gehört zum Problem.</details></li>
+</ol>

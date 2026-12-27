@@ -1,0 +1,51 @@
+title: Aktive Räume
+lead: Die meisten Elektronen eines Moleküls tun nichts Interessantes. Ein aktiver Raum behandelt nur die wenigen, auf die es ankommt, auf dem Quantencomputer und überlässt den Rest Hartree-Fock. So bringt man ein Molekül auf die Qubits, die man hat.
+
+<h2>Die Idee</h2>
+<p>Nimm Wasser. Zwei seiner zehn Elektronen sitzen im 1s-Orbital des Sauerstoffs, tief unter allem anderen, und sind in Wasser, in Eis und in fast jedem sauerstoffhaltigen Molekül gleich. Chemie spielt sich zwischen den äußeren Elektronen ab, in den Orbitalen nahe der Grenze zwischen besetzt und leer.</p>
+<p>Deshalb werden die Orbitale in drei Gruppen eingeteilt:</p>
+<table class="data">
+  <tr><th>Gruppe</th><th>Behandlung</th></tr>
+  <tr><td><b>Kern</b> (unterste)</td><td>immer doppelt besetzt, wie bei Hartree-Fock. Keine Qubits.</td></tr>
+  <tr><td><b>Aktiv</b> (um die Grenze)</td><td>jede Besetzung erlaubt. Zwei Qubits pro Orbital.</td></tr>
+  <tr><td><b>Virtuell</b> (oberste)</td><td>immer leer. Keine Qubits.</td></tr>
+</table>
+<p>Ein aktiver Raum wird durch zwei Zahlen benannt: die aktiven Elektronen und die aktiven Orbitale. „4 Elektronen in 4 Orbitalen“ für Wasser behält die vier obersten Elektronen und die vier Orbitale um die Grenze: 8 Qubits statt 14.</p>
+<p>Die Energie der Kernelektronen und ihre Abstoßung der aktiven werden nicht weggeworfen. Sie gehen in die Konstante und die Ein-Elektronen-Terme des Hamiltonoperators ein, das Ergebnis ist also weiterhin die Gesamtenergie des Moleküls.</p>
+
+<h2>Eingefrorener Kern</h2>
+<p>Der mildeste aktive Raum friert nur die inneren Schalen der Atome ein: 1s für Li bis Ne und 1s, 2s, 2p für Na bis Ar. Bei Energiedifferenzen kostet er fast keine Genauigkeit und ist eine Standardoption. Bei Lithiumhydrid entfernt er ein Orbital, 2 Qubits von 12.</p>
+
+<h2>Was man bezahlt</h2>
+<p>Die Korrelation der draußen gelassenen Elektronen geht verloren. Das teilt die Korrelation in zwei Arten:</p>
+<ul>
+  <li><b>Statische Korrelation</b>: wenige Konfigurationen mit großen Gewichten, wie bei gedehnten Bindungen. Ein gut gewählter kleiner aktiver Raum erfasst sie. Das ist klassisch der schwierige Teil, und der Teil, den der Quantencomputer übernehmen soll.</li>
+  <li><b>Dynamische Korrelation</b>: sehr viele Konfigurationen mit kleinen Gewichten, die Elektronen, die einander ausweichen. Sie braucht viele Orbitale, und darin sind klassische Verfahren gut. In der Praxis fügt man sie nachträglich mit klassischen Korrekturen hinzu.</li>
+</ul>
+<p>Den aktiven Raum zu wählen, ist eine Kunst. Zu klein, und die Antwort ist falsch. Unausgewogen, zum Beispiel ein bindendes Orbital ohne seinen antibindenden Partner, und sie ist auf eine Weise falsch, die schwer zu sehen ist. Chemiker schauen auf Orbitalenergien und Besetzungen oder verwenden automatische Auswahlverfahren.</p>
+
+<h2>Größen</h2>
+<table class="data">
+  <tr><th>aktiver Raum</th><th>Qubits</th><th>wo er steht</th></tr>
+  <tr><td>2 Elektronen in 2 Orbitalen</td><td>4</td><td>H₂. Läuft auf jedem Gerät.</td></tr>
+  <tr><td>4 in 4</td><td>8</td><td>eine exakte Zustandsvektor-Simulation dauert Millisekunden</td></tr>
+  <tr><td>etwa 16 in 16</td><td>32</td><td>nahe der Grenze exakter klassischer Diagonalisierung auf einer Workstation</td></tr>
+  <tr><td>50 in 50 und mehr</td><td>100+</td><td>jenseits exakter klassischer Verfahren. Das Ziel fehlertoleranter Maschinen.</td></tr>
+</table>
+<p>Die interessanten Probleme, etwa der Eisen-Molybdän-Kofaktor, mit dem Bakterien Stickstoff binden, brauchen aktive Räume dieser letzten Art.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die letzten beiden Argumente von <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> sind die aktiven Elektronen und Orbitale, und <code>frozen-core</code> ist ein Optionswort. Mit den Atomen von Wasser in den Zellen A1:D4:</p>
+<pre><code>=QMOLECULE(A1:D4, "info")                  das ganze Molekül: 14 Qubits
+=QMOLECULE(A1:D4, "info", , , 4, 4)        4 Elektronen in 4 Orbitalen: 8 Qubits
+=QMOLECULE(A1:D4, "frozen-core info")      ohne das 1s des Sauerstoffs</code></pre></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele Qubits braucht ein aktiver Raum aus 6 Elektronen in 6 Orbitalen?
+    <details class="answer"><summary>Antwort</summary>12.</details></li>
+  <li>Liefert der Hamiltonoperator eines aktiven Raums nur die Energie der aktiven Elektronen?
+    <details class="answer"><summary>Antwort</summary>Nein. Die Energie der eingefrorenen Elektronen und die Abstoßung der Kerne stecken in seinem konstanten Term, also ist sein kleinster Eigenwert eine Gesamtenergie des Moleküls.</details></li>
+  <li>Für welchen der beiden Fälle ist ein kleiner aktiver Raum eine gute Näherung: das Aufbrechen der Dreifachbindung von N₂ oder die schwache Anziehung zwischen zwei Argonatomen?
+    <details class="answer"><summary>Antwort</summary>Das Aufbrechen der Bindung: statische Korrelation unter sechs Elektronen. Die Anziehung zwischen Argonatomen ist reine dynamische Korrelation, über viele Orbitale verteilt.</details></li>
+</ol>

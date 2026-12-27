@@ -1,0 +1,43 @@
+title: Drei Experimente
+lead: Die Quantenmechanik wurde nicht auf dem Papier erfunden. Drei einfache Experimente zeigen, was jede Theorie der Natur erklären muss, und jedes von ihnen ist ein verkleidetes Qubit.
+
+<h2>1. Der Doppelspalt</h2>
+<p>Schicken Sie Licht oder Elektronen auf eine Wand mit zwei schmalen Spalten und halten Sie fest, wo sie auf einem Schirm dahinter landen. Mit einem offenen Spalt entsteht ein gleichmäßiger Fleck. Mit beiden offenen entstehen helle und dunkle Streifen: ein Interferenzmuster, wie bei Wasserwellen.</p>
+{{fig:two-slits|Wellen aus den beiden Spalten treffen sich am Schirm. Wo sie im Gleichtakt ankommen, landen viele Teilchen. Wo sie im Gegentakt ankommen, keine.}}
+<p>Machen Sie die Quelle nun so schwach, dass immer nur ein Teilchen unterwegs ist. Jedes Teilchen landet als einzelner Punkt, an einer Stelle, die niemand vorhersagen kann. Doch nach Tausenden von Punkten sind die Streifen wieder da. Und es gibt Stellen, an denen Teilchen ankommen, wenn nur einer der Spalte offen ist, und <b>nicht</b> ankommen, wenn beide offen sind.</p>
+<p>Eine zweite Tür zu öffnen hat manche Ziele unmöglich gemacht. Wahrscheinlichkeiten können das nicht, sie addieren sich nur. Addiert wird stattdessen etwas, das negativ sein kann: die <a href="complex-numbers.html">Amplituden</a> der beiden Wege. Bauen Sie einen Detektor ein, der verrät, durch welchen Spalt jedes Teilchen ging, verschwinden die Streifen.</p>
+<div class="card"><b>Was es lehrt.</b> Jeder Weg hat eine Amplitude. Amplituden von Wegen, die man nicht unterscheiden kann, werden addiert, und die Wahrscheinlichkeit ist das Betragsquadrat der Summe.</div>
+
+<h2>2. Stern und Gerlach</h2>
+<p>1922 schickten Otto Stern und Walther Gerlach einen Strahl von Silberatomen durch einen Magneten, dessen Feld an einem Pol stärker war. Jedes Atom ist ein winziger Magnet, und ein solches Feld drückt es je nach Ausrichtung nach oben oder unten. Zufällig ausgerichtete Magnete hätten sich zu einem Streifen verschmieren sollen. Der Strahl spaltete sich in genau <b>zwei</b> Flecken.</p>
+<p>Die gemessene Eigenschaft, der Spin des äußeren Elektrons des Atoms entlang der senkrechten Achse, hat nur zwei mögliche Werte. Nennen Sie sie oben und unten, oder 0 und 1.</p>
+<p>Seltsamer wird das Experiment in Folge. Nehmen Sie nur die „oben“-Atome und schicken Sie sie durch einen zweiten, gleichen Magneten: Alle gehen nach oben. Drehen Sie den zweiten Magneten stattdessen auf die Seite: Die Hälfte geht nach links, die Hälfte nach rechts. Nehmen Sie die „links“-Atome und messen Sie wieder senkrecht: halb oben, halb unten. Das erste Ergebnis ist vergessen.</p>
+{{fig:stern-gerlach|Atome, die „oben“ herauskamen, werden seitlich gemessen, dann wieder senkrecht. Der letzte Magnet ergibt je zur Hälfte oben und unten.}}
+<div class="card"><b>Was es lehrt.</b> Eine Messung hat eine diskrete Menge von Ergebnissen. Eine Messung entlang einer Achse zerstört, was über eine andere bekannt war.</div>
+<p>In der Sprache dieses Kurses: Der senkrechte Magnet misst Z, der seitliche misst X, und „oben“ ist |0⟩. Hier ist die Folge, wobei das Gatter H vor einer Messung diese zu einer Messung entlang x macht:</p>
+<div class="qsim" data-circuit="h 0" data-title="Hier ausführen: ein „oben“-Atom, seitlich gemessen"></div>
+
+<h2>3. Drei Polarisatoren</h2>
+<p>Dieses Experiment können Sie zu Hause mit drei polarisierenden Sonnenbrillen oder mit Folien aus einem alten Display machen. Ein Polarisator lässt Licht durch, das entlang seiner Achse schwingt. Stellen Sie zwei hintereinander, die Achsen um 90° gekreuzt: Kein Licht kommt durch.</p>
+<p>Schieben Sie nun einen dritten Polarisator <b>zwischen</b> sie, unter 45°. Wieder kommt Licht durch. Ein zusätzliches Hindernis hat das Paar durchsichtiger gemacht.</p>
+{{fig:polarizers|Unpolarisiertes Licht durch drei ideale Polarisatoren. Jeder nach dem ersten lässt die Hälfte dessen durch, was bei ihm ankommt.}}
+<p>Der mittlere Filter entfernt nicht einfach Licht. Ein Photon, das ihn passiert, ist nun unter 45° polarisiert, was eine gleichgewichtete Superposition aus horizontal und vertikal ist, und hat daher am letzten Filter eine Chance von einhalb. Für ideale Filter und unpolarisiertes Licht sind die Anteile ½ nach dem ersten, ¼ nach dem zweiten, ⅛ nach dem dritten, gegenüber null ohne den mittleren.</p>
+<div class="card"><b>Was es lehrt.</b> Ein Zustand, der in einer Basis bestimmt ist, ist in einer anderen eine Superposition. Eine Messung lässt das System in dem Zustand zurück, den sie gefunden hat.</div>
+
+<h2>Dieselben drei Regeln</h2>
+<p>Alle drei Experimente folgen aus den Regeln der nächsten Lektionen:</p>
+<ul>
+  <li>der Zustand eines Systems ist ein Vektor von Amplituden (<a href="superposition.html">Zustände und Superposition</a>);</li>
+  <li>eine Messung liefert eines aus einer diskreten Menge von Ergebnissen, mit Wahrscheinlichkeiten aus den Betragsquadraten der Amplituden, und ändert den Zustand (<a href="measurement.html">Messung</a>);</li>
+  <li>zwischen Messungen ändert sich der Zustand stetig und umkehrbar (<a href="evolution.html">Zeitentwicklung</a>).</li>
+</ul>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Zwei Wege führen zu einem Punkt auf dem Schirm, mit den Amplituden 1/2 und −1/2. Wie groß ist die Wahrscheinlichkeit, dort anzukommen, wenn ein Weg offen ist, und wenn beide offen sind?
+    <details class="answer"><summary>Lösung</summary>Ein Weg: |1/2|² = 1/4. Beide: |1/2 − 1/2|² = 0. Das ist ein dunkler Streifen.</details></li>
+  <li>Ein Atom kam aus einem senkrechten Magneten „oben“ heraus, dann aus einem seitlichen „links“. Was zeigt ein dritter, senkrechter Magnet?
+    <details class="answer"><summary>Lösung</summary>Oben oder unten, mit je Wahrscheinlichkeit 1/2.</details></li>
+  <li>Der mittlere Polarisator wird auf 0° gedreht, parallel zum ersten. Wie viel Licht kommt durch alle drei?
+    <details class="answer"><summary>Lösung</summary>Keines: Der mittlere ändert nichts, und der letzte ist weiterhin gekreuzt zum ankommenden Licht.</details></li>
+</ol>

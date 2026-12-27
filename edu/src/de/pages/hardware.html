@@ -1,0 +1,76 @@
+title: Arten von Quantencomputern
+lead: Ein Qubit kann ein supraleitender Schaltkreis sein, ein einzelnes Atom, ein Lichtteilchen oder ein Elektron in Silizium. Jede Art wägt Geschwindigkeit, Genauigkeit, Größe und Konnektivität anders ab. Noch weiß niemand, welche sich durchsetzen wird.
+
+<p>Die Zahlen in dieser Lektion sind Größenordnungen, um die Arten miteinander zu vergleichen. Rekordwerte ändern sich alle paar Monate: Für sie lohnt ein Blick in die Veröffentlichungen der jeweiligen Hersteller.</p>
+
+<h2>Supraleitende Schaltkreise</h2>
+<p>Ein kleiner Schaltkreis aus supraleitendem Metall auf einem Chip verhält sich wie ein künstliches Atom. Seine beiden niedrigsten Energieniveaus bilden das Qubit, und die häufigste Bauform heißt Transmon. Gatter sind Mikrowellenpulse.</p>
+<ul>
+  <li><b>Bedingungen:</b> etwa 0,01 Kelvin, in einem Mischungskryostaten.</li>
+  <li><b>Stärken:</b> schnelle Gatter, einige zehn bis einige hundert Nanosekunden. Hergestellt mit Methoden der Chipindustrie. Die bisher größten universellen Prozessoren.</li>
+  <li><b>Schwächen:</b> Kohärenz von nur etwa einer zehntel bis einer Millisekunde. Jedes Qubit spricht nur mit seinen Nachbarn auf dem Chip. Keine zwei Qubits sind genau gleich. Verkabelung und Kühlung wachsen mit der Größe.</li>
+  <li><b>Wer sie baut:</b> IBM, Google, Rigetti, IQM, Alice &amp; Bob und andere.</li>
+</ul>
+
+<h2>Gefangene Ionen</h2>
+<p>Einzelne geladene Atome, zum Beispiel aus Ytterbium, Barium oder Calcium, werden im Vakuum von elektrischen Feldern festgehalten. Zwei innere Zustände jedes Atoms bilden das Qubit. Gatter sind Laser- oder Mikrowellenpulse, und die Ionen wechselwirken über ihre gemeinsame Bewegung.</p>
+<ul>
+  <li><b>Stärken:</b> alle Ionen einer Sorte sind identisch. Kohärenz von Sekunden bis Minuten. Die genauesten Gatter und Auslesungen aller Plattformen. Jedes Ion kann mit jedem anderen wechselwirken.</li>
+  <li><b>Schwächen:</b> langsam. Ein Zwei-Qubit-Gatter dauert einige zehn Mikrosekunden bis eine Millisekunde, tausendmal länger als auf einem supraleitenden Chip. Um über einige Dutzend Ionen hinaus zu skalieren, müssen Ionen verschoben oder Module verbunden werden.</li>
+  <li><b>Wer sie baut:</b> Quantinuum, IonQ, Alpine Quantum Technologies und andere.</li>
+</ul>
+
+<h2>Neutrale Atome</h2>
+<p>Ungeladene Atome, oft Rubidium, Strontium oder Ytterbium, werden von fokussierten Laserstrahlen, sogenannten optischen Pinzetten, gehalten und in beliebigen Mustern angeordnet. Um zu wechselwirken, werden zwei Atome in sehr große Rydberg-Zustände angeregt.</p>
+<ul>
+  <li><b>Stärken:</b> hunderte bis tausende identische Qubits in einem Feld. Die Anordnung lässt sich während der Rechnung ändern, indem man Atome bewegt. Lange Kohärenz.</li>
+  <li><b>Schwächen:</b> langsame Auslesung und langsame Zyklen. Atome gehen manchmal verloren und müssen ersetzt werden. Zwei-Qubit-Gatter sind in der Genauigkeit hinter den Ionen.</li>
+  <li><b>Wer sie baut:</b> QuEra, Pasqal, Atom Computing, Infleqtion, planqc und andere.</li>
+</ul>
+
+<h2>Photonen</h2>
+<p>Das Qubit wird von Lichtteilchen getragen: durch ihren Weg, ihre Polarisation oder ihre Ankunftszeit. Gatter sind optische Elemente auf einem Chip.</p>
+<ul>
+  <li><b>Stärken:</b> Licht wechselwirkt kaum mit irgendetwas, deshalb dekohärieren die Qubits nicht, und sie laufen durch gewöhnliche Glasfasern. Der größte Teil der Maschine arbeitet bei Raumtemperatur.</li>
+  <li><b>Schwächen:</b> aus demselben Grund wechselwirken zwei Photonen kaum miteinander, deshalb gelingen Zwei-Qubit-Gatter nur in einem Teil der Fälle. Verlorene Photonen sind der Hauptfehler. Diese Maschinen rechnen durch Messung (<a href="mbqc.html">Lektion 8.2</a>) und brauchen sehr viele Bauteile.</li>
+  <li><b>Wer sie baut:</b> PsiQuantum, Xanadu, Quandela und andere.</li>
+</ul>
+
+<h2>Spins in Halbleitern</h2>
+<p>Der Spin eines einzelnen Elektrons, gefangen in einer winzigen Struktur in Silizium, einem sogenannten Quantenpunkt, ist das Qubit. Es ist der direkte Nachfahre des Stern-Gerlach-Experiments. Eine verwandte Art nutzt Defekte in Diamant.</p>
+<ul>
+  <li><b>Stärken:</b> die Qubits sind einige zehn Nanometer groß, Millionen würden auf einen Chip passen, und sie lassen sich in bestehenden Chipfabriken herstellen. Manche Bauformen arbeiten oberhalb von 1 Kelvin.</li>
+  <li><b>Schwächen:</b> die jüngste der wichtigen Plattformen: Prozessoren haben eine Handvoll bis einige Dutzend Qubits, und es ist schwer, sie alle gleich zu machen.</li>
+  <li><b>Wer sie baut:</b> Intel, Quantum Motion, Diraq und andere. Diamant: Quantum Brilliance und andere.</li>
+</ul>
+
+<h2>Zwei grundsätzlich andere</h2>
+<p><b>Quantenannealer.</b> Maschinen wie die von D-Wave haben tausende supraleitende Qubits, aber keine Gatter. Sie lassen die Qubits in einen Zustand niedriger Energie eines Problems sinken, das man in ihren Kopplungen kodiert. Sie sind für Optimierungsprobleme gebaut und können die Schaltkreise dieses Kurses nicht ausführen.</p>
+<p><b>Topologische Qubits.</b> Ein Ansatz, vor allem von Microsoft verfolgt, der ein Qubit in einem kollektiven Zustand der Materie speichern würde, den lokales Rauschen nicht stören kann. Er verspricht Qubits, die weit weniger Fehlerkorrektur brauchen. Ein funktionierendes Qubit dieser Art wurde noch nicht überzeugend gezeigt (<a href="topological-qubits.html">Lektion 8.4</a>).</p>
+
+<h2>Im Vergleich</h2>
+<table class="data">
+  <tr><th>Art</th><th>Zwei-Qubit-Gatter dauert</th><th>Zustand überlebt</th><th>Verbindungen</th></tr>
+  <tr><td>supraleitend</td><td>10 bis 500 ns</td><td>0,1 bis 1 ms</td><td>Nachbarn auf dem Chip</td></tr>
+  <tr><td>gefangene Ionen</td><td>10 µs bis 1 ms</td><td>Sekunden bis Minuten</td><td>jedes mit jedem</td></tr>
+  <tr><td>neutrale Atome</td><td>etwa 1 µs</td><td>Sekunden</td><td>Nachbarn, und Atome lassen sich bewegen</td></tr>
+  <tr><td>Photonen</td><td>durch die Optik bestimmt</td><td>bis das Photon verloren geht</td><td>durch Führung des Lichts</td></tr>
+  <tr><td>Spins in Silizium</td><td>10 ns bis 1 µs</td><td>Millisekunden bis Sekunden</td><td>Nachbarn</td></tr>
+</table>
+<p>Entscheidend ist nicht eine Spalte, sondern das Verhältnis: wie viele Gatter in die Zeit passen, die der Zustand überlebt, und wie genau jedes ist. Schnell und kurzlebig kann langsam und langlebig gleichkommen.</p>
+
+<h2>Was das für dein Programm bedeutet</h2>
+<p>Ein Schaltkreis wird ohne eine bestimmte Maschine im Kopf geschrieben. Ein Compiler schreibt ihn dann für ein Gerät um: in die eigenen Gatter dieses Geräts und mit zusätzlichen Swaps, wo zwei Qubits nicht verbunden sind (<a href="compiling.html">Lektion 4.4</a>). Derselbe Schaltkreis kann auf einer Ionenfalle, wo alles verbunden ist, flach sein und auf einem Chip tief, und trotzdem auf dem Chip früher fertig werden.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Das Backend <code>ibm</code> führt einen Schaltkreis auf den supraleitenden Prozessoren von IBM aus, und <code>qdmi</code> auf Geräten, die die QDMI-Schnittstelle anbieten. Der Text des Schaltkreises bleibt gleich: siehe <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Plattform A: Gatter von 100 ns, Kohärenz 0,2 ms. Plattform B: Gatter von 100 µs, Kohärenz 10 s. Welche bringt mehr Gatter in ihrer Kohärenzzeit unter?
+    <details class="answer"><summary>Antwort</summary>A: 0,2 ms / 100 ns = 2.000. B: 10 s / 100 µs = 100.000. B bringt mehr unter, und A ist mit seinen 2.000 Gattern fünfhundertmal früher fertig.</details></li>
+  <li>Warum kann ein D-Wave-Annealer den Grover-Algorithmus nicht ausführen?
+    <details class="answer"><summary>Antwort</summary>Er hat keine Gatter. Er relaxiert nur in einen Zustand niedriger Energie eines programmierten Problems.</details></li>
+  <li>Dein Schaltkreis hat ein <code>cx</code> zwischen Qubits, die auf einem supraleitenden Chip weit auseinanderliegen. Was macht der Compiler?
+    <details class="answer"><summary>Antwort</summary>Er fügt Swap-Gatter ein, um die beiden Zustände nebeneinander zu bringen, was den Schaltkreis tiefer und verrauschter macht.</details></li>
+</ol>

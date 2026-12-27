@@ -1,0 +1,33 @@
+title: Messung
+lead: Ein Quantencomputer zeigt Ihnen den Zustand nicht. Er liefert pro Lauf eine Folge von Nullen und Einsen, also führen Sie den Schaltkreis viele Male aus und zählen.
+
+<h2><span class="level level--1">1 Minute</span>Warum Sie Häufigkeiten bekommen haben</h2>
+<p>Als Sie einen Schaltkreis ausgeführt haben, war das Ergebnis eine Tabelle wie „00: 507, 11: 493“. Jeder Lauf des Schaltkreises, ein sogenannter Shot, endet mit einer Messung,
+und eine Messung liefert für jedes Qubit eine schlichte 0 oder 1. Die Amplituden bestimmen die Chancen, und Sie sehen sie nur über die Häufigkeiten.</p>
+<p>Führen Sie das einige Male mit 20 Shots aus, dann mit 10000. Die exakte Wahrscheinlichkeit ändert sich nicht, aber Ihre Schätzung wird stabiler.</p>
+<div class="qsim" data-circuit="ry 0 1.2" data-shots="20"></div>
+
+<h2><span class="level level--2">Die Mathematik</span>Die Bornsche Regel und der Zählfehler</h2>
+<p>Für einen Zustand mit den Amplituden <span class="math">a<sub>k</sub></span> erscheint das Ergebnis k mit der Wahrscheinlichkeit <span class="math">|a<sub>k</sub>|²</span>. Das ist die Bornsche Regel.
+Nach der Messung sind die Qubits in dem Zustand, der gelesen wurde, die vorherigen Amplituden sind also verloren: Sie können dieselbe Kopie nicht zweimal messen, um mehr zu erfahren.</p>
+<p>Bei N Shots wird ein Ergebnis mit Wahrscheinlichkeit p etwa pN-mal gezählt, plus oder minus</p>
+<div class="eq">σ = √( p (1 − p) N )   Zählungen,   oder   √( p (1 − p) / N )   als Anteil</div>
+<p>Bei p = 0,5 und 1000 Shots sind das ±16 Zählungen oder ±1,6 %. Um den Fehler zu halbieren, brauchen Sie viermal so viele Shots.
+Dieses <span class="math">1/√N</span> ist die Preisliste jedes Quantenergebnisses, das ein Mittelwert ist.</p>
+<h3>Etwas anderes messen als 0 und 1</h3>
+<p>Ein Gerät misst nur entlang z. Um entlang x zu messen, drehen Sie das Qubit zuerst mit H und messen dann. Der Mittelwert von Z auf einem Qubit ist
+<span class="math">⟨Z⟩ = P(0) − P(1)</span>, eine Zahl zwischen −1 und 1. Energien sind Summen solcher Mittelwerte (<a href="vqe.html">VQE</a>).</p>
+
+<h2><span class="level level--3">Profi</span>Auf echter Hardware</h2>
+<ul>
+  <li><b>Auslesefehler.</b> Ein Gerät liest manchmal eine 1 als 0 und umgekehrt, typischerweise etwa ein Prozent pro Qubit, mehr bei der 1.
+  Das lässt sich messen und teilweise korrigieren (Readout-Mitigation).</li>
+  <li><b>Shots sind das Budget.</b> Ein auf 0,001 genauer Mittelwert braucht etwa eine Million Shots. Eine Energie mit vielen Termen braucht das für jede Gruppe von Termen, die zusammen gemessen werden können.</li>
+  <li><b>Messung mitten im Schaltkreis.</b> Geräte können ein Qubit mittendrin messen und spätere Gatter nach dem Ergebnis wählen (dynamische Schaltkreise). Darauf baut die Fehlerkorrektur auf.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Das zweite Argument von <code>QCOUNTS</code> ist die Zahl der Shots. Das Backend <code>exact</code> liefert die Wahrscheinlichkeiten ohne Shot-Rauschen, und <code>simulator</code> zieht Shots:</p>
+<pre><code>=QCOUNTS("ry 0 1.2", 20, "simulator")
+=QCOUNTS("ry 0 1.2", 10000, "simulator")</code></pre>
+<p>Mehr zu Backends: <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>.</p></div>

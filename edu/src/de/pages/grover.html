@@ -1,0 +1,35 @@
+title: Die Grover-Suche
+lead: Du hast N Kisten, und eine enthält den Preis. Sie nacheinander zu öffnen, braucht etwa N/2 Versuche. Der Grover-Algorithmus findet ihn in etwa √N Schritten.
+
+<h2><span class="level level--1">1 Minute</span>Die richtige Antwort verstärken</h2>
+<p>Der Algorithmus beginnt mit allen Antworten gleich wahrscheinlich. Dann wiederholt er zwei Schritte. Der erste, das Orakel, markiert die richtige Antwort, indem er das Vorzeichen ihrer Amplitude umdreht:
+nichts, was man in den Zählungen sehen könnte. Der zweite, die Diffusion, macht aus diesem verborgenen Vorzeichen eine größere Amplitude für die markierte Antwort und kleinere für den Rest.</p>
+<p>Mit 2 Qubits gibt es 4 Antworten, und eine Runde reicht, um die markierte, hier 11, jedes Mal zu finden:</p>
+<div class="qsim" data-circuit="h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1" data-title="Hier ausführen: 4 Kisten, der Preis in 11"></div>
+<p>Die erste Zeile erzeugt die gleiche Mischung. Die zweite ist das Orakel für 11. Die letzten fünf sind die Diffusion.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Eine Drehung zur Antwort hin</h2>
+<p>Nach <code>h</code> auf allen n Qubits hat jede der N = 2<sup>n</sup> Antworten die Amplitude 1/√N. Nenne die markierte Antwort w.</p>
+<ul>
+  <li><b>Orakel:</b> Die Amplitude von w wechselt das Vorzeichen. Für w = 11 ist das genau das Gatter <code>cz</code>.</li>
+  <li><b>Diffusion:</b> Jede Amplitude wird am Mittelwert aller Amplituden gespiegelt, a → 2·Mittelwert − a.</li>
+</ul>
+<p>Für N = 4: Die Amplituden beginnen als (½, ½, ½, ½). Nach dem Orakel sind sie (½, ½, ½, −½), mit dem Mittelwert ¼. Spiegeln ergibt (0, 0, 0, 1). Die Antwort ist sicher.</p>
+<p>Allgemein bleibt der Zustand in einer Ebene, und jede Runde dreht ihn um den Winkel 2θ zu w hin, wobei <span class="math">sin θ = 1/√N</span>. Nach k Runden ist</p>
+<div class="eq">P(w) = sin²( (2k + 1) θ ),   am besten bei   k ≈ (π/4) √N</div>
+<p>Macht man danach weiter, dreht sich der Zustand über die Antwort hinaus, und die Wahrscheinlichkeit sinkt wieder. Mit 3 Qubits (N = 8) ergeben zwei Runden 94,5 %, und eine dritte würde sie auf 33 % senken:</p>
+<div class="qsim" data-circuit="h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2" data-title="Hier ausführen: 8 Kisten, der Preis in 111, zwei Runden"></div>
+<p>Hier dreht <code>h 2; ccx 0 1 2; h 2</code> das Vorzeichen von 111 um: Es ist das Orakel und zugleich die Mitte der Diffusion.</p>
+
+<h2><span class="level level--3">Profi</span>Was die Beschleunigung wert ist</h2>
+<ul>
+  <li><b>Sie ist quadratisch, nicht exponentiell.</b> √N statt N. Für eine Million Einträge sind das etwa 800 Runden statt 500.000 Blicke. Sie macht schwere Probleme nicht leicht, und es ist bewiesen, dass kein Quantenalgorithmus eine unstrukturierte Liste schneller durchsucht.</li>
+  <li><b>Das Orakel ist das eigentliche Programm.</b> Es ist ein Schaltkreis, der eine Antwort prüft, nicht einer, der sie kennt. Seine Kosten fallen in jeder Runde an, in Gattern und in Tiefe.</li>
+  <li><b>Tiefe trifft auf Rauschen.</b> Jede Runde braucht Gatter, die von vielen Qubits gesteuert werden, und diese zerfallen in viele Zwei-Qubit-Gatter. Auf heutigen Geräten ist das Ergebnis für eine Handvoll Qubits gut und verblasst danach. Einen praktischen Gewinn durch Grover erwartet man erst mit Fehlerkorrektur.</li>
+  <li><b>Unbekannte Anzahl von Antworten.</b> Mit M markierten Einträgen ist die beste Rundenzahl etwa (π/4)√(N/M). Ist M unbekannt, schätzt man es zuerst (Quantenzählen) oder probiert wachsende Rundenzahlen aus.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>In QNative ist eine Suche ein Befehl, QSEARCH. Du schreibst nur, was du suchst, als Formel in x; QNative baut das Orakel, wählt die Runden und prüft die Antwort. Die Suche nach 3 unter vier Einträgen, in Excel:</p>
+<pre><code>=QSEARCH("x = 3", 2)</code></pre>
+<p>In SQL lautet sie <code>SELECT qsearch('x = 3', 2);</code>, in Python <code>qnative.search("x = 3", 2)</code>, in BASIQ <code>SEARCH 0 TO 1 WHERE X = 3 INTO N</code>. Die Bedingung kann jede Formel sein: <code>=QSEARCH("x mod 7 = 3 and x &gt; 20", 8)</code> durchsucht 256 Zahlen. In C ist das Orakel eine gewöhnliche Funktion: siehe <a href="https://docs.qnative.site/functions/qsearch.html">QSEARCH</a> und <a href="https://docs.qnative.site/qarm/oracles.html">Oracles</a> (auf Englisch).</p></div>
