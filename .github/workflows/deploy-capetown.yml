@@ -124,7 +124,8 @@ jobs:
           fi
           git init -q app
           git -C app remote add origin "$url"
-          GIT_TERMINAL_PROMPT=0 git -C app fetch -q --depth 1 origin "$SHA"
+          # 500 commits of history, not one: the test gate picks tests by what changed since the build on the site.
+          GIT_TERMINAL_PROMPT=0 git -C app fetch -q --depth 500 origin "$SHA"
           git -C app checkout -q --detach FETCH_HEAD
           # Drop the token from the checkout before any capetown code runs.
           git -C app remote remove origin
