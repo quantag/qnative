@@ -1,0 +1,52 @@
+title: Von Elektronen zu Qubits
+lead: Elektronen gehorchen einer Vorzeichenregel, der Qubits nicht gehorchen. Eine Abbildung übersetzt den elektronischen Hamiltonoperator in Pauli-Strings und bewahrt dabei diese Regel. Jordan-Wigner ist die einfachste, Parität und Bravyi-Kitaev sind Varianten mit anderen Kosten.
+
+<h2>Besetzungszahlen</h2>
+<p>Sind die Orbitale festgelegt, beschreibt man einen Zustand der Elektronen, indem man sagt, welche Spinorbitale besetzt sind. Das ist ein Bit pro Spinorbital, also ein Qubit pro Spinorbital: 1 für besetzt, 0 für leer.</p>
+{{fig:occupation|Der Hartree-Fock-Zustand von H₂ in der kleinsten Basis: beide Elektronen im niedrigsten Orbital, je eines mit jedem Spin. In der Reihenfolge, die QNative verwendet, Spin-nach-oben-Orbitale zuerst, sind die Qubits 0 und 2 gleich 1.}}
+
+<h2>Elektronen erzeugen und entfernen</h2>
+<p>Der Hamiltonoperator wird mit zwei Arten von Operatoren für jedes Spinorbital p geschrieben: <span class="math">a<sub>p</sub>†</span> setzt ein Elektron hinein und <span class="math">a<sub>p</sub></span> nimmt eines heraus. In dieser Sprache ist</p>
+<div class="eq">H = Σ h<sub>pq</sub> a<sub>p</sub>†a<sub>q</sub> + ½ Σ h<sub>pqrs</sub> a<sub>p</sub>†a<sub>q</sub>†a<sub>r</sub>a<sub>s</sub> + Konstante</div>
+<p>Die Zahlen h sind die Integrale aus der <a href="hartree-fock.html">vorigen Lektion</a>. Die erste Summe verschiebt ein Elektron von Orbital q nach p, die zweite verschiebt zwei auf einmal: das ist die Abstoßung.</p>
+<p>Die fermionische Vorzeichenregel steckt darin, wie sich diese Operatoren verbinden: Vertauscht man zwei von ihnen auf verschiedenen Orbitalen, entsteht ein Minuszeichen, <span class="math">a<sub>p</sub>a<sub>q</sub> = −a<sub>q</sub>a<sub>p</sub></span>. Operatoren auf verschiedenen Qubits vertauschen einfach. Die Abbildung muss das reparieren.</p>
+
+<h2>Jordan-Wigner</h2>
+<p>Auf einem Qubit ist die Matrix, die |1⟩ in |0⟩ verwandelt, <span class="math">(X + iY)/2</span>. Die Jordan-Wigner-Abbildung verwendet sie und fügt eine Kette von Z-Gattern auf allen Qubits davor hinzu:</p>
+<div class="eq">a<sub>p</sub> = Z₀ Z₁ … Z<sub>p−1</sub> · (X<sub>p</sub> + iY<sub>p</sub>)/2</div>
+<p>Die Z-Kette zählt die Elektronen in den Orbitalen vor p und ergibt −1, wenn ihre Anzahl ungerade ist. Das ist genau das Vorzeichen, das ein Elektron sammelt, wenn es an den anderen vorbeibewegt wird.</p>
+<p>Setzt man das in H ein, wird jeder Term zu einer Summe von <b>Pauli-Strings</b> mit reellen Koeffizienten. Für H₂ in STO-3G hat das Ergebnis 4 Qubits und neben der Konstante 14 Strings, zum Beispiel</p>
+<div class="eq">H = −0,0906 + 0,1722 Z₀ − 0,2258 Z₁ + 0,1209 Z₁Z₀ + … + 0,0452 X₃X₂X₁X₀ + …</div>
+<p><b>Die Kosten.</b> Jordan-Wigner ist einfach, und die Besetzung eines Orbitals ist ein Qubit. Aber die Z-Ketten können so lang sein wie das ganze Register, und das bedeutet lange Folgen von Zwei-Qubit-Gattern.</p>
+
+<h2>Parität und Bravyi-Kitaev</h2>
+<ul>
+  <li><b>Paritätsabbildung.</b> Qubit p speichert die Parität der Anzahl der Elektronen in den Orbitalen 0 bis p statt der Besetzung von p. Die Z-Ketten verschwinden, und das Aktualisieren wird zum langen Teil. Ihr praktischer Nutzen: Die Anzahl der Elektronen jedes Spins ist fest, also halten zwei Qubits immer bekannte Werte und können entfernt werden. H₂ braucht 2 Qubits statt 4.</li>
+  <li><b>Bravyi-Kitaev.</b> Speichert eine Mischung aus Besetzungen und Paritäten in einer Baumanordnung, sodass jeder Operator nur etwa log₂ n Qubits berührt statt n.</li>
+</ul>
+<p>Alle drei beschreiben dieselbe Physik und liefern dieselben Energien. Sie unterscheiden sich darin, wie viele Gatter die Schaltkreise brauchen.</p>
+
+<h2>Tapering</h2>
+<p>Moleküle haben Symmetrien: die Anzahl der Elektronen, ihren Spin, Spiegelebenen der Geometrie. Jede Symmetrie legt im Grundzustand den Wert einer Kombination von Qubits fest, und jedes solche Qubit kann entfernt werden. Das ist <b>Tapering</b>. H₂ schrumpft auf ein einziges Qubit:</p>
+<div class="eq">H = −0,3211 + 0,7959 Z + 0,1809 X</div>
+<p>Jetzt kannst du das Wasserstoffmolekül mit den Werkzeugen aus Modul 1 lösen. Der Zustand |1⟩ ergibt −0,3211 − 0,7959 = −1,1170 Ha, die Hartree-Fock-Energie. Der kleinste Eigenwert ist</p>
+<div class="eq">−0,3211 − √(0,7959² + 0,1809²) = −1,1373 Ha</div>
+<p>die exakte Energie. Versuche, sie mit einer Drehung zu erreichen:</p>
+<div class="vqe-widget" data-hamiltonian="I -0.32112415; Z 0.79587485; X 0.1809312" data-ansatz="ry 0 p0; rz 0 p1" data-ground="−1.137306"></div>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Abbildung ist ein Wort in den Optionen von <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a>. Jeder Aufruf liefert den Hamiltonoperator als Zeilen aus einem Pauli-String und seinem Koeffizienten:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735")                    Jordan-Wigner, 4 Qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "parity")          2 Qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "bravyi-kitaev")   4 Qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "taper")           1 Qubit: die drei Zeilen oben</code></pre></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Welcher Basiszustand von 4 Qubits ist bei Jordan-Wigner „Elektronen in den Spinorbitalen 0 und 2“? Schreibe ihn mit Qubit 0 an letzter Stelle.
+    <details class="answer"><summary>Antwort</summary>0101.</details></li>
+  <li>Wie lang ist die Z-Kette von a<sub>p</sub> für p = 9 bei Jordan-Wigner?
+    <details class="answer"><summary>Antwort</summary>Neun Z-Gatter, auf den Qubits 0 bis 8.</details></li>
+  <li>Welche Energie hat der Zustand |0⟩ nach dem Ein-Qubit-Hamiltonoperator von H₂, und was sagt sie dir?
+    <details class="answer"><summary>Antwort</summary>−0,3211 + 0,7959 = +0,4748 Ha. Sie liegt weit über den anderen: Das ist der Zustand mit beiden Elektronen im oberen Orbital.</details></li>
+</ol>

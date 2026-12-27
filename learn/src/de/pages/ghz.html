@@ -1,0 +1,40 @@
+title: GHZ-Zustände
+lead: Das Bell-Paar, erweitert auf viele Qubits: lauter Nullen und lauter Einsen in Superposition. Benannt ist er nach Greenberger, Horne und Zeilinger, und er ist der übliche erste Test eines Geräts mit mehreren Qubits.
+
+<h2>Der Schaltkreis</h2>
+<p>Ein H, dann eine Kette von CX-Gattern, die die Superposition weiterreicht:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3" data-title="Hier ausführen: ein GHZ-Zustand aus 4 Qubits"></div>
+<p>Es erscheinen nur zwei Ergebnisse, 0000 und 1111. Der Zustand ist</p>
+<div class="eq">|GHZ⟩ = (|00…0⟩ + |11…1⟩)/√2</div>
+<p>Schritt für Schritt für drei Qubits, mit Qubit 0 an letzter Stelle:</p>
+<div class="eq">|000⟩ → (|000⟩ + |001⟩)/√2 → (|000⟩ + |011⟩)/√2 → (|000⟩ + |111⟩)/√2</div>
+
+<h2>Stärker als Paare</h2>
+<p>Misst man irgendein Qubit eines GHZ-Zustands, sind alle anderen sofort festgelegt. Verliert man ein Qubit, bleibt dem Rest überhaupt keine Verschränkung: nur eine klassische Mischung aus lauter Nullen und lauter Einsen. Die Verschränkung gehört dem Ganzen und keinem Paar darin.</p>
+<p>Der GHZ-Zustand liefert auch den schärfsten Widerspruch zur Vorstellung, dass Ergebnisse im Voraus feststehen. Miss alle drei Qubits entlang x, das heißt, wende zuerst auf jedes H an. Die Quantenmechanik sagt, dass die Anzahl der Einsen immer gerade ist:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; h 0; h 1; h 2" data-title="Hier ausführen: es erscheinen nur 000, 011, 101 und 110"></div>
+<p>Jede Zuordnung vorab festgelegter Werte, die die anderen Messungen dieses Zustands wiedergibt (zwei Qubits entlang y und eines entlang x), sagt hier eine ungerade Anzahl voraus, und zwar jedes Mal. Beim Bell-Paar zeigt sich der Widerspruch nur in der Statistik. Hier reicht im Prinzip ein einziger Durchlauf.</p>
+
+<h2>Flachere Schaltkreise</h2>
+<p>Die Kette oben hat eine Tiefe, die mit der Anzahl der Qubits wächst. Breitet man den Zustand von der Mitte nach außen oder als Baum aus, erreicht man n Qubits in etwa log n Schichten, auf einem Gerät, auf dem die nötigen Paare verbunden sind:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 0 2; cx 1 3" data-title="Hier ausführen: derselbe Zustand in weniger Schichten"></div>
+
+<h2>Als Maßstab</h2>
+<p>Auf einem echten Gerät erscheinen neben den zwei richtigen Ergebnissen falsche, und der Anteil von lauter Nullen plus lauter Einsen sinkt, je länger die Kette wird. Ein einziges umgeklapptes Qubit irgendwo verdirbt das Ergebnis, deshalb folgt dieser Anteil ungefähr dem Produkt aller Gatter- und Auslese-Fidelitäten.</p>
+<p>Zählungen allein beweisen den Zustand nicht: Ein Gerät, das die Phase zwischen den beiden Teilen verloren hätte, würde dieselben Zählungen liefern. Der vollständige Test misst auch die Parität entlang x, wie oben. Der größte GHZ-Zustand, den eine Maschine mit einer Fidelität über einhalb herstellen kann, ist eine gängige Angabe dafür, wie viele Qubits sie wirklich verschränken kann.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>In Excel ein GHZ-Zustand aus 5 Qubits, auf dem Simulator und auf einem IBM-Gerät:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000)
+=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000, "ibm")</code></pre>
+<p>Auf einem Flipper Zero zeigt die QNative-App diesen Schaltkreis auf 4 Qubits: H, dann in jeder folgenden Spalte ein Steuerpunkt mit X.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele CX-Gatter braucht ein GHZ-Zustand aus n Qubits?
+    <details class="answer"><summary>Antwort</summary>n − 1, als Kette oder als Baum.</details></li>
+  <li>Jedes CX hat eine Fidelität von 0,99 und jede Auslesung 0,98. Schätze den Anteil richtiger Ergebnisse für 10 Qubits.
+    <details class="answer"><summary>Antwort</summary>0,99⁹ · 0,98¹⁰ ≈ 0,91 · 0,82 ≈ 0,75.</details></li>
+  <li>Du misst ein Qubit eines GHZ-Zustands aus 3 Qubits und erhältst 1. Wie ist der Zustand der anderen beiden?
+    <details class="answer"><summary>Antwort</summary>|11⟩, ein Produktzustand. Die Verschränkung ist weg.</details></li>
+</ol>

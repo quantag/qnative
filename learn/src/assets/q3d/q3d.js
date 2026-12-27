@@ -135,15 +135,15 @@ function viewer(box) {
   };
 }
 
-const UK = document.documentElement.lang === 'uk', U = (en, uk) => (UK ? uk : en);
+const LANG = document.documentElement.lang || 'en', U = (en, uk, de) => { const v = { uk, de }[LANG]; return v === undefined ? en : v; };
 
 document.querySelectorAll('.q3d-widget').forEach((box) => {
   box.classList.add('widget');
   const el = Q.el;
-  box.appendChild(el('div', 'widget__title', box.dataset.title || U('The circuit in 3D, before and after compiling', 'Схема в 3D до і після компіляції')));
+  box.appendChild(el('div', 'widget__title', box.dataset.title || U('The circuit in 3D, before and after compiling', 'Схема в 3D до і після компіляції', 'Der Schaltkreis in 3D, vor und nach dem Kompilieren')));
   const ta = el('textarea'); ta.rows = 3; ta.spellcheck = false; ta.value = (box.dataset.circuit || 'h 0; cx 0 1').split(/;\s*/).join('\n');
-  ta.setAttribute('aria-label', U('Circuit', 'Схема'));
-  const row = el('div', 'row'), a = el('button', 'primary', U('As written', 'Як написано')), b = el('button', '', U('Compiled for IBM Quantum', 'Скомпільовано для IBM Quantum'));
+  ta.setAttribute('aria-label', U('Circuit', 'Схема', 'Schaltkreis'));
+  const row = el('div', 'row'), a = el('button', 'primary', U('As written', 'Як написано', 'Wie geschrieben')), b = el('button', '', U('Compiled for IBM Quantum', 'Скомпільовано для IBM Quantum', 'Für IBM Quantum kompiliert'));
   a.type = b.type = 'button'; row.appendChild(a); row.appendChild(b);
   const info = el('p', 'note'), err = el('div', 'err');
   box.appendChild(ta); box.appendChild(row);
@@ -158,19 +158,22 @@ document.querySelectorAll('.q3d-widget').forEach((box) => {
         const d = logical(ta.value);
         v.show(d, false);
         info.textContent = U(`As written: ${d.hardware.nodes.length} qubits on a line, ${d.stats.gates} gates (${d.stats.two} on two or more qubits), depth ${d.stats.depth}. Time runs upwards. Drag to turn, scroll to zoom.`,
-          `Як написано: кубітів у ряд ${d.hardware.nodes.length}, гейтів ${d.stats.gates} (на двох і більше кубітах ${d.stats.two}), глибина ${d.stats.depth}. Час іде вгору. Тягніть, щоб повернути, прокручуйте, щоб масштабувати.`);
+          `Як написано: кубітів у ряд ${d.hardware.nodes.length}, гейтів ${d.stats.gates} (на двох і більше кубітах ${d.stats.two}), глибина ${d.stats.depth}. Час іде вгору. Тягніть, щоб повернути, прокручуйте, щоб масштабувати.`,
+          `Wie geschrieben: ${d.hardware.nodes.length} Qubits auf einer Linie, ${d.stats.gates} Gatter (${d.stats.two} auf zwei oder mehr Qubits), Tiefe ${d.stats.depth}. Die Zeit läuft nach oben. Ziehen zum Drehen, Scrollen zum Zoomen.`);
       } else {
-        info.textContent = U('Compiling for an IBM Heron processor…', 'Компіляція для процесора IBM Heron…');
+        info.textContent = U('Compiling for an IBM Heron processor…', 'Компіляція для процесора IBM Heron…', 'Kompiliere für einen IBM-Heron-Prozessor…');
         const d = await compiled(ta.value);
         v.show(d, true);
         const lay = d.layout.map(([q, p]) => q + '→' + p).join(', '), day = String(d.date || '').slice(0, 10);
-        info.textContent = UK
-          ? `Скомпільовано QNative для процесора IBM Heron (156 кубітів, heavy-hex; топологія і калібрування ibm_fez): гейтів ${d.stats.gates} у власних гейтах пристрою CZ, RZ, SX і X, ` +
-            `CZ ${d.stats.two}, глибина ${d.stats.depth}. Ваші кубіти стоять на кубітах пристрою ${lay}, ` +
-            `вибраних за малими похибками в знімку калібрування від ${day}; інші кубіти бліді.`
-          : `Compiled by QNative for an IBM Heron processor (156 qubits, heavy-hex; the layout and calibration of ibm_fez): ${d.stats.gates} gates in the device's own gates CZ, RZ, SX and X, ` +
+        info.textContent = U(`Compiled by QNative for an IBM Heron processor (156 qubits, heavy-hex; the layout and calibration of ibm_fez): ${d.stats.gates} gates in the device's own gates CZ, RZ, SX and X, ` +
             `${d.stats.two} CZ, depth ${d.stats.depth}. Your qubits sit on device qubits ${lay}, ` +
-            `chosen for low errors in a calibration snapshot of ${day}; the other qubits are faded.`;
+            `chosen for low errors in a calibration snapshot of ${day}; the other qubits are faded.`,
+          `Скомпільовано QNative для процесора IBM Heron (156 кубітів, heavy-hex; топологія і калібрування ibm_fez): гейтів ${d.stats.gates} у власних гейтах пристрою CZ, RZ, SX і X, ` +
+            `CZ ${d.stats.two}, глибина ${d.stats.depth}. Ваші кубіти стоять на кубітах пристрою ${lay}, ` +
+            `вибраних за малими похибками в знімку калібрування від ${day}; інші кубіти бліді.`,
+          `Von QNative für einen IBM-Heron-Prozessor kompiliert (156 Qubits, Heavy-Hex; Aufbau und Kalibrierung von ibm_fez): ${d.stats.gates} Gatter in den eigenen Gattern des Geräts CZ, RZ, SX und X, ` +
+            `${d.stats.two} CZ, Tiefe ${d.stats.depth}. Deine Qubits sitzen auf den Geräte-Qubits ${lay}, ` +
+            `gewählt nach geringen Fehlern in einer Kalibrier-Momentaufnahme vom ${day}; die übrigen Qubits sind blass.`);
       }
     } catch (e) { err.textContent = e.message; }
   }

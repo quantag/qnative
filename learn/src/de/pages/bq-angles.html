@@ -1,0 +1,100 @@
+title: Winkel und Phasen
+lead: H setzt ein Qubit auf halben Weg zwischen 0 und 1. Drehungen setzen es an jede Stelle der Bloch-Kugel: näher an 0, näher an 1 oder rund um den Äquator, wo sich der Unterschied nur durch Interferenz zeigt.
+
+<h2 id="ry-turning-the-arrow">RY: den Pfeil drehen</h2>
+<p><code>RY 0, 60</code> dreht den Pfeil von Qubit 0 um 60 Grad vom Nordpol in Richtung Südpol. Je weiter er gedreht wird, desto wahrscheinlicher liefert eine Messung 1:</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C
+60 RUN 1000 TIMES</pre>
+<p>Etwa ein Viertel der Shots liefert 1. Die Regel: Nach einer Drehung um den Winkel θ ist die Wahrscheinlichkeit für 1 gleich sin²(θ/2). Für 60 Grad ist das sin²(30°) = 0,25. Einige Werte zum Merken:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Winkel</th>
+<th>0</th>
+<th>60</th>
+<th>90</th>
+<th>120</th>
+<th>180</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(1)</td>
+<td>0</td>
+<td>0,25</td>
+<td>0,5</td>
+<td>0,75</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>RY 0, 180 ist dasselbe wie X: Der Pfeil steht auf dem Kopf. Winkel sind in BASIQ immer in Grad und dürfen negativ sein: <code>RY 0, -60</code> dreht zurück.</p>
+<h2 id="a-loop-over-angles">Eine Schleife über Winkel</h2>
+<p>Eine Schleife kann viele Winkel ausprobieren. <code>SIN</code> berechnet den erwarteten Wert, also prüft das Programm die Quantenmechanik an der Formel:</p>
+<pre class="baq">10 QUBITS 1
+20 FOR T = 0 TO 180 STEP 30
+40 ONES = 0
+50 FOR I = 1 TO 200
+60 RESET 0 : RY 0, T
+70 MEASURE 0 INTO C
+80 ONES = ONES + C
+90 NEXT I
+100 PRINT T; " degrees: "; ONES / 200; ", expected "; SIN(T / 2) ^ 2
+110 NEXT T</pre>
+<p><code>RESET 0</code> setzt Qubit 0 wieder auf 0, sodass jeder Durchgang der inneren Schleife ein frisches Qubit präpariert. Der gemessene Anteil kommt der Formel nahe, nie genau, denn 200 Shots sind eine Stichprobe.</p>
+<h2 id="rx-another-axis">RX: eine andere Achse</h2>
+<p><code>RX</code> dreht den Pfeil um eine andere Achse, die x-Achse. Die Wahrscheinlichkeiten sind dieselben wie bei RY, aber der Pfeil landet auf einer anderen Seite der Kugel:</p>
+<pre class="baq">10 QUBITS 2
+20 RY 0, 90
+30 RX 1, 90
+40 SHOW 0
+50 SHOW 1</pre>
+<p>Beide Qubits haben P(1) = 0.5, doch ihre Pfeile zeigen in verschiedene Richtungen. Dieser Unterschied heißt <strong>Phase</strong>.</p>
+<h2 id="phase-gates-z-s-t-and-rz">Phasengatter: Z, S, T und RZ</h2>
+<p><code>RZ q, Winkel</code> dreht den Pfeil um die senkrechte Achse, wie einen Kreisel. Er bewegt den Pfeil nicht nach oben oder unten, ändert also nie die Wahrscheinlichkeiten von 0 und 1. <code>Z</code> ist RZ um 180 Grad, <code>S</code> um 90 und <code>T</code> um 45.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 S 0
+50 SHOW 0
+60 S 0
+70 SHOW 0</pre>
+<p>Der Pfeil wandert in Schritten von 90 Grad um den Äquator. Eine Messung würde jedes Mal 0 oder 1 mit Wahrscheinlichkeit je ein halb liefern.</p>
+<h2 id="making-the-phase-visible">Die Phase sichtbar machen</h2>
+<p>Wenn eine Phase nie ändert, was eine Messung zeigt, warum sich darum kümmern? Weil H Phase in Wahrscheinlichkeit verwandelt. H, dann ein Phasengatter, dann wieder H:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 Z 0
+40 H 0
+50 MEASURE 0 INTO C
+60 PRINT C
+70 RUN 1000 TIMES</pre>
+<p>Ohne Zeile 30 liefert jeder Shot 0, wie du im letzten Kapitel gesehen hast. Mit <code>Z</code> liefert jeder Shot 1. Ersetze Z durch S: Jetzt ist es halb und halb. Die Phase ändert, wie die beiden Wege interferieren. Quantenalgorithmen arbeiten, indem sie Phasen so steuern, dass sich falsche Antworten auslöschen und richtige addieren.</p>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Finde einen Winkel für RY, sodass ein Qubit in etwa 90 % der Shots 1 liefert. Prüfe deine Vermutung dann mit RUN 1000 TIMES.</p>
+<details class="answer"><summary>Eine Lösung</summary>
+<p>sin²(θ/2) = 0,9 ergibt θ/2 ≈ 71,6 Grad, also θ ≈ 143 Grad.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 143
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq7-1" data-answer="0.75" data-type="number" data-tol="0.001">
+<p>Wie groß ist die Wahrscheinlichkeit, nach <code>RY 0, 120</code> auf einem neuen Qubit 1 zu messen?</p>
+<p class="quiz__why">sin²(60°) = (√3/2)² = 0,75.</p>
+</div>
+<div class="quiz" data-id="bq7-2" data-answer="2">
+<p>Welches Gatter ändert nie die Wahrscheinlichkeiten von 0 und 1, wenn das Qubit direkt danach gemessen wird?</p>
+<ol><li>X</li><li>H</li><li>T</li></ol>
+<p class="quiz__why">T ist ein Phasengatter: Es dreht den Pfeil um die senkrechte Achse und lässt seine Höhe, und damit die Wahrscheinlichkeiten, unverändert.</p>
+</div>
+<div class="quiz" data-id="bq7-3" data-answer="1000" data-type="number" data-tol="0">
+<p>Das Programm „Die Phase sichtbar machen“, mit Z in Zeile 30, läuft 1000-mal. Wie viele Shots liefern 1?</p>
+<p class="quiz__why">H Z H ist dasselbe wie X: Jeder Shot liefert 1.</p>
+</div>

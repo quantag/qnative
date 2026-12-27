@@ -1,0 +1,59 @@
+title: Messen, dann entscheiden: Teleportation
+lead: Ein Programm kann ein Qubit mittendrin messen und seine nächsten Gatter nach dem Ergebnis wählen. Damit kann Alice den Zustand eines Qubits mit zwei gewöhnlichen Bits und einem verschränkten Paar an Bob senden.
+
+<h2 id="if-on-a-measurement">IF auf einer Messung</h2>
+<p>Ein gemessener Wert ist eine gewöhnliche Variable, also kann ein IF entscheiden, welches Gatter als Nächstes kommt:</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 MEASURE 0 INTO A
+40 IF A = 1 THEN X 1
+50 MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+<p>Qubit 1 übernimmt den Münzwurf von Qubit 0: Das Ergebnis ist 00 oder 11. Der Unterschied zu den Zwillingen aus dem Kapitel <a href="bq-entanglement.html">Verschränkung</a> ist, dass hier zuerst Qubit 0 gemessen und das Gatter auf Qubit 1 danach gewählt wird. Auf einem Quantencomputer heißt das <strong>Feed-Forward</strong> oder dynamischer Schaltkreis: Der Chip misst, eine elektronische Steuerung liest das Bit und entscheidet innerhalb von Mikrosekunden, ob das Gatter angewandt wird, während die anderen Qubits warten.</p>
+<h2 id="teleportation">Teleportation</h2>
+<p>Alice hat ein Qubit in irgendeinem Zustand, hier mit <code>RY 0, 60</code> erzeugt. Sie möchte, dass Bob diesen Zustand bekommt. Sie kann ihn nicht messen und das Ergebnis schicken: Eine Messung liefert nur 0 oder 1 und zerstört den Rest. Die 1993 gefundene Quantenteleportation schafft es mit einem verschränkten Paar:</p>
+<pre class="baq">10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</pre>
+<p>Schritt für Schritt:</p>
+<ol>
+<li><strong>Zeile 30.</strong> Qubit 0 ist Alices Zustand. Niemand muss ihn kennen; die 60 Grad dienen nur dazu, das Ergebnis prüfen zu können.</li>
+<li><strong>Zeile 40.</strong> Die Qubits 1 und 2 werden zu einem verschränkten Paar. Qubit 1 ist Alices Hälfte, Qubit 2 die von Bob, der weit weg sein darf.</li>
+<li><strong>Zeilen 50 und 60.</strong> Alice verschränkt ihren Zustand mit ihrer Hälfte des Paars und misst ihre beiden Qubits. Sie erhält zwei Bits, M1 und M2, jedes zufällig 0 oder 1. Der Zustand ihres Qubits ist auf ihrer Seite nun verschwunden.</li>
+<li><strong>Zeilen 70 und 80.</strong> Alice schickt die beiden Bits über einen gewöhnlichen Kanal an Bob, per Telefon oder Funk. Je nach ihnen wendet Bob X, Z, beide oder nichts an. Danach ist sein Qubit genau in Alices Zustand.</li>
+<li><strong>Zeilen 90 bis 110.</strong> Eine Probe: Bobs Qubit um −60 Grad zurückzudrehen muss 0 liefern, wenn der Zustand angekommen ist.</li>
+</ol>
+<p>Auf dem Simulator gibt jeder der 1000 Shots „arrived“ aus. Lösche Zeile 70 oder 80 und sieh nach, wie viele verloren gehen.</p>
+<h2 id="what-teleportation-is-not">Was Teleportation nicht ist</h2>
+<p>Nichts ist schneller als das Licht. Bobs Qubit ist nutzlos, bis die beiden Bits ankommen, und die sind nicht schneller als jede Nachricht. Alices Original wird durch ihre Messung zerstört, der Zustand wird also verschoben, nicht kopiert: Das <a href="no-cloning.html">No-Cloning-Theorem</a> verbietet Kopien. Und gesendet wird nur ein Zustand, nie Materie. Teleportation wird in Quantennetzen und innerhalb von Quantencomputern verwendet, um Zustände zwischen Qubits zu bewegen, die keine Nachbarn sind.</p>
+<p>Im Spiel <a href="game-teleport.html">Teleport</a> spielst du Bob und wählst die Korrekturen selbst.</p>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Teleportiere einen anderen Zustand: Ersetze beide 60 in den Zeilen 30 und 90 durch 140 (und −140). Kommt er weiterhin in allen Shots an? Ändere nun nur Zeile 30 auf 140 und lass Zeile 90 bei −60. Welcher Anteil kommt jetzt ungefähr an?</p>
+<details class="answer"><summary>Antwort</summary>
+<p>Mit passenden Winkeln kommt jeder Shot an, für jeden Winkel. Mit 140 und −60 ist Bobs Qubit um 80 Grad von 0 weggedreht, also liest es 0 mit Wahrscheinlichkeit cos²(40°) ≈ 0,59: Etwa 590 Shots geben „arrived“ aus.</p>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq10-1" data-answer="2" data-type="number" data-tol="0">
+<p>Wie viele gewöhnliche Bits schickt Alice bei der Teleportation an Bob?</p>
+<p class="quiz__why">M1 und M2: zwei Bits, egal welcher Zustand.</p>
+</div>
+<div class="quiz" data-id="bq10-2" data-answer="2">
+<p>Warum kann Teleportation keine Nachricht schneller als das Licht senden?</p>
+<ol><li>Weil die Qubits zu langsam sind</li><li>Weil die Verschränkung über große Entfernungen zerbricht</li><li>Weil Bob Alices zwei Bits braucht, die als gewöhnliche Nachricht reisen</li></ol>
+<p class="quiz__why">Ohne die Korrekturen ist Bobs Qubit zufällig. Die Bits, die ihm die Korrekturen mitteilen, sind nicht schneller als das Licht.</p>
+</div>
+<div class="quiz" data-id="bq10-3" data-answer="0">
+<p>Was bleibt nach der Teleportation auf Alices Seite von ihrem ursprünglichen Zustand?</p>
+<ol><li>Nichts: Ihre Messung hat ihn zerstört</li><li>Eine Kopie</li><li>Die Hälfte davon</li></ol>
+<p class="quiz__why">Der Zustand wird verschoben, nicht kopiert. Die Quantenmechanik verbietet, einen unbekannten Zustand zu kopieren.</p>
+</div>

@@ -1,0 +1,40 @@
+title: Zufallszahlen
+lead: Der einfachste nützliche Quantenschaltkreis besteht aus einem Gatter. Ein Qubit in gleicher Superposition, gemessen, ist eine Münze, die niemand hätte vorhersagen können, aufgrund der Naturgesetze und nicht aus Mangel an Wissen.
+
+<h2>Der Schaltkreis</h2>
+<p>Wende H auf n Qubits an und miss. Jedes der 2<sup>n</sup> Ergebnisse hat dieselbe Wahrscheinlichkeit, und jedes gemessene Bit ist von den anderen unabhängig.</p>
+<div class="qsim" data-circuit="h 0-2" data-title="Hier ausführen: drei zufällige Bits, acht gleich wahrscheinliche Ergebnisse"></div>
+<p><code>h 0-2</code> ist die Kurzform für H auf den Qubits 0, 1 und 2.</p>
+
+<h2>Warum das anders ist als die Zufallszahlen eines Computers</h2>
+<p>Die Zufallszahlen eines gewöhnlichen Programms sind <b>pseudozufällig</b>: von einer Formel aus einem Startwert, dem Seed, erzeugt. Wer den Seed kennt, kennt jede Zahl. Für Simulationen ist das in Ordnung, für kryptografische Schlüssel gefährlich.</p>
+<p>Eine klassische physikalische Quelle, etwa elektronisches Rauschen, ist in der Praxis unvorhersagbar. Das Ergebnis einer Messung von |+⟩ ist prinzipiell unvorhersagbar: Nach der Quantenmechanik gibt es nichts, nirgends, das es vorher festlegt (<a href="superposition.html">Lektion 2.2</a>). Kommerzielle Quanten-Zufallszahlengeneratoren nutzen das, meist mit Photonen.</p>
+<p>Der Kasten oben ist ein ehrliches Beispiel für den Unterschied. Er läuft in deinem Browser, seine „Messungen“ sind also Pseudozufallszahlen. Nur der Durchlauf auf einem Gerät ist echt.</p>
+
+<h2>Was ein echtes Gerät hinzufügt</h2>
+<ul>
+  <li><b>Verzerrung.</b> Auslesefehler und Relaxation machen 0 etwas wahrscheinlicher als 1. Die Rohbits sind nicht vollkommen fair.</li>
+  <li><b>Extraktion.</b> Verzerrte Bits werden in weniger, aber faire Bits umgewandelt. Die älteste Methode stammt von von Neumann: Nimm die Bits paarweise, gib 0 für das Paar 01 aus, 1 für 10, und verwirf 00 und 11.</li>
+  <li><b>Vertrauen.</b> Woher weiß man, dass die Bits aus einem Quantenprozess stammen und nicht aus einer Aufzeichnung? Zertifizierter Zufall beantwortet das mit Tests, die nur verschränkte Qubits bestehen können, aufbauend auf den Bell- und <a href="ghz.html">GHZ</a>-Experimenten.</li>
+</ul>
+
+<h2>Andere Verteilungen</h2>
+<p>Eine Drehung statt H ergibt eine verzerrte Münze mit beliebiger Verzerrung: Nach <code>ry</code> um den Winkel θ ist die Wahrscheinlichkeit für 1 gleich sin²(θ/2).</p>
+<div class="qsim" data-circuit="ry 0 pi/3" data-title="Hier ausführen: eine Münze, die in einem Viertel der Fälle 1 zeigt"></div>
+<p>Schaltkreise, die die Qubits verschränken, erzeugen Verteilungen über viele Bits, aus denen sich klassisch nur schwer Stichproben ziehen lassen. Auf dieser Beobachtung beruhen die Experimente zur „Quantenüberlegenheit“, und sie ist die Idee des Samplings als Rechenaufgabe.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Funktion <a href="https://docs.qnative.site/functions/qrand.html">QRAND</a> liefert Zufallszahlen zwischen 0 und 1. Auf dem Standard-Backend sind sie pseudozufällig. Mit dem Backend <code>ibm</code> sind die Bits Messungen von Qubits:</p>
+<pre><code>=QRAND()               eine Zahl
+=QRAND(5, 3)           5 Zeilen und 3 Spalten von Zahlen
+=QRAND(1, 1, "ibm")    eine Zahl aus gemessenen Qubits</code></pre></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele Qubits liefern eine gleichverteilte Zufallszahl von 0 bis 255?
+    <details class="answer"><summary>Antwort</summary>Acht: 2⁸ = 256 Ergebnisse.</details></li>
+  <li>Ein Gerät liefert 1 mit der Wahrscheinlichkeit 0,48. Mit welcher Wahrscheinlichkeit gibt die Methode von von Neumann aus einem Paar ein Bit aus, und ist dieses Bit fair?
+    <details class="answer"><summary>Antwort</summary>Die Paare 01 und 10 haben jeweils die Wahrscheinlichkeit 0,52 · 0,48 ≈ 0,25, also kommt aus etwa der Hälfte der Paare ein Bit. Es ist exakt fair, weil die beiden Paare gleich wahrscheinlich sind.</details></li>
+  <li>Warum ist das Ergebnis von <code>h 0</code> auf einem Simulator nicht wirklich zufällig?
+    <details class="answer"><summary>Antwort</summary>Der Simulator berechnet die Wahrscheinlichkeiten exakt und zieht das Ergebnis dann mit dem Pseudozufallsgenerator des Computers.</details></li>
+</ol>

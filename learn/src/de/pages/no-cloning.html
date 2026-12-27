@@ -1,0 +1,39 @@
+title: Kein Klonen, und die Unschärfe
+lead: Zwei Dinge, die klassische Information erlaubt und Quantenzustände nicht: eine Kopie anzufertigen und alle Eigenschaften zugleich zu kennen. Beides folgt aus der linearen Algebra von Modul 1.
+
+<h2>Kein Klonen</h2>
+<p>Eine Datei zu kopieren ist die gewöhnlichste Operation auf einem Rechner. Für einen unbekannten Quantenzustand ist es unmöglich: Kein Gerät nimmt |ψ⟩ und ein leeres Qubit und liefert zwei Kopien von |ψ⟩, für jedes |ψ⟩.</p>
+<h3>Warum</h3>
+<p>Angenommen, eine unitäre Matrix U kopiert die beiden Basiszustände:</p>
+<div class="eq">U|0⟩|0⟩ = |0⟩|0⟩,    U|1⟩|0⟩ = |1⟩|1⟩</div>
+<p>Ein solches U gibt es: Es ist das Gatter CX. Geben Sie ihm nun die Superposition |+⟩. Eine Matrix ist <a href="matrices.html">linear</a>, also steht das Ergebnis schon fest:</p>
+<div class="eq">U (|0⟩ + |1⟩)/√2 |0⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Zwei Kopien von |+⟩ wären aber</p>
+<div class="eq">|+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</div>
+<p>Das sind verschiedene Zustände. Die Maschine, die 0 und 1 kopiert, macht aus einer Superposition ein verschränktes Paar. Vergleichen Sie beide:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Hier ausführen: eine Superposition mit CX „kopieren“"></div>
+<div class="qsim" data-circuit="h 0; h 1" data-title="Hier ausführen: zwei echte Kopien desselben Zustands"></div>
+<h3>Was daraus folgt</h3>
+<ul>
+  <li><b>Aus einer Kopie lässt sich ein unbekannter Zustand nicht lernen.</b> Könnten Sie es, würden Sie ihn beliebig oft nachbauen. Ein Qubit liefert beim Messen ein Bit.</li>
+  <li><b>Kein Backup.</b> Ein Quantencomputer kann seinen Zustand nicht zwischendurch speichern. Die Fehlerkorrektur muss funktionieren, ohne die Daten je zu kopieren oder zu lesen, und sie tut es (<a href="stabilizers.html">Modul 8</a>).</li>
+  <li><b>Sicherheit.</b> Ein Lauscher kann Qubits unterwegs nicht kopieren und muss sie stören, um etwas zu erfahren. Darauf beruht die Quantenschlüsselverteilung.</li>
+  <li><b>Teleportation verschiebt, sie kopiert nicht.</b> Das Original wird dabei zerstört (<a href="teleportation.html">Lektion 5.3</a>).</li>
+</ul>
+
+<h2>Unschärfe</h2>
+<p>Ein Zustand hat nur dann einen bestimmten Wert einer Observablen, wenn er einer ihrer <a href="eigenvalues.html">Eigenvektoren</a> ist. Für Z sind das |0⟩ und |1⟩. Für X sind es |+⟩ und |−⟩. Kein Vektor ist Eigenvektor von beiden, weil die beiden Matrizen nicht kommutieren: ZX = −XZ.</p>
+<p>Ein Qubit kann also nicht zugleich ein bestimmtes Z und ein bestimmtes X haben. Je besser das eine bekannt ist, desto zufälliger das andere. In |0⟩ ist der Wert von Z sicher, und X ergibt je zur Hälfte ±1. Genau das zeigten die Atome im <a href="experiments.html">Stern-Gerlach-Experiment</a>.</p>
+<p>Die allgemeine Aussage ist die <b>Unschärferelation</b>. Für zwei Observablen A und B, mit ΔA der Streuung der Ergebnisse von A:</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨AB − BA⟩|</div>
+<p>Für Ort und Impuls ist die rechte Seite ħ/2, das ist Heisenbergs ursprüngliche Form. Es ist keine Aussage über ungeschickte Messgeräte. Einen Zustand mit scharfen Werten von beiden gibt es nicht.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>CX mit der Steuerung in |1⟩ und dem Ziel in |0⟩ ergibt |11⟩. Warum ist das kein Klonen?
+    <details class="answer"><summary>Lösung</summary>Es kopiert die beiden Basiszustände, die klassische Bits tragen. Der Satz handelt von einem Gerät, das für jeden Zustand funktioniert, auch für Superpositionen.</details></li>
+  <li>Man sagt Ihnen, ein Qubit sei entweder |0⟩ oder |1⟩. Können Sie es kopieren?
+    <details class="answer"><summary>Lösung</summary>Ja: messen und beliebig viele präparieren, oder CX benutzen. Bekannte oder orthogonale Zustände lassen sich kopieren.</details></li>
+  <li>Ein Qubit ist in |+⟩. Wie groß sind die Streuungen von X und von Z?
+    <details class="answer"><summary>Lösung</summary>ΔX = 0: Das Ergebnis ist immer +1. Z ergibt ±1 mit gleicher Wahrscheinlichkeit, also ist sein Mittelwert 0 und ΔZ = 1, das größtmögliche.</details></li>
+</ol>

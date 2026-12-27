@@ -1,0 +1,32 @@
+title: Zustände und Superposition
+lead: Die erste Regel der Quantenmechanik: Der Zustand eines Systems ist ein Vektor der Länge 1, und jede Kombination erlaubter Zustände ist wieder ein erlaubter Zustand.
+
+<h2>Die Regel</h2>
+<p>Nehmen Sie ein System mit zwei Zuständen, die eine Messung unterscheiden kann: Spin oben und unten, ein horizontal oder vertikal polarisiertes Photon, ein Atom im niedrigsten oder im nächsten Energieniveau. Nennen Sie sie |0⟩ und |1⟩. Dann ist jeder Vektor</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1</div>
+<p>ebenfalls ein möglicher Zustand des Systems. Das ist das <b>Superpositionsprinzip</b>. Die komplexen Zahlen α und β sind die Amplituden, in der Notation aus <a href="vectors.html">Lektion 1.2</a>.</p>
+
+<h2>Was eine Superposition nicht ist</h2>
+<p><b>Sie ist kein Unwissen.</b> „Das Qubit ist in Wahrheit 0 oder 1, und wir wissen nicht, welches“ beschreibt eine Münze unter einem Becher. Eine Münze unter einem Becher kann keine Interferenz zeigen. Der Zustand |+⟩ = (|0⟩ + |1⟩)/√2 kann es: Wenden Sie H an, und Sie erhalten jedes Mal 0. Eine Münze, die heimlich 0 oder 1 ist, ergäbe nach H 50/50.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Hier ausführen: Eine Superposition wird wieder zu einer sicheren 0"></div>
+<p><b>Sie ist nicht „0 und 1 gleichzeitig“</b> in irgendeinem nutzbaren Sinn. Eine Messung liefert ein Bit. Was die Superposition hat, ist ein bestimmter Wert von etwas anderem. |+⟩ gibt auf die Frage „0 oder 1?“ eine zufällige Antwort und auf die Frage „+ oder −?“ eine sichere.</p>
+
+<h2>Die relative Phase</h2>
+<p>Die Zustände <span class="math">(|0⟩ + |1⟩)/√2</span> und <span class="math">(|0⟩ − |1⟩)/√2</span> haben dieselben Wahrscheinlichkeiten für 0 und 1. Sie unterscheiden sich in der <b>relativen Phase</b> zwischen den beiden Termen und sind orthogonal: Eine Messung in der richtigen Basis unterscheidet sie mit Sicherheit.</p>
+<p>Eine Phase vor dem ganzen Vektor ist etwas anderes. <span class="math">|ψ⟩</span> und <span class="math">e<sup>iγ</sup>|ψ⟩</span> ergeben für jede mögliche Messung dieselben Wahrscheinlichkeiten, sind also derselbe physikalische Zustand. Diese <b>globale Phase</b> kann man immer weglassen.</p>
+
+<h2>Viele Systeme</h2>
+<p>Für zwei Systeme sind die unterscheidbaren Zustände 00, 01, 10 und 11, und die Regel ist dieselbe: Jede normierte Kombination der vier ist ein Zustand. Die Kombinationen, die keine <a href="tensor-product.html">Produkte</a> sind, sind die verschränkten Zustände. Für sie musste nichts Neues angenommen werden. Verschränkung ist das Superpositionsprinzip, angewandt auf mehr als ein System.</p>
+
+<h2>Warum wir sie im Alltag nicht sehen</h2>
+<p>Eine Superposition überlebt nur, solange das System in seiner Umgebung keine Spur von „welches von beiden“ hinterlässt. Ein verirrtes Photon oder ein Stoß mit einem Luftmolekül ist Spur genug. Bei einem großen warmen Gegenstand geschieht das in einer viel zu kurzen Zeit, um es zu bemerken. Dieser Vorgang heißt <b>Dekohärenz</b>. Einen Quantencomputer zu bauen ist vor allem die Technik, sie fernzuhalten.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Sind <span class="math">|+⟩</span> und <span class="math">−|+⟩</span> verschiedene Zustände?
+    <details class="answer"><summary>Lösung</summary>Nein. Sie unterscheiden sich um die globale Phase −1.</details></li>
+  <li>Sind <span class="math">(|0⟩ + i|1⟩)/√2</span> und <span class="math">(|0⟩ − i|1⟩)/√2</span> verschiedene Zustände?
+    <details class="answer"><summary>Lösung</summary>Ja. Die relative Phase ist verschieden, und ihr Skalarprodukt ist 0.</details></li>
+  <li>Eine Quelle liefert zufällig |0⟩ oder |1⟩, je zur Hälfte. Eine andere liefert jedes Mal |+⟩. Wie unterscheiden Sie die Quellen?
+    <details class="answer"><summary>Lösung</summary>H anwenden und messen. Die zweite Quelle liefert immer 0. Die erste liefert weiterhin je zur Hälfte 0 und 1.</details></li>
+</ol>

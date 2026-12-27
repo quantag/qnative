@@ -1,0 +1,37 @@
+title: Superdichte Kodierung
+lead: Das Spiegelbild der Teleportation: Mit einem gemeinsamen Bell-Paar trägt ein Qubit zwei klassische Bits.
+
+<h2>Die Aufgabe</h2>
+<p>Die Messung eines Qubits liefert ein Bit, also scheint ein Qubit ein Bit tragen zu können und nicht mehr. Für ein Qubit allein stimmt das. Wenn Alice und Bob vorher ein <a href="bell.html">Bell-Paar</a> teilen, kann Alice Bob zwei Bits schicken, indem sie ihm ein einziges Qubit schickt.</p>
+
+<h2>Das Protokoll</h2>
+<ol>
+  <li><b>Teilen.</b> <code>h 0; cx 0 1</code>. Alice behält Qubit 0, Bob Qubit 1.</li>
+  <li><b>Kodieren.</b> Alice wendet auf ihr Qubit eine von vier Operationen an, je nach den zwei Bits, die sie senden will:
+    <table class="data">
+      <tr><th>Nachricht</th><td>00</td><td>01</td><td>10</td><td>11</td></tr>
+      <tr><th>Alice wendet an</th><td>nichts</td><td><code>z 0</code></td><td><code>x 0</code></td><td><code>x 0; z 0</code></td></tr>
+    </table></li>
+  <li><b>Senden.</b> Sie schickt ihr Qubit an Bob. Er hält jetzt beide.</li>
+  <li><b>Dekodieren.</b> Bob macht den Bell-Schaltkreis rückgängig, <code>cx 0 1; h 0</code>, und misst. Das Ergebnis ist die Nachricht.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 0; cx 0 1; h 0" data-title="Hier ausführen: Alice sendet 10. Ersetze 'x 0' durch 'z 0', durch beides, oder lösche es"></div>
+
+<h2>Warum es funktioniert</h2>
+<p>Alices vier Operationen verwandeln das gemeinsame Paar in die vier <b>Bell-Zustände</b>:</p>
+<div class="eq">(|00⟩ + |11⟩)/√2,  (|00⟩ − |11⟩)/√2,  (|01⟩ + |10⟩)/√2,  (|01⟩ − |10⟩)/√2</div>
+<p>Diese vier sind zueinander orthogonal, deshalb kann eine Messung sie mit Sicherheit unterscheiden. Es muss aber eine Messung an beiden Qubits gemeinsam sein. Genau das leisten Bobs zwei Gatter: Sie bilden die vier Bell-Zustände auf 00, 01, 10 und 11 ab.</p>
+<p>Bemerkenswert ist, dass Alice nur ihr eigenes Qubit berührt und das Paar trotzdem zwischen vier vollständig unterscheidbaren Zuständen bewegt hat. Wer nur ihr Qubit abfängt, erfährt nichts: Für sich allein ist es in allen vier Fällen ein zufälliges Bit.</p>
+
+<h2>Was das zeigt</h2>
+<p>Verschränkung ist eine Ressource, die sich speichern und ausgeben lässt. Ein gemeinsames Paar plus ein gesendetes Qubit ergibt zwei Bits. Bei der <a href="teleportation.html">Teleportation</a> ergibt ein gemeinsames Paar plus zwei gesendete Bits ein Qubit. Keines von beiden sendet Information schneller als das Licht, denn irgendetwas muss immer reisen.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele Bits kann Alice ohne gemeinsames Paar mit einem Qubit senden?
+    <details class="answer"><summary>Antwort</summary>Eines. Diese Grenze heißt Holevo-Schranke.</details></li>
+  <li>Eine Lauscherin misst Alices Qubit unterwegs. Was sieht sie?
+    <details class="answer"><summary>Antwort</summary>0 oder 1 mit gleicher Wahrscheinlichkeit, bei jeder Nachricht. Die Nachricht steckt in den Korrelationen zwischen den beiden Qubits.</details></li>
+  <li>Welchen Bell-Zustand bereitet <code>h 0; cx 0 1; z 0</code> vor?
+    <details class="answer"><summary>Antwort</summary>(|00⟩ − |11⟩)/√2: Z ändert das Vorzeichen des Teils, in dem Qubit 0 gleich 1 ist.</details></li>
+</ol>

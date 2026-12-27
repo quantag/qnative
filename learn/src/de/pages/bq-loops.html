@@ -1,0 +1,75 @@
+title: Schleifen und Zufall
+lead: Computer sind gut darin, dasselbe viele Male zu tun. FOR wiederholt einen Block von Zeilen, GOTO springt, und RND bringt den Zufall in ein Programm.
+
+<h2 id="for--next">FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> setzt I auf 1 und führt die Zeilen bis <code>NEXT</code> aus. Bei NEXT wächst I um 1, und die Zeilen laufen erneut, bis I den Wert 5 hatte. Die Variable nach NEXT darf wegfallen.</p>
+<p><code>STEP</code> ändert, um wie viel I wächst, auch rückwärts:</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p>Ein <code>PRINT</code> ohne etwas dahinter beendet die Zeile.</p>
+<h2 id="adding-up">Aufsummieren</h2>
+<p>Eine Schleife und eine Variable zusammen summieren Dinge auf. Dieses Programm addiert die Zahlen von 1 bis 100, die Summe, die der junge Carl Friedrich Gauß im Kopf gefunden haben soll:</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+<h2 id="goto-and-end">GOTO und END</h2>
+<p><code>GOTO 20</code> springt zu Zeile 20 und macht dort weiter. Dafür gibt es Zeilennummern. Mit einem IF ergibt GOTO eine Schleife, die läuft, bis etwas passiert:</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> beendet das Programm. <code>IF N &lt; 100 THEN 20</code> ist eine Kurzform von <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>Ein GOTO zurück ohne Ausweg läuft ewig: <code>10 GOTO 10</code>. Im Editor beendet <strong>Stop</strong> ein solches Programm.</p>
+<h2 id="chance-rnd">Zufall: RND</h2>
+<p><code>RND(6)</code> ist eine ganze Zahl von 1 bis 6, wie ein Würfel. <code>RND</code> allein ist eine Zahl zwischen 0 und 1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>Führe es mehrmals aus: Die Zahlen ändern sich. Sie sind nicht wirklich zufällig. Der Computer berechnet sie mit einer Formel aus einem Startwert, also würde derselbe Start wieder dieselben Zahlen liefern. In Kapitel 6 begegnest du Zufall einer anderen Art.</p>
+<h2 id="a-game-guess-the-number">Ein Spiel: Zahlenraten</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>Alles aus den ersten vier Kapiteln steckt darin: Variablen, INPUT, IF, GOTO und RND. Mit einer klugen Strategie, die jedes Mal den Rest halbiert, brauchst du nie mehr als 7 Versuche.</p>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Schreibe ein Programm, das 10-mal zwei Würfel wirft und jedes Paar und seine Summe ausgibt. Lass es dann zählen, wie oft die Summe 7 war.</p>
+<details class="answer"><summary>Eine Lösung</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq4-1" data-answer="4" data-type="number" data-tol="0">
+<p>Wie viele Zahlen durchläuft <code>FOR K = 1 TO 10 STEP 3</code>?</p>
+<p class="quiz__why">K ist 1, 4, 7 und 10: vier Zahlen. Die nächste, 13, liegt über 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-answer="5050" data-type="number" data-tol="0">
+<p>Welche Summe gibt das Programm „Aufsummieren“ aus?</p>
+<p class="quiz__why">1 + 100, 2 + 99, … ergeben 50 Paare zu je 101: 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>Warum ist RND nicht wirklich zufällig?</p>
+<ol><li>Es wird durch eine Formel aus einem Startwert berechnet</li><li>Es liefert nur ganze Zahlen</li><li>Es ist in jedem Programm gleich</li></ol>
+<p class="quiz__why">Die Zufallszahlen eines Computers stammen aus einer Formel: Bei gleichem Start kommt dieselbe Folge. Sie sehen zufällig aus, und das reicht für Spiele.</p>
+</div>

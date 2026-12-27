@@ -1,0 +1,40 @@
+title: Das Tensorprodukt
+lead: Ein Qubit ist ein Vektor mit 2 Einträgen. Das Tensorprodukt ist die Regel, die aus den Vektoren einzelner Qubits den Vektor mehrerer Qubits baut, und es ist der Grund, warum die Beschreibung wie 2 hoch n wächst.
+
+<h2>Zwei Vektoren kombinieren</h2>
+<p>Das Tensorprodukt zweier Vektoren multipliziert jeden Eintrag des ersten mit dem ganzen zweiten Vektor:</p>
+<div class="eq">(( a; b )) ⊗ (( c; d )) = (( ac; ad; bc; bd ))</div>
+{{fig:tensor|Jeder Eintrag des ersten Vektors multipliziert den ganzen zweiten Vektor. Die vier Ergebnisse gehören zu den Ausgängen 00, 01, 10 und 11.}}
+<p>Zwei Vektoren mit 2 Einträgen ergeben einen mit 4. Die vier Einträge gehören zu den vier gemeinsamen Ergebnissen 00, 01, 10 und 11. Bei Kets lässt man das Zeichen ⊗ meist weg:</p>
+<div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (( 0; 1; 0; 0 ))</div>
+<p>Mit n Qubits hat der Vektor 2<sup>n</sup> Einträge: 8 für drei Qubits, etwa tausend für zehn, etwa 10<sup>15</sup> für fünfzig. Ein klassischer Simulator muss sie alle speichern. Ein Quantencomputer speichert sie nicht: Er ist der Zustand.</p>
+
+<h2>Zwei Matrizen kombinieren</h2>
+<p>Dieselbe Regel gilt für Matrizen: Jeder Eintrag der ersten wird mit der ganzen zweiten Matrix multipliziert. Ein Gatter A auf einem Qubit und ein Gatter B auf dem anderen wirken zusammen als A ⊗ B:</p>
+<div class="eq">X ⊗ I = [[0 0 1 0; 0 0 0 1; 1 0 0 0; 0 1 0 0]]</div>
+<p>Die Regel, die das nützlich macht: Gatter auf verschiedenen Qubits wirken unabhängig.</p>
+<div class="eq">(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩</div>
+<p>Ein Gatter auf einem von vielen Qubits ist dieses Gatter im Tensorprodukt mit Einheitsmatrizen auf allen anderen.</p>
+
+<h2>Welches Qubit welches ist</h2>
+<p>In diesem Kurs und in QNative wird ein Ergebnis mit Qubit 0 zuletzt geschrieben, wie in Qiskit. |01⟩ bedeutet also: Qubit 1 ist 0 und Qubit 0 ist 1, und ein Pauli-String wie <code>XI</code> ist X auf Qubit 1 und die Einheitsmatrix auf Qubit 0. Viele Lehrbücher zählen von links. Prüfen Sie die Konvention, bevor Sie Formeln vergleichen.</p>
+<div class="qsim" data-circuit="x 0" data-title="Hier ausführen: Fügen Sie eine zweite Zeile 'h 1' hinzu und sehen Sie, welches Bit sich ändert"></div>
+
+<h2>Vektoren, die keine Produkte sind</h2>
+<p>Jedes Produkt zweier Vektoren ist ein Vektor mit 4 Einträgen, aber nicht jeder Vektor mit 4 Einträgen ist ein Produkt. Nach der obigen Regel gilt für ein Produkt (ac, ad, bc, bd) immer</p>
+<div class="eq">(erster Eintrag)(letzter Eintrag) = (zweiter Eintrag)(dritter Eintrag)</div>
+<p>weil beide Seiten abcd sind. Der Vektor <span class="math">(1, 0, 0, 1)/√2</span>, also <span class="math">(|00⟩ + |11⟩)/√2</span>, besteht den Test nicht: ½ links, 0 rechts.
+Er lässt sich nicht in einen Zustand des ersten Qubits und einen des zweiten zerlegen. Solche Zustände heißen <b>verschränkt</b>, und um sie geht es in Lektion <a href="entanglement.html">4.2</a>.</p>
+<p>Dasselbe gilt für Matrizen: CX ist kein Produkt A ⊗ B zweier Ein-Qubit-Gatter. Gatter, die keine Produkte sind, sind diejenigen, die Verschränkung erzeugen.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Schreiben Sie <span class="math">|+⟩ ⊗ |0⟩</span> als Spalte mit vier Einträgen.
+    <details class="answer"><summary>Lösung</summary>(1, 0, 1, 0)/√2, also (|00⟩ + |10⟩)/√2.</details></li>
+  <li>Wie viele Amplituden beschreiben 20 Qubits?
+    <details class="answer"><summary>Lösung</summary>2²⁰ = 1.048.576.</details></li>
+  <li>Ist <span class="math">(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</span> ein Produktzustand?
+    <details class="answer"><summary>Lösung</summary>Ja. Der Test ergibt ¼ = ¼, und tatsächlich ist es |+⟩ ⊗ |+⟩.</details></li>
+  <li>Ist <span class="math">(|01⟩ − |10⟩)/√2</span> ein Produktzustand?
+    <details class="answer"><summary>Lösung</summary>Nein: erster mal letzter ist 0, zweiter mal dritter ist −½. Er ist verschränkt.</details></li>
+</ol>

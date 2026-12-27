@@ -1,0 +1,20 @@
+title: Spiele
+lead: Kleine Spiele, die auf echten Quanteneffekten beruhen. Jedes läuft auf dem Simulator in deinem Browser; die Regeln stammen aus denselben Schaltkreisen wie die Kapitel des Buchs.
+
+<div class="cards">
+  <a href="game-teleport.html"><b>Teleport</b><span>Alice teleportiert dir ein Qubit. Du erhältst ihre zwei Bits und musst die richtige Korrektur wählen, bevor du hinschaust. Dann sende ein ganzes Wort und probiere das Quantenschloss.</span></a>
+  <a href="game-die.html"><b>Quantenwürfel</b><span>Ein Würfel, dessen Zahl erst existiert, wenn sie gemessen wird: drei Qubits in Superposition, zum anderen Spieler teleportiert. Dasselbe Spiel läuft zwischen zwei Flipper-Zero-Geräten.</span></a>
+  <a href="game-chsh.html"><b>Schlag die klassische Grenze</b><span>Alice und Bob können nicht miteinander reden, und doch gewinnen sie mit einem gemeinsamen Bell-Paar das CHSH-Spiel in 85 % der Fälle. Keine klassische Strategie gewinnt mehr als 75 %.</span></a>
+</div>
+<p>Die Spiele leben auch in <a href="https://lab.qnative.site/play.html">QNative Lab</a>, neben dem Algorithmenkatalog und den 3D- und VR-Ansichten.</p>
+
+<h2>Vom Flipper Zero</h2>
+<p>Die Spiele begannen auf dem <a href="https://docs.qnative.site/runtimes/flipper.html">Flipper Zero</a>: QNative führt Schaltkreise auf dem Gerät aus und schickt sie mit einer WLAN-Platine an einen Quantencomputer von IBM. In den Zwei-Spieler-Spielen sprechen beide Flipper per Funk, und zwischen ihnen reisen nur klassische Bits. Die Qubits eines Spiels sitzen auf einem IBM-Chip: Der Funk trägt die Messergebnisse, genau wie im Teleportationsprotokoll, in dem zwei klassische Bits über einen gewöhnlichen Kanal reisen müssen.</p>
+
+<h2>Alle Plattformen</h2>
+<table class="data">
+  <tr><th>Spiel</th><th>Hier</th><th>Flipper Zero</th><th>Anderswo</th></tr>
+  <tr><td>Teleport</td><td><a href="game-teleport.html">spielen</a></td><td>Beispiel in <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a></td><td><a href="https://docs.qnative.site/quantgames/">QuantGames</a> (Browser)</td></tr>
+  <tr><td>Quantenwürfel</td><td><a href="game-die.html">spielen</a></td><td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/quantgames.fap">quantgames.fap</a>, zwei Flipper</td><td><a href="https://docs.qnative.site/quantgames/">QuantGames</a> (Browser)</td></tr>
+  <tr><td>Schlag die klassische Grenze</td><td><a href="game-chsh.html">spielen</a></td><td>Bell-Paar in <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a></td><td>Roblox <a href="https://docs.qnative.site/runtimes/roblox.html">Qubit Lab</a></td></tr>
+</table>

@@ -1,0 +1,41 @@
+title: Anyonen und topologische Qubits
+lead: Die ehrgeizigste Idee, einen Quantencomputer zu bauen: Information in einer Eigenschaft der Materie speichern, die keine lokale Störung ändern kann, und rechnen, indem man Teilchen umeinander bewegt. Sie ist auch die am wenigsten belegte.
+
+<h2>Topologie</h2>
+<p>Topologie ist der Teil der Geometrie, der sich unter Dehnen und Biegen nicht ändert. Ein Knoten bleibt ein Knoten, wie auch immer man am Seil zieht. Wie oft eine Schleife um eine andere gewickelt ist, ist eine ganze Zahl, und ein kleiner Stoß kann sie nicht ändern.</p>
+<p>Die Idee des topologischen Quantenrechnens ist, Quanteninformation in solchen Eigenschaften zu speichern. Rauschen wirkt lokal und in kleinen Beträgen. Information, die keine lokale Einwirkung lesen oder ändern kann, ist durch die Physik geschützt, noch vor jeder Fehlerkorrektur.</p>
+
+<h2>Anyonen</h2>
+<p>In drei Dimensionen ist jedes Teilchen ein Boson oder ein Fermion: Vertauscht man zwei identische Teilchen, wird der Zustand mit +1 oder mit −1 multipliziert. In einem flachen, zweidimensionalen System ist eine dritte Art möglich. Die Bahnen zweier Teilchen, die umeinander laufen, lassen sich in einer Ebene nicht entwirren, und der Zustand kann sich merken, wie sie gelaufen sind.</p>
+<ul>
+  <li>Bei <b>abelschen Anyonen</b> multipliziert eine Vertauschung den Zustand mit einer Phase e<sup>iφ</sup>, die weder +1 noch −1 ist.</li>
+  <li>Bei <b>nichtabelschen Anyonen</b> hat eine Menge von Teilchen an festen Positionen mehrere Zustände derselben Energie, und eine Vertauschung wendet eine <b>unitäre Matrix</b> auf diesen Raum an. Verschiedene Reihenfolgen von Vertauschungen ergeben verschiedene Matrizen.</li>
+</ul>
+{{fig:braiding|Die Bahnen von vier Anyonen in der Zeit. Vertauscht man zwei von ihnen, verdrehen sich ihre Bahnen zu einem Zopf. Das Gatter hängt nur vom Muster des Zopfes ab, nicht von den genauen Bahnen.}}
+<p>Anyonen sind keine Elementarteilchen. Sie sind kollektive Anregungen vieler Elektronen, in Systemen wie dem fraktionalen Quanten-Hall-Effekt.</p>
+
+<h2>Rechnen durch Flechten</h2>
+<ol>
+  <li><b>Qubits</b> werden im gemeinsamen Zustand mehrerer nichtabelscher Anyonen gespeichert. Die Information ist an keinem einzelnen Ort, deshalb verrät sie keine lokale Messung.</li>
+  <li><b>Gatter</b> sind Vertauschungen. Bewegt man die Anyonen umeinander, zeichnet man einen Zopf in Raum und Zeit, und der Zopf ist das Gatter. Wackler in den Bahnen spielen keine Rolle.</li>
+  <li><b>Messung</b> geschieht, indem man zwei Anyonen zusammenbringt und schaut, wozu sie sich verbinden.</li>
+</ol>
+<p>Welche Gatter möglich sind, hängt von der Art der Anyonen ab. Die einfachste nichtabelsche Art, verwandt mit den <b>Majorana-Nullmoden</b>, liefert durch Flechten nur Clifford-Gatter und muss mit <a href="surface-code.html">magischen Zuständen</a> ergänzt werden. Eine reichere Art, die Fibonacci-Anyonen, wäre allein durch Flechten universell.</p>
+
+<h2>Die Verbindung zum Oberflächencode</h2>
+<p>Der Oberflächencode ist dieselbe Idee, aus gewöhnlichen Qubits gebaut. Seine Codewörter bilden einen topologisch geordneten Zustand, den Alexei Kitaev zuerst als torischen Code beschrieb. Die Enden von Fehlerketten verhalten sich darin wie abelsche Anyonen, und ein logischer Fehler ist ein solches Anyon, das quer über das ganze Feld wandert. Im Oberflächencode wird der Schutz aktiv aufrechterhalten, durch das Messen von Prüfungen. Ein topologisches Material würde ihn passiv liefern, durch eine Energielücke.</p>
+<p>Das erlaubt auch, Anyonen zu simulieren. Prozessoren mit supraleitenden Qubits und mit gefangenen Ionen haben Zustände mit nichtabelscher topologischer Ordnung hergestellt und ihre Anregungen geflochten. Diese Experimente zeigen die Mathematik. Den passiven Schutz liefern sie nicht, denn die Qubits darunter sind gewöhnliche verrauschte.</p>
+
+<h2>Wo es steht</h2>
+<p>Die wichtigste Hardware-Anstrengung gilt Majorana-Nullmoden an den Enden supraleitender Nanodrähte, vor allem von Microsoft verfolgt. Sie hat eine schwierige Geschichte: Ein einflussreicher Artikel von 2018, der ihre Signatur meldete, wurde zurückgezogen, und spätere Ankündigungen eines topologischen Qubits, darunter ein 2025 vorgestellter Prozessor, wurden von anderen Physikern bestritten. Ein Qubit mit nachgewiesenem topologischem Schutz im Sinne dieser Lektion gibt es noch nicht.</p>
+<p>Gelingt es, ist der Lohn groß: Qubits mit sehr niedrigen Fehlerraten von Anfang an und damit weit weniger Aufwand für Fehlerkorrektur. Bis dahin ist dieser Ansatz eine Wette mit langem Horizont, und die Maschinen der nächsten Jahre werden aus den Plattformen von <a href="hardware.html">Lektion 3.4</a> mit Codes wie dem Oberflächencode gebaut.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Warum sind Anyonen in zwei Dimensionen möglich und in drei nicht?
+    <details class="answer"><summary>Antwort</summary>In drei Dimensionen lässt sich eine Schleife eines Teilchens um ein anderes über dieses hinwegheben und auf nichts zusammenziehen, also müssen zwei Vertauschungen gleich Nichtstun sein, was nur +1 und −1 übrig lässt. In einer Ebene lässt sich die Schleife nicht entfernen.</details></li>
+  <li>Was macht ein durch Flechten ausgeführtes Gatter robust?
+    <details class="answer"><summary>Antwort</summary>Es hängt nur von der Topologie des Zopfes ab, die kleine Fehler in den Bahnen nicht ändern.</details></li>
+  <li>Reicht das Flechten von Majorana-Nullmoden für universelles Quantenrechnen?
+    <details class="answer"><summary>Antwort</summary>Nein. Es liefert Clifford-Gatter. Ein Nicht-Clifford-Gatter muss hinzukommen, zum Beispiel mit magischen Zuständen.</details></li>
+</ol>

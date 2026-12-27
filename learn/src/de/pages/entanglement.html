@@ -1,0 +1,32 @@
+title: Zwei Qubits und Verschränkung
+lead: Zwei Qubits sind mehr als zwei Pfeile. Zusammen können sie in einem Zustand sein, in dem keines einen eigenen Zustand hat, und ihre Ergebnisse stimmen trotzdem immer überein.
+
+<h2><span class="level level--1">1 Minute</span>Münzen, die übereinstimmen</h2>
+<p>Nimm zwei Qubits. Bring das erste mit H in eine 50/50-Mischung. Wende dann CX an, das das zweite umklappt, wenn das erste 1 ist. Miss nun beide.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>Du erhältst 00 oder 11, nie 01 oder 10. Jedes Qubit allein ist eine faire Münze, und doch stimmen sie immer überein. Sie würden genauso übereinstimmen, wenn sie tausend Kilometer voneinander entfernt wären.
+Zwischen ihnen wandert nichts: Die Übereinstimmung entstand, als das CX wirkte. Damit lässt sich keine Nachricht senden, denn jede Seite allein sieht nur zufällige Bits.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Ein Zustand, der nicht zerfällt</h2>
+<p>Zwei Qubits haben vier Amplituden, für 00, 01, 10 und 11. Sind die Qubits unabhängig, sind die vier Produkte der beiden Paare:</p>
+<div class="eq">(a|0⟩ + b|1⟩)(c|0⟩ + d|1⟩) = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩</div>
+<p>Der Schaltkreis oben erzeugt den Bell-Zustand</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Versuche, ihn als Produkt zu schreiben: Du brauchst ad = 0 und bc = 0, aber ac ≠ 0 und bd ≠ 0. Das ist unmöglich. Ein Zustand, der kein Produkt ist, heißt verschränkt.</p>
+<p>Schritt für Schritt, mit Qubit 0 an letzter Stelle geschrieben:</p>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<h3>Warum das nicht bloß zwei passende Münzen sind</h3>
+<p>Zwei Münzen, die heimlich als „beide 0“ oder „beide 1“ vorbereitet wurden, würden auch übereinstimmen. Der Unterschied zeigt sich, wenn man in einer anderen Richtung misst.
+Wende vor der Messung H auf beide Qubits an: Das Bell-Paar stimmt weiterhin jedes Mal überein, die heimlichen Münzen nur in der Hälfte der Fälle.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 0; h 1" data-title="Hier ausführen: das entlang x gemessene Bell-Paar stimmt weiterhin überein"></div>
+
+<h2><span class="level level--3">Profi</span>Verschränkung als Ressource und als Kostenfaktor</h2>
+<ul>
+  <li><b>Bellsche Ungleichung.</b> Keine Zuordnung verborgener Werte zu den beiden Qubits gibt die Korrelationen bei Zwischenwinkeln wieder. Der CHSH-Test macht daraus eine Zahl: Verborgene Werte ergeben höchstens 2, ein Bell-Paar ergibt 2√2.</li>
+  <li><b>Warum Simulatoren an Grenzen stoßen.</b> Ein Zustand aus n Qubits ohne Verschränkung braucht 2n Zahlen. Mit Verschränkung braucht er bis zu 2<sup>n</sup>: 30 Qubits belegen als vollständiger Zustandsvektor 16 GB, und jedes weitere Qubit verdoppelt das.</li>
+  <li><b>GHZ als Maßstab.</b> Derselbe Schaltkreis, fortgesetzt mit weiteren CX-Gattern, ergibt <span class="math">(|00…0⟩ + |11…1⟩)/√2</span>. Er ist zerbrechlich: Ein verlorenes Qubit zerstört ihn.
+  Deshalb ist der Anteil der beiden richtigen Ergebnisse ein schnelles, ehrliches Maß für ein Gerät, und er sinkt, je länger die Kette wird.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die ganze Lektion geht weiter in <a href="bell.html">Ein Bell-Paar</a>, mit den Schritten für Excel, einen Flipper Zero und ein IBM-Gerät.</p></div>
