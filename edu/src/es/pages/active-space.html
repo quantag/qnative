@@ -1,0 +1,51 @@
+title: Espacios activos
+lead: La mayoría de los electrones de una molécula no hacen nada interesante. Un espacio activo trata en el ordenador cuántico solo los pocos que importan y deja el resto a Hartree-Fock. Así se consigue que una molécula quepa en los cúbits de los que se dispone.
+
+<h2>La idea</h2>
+<p>Tome el agua. Dos de sus diez electrones están en el orbital 1s del oxígeno, muy por debajo de todo lo demás, y son iguales en el agua, en el hielo y en casi cualquier molécula que contenga oxígeno. La química ocurre entre los electrones externos, en los orbitales cercanos a la frontera entre ocupados y vacíos.</p>
+<p>Así que los orbitales se dividen en tres grupos:</p>
+<table class="data">
+  <tr><th>grupo</th><th>tratamiento</th></tr>
+  <tr><td><b>Núcleo</b> (los más bajos)</td><td>siempre doblemente ocupados, como en Hartree-Fock. Sin cúbits.</td></tr>
+  <tr><td><b>Activos</b> (en torno a la frontera)</td><td>se permite cualquier ocupación. Dos cúbits por cada orbital.</td></tr>
+  <tr><td><b>Virtuales</b> (los más altos)</td><td>siempre vacíos. Sin cúbits.</td></tr>
+</table>
+<p>Un espacio activo se nombra con dos números: los electrones activos y los orbitales activos. «4 electrones en 4 orbitales» para el agua conserva los cuatro electrones más altos y los cuatro orbitales en torno a la frontera: 8 cúbits en lugar de 14.</p>
+<p>La energía de los electrones del núcleo y su repulsión sobre los activos no se descartan. Pasan a la constante y a los términos de un electrón del hamiltoniano, así que el resultado sigue siendo la energía total de la molécula.</p>
+
+<h2>Núcleo congelado</h2>
+<p>El espacio activo más suave congela solo las capas internas de los átomos: 1s para Li a Ne, y 1s, 2s, 2p para Na a Ar. Casi no cuesta precisión en las diferencias de energía y es una opción estándar. Para el hidruro de litio elimina un orbital, 2 cúbits de 12.</p>
+
+<h2>Lo que se paga</h2>
+<p>Se pierde la correlación de los electrones que quedan fuera. Eso divide la correlación en dos tipos:</p>
+<ul>
+  <li><b>Correlación estática</b>: unas pocas configuraciones con pesos grandes, como en los enlaces estirados. Un espacio activo pequeño bien elegido la captura. Es la parte difícil para los métodos clásicos, y la parte que se le pide al ordenador cuántico.</li>
+  <li><b>Correlación dinámica</b>: muchísimas configuraciones con pesos pequeños, los electrones esquivándose. Necesita muchos orbitales, y es lo que los métodos clásicos hacen bien. En la práctica se añade después con correcciones clásicas.</li>
+</ul>
+<p>Elegir el espacio activo es todo un arte. Si es demasiado pequeño, la respuesta es errónea. Si está desequilibrado, por ejemplo un orbital enlazante sin su compañero antienlazante, es errónea de una forma difícil de ver. Los químicos miran las energías y ocupaciones de los orbitales, o usan esquemas de selección automática.</p>
+
+<h2>Tamaños</h2>
+<table class="data">
+  <tr><th>espacio activo</th><th>cúbits</th><th>dónde se sitúa</th></tr>
+  <tr><td>2 electrones en 2 orbitales</td><td>4</td><td>H₂. Funciona en cualquier dispositivo.</td></tr>
+  <tr><td>4 en 4</td><td>8</td><td>una simulación exacta del vector de estado tarda milisegundos</td></tr>
+  <tr><td>unos 16 en 16</td><td>32</td><td>cerca del límite de la diagonalización clásica exacta en una estación de trabajo</td></tr>
+  <tr><td>50 en 50 y más</td><td>100+</td><td>más allá de los métodos clásicos exactos. El objetivo de las máquinas tolerantes a fallos.</td></tr>
+</table>
+<p>Los problemas interesantes, como el cofactor de hierro y molibdeno con el que las bacterias fijan el nitrógeno, necesitan espacios activos de este último tipo.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Los dos últimos argumentos de <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> (en inglés) son los electrones y orbitales activos, y <code>frozen-core</code> es una palabra de opción. Con los átomos del agua en las celdas A1:D4:</p>
+<pre><code>=QMOLECULE(A1:D4, "info")                  the whole molecule: 14 qubits
+=QMOLECULE(A1:D4, "info", , , 4, 4)        4 electrons in 4 orbitals: 8 qubits
+=QMOLECULE(A1:D4, "frozen-core info")      without the 1s of oxygen</code></pre></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántos cúbits necesita un espacio activo de 6 electrones en 6 orbitales?
+    <details class="answer"><summary>Respuesta</summary>12.</details></li>
+  <li>¿El hamiltoniano de un espacio activo da solo la energía de los electrones activos?
+    <details class="answer"><summary>Respuesta</summary>No. La energía de los electrones congelados y la repulsión de los núcleos están en su término constante, así que su valor propio más bajo es una energía total de la molécula.</details></li>
+  <li>¿Para cuál de los dos es un espacio activo pequeño una buena aproximación: romper el triple enlace de N₂, o la débil atracción entre dos átomos de argón?
+    <details class="answer"><summary>Respuesta</summary>La ruptura del enlace: correlación estática entre seis electrones. La atracción entre átomos de argón es pura correlación dinámica repartida en muchos orbitales.</details></li>
+</ol>

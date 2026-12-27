@@ -1,0 +1,51 @@
+title: El código de superficie
+lead: El código de corrección de errores en torno al cual se construyen la mayoría de las hojas de ruta del hardware. Los cúbits están en una cuadrícula plana, cada comprobación implica solo a vecinos, y tolera tasas de error que los dispositivos reales pueden alcanzar.
+
+<h2>La disposición</h2>
+<p>Los cúbits de datos están en las esquinas de un tablero de ajedrez. Cada casilla es un <a href="stabilizers.html">estabilizador</a> de los cúbits de sus esquinas: las casillas de un color miden el producto de Z, las del otro color el producto de X. A lo largo de los bordes hay comprobaciones de dos cúbits.</p>
+{{fig:surface-code|El código de superficie de distancia 3. Nueve cúbits de datos, cuatro comprobaciones Z y cuatro comprobaciones X. En el hardware cada comprobación tiene su propio cúbit auxiliar en el centro de su casilla: 17 cúbits para un cúbit lógico.}}
+<p>Una comprobación Z y una comprobación X que se solapan siempre comparten dos cúbits, así que conmutan, y todas las comprobaciones pueden medirse juntas. Cada comprobación necesita cuatro puertas CX hacia sus vecinos y una medición, exactamente como en los <a href="stabilizers.html">circuitos de paridad</a> de la lección anterior. Un barrido así sobre todas las comprobaciones es una <b>ronda</b>, y las rondas se repiten sin fin mientras el ordenador funciona.</p>
+
+<h2>Cómo aparecen los errores</h2>
+<p>Un error X en un cúbit de datos invierte las comprobaciones Z de su lado. Un error Z invierte las comprobaciones X. Una cadena de errores es silenciosa a lo largo de su longitud y solo invierte las comprobaciones de sus dos extremos. Así que el síndrome es un conjunto de puntos, y la tarea del <b>decodificador</b>, un programa clásico, es adivinar qué cadenas los produjeron. El método estándar empareja los puntos por la menor longitud total (emparejamiento de peso mínimo).</p>
+<p>Las mediciones de las comprobaciones también son defectuosas. Por eso se repiten las rondas: una comprobación que cambia de una ronda a la siguiente marca un evento, y el decodificador empareja eventos en el espacio y en el tiempo.</p>
+
+<h2>Cúbit lógico y distancia</h2>
+<p>Con d × d cúbits de datos hay d² − 1 comprobaciones, así que queda exactamente un cúbit lógico. Su X lógica es una línea de operadores X de un borde al opuesto, y su Z lógica una línea de Z en la otra dirección. Ambas tocan d cúbits: d es la <b>distancia</b>.</p>
+<p>Una cadena de errores es inofensiva mientras el decodificador la empareje correctamente. Se convierte en un error lógico cuando los errores junto con la corrección forman una línea que cruza todo el parche. Para eso hacen falta unos d/2 errores en los sitios equivocados.</p>
+
+<h2>El umbral</h2>
+<p>Si la tasa de error física p está por debajo de un umbral de alrededor del 1 %, un parche más grande es exponencialmente mejor. Aproximadamente,</p>
+<div class="eq">error lógico por ronda ≈ 0,1 · (p / p<sub>th</sub>)<sup>(d+1)/2</sup></div>
+<table class="data">
+  <tr><th>p = 0,1 %</th><th>cúbits físicos</th><th>error lógico por ronda, aproximado</th></tr>
+  <tr><td>d = 3</td><td>17</td><td>10⁻³</td></tr>
+  <tr><td>d = 11</td><td>241</td><td>10⁻⁷</td></tr>
+  <tr><td>d = 25</td><td>1249</td><td>10⁻¹⁴</td></tr>
+</table>
+<p>El número de cúbits físicos es 2d² − 1. Un algoritmo con miles de millones de operaciones necesita algo como la última línea para cada cúbit lógico, y de ahí vienen las estimaciones de un millón de cúbits físicos.</p>
+<p>En 2024 un experimento en un procesador superconductor mostró este escalado en la práctica: al pasar de distancia 3 a 5 y a 7, la tasa de error lógico bajó aproximadamente a la mitad en cada paso, y el cúbit lógico vivió más que su mejor cúbit físico.</p>
+
+<h2>Calcular con él</h2>
+<ul>
+  <li><b>Cirugía de retículo.</b> Dos parches se fusionan a lo largo de un borde midiendo comprobaciones a través del hueco, y luego se separan de nuevo. Esto mide un operador lógico conjunto y da la CX lógica.</li>
+  <li><b>Las puertas de Clifford</b> son comparativamente baratas.</li>
+  <li><b>La puerta T</b> no puede hacerse directamente. Se aplica consumiendo un <b>estado mágico</b> preparado especialmente, y preparar estados buenos (destilación o cultivo) ocupa una gran parte de la máquina.</li>
+</ul>
+<p>El código de superficie no es el único candidato. Los códigos con conexiones de largo alcance, los códigos LDPC cuánticos, guardan muchos cúbits lógicos en un bloque con menos cúbits físicos por cada uno, y las plataformas que pueden mover cúbits o conectar cúbits lejanos se construyen para usarlos.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La función <a href="https://docs.qnative.site/functions/qec.html">QEC</a> (en inglés) ejecuta un código con ruido en el simulador, lo decodifica y devuelve la tasa de error lógico. El código de superficie de distancia 3 con p = 0,1 %, y un código de repetición en dos distancias para ver el umbral en acción:</p>
+<pre><code>=QEC("surface", 3, , 0.001, 100000)
+=QEC("repetition", 3, , 0.01)
+=QEC("repetition", 5, , 0.01)</code></pre></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántos cúbits físicos usa un parche de código de superficie de distancia 7?
+    <details class="answer"><summary>Respuesta</summary>2 · 49 − 1 = 97.</details></li>
+  <li>Dos errores X están en cúbits de datos vecinos que comparten una comprobación Z. ¿Qué muestra esa comprobación?
+    <details class="answer"><summary>Respuesta</summary>Nada: se invierte dos veces. Solo saltan las comprobaciones de los dos extremos de la cadena.</details></li>
+  <li>La tasa de error física es del 2 %, por encima del umbral. ¿Qué ocurre al agrandar el parche?
+    <details class="answer"><summary>Respuesta</summary>El cúbit lógico empeora: más cúbits traen más errores de los que el código puede eliminar.</details></li>
+</ol>

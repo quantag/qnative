@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · QNative Edu</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">{{alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="QNative Edu">
+  <meta property="og:title" content="{{title}} · QNative Edu">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta name="twitter:card" content="summary">{{jsonld}}
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/edu.css?v=20261227">
+  <script src="../assets/analytics.js?v=3"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="page-{{name}}">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="../assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Edu</em></a>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/es/">Inicio</a>
+    <a href="https://docs.qnative.site/">Docs</a>
+    <a href="https://docs.qnative.site/playground.html">Playground</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">Descargar</a>
+  </nav>
+  {{langswitch}}
+  <button type="button" class="top__theme" aria-label="Cambiar tema" title="Cambiar tema">&#9790;</button>
+</header>
+<div class="shell">
+  <nav class="side" aria-label="Lecciones">
+{{nav}}
+  </nav>
+  <main class="content">
+    <h1>{{title}}</h1>
+    <p class="lead">{{lead}}</p>
+{{body}}
+    <div class="pager">
+{{pager}}
+    </div>
+  </main>
+</div>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/es/legal-notice.html">Aviso legal</a>
+  <a href="privacy.html">Privacidad</a>
+  <button type="button" class="foot__cookies" data-consent-open>Configuración de cookies</button>
+</footer>
+<script src="../assets/edu.js?v=20261227c"></script>
+</body>
+</html>

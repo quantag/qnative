@@ -1,0 +1,44 @@
+title: Estabilizadores
+lead: Una forma compacta de describir estados entrelazados y códigos de corrección de errores: en lugar de enumerar amplitudes, enumerar los operadores de Pauli que dejan el estado sin cambios. Todo este módulo está escrito en este lenguaje.
+
+<h2>Describir un estado por lo que no lo cambia</h2>
+<p>Un operador S <b>estabiliza</b> un estado si el estado es su vector propio con el valor propio +1: <span class="math">S|ψ⟩ = |ψ⟩</span>.</p>
+<ul>
+  <li>|0⟩ está estabilizado por Z, y |+⟩ por X.</li>
+  <li>El <a href="bell.html">estado de Bell</a> <span class="math">(|00⟩ + |11⟩)/√2</span> está estabilizado por ZZ, porque sus dos partes tienen bits iguales, y por XX, porque invertir ambos cúbits intercambia las dos partes.</li>
+</ul>
+<p>Los dos operadores ZZ y XX determinan completamente el estado de Bell: es el único estado que ambos dejan sin cambios. En general, n cadenas de Pauli independientes que conmutan entre sí fijan un estado de n cúbits. Así, n cadenas de n letras describen un estado que necesitaría 2<sup>n</sup> amplitudes: para el <a href="ghz.html">estado GHZ</a> de tres cúbits son XXX, ZZI e IZZ.</p>
+<p>Los estados de este tipo son <b>estados estabilizadores</b>. Son exactamente los estados que los circuitos de Clifford (H, S, CX) pueden crear a partir de |00…0⟩, y esta descripción breve es la razón por la que esos circuitos se pueden <a href="multi-qubit-gates.html">simular de forma eficiente</a>.</p>
+
+<h2>Medir un estabilizador</h2>
+<p>Una cadena de Pauli tiene los valores propios +1 y −1, así que se puede medir, y el resultado es un bit. El circuito usa un cúbit auxiliar: las puertas CX de los cúbits de datos al auxiliar miden un producto de operadores Z, la <b>paridad</b> de esos cúbits.</p>
+<div class="qsim" data-circuit="x 0; cx 0 2; cx 1 2" data-title="Ejecutar aquí: el cúbit 2 lee la paridad de los cúbits 0 y 1"></div>
+<p>El primer bit del resultado es el auxiliar. Vale 1 porque los dos cúbits de datos difieren. La medición solo revela si coinciden, no cuáles son. Para un producto de operadores X, el auxiliar se pone en |+⟩ y controla las puertas CX:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 2; cx 2 0; cx 2 1; h 2" data-title="Ejecutar aquí: medir XX en un par de Bell da siempre 0, el valor propio +1"></div>
+
+<h2>Códigos estabilizadores</h2>
+<p>Ahora use menos estabilizadores que cúbits. Con n cúbits y n − k estabilizadores, queda un espacio de 2<sup>k</sup> dimensiones que ninguno de ellos cambia: espacio para k <b>cúbits lógicos</b>. Este espacio es el código.</p>
+<p>El código de inversión de bit de la <a href="noise.html">lección 3.5</a> es el ejemplo más sencillo: tres cúbits, los dos estabilizadores Z₁Z₀ y Z₂Z₁, y un cúbit lógico generado por |000⟩ y |111⟩.</p>
+<p><b>Detectar errores.</b> Un error que anticonmuta con un estabilizador cambia su valor medido de +1 a −1. La lista de valores medidos es el <b>síndrome</b>:</p>
+<table class="data">
+  <tr><th>error</th><th>Z₁Z₀</th><th>Z₂Z₁</th></tr>
+  <tr><td>ninguno</td><td>+1</td><td>+1</td></tr>
+  <tr><td>X en el cúbit 0</td><td>−1</td><td>+1</td></tr>
+  <tr><td>X en el cúbit 1</td><td>−1</td><td>−1</td></tr>
+  <tr><td>X en el cúbit 2</td><td>+1</td><td>−1</td></tr>
+</table>
+<p>Cada error simple tiene su propio síndrome, así que se puede deshacer. Medir los estabilizadores no dice nada del estado lógico, porque tanto |000⟩ como |111⟩ dan +1 en cada comprobación.</p>
+<p>Los <b>operadores lógicos</b> son las cadenas de Pauli que conmutan con todos los estabilizadores sin ser ellas mismas estabilizadores. Actúan sobre el cúbit codificado: aquí XXX intercambia |000⟩ y |111⟩. La <b>distancia</b> d de un código es el menor número de cúbits que toca un operador lógico. Un código de distancia d corrige cualesquiera (d − 1)/2 errores.</p>
+
+<h2>Por qué este lenguaje</h2>
+<p>Los estabilizadores convierten la corrección de errores en contabilidad de signos. Un error es una cadena de Pauli, una comprobación es una cadena de Pauli, y que la comprobación salte depende solo de si las dos conmutan. No hacen falta amplitudes. Los códigos que importan en la práctica, entre ellos el <a href="surface-code.html">código de superficie</a>, se definen enumerando sus estabilizadores, y los <a href="mbqc.html">estados clúster</a> son estados estabilizadores.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Qué estado de dos cúbits está estabilizado por XX y −ZZ?
+    <details class="answer"><summary>Respuesta</summary>−ZZ = +1 significa que los bits difieren: (|01⟩ + |10⟩)/√2, con el signo más porque XX da +1.</details></li>
+  <li>¿Cambia un error Z en el cúbit 1 el síndrome del código de inversión de bit?
+    <details class="answer"><summary>Respuesta</summary>No. Z conmuta con ambas comprobaciones. El código no ve los errores de fase, y una Z en cualquier cúbit actúa como una Z lógica.</details></li>
+  <li>Un código tiene 17 cúbits en total, 9 de ellos de datos, y 8 estabilizadores. ¿Cuántos cúbits lógicos?
+    <details class="answer"><summary>Respuesta</summary>9 − 8 = 1. Los otros 8 cúbits son auxiliares para medir las comprobaciones.</details></li>
+</ol>
