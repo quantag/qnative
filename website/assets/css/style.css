@@ -660,3 +660,11 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
 .langmenu__list a.on { background: rgba(255, 255, 255, 0.12); font-weight: 600; }
 .langmenu { margin-left: 26px; vertical-align: middle; }
 @media (max-width: 960px) { .langmenu { margin-left: 0; } }
+
+/* Arabic pages (/ar/, dir="rtl"): the text runs right to left; code, diagrams and the copyright line stay left to right */
+html[dir="rtl"] * { letter-spacing: 0 !important; }
+html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] .code, html[dir="rtl"] .bar, html[dir="rtl"] .box,
+html[dir="rtl"] svg, html[dir="rtl"] .footer__copyright, html[dir="rtl"] :has(> .year) { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] pre, html[dir="rtl"] .box { text-align: left; }
+html[dir="rtl"] .langmenu__list { right: auto; left: 0; }
+html[dir="rtl"] .eyebrow, html[dir="rtl"] .tag, html[dir="rtl"] .lb { font-family: 'Inter', sans-serif; font-feature-settings: normal; font-variant-ligatures: normal; }

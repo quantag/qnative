@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the translated pages of qnative.site (website/uk/, website/de/) from the English pages.
+"""Build the translated pages of qnative.site (website/uk/, de/, fr/, es/, ar/) from the English pages.
 
-    python3 i18n/build.py            # writes website/uk/*.html and website/de/*.html
+    python3 i18n/build.py            # writes website/<lang>/*.html
     python3 i18n/build.py --check    # fails if a translated page is out of date
 
 Each English page is copied with its paths moved one folder up, then every (English, translated) pair from
-i18n/uk.py or i18n/de.py is replaced. A pair whose English text is no longer on the page stops the build with
+i18n/<lang>.py is replaced. A pair whose English text is no longer on the page stops the build with
 its text, so a change to an English page shows exactly which lines need a new translation.
 """
 import os
@@ -15,12 +15,16 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'website')
 sys.path.insert(0, HERE)
+import ar  # noqa: E402
 import de  # noqa: E402
+import es  # noqa: E402
+import fr  # noqa: E402
 from langmenu import langmenu  # noqa: E402
 import uk  # noqa: E402
 
 PAGES = {'index.html': '', 'qisa.html': 'qisa.html', 'privacy.html': 'privacy.html', 'legal-notice.html': 'legal-notice.html'}
-LANGS = {'uk': (uk, 'uk_UA'), 'de': (de, 'de_DE')}
+LANGS = {'uk': (uk, 'uk_UA'), 'de': (de, 'de_DE'), 'fr': (fr, 'fr_FR'), 'es': (es, 'es_ES'), 'ar': (ar, 'ar_AR')}
+RTL = {'ar'}
 
 
 def build(lang, name, path):
@@ -28,7 +32,7 @@ def build(lang, name, path):
     s = open(os.path.join(SITE, name), encoding='utf-8').read()
 
     # paths: the translated pages live one folder down
-    s = s.replace('<html lang="en">', f'<html lang="{lang}">')
+    s = s.replace('<html lang="en">', f'<html lang="{lang}" dir="rtl">' if lang in RTL else f'<html lang="{lang}">')
     s = re.sub(r'(href|src)="(assets/|favicon\.svg)', r'\1="../\2', s)
     s = re.sub(r'href="/(#[^"]*)?"', rf'href="/{lang}/\1"', s)
     s = s.replace('<link rel="canonical" href="https://qnative.site/', f'<link rel="canonical" href="https://qnative.site/{lang}/')
@@ -36,7 +40,7 @@ def build(lang, name, path):
     s = s.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="website">\n  <meta property="og:locale" content="{locale}">')
 
     # the language menu: rebuilt for this language
-    hrefs = {'en': f'/{path}', 'uk': f'/uk/{path}', 'de': f'/de/{path}'}
+    hrefs = {'en': f'/{path}', **{code: f'/{code}/{path}' for code in LANGS}}
     s, n = re.subn(r'<details class="langmenu">.*?</details>', lambda m: langmenu(lang, hrefs), s, count=1, flags=re.S)
     missing = [] if n else ['<details class="langmenu">']
 
