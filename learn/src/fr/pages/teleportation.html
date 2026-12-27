@@ -1,0 +1,49 @@
+title: La téléportation
+lead: Transférer l’état d’un qubit vers un autre qubit lointain, avec une paire de Bell partagée et deux bits classiques. Rien ne va plus vite que la lumière et rien n’est copié.
+
+<h2>La tâche</h2>
+<p>Alice a un qubit dans un état <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span> qu’elle ne connaît pas. Elle veut que Bob l’ait. Elle ne peut pas le mesurer et téléphoner le résultat : une mesure donne un bit et détruit l’état. Elle ne peut pas non plus le <a href="no-cloning.html">copier</a>.</p>
+<p>Ce qu’ils peuvent faire : partager à l’avance une <a href="bell.html">paire de Bell</a>, un qubit chacun, et se parler par un canal ordinaire.</p>
+
+<h2>Le protocole</h2>
+<ol>
+  <li><b>Partager.</b> Les qubits 1 (Alice) et 2 (Bob) sont préparés en paire de Bell : <code>h 1; cx 1 2</code>.</li>
+  <li><b>La mesure d’Alice.</b> Elle applique <code>cx 0 1; h 0</code> à ses deux qubits, celui à envoyer et sa moitié de la paire, et mesure les deux. Elle obtient deux bits aléatoires.</li>
+  <li><b>L’appel.</b> Elle envoie les deux bits à Bob.</li>
+  <li><b>La correction de Bob.</b> Si le bit du qubit 1 vaut 1, il applique X. Si le bit du qubit 0 vaut 1, il applique Z. Son qubit est maintenant dans l’état |ψ⟩.</li>
+</ol>
+
+<h2>Pourquoi cela marche</h2>
+<p>Écrivez les trois qubits avant la mesure d’Alice et regroupez les termes selon ses deux qubits. Ici, qubit 0 écrit en premier, pour la lisibilité :</p>
+<div class="eq">|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2  =  ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>une fois ses portes <code>cx 0 1; h 0</code> appliquées. Chacun de ses quatre résultats arrive avec la probabilité ¼ et laisse à Bob |ψ⟩ à une erreur connue près : rien, un X, un Z ou les deux. Ses deux bits disent laquelle, et il la défait.</p>
+<p>Trois choses à remarquer :</p>
+<ul>
+  <li>Les résultats d’Alice sont complètement aléatoires. Ils ne portent aucune information sur α et β.</li>
+  <li>Tant que les deux bits ne sont pas arrivés, le qubit de Bob ressemble pour lui à du bruit pur. Rien d’utile ne va donc plus vite que l’appel téléphonique.</li>
+  <li>Le qubit d’Alice reste dans |0⟩ ou |1⟩. L’original a disparu, comme l’exige le non-clonage.</li>
+</ul>
+
+<h2>Exécutez-le</h2>
+<p>Le circuit ci-dessous prépare sur le qubit 0 un état avec 23 % de chances de donner 1 et le téléporte vers le qubit 2. Les corrections de Bob s’écrivent comme les portes contrôlées <code>cx 1 2</code> et <code>cz 0 2</code> : une porte contrôlée par un qubit ensuite mesuré fait la même chose que mesurer d’abord puis appliquer la porte si le résultat est 1 (le principe de la mesure différée).</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2" data-title="Exécuter ici : le premier bit de chaque résultat est le qubit de Bob"></div>
+<p>Les résultats s’écrivent q2 q1 q0. Additionnez les quatre qui commencent par 1 : environ 23 %, quels que soient les deux bits d’Alice. Changez l’angle de la première ligne et la part de Bob suit.</p>
+
+<h2>Sur du vrai matériel</h2>
+<p>Une vraie téléportation mesure les qubits d’Alice au milieu du circuit et applique les portes de Bob selon les résultats. Les circuits avec de telles étapes s’appellent des <b>circuits dynamiques</b>. Le même mécanisme, une mesure suivie d’une correction conditionnelle, est le cœur battant de la <a href="noise.html">correction d’erreurs</a>.</p>
+<p>La téléportation n’est pas une curiosité. C’est ainsi que les réseaux quantiques passent des états entre nœuds éloignés, que certaines architectures déplacent des qubits à l’intérieur d’une machine et que les ordinateurs tolérants aux fautes appliquent leurs portes coûteuses.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Le circuit de cette page, tel quel, dans Excel :</p>
+<pre><code>=QCOUNTS("ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2", 1000)</code></pre>
+<p>Pour la version avec une vraie mesure au milieu et des portes conditionnelles, voir <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (en anglais), dont l’exemple est la téléportation.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Combien de bits classiques et combien de paires de Bell partagées faut-il pour téléporter un qubit ?
+    <details class="answer"><summary>Réponse</summary>Deux bits et une paire. La paire est consommée.</details></li>
+  <li>Bob oublie les corrections. Que trouve-t-il s’il mesure son qubit sur de nombreuses exécutions ?
+    <details class="answer"><summary>Réponse</summary>0 et 1 chacun la moitié du temps, quel que soit |ψ⟩. Sans les bits d’Alice, son qubit ne porte aucune information.</details></li>
+  <li>Pourquoi la téléportation ne copie-t-elle pas l’état ?
+    <details class="answer"><summary>Réponse</summary>La mesure d’Alice laisse son qubit dans un état de base sans rapport avec α et β. À aucun moment deux copies n’existent.</details></li>
+</ol>

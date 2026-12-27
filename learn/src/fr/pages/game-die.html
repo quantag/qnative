@@ -1,0 +1,27 @@
+title: Dé quantique
+lead: Un dé dont le nombre n’existe pas avant d’être mesuré.
+
+<div class="game-die"></div>
+
+<h2>Comment ça marche</h2>
+<p>Une porte de Hadamard met un qubit dans l’état (|0⟩ + |1⟩)/√2 : mesuré, il donne 0 ou 1 avec la probabilité ½ chacun. Trois qubits de ce type donnent un nombre de 0 à 7, chacun avec la probabilité ⅛. Un dé a six faces, donc les résultats 6 et 7 sont jetés, et les qubits sont préparés et mesurés de nouveau. Ce qui reste est un dé équilibré.</p>
+<p>Le hasard est ici d’une autre nature que les nombres aléatoires d’un ordinateur. Le générateur d’un ordinateur est une formule : à partir de la même valeur de départ, il donne la même suite. Avant qu’un qubit en superposition soit mesuré, la mécanique quantique dit qu’aucune valeur cachée ne décide du résultat. C’est ce qu’ont montré les expériences sur l’<a href="h-epr-bell.html">inégalité de Bell</a>. Sur cette page, les dés sont tirés par le simulateur, qui utilise les nombres aléatoires de votre navigateur ; sur un ordinateur quantique, ils viennent des qubits.</p>
+
+<h2>La version à deux joueurs</h2>
+<p>Sur deux Flipper Zero, le dé est lancé par un joueur et mesuré par l’autre. Les trois qubits du dé sont <a href="teleportation.html">téléportés</a> vers trois qubits de l’autre côté : neuf qubits en ligne sur une seule puce IBM, le circuit dessiné sous le dé. Une tâche IBM de 100 exécutions donne 100 lancers. Le premier Flipper, équipé d’une carte WiFi, exécute la tâche ; les bits de mesure vont au second Flipper par radio.</p>
+
+<div class="run">
+<h3>Jouer sur deux Flipper Zero</h3>
+<p>L’application QuantGames joue ce dé entre deux Flipper Zero : le Flipper d’Alice téléporte le dé, et ses six bits vont au Flipper de Bob par radio. Avec une carte WiFi, le circuit s’exécute sur IBM Quantum. Les écrans, les étapes d’installation et la façon de jouer sont dans la documentation : <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a> (en anglais)</p>
+<p>Pas de Flipper : <a href="https://docs.qnative.site/quantgames/">QuantGames dans le navigateur</a> montre les deux écrans de Flipper côte à côte.</p>
+</div>
+
+<div class="quiz" data-id="gd-1" data-type="number" data-answer="0.75" data-tol="0.001">
+<p>Trois qubits sont mesurés et les résultats 6 et 7 sont jetés. Quelle part des préparations donne un lancer utilisable ? Écrivez-la sous forme décimale.</p>
+<p class="quiz__why">6 des 8 résultats sont gardés : 6/8 = 0,75. En moyenne, un lancer demande 8/6 ≈ 1,33 préparation.</p>
+</div>
+<div class="quiz" data-id="gd-2" data-answer="0">
+<p>Quelle porte met un qubit dans |0⟩ en superposition égale de 0 et 1 ?</p>
+<ol><li>H</li><li>X</li><li>Z</li><li>CX</li></ol>
+<p class="quiz__why">H envoie |0⟩ sur (|0⟩ + |1⟩)/√2. X échange 0 et 1, Z change un signe, et CX demande deux qubits.</p>
+</div>

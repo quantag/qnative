@@ -1,0 +1,37 @@
+title: Le codage superdense
+lead: L’image miroir de la téléportation : avec une paire de Bell partagée, un qubit transporte deux bits classiques.
+
+<h2>La tâche</h2>
+<p>Mesurer un qubit donne un bit, il semble donc qu’un qubit puisse transporter un bit et pas plus. C’est vrai pour un qubit isolé. Si Alice et Bob partagent au préalable une <a href="bell.html">paire de Bell</a>, Alice peut envoyer deux bits à Bob en lui envoyant un seul qubit.</p>
+
+<h2>Le protocole</h2>
+<ol>
+  <li><b>Partager.</b> <code>h 0; cx 0 1</code>. Alice garde le qubit 0, Bob le qubit 1.</li>
+  <li><b>Encoder.</b> Alice applique à son qubit l’une de quatre opérations, selon les deux bits qu’elle veut envoyer :
+    <table class="data">
+      <tr><th>message</th><td>00</td><td>01</td><td>10</td><td>11</td></tr>
+      <tr><th>Alice applique</th><td>rien</td><td><code>z 0</code></td><td><code>x 0</code></td><td><code>x 0; z 0</code></td></tr>
+    </table></li>
+  <li><b>Envoyer.</b> Elle envoie son qubit à Bob. Il détient maintenant les deux.</li>
+  <li><b>Décoder.</b> Bob défait le circuit de Bell, <code>cx 0 1; h 0</code>, et mesure. Le résultat est le message.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 0; cx 0 1; h 0" data-title="Exécuter ici : Alice envoie 10. Remplacez « x 0 » par « z 0 », par les deux, ou supprimez-le"></div>
+
+<h2>Pourquoi cela marche</h2>
+<p>Les quatre opérations d’Alice transforment la paire partagée en les quatre <b>états de Bell</b> :</p>
+<div class="eq">(|00⟩ + |11⟩)/√2,  (|00⟩ − |11⟩)/√2,  (|01⟩ + |10⟩)/√2,  (|01⟩ − |10⟩)/√2</div>
+<p>Ces quatre états sont orthogonaux entre eux, donc une mesure peut les distinguer avec certitude. Mais il faut une mesure sur les deux qubits ensemble. C’est ce que font les deux portes de Bob : elles envoient les quatre états de Bell sur 00, 01, 10 et 11.</p>
+<p>Le plus remarquable est qu’Alice n’a touché que son propre qubit et a pourtant fait passer la paire entre quatre états parfaitement distinguables. Quelqu’un qui intercepte son qubit seul n’apprend rien : à lui seul, c’est un bit aléatoire dans les quatre cas.</p>
+
+<h2>Ce que cela montre</h2>
+<p>L’intrication est une ressource qu’on peut stocker et dépenser. Une paire partagée plus un qubit envoyé achètent deux bits. Dans la <a href="teleportation.html">téléportation</a>, une paire partagée plus deux bits envoyés achètent un qubit. Aucun des deux n’envoie d’information plus vite que la lumière, car il faut toujours que quelque chose voyage.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Sans paire partagée, combien de bits Alice peut-elle envoyer avec un qubit ?
+    <details class="answer"><summary>Réponse</summary>Un. Cette limite s’appelle la borne de Holevo.</details></li>
+  <li>Une espionne mesure le qubit d’Alice en chemin. Que voit-elle ?
+    <details class="answer"><summary>Réponse</summary>0 ou 1 avec la même probabilité pour chaque message. Le message est dans les corrélations entre les deux qubits.</details></li>
+  <li>Quel état de Bell <code>h 0; cx 0 1; z 0</code> prépare-t-il ?
+    <details class="answer"><summary>Réponse</summary>(|00⟩ − |11⟩)/√2 : Z change le signe de la partie où le qubit 0 vaut 1.</details></li>
+</ol>

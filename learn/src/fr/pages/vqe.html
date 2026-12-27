@@ -1,0 +1,44 @@
+title: VQE : l’énergie la plus basse
+lead: Vous avez exécuté QVQE et obtenu un nombre et quelques paramètres. Ce nombre est une énergie, la plus basse que la méthode a pu trouver. Voici comment elle l’a trouvée, et jusqu’où lui faire confiance.
+
+<h2><span class="level level--1">1 minute</span>Une boucle entre deux ordinateurs</h2>
+<p>Les molécules et les matériaux se stabilisent dans leur état d’énergie la plus basse, et cette énergie décide de ce qu’ils font : si une liaison se forme, à quelle vitesse va une réaction.
+La calculer exactement devient vite hors de portée des ordinateurs ordinaires quand la molécule grandit.</p>
+<p>VQE, le solveur variationnel quantique de valeurs propres, partage le travail. Un circuit quantique à quelques angles réglables prépare un état d’essai, et la machine mesure son énergie.
+Un optimiseur ordinaire regarde le nombre, change les angles et redemande. La boucle s’arrête quand l’énergie ne baisse plus.</p>
+<p>Voici cette boucle pour un petit modèle à deux angles. Déplacez les curseurs et essayez d’obtenir l’énergie la plus basse possible. Puis laissez faire l’optimiseur.</p>
+<div class="vqe-widget" data-hamiltonian="ZZ 1; XI 0.5; IX 0.5" data-ansatz="ry 0 p0; ry 1 p1; cx 0 1" data-ground="−1.414214"></div>
+
+<h2><span class="level level--2">Les maths</span>Hamiltonien, ansatz, principe variationnel</h2>
+<p><b>Le hamiltonien</b> H est la matrice dont la plus petite valeur propre est l’énergie cherchée. Il s’écrit comme une somme de chaînes de Pauli avec des coefficients. Le modèle ci-dessus est</p>
+<div class="eq">H = Z⊗Z + 0,5 X⊗I + 0,5 I⊗X</div>
+<p>que QNative écrit <code>ZZ 1; XI 0.5; IX 0.5</code> : deux spins qui préfèrent être opposés, dans un champ qui tire chacun sur le côté.</p>
+<p><b>L’ansatz</b> est le circuit à paramètres libres, ici <code>ry 0 p0; ry 1 p1; cx 0 1</code>. Il prépare l’état |ψ(p)⟩.</p>
+<p><b>L’énergie</b> de cet état est la moyenne de H :</p>
+<div class="eq">E(p) = ⟨ψ(p)| H |ψ(p)⟩ = ⟨ZZ⟩ + 0,5 ⟨XI⟩ + 0,5 ⟨IX⟩</div>
+<p>Chaque moyenne se mesure à partir des comptages. Pour ZZ, mesurez les deux qubits et faites la moyenne de +1 pour 00 et 11, −1 pour 01 et 10. Pour un terme avec X, appliquez d’abord H à ce qubit (<a href="measurement.html">mesure</a>).</p>
+<p><b>Le principe variationnel</b> rend la boucle sûre : aucun état n’a une énergie inférieure à la vraie plus basse, donc</p>
+<div class="eq">E(p) ≥ E<sub>0</sub>   pour tout p</div>
+<p>Plus bas est toujours mieux, et le résultat est une borne supérieure. Pour ce modèle, la borne est atteinte : E<sub>0</sub> = −√2 ≈ −1,414214.</p>
+<p><b>Le gradient</b> vient lui aussi de la machine. Pour une porte de rotation, la dérivée est exactement la moitié de la différence de deux énergies, avec cet angle décalé de ±π/2 (la règle du décalage de paramètre). L’optimiseur de la boîte ci-dessus s’en sert.</p>
+
+<h2><span class="level level--3">Pro</span>Ce qui décide si un VQE fonctionne</h2>
+<ul>
+  <li><b>L’ansatz est le plafond.</b> La meilleure énergie d’un ansatz est au mieux aussi bonne que le meilleur état qu’il peut préparer. La chimie utilise des ansatz construits à partir de la physique, comme UCCSD, précis et profonds.
+  Les ansatz adaptés au matériel sont peu profonds et peuvent manquer l’état.</li>
+  <li><b>Minima locaux et paysages plats.</b> L’optimiseur trouve un minimum près de son départ : appuyez quelques fois sur « Départ aléatoire » ci-dessus. Avec beaucoup de qubits et des circuits profonds aléatoires, le gradient devient exponentiellement petit (plateaux stériles, barren plateaus), et aucun optimiseur n’y peut rien.</li>
+  <li><b>Les tirs.</b> La précision chimique est de 1,6 mHa. L’atteindre par comptage demande de l’ordre de millions de tirs pour chaque énergie, fois les groupes de termes, fois les étapes de l’optimiseur. C’est le coût principal.</li>
+  <li><b>Le bruit casse la borne.</b> Sur une machine, l’énergie mesurée n’est pas celle de l’état que vous vouliez préparer. Le résultat peut se trouver au-dessus ou, après atténuation d’erreurs, même en dessous de la vraie valeur. Comparez avec une simulation exacte tant que le problème est assez petit.</li>
+  <li><b>Où en est-on.</b> VQE a été exécuté sur du matériel pour de petites molécules. Personne n’a montré d’avantage sur les méthodes de chimie classique avec lui. C’est une façon d’apprendre toute la chaîne, et une référence pour les méthodes qui suivent.</li>
+</ul>
+<h3>Une vraie molécule : H₂</h3>
+<p>L’hydrogène à une longueur de liaison de 0,735 Å dans la base STO-3G demande 4 qubits et un hamiltonien de 14 termes de Pauli. Un ansatz UCCSD a 3 paramètres.
+L’énergie de Hartree-Fock est −1,116999 Ha, et l’énergie exacte dans cette base, que VQE doit atteindre, est −1,137306 Ha. La différence, 20 mHa, est l’énergie de corrélation.
+Le programme est un exemple ouvert : <a href="https://github.com/quantag/qnative/blob/main/examples/qarm/h2_vqe.c">h2_vqe.c</a>.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Le modèle de cette page dans Excel. Il remplit trois cellules : l’énergie −1,414214 et les deux paramètres.</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1")</code></pre>
+<p>Mesuré, avec le bruit des tirs, 100 étapes de l’optimiseur SPSA. Le résultat est alors près du minimum, pas dessus :</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1", , "simulator", 100)</code></pre>
+<p>Sur une machine, chaque étape est une tâche, donc vous dites combien : voir <a href="https://docs.qnative.site/functions/qvqe.html">QVQE</a> (en anglais). Pour les molécules, voir <a href="https://docs.qnative.site/chemistry.html">Chemistry</a> (en anglais).</p></div>

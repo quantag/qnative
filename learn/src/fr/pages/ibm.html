@@ -1,0 +1,20 @@
+title: Exécuter sur IBM Quantum
+lead: Connectez votre propre compte IBM Quantum pour exécuter les circuits du livre sur un vrai ordinateur quantique.
+
+<h2>Ce qu’il vous faut</h2>
+<ol>
+  <li>Un compte IBM Cloud gratuit et une instance d’IBM Quantum Platform, formule « Open ». La formule Open donne chaque mois une quantité limitée de temps de calcul quantique sur les machines d’IBM, assez pour les petits circuits de ce livre.</li>
+  <li>Une clé API de votre compte IBM Cloud et le CRN de votre instance. Les deux se trouvent sur le tableau de bord de <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. La documentation de QNative montre où : <a href="https://docs.qnative.site/runtimes/excel.html#quick-start-ibm-quantum-from-excel">connecter un compte IBM Quantum</a> (en anglais).</li>
+</ol>
+
+<div class="ibm-connect"></div>
+
+<h2>Exécuter un circuit</h2>
+<p>Une fois votre compte connecté, chaque circuit du livre a un bouton <b>Exécuter sur IBM</b> à côté de <b>Exécuter</b>. La page demande à IBM la disposition et la calibration du jour de votre machine, compile le circuit pour elle dans votre navigateur (elle choisit des qubits connectés et bien calibrés et réécrit les portes dans les portes propres à la machine, CZ, RZ et SX), envoie la tâche et affiche le résultat sous la simulation quand il est prêt. Les tâches peuvent attendre plusieurs minutes dans la file d’IBM ; gardez la page ouverte. Jusqu’à 4000 tirs par exécution. Chaque exécution consomme une partie du temps de calcul quantique de votre compte.</p>
+<p>Les circuits avec les raccourcis <code>qft</code> et <code>iqft</code> ne s’exécutent pour l’instant que sur le simulateur.</p>
+
+<h2>Où va votre clé</h2>
+<p>Votre clé API reste dans ce navigateur. Elle n’est envoyée qu’à IBM : à <code>iam.cloud.ibm.com</code> pour obtenir un jeton d’accès et, avec ce jeton, à <code>quantum.cloud.ibm.com</code> pour vos tâches. Elle n’est pas envoyée à Quantag. Sauf si vous cochez « Mémoriser sur cet appareil », elle est oubliée quand vous fermez l’onglet. Utilisez une clé que vous pouvez révoquer, et révoquez-la dans votre compte IBM si vous perdez l’appareil.</p>
+
+<h2>Simulation ou matériel</h2>
+<p>Chaque résultat de ce livre dit d’où il vient. <span class="badge badge--sim">Simulateur</span> est un calcul exact dans votre navigateur. <span class="badge badge--hw">machine · numéro de tâche</span> est une vraie exécution, avec le nom de la machine qui l’a faite et le numéro de tâche IBM, que vous pouvez retrouver dans votre compte IBM. Les vraies machines ont du bruit : une paire de Bell que le simulateur donne à 50 % 00 et 50 % 11 revient du matériel avec quelques pour cent de 01 et de 10. Voir ce bruit, et le comprendre, fait partie du cours (module 3, <a href="noise.html">Le bruit</a>).</p>
