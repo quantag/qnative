@@ -1,0 +1,27 @@
+title: Battre la limite classique
+lead: Un jeu coopératif qu’Alice et Bob gagnent plus souvent avec une paire de Bell partagée qu’avec n’importe quel plan classique.
+
+<div class="game-chsh"></div>
+
+<h2>Les règles</h2>
+<p>Un arbitre envoie à Alice un bit aléatoire x et à Bob un bit aléatoire y. Ils ne peuvent pas se parler pendant la partie. Alice répond un bit a, Bob un bit b. Ils gagnent la manche si a ⊕ b = x · y : si les deux questions valent 1, leurs réponses doivent différer, sinon elles doivent concorder.</p>
+
+<h2>Le meilleur plan classique gagne 75 %</h2>
+<p>Tout plan classique, même avec des nombres aléatoires partagés convenus à l’avance, fixe la réponse d’Alice pour chaque x et celle de Bob pour chaque y. Écrivez les quatre conditions de victoire : a<sub>0</sub> = b<sub>0</sub>, a<sub>0</sub> = b<sub>1</sub>, a<sub>1</sub> = b<sub>0</sub>, a<sub>1</sub> ≠ b<sub>1</sub>. Les trois premières imposent a<sub>1</sub> = b<sub>1</sub>, donc la quatrième échoue : au plus trois des quatre paires de questions sont gagnées, 75 % en moyenne. « Les deux répondent toujours 0 » y parvient.</p>
+
+<h2>Le plan quantique gagne environ 85 %</h2>
+<p>Alice et Bob partagent une paire de Bell (|00⟩ + |11⟩)/√2. Alice mesure selon l’angle 0 si x = 0 et 90° si x = 1 ; Bob selon 45° si y = 0 et −45° si y = 1 (angles dans le plan x–z de la sphère de Bloch). Pour cet état, les réponses concordent avec la probabilité cos²(Δ/2), où Δ est la différence des deux angles. Chaque paire de questions a Δ = 45°, ou 135° quand les deux questions valent 1, donc chaque manche est gagnée avec la probabilité cos²(22,5°) ≈ 0,854.</p>
+<p>Aucun signal ne passe entre Alice et Bob : chacune de leurs réponses seule est une pièce équilibrée. L’avantage est dans les corrélations, et aucun mécanisme classique du genre qu’espérait Einstein, avec des valeurs décidées à l’avance, ne peut les produire. C’est le <a href="https://learn.qnative.site/fr/h-epr-bell.html">théorème de Bell</a> sous la forme trouvée par Clauser, Horne, Shimony et Holt en 1969.</p>
+
+<div class="run">
+<h3>Sur un Flipper Zero</h3>
+<p>Le jeu CHSH lui-même n’est pas encore sur le Flipper. La paire de Bell sur laquelle il repose est le premier exemple de l’application QNative, sur le Flipper ou, avec une carte WiFi, sur IBM Quantum. Les écrans, les étapes d’installation et la façon de l’exécuter sont dans la documentation : <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a> (en anglais)</p>
+<h3>Dans Roblox</h3>
+<p>Qubit Lab, un laboratoire pour enfants dans Roblox, enseigne l’intrication et la recherche de Grover avec des blocs de portes sur un fil : <a href="https://github.com/quantag/qnative-releases/releases/latest/download/QubitLab.rbxlx">QubitLab.rbxlx</a> pour Roblox Studio, <a href="https://docs.qnative.site/runtimes/roblox.html">comment l’ouvrir</a> (en anglais).</p>
+</div>
+
+<div class="run">
+<h3>Ce qu’il y a dedans</h3>
+<p>Une paire de Bell par tour, chaque côté mesuré selon l’angle que demande sa question.</p>
+<p><a href="algorithms.html#bell"><b>La paire de Bell et le test CHSH dans le catalogue →</b></a> · <a href="3d.html?c=bell">Le circuit sur la puce en 3D</a></p>
+</div>

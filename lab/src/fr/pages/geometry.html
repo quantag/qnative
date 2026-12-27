@@ -1,0 +1,12 @@
+title: Géométrie de l’état
+lead: Ce qu’un circuit fait à l’état, porte après porte : les amplitudes de chaque état de base après chaque porte, ou l’état entier comme un point qui se déplace dans l’espace. Calculé dans votre navigateur par le simulateur de QNative Learn, jusqu’à 10 qubits.
+
+<p>Circuits du catalogue :</p>
+{{presets}}
+
+<div class="gx-widget" data-circuit="h 0; cx 0 1" data-what="l’état après chaque porte" data-title="Paire de Bell: l’état après chaque porte"></div>
+
+<h2>Comment le lire</h2>
+<p><b>Amplitudes.</b> Une colonne par étape, une ligne par état de base (jusqu’à 64 ; avec plus de qubits, les 64 les plus probables). La hauteur et la taille d’une barre montrent la probabilité, sa couleur la phase. La ligne blanche suit l’état de base le plus probable : dans la recherche de Grover, elle monte jusqu’à la réponse.</p>
+<p><b>Chemin en 3D.</b> L’état de n qubits, ce sont 2·2<sup>n</sup> nombres réels. L’analyse en composantes principales trouve les trois directions dans lesquelles ce circuit déplace le plus l’état et y dessine chaque étape comme un point. La page indique quelle part du mouvement tiennent les trois directions ; à 100 %, les distances de l’image sont les vraies distances entre les états.</p>
+<p>Autres vues du même circuit : <a href="3d.html">sur la puce</a> et <a href="mbqc.html">comme motif MBQC</a>.</p>

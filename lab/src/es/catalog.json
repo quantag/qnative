@@ -1,0 +1,72 @@
+{
+ "families": {
+  "amp": "Amplificación de amplitud",
+  "hidden": "Estructura oculta",
+  "sim": "Simulación de sistemas cuánticos",
+  "var": "Algoritmos variacionales",
+  "proto": "Protocolos y aleatoriedad"
+ },
+ "levels": {
+  "one": "Una orden QISA",
+  "blocks": "Construido con bloques QISA",
+  "gates": "Solo puertas, aún sin orden QISA"
+ },
+ "algorithms": {
+  "grover": {
+   "name": "Búsqueda de Grover",
+   "note": "Un estado marcado, hallado por amplificación de amplitud. El circuito: 4 cajas, el premio en 11, una ronda."
+  },
+  "amplitude-estimation": {
+   "name": "Estimación de amplitud",
+   "note": "Una amplitud leída contando, y luego estadística."
+  },
+  "deutsch-jozsa": {
+   "name": "Deutsch-Jozsa",
+   "note": "Constante o equilibrada con una consulta. El circuito: f(x) = x, una función equilibrada; el cúbit 0 lee 1."
+  },
+  "bernstein-vazirani": {
+   "name": "Bernstein-Vazirani",
+   "note": "Una cadena oculta s con una consulta. El circuito: s = 11."
+  },
+  "simon": {
+   "name": "Algoritmo de Simon",
+   "note": "Un desplazamiento XOR oculto; las muestras se resuelven por eliminación gaussiana. El circuito: s = 11, cada muestra y tiene y0 = y1."
+  },
+  "shor": {
+   "name": "Shor, búsqueda del orden",
+   "note": "Un período, la transformada de Fourier, fracciones continuas."
+  },
+  "phase-estimation": {
+   "name": "Estimación de fase",
+   "note": "Una fase propia, evolución controlada, lectura de la fase."
+  },
+  "trotter": {
+   "name": "Simulación de Trotter-Suzuki",
+   "note": "Un hamiltoniano, una fórmula de producto, observables. El circuito: un paso de una cadena de Ising de dos espines."
+  },
+  "vqe": {
+   "name": "VQE para química",
+   "note": "Una energía propia, un ansatz, la medición de la energía y un optimizador clásico; una heurística."
+  },
+  "qaoa": {
+   "name": "QAOA",
+   "note": "Circuitos de coste y de mezcla alternados; una heurística. El circuito: una capa para MaxCut sobre una arista."
+  },
+  "bell": {
+   "name": "Par de Bell y prueba CHSH",
+   "note": "Entrelazamiento: correlaciones que ningún plan clásico alcanza."
+  },
+  "teleportation": {
+   "name": "Teletransportación",
+   "note": "Un cúbit movido con un par de Bell y dos bits clásicos (medición diferida en el circuito)."
+  },
+  "random": {
+   "name": "Números aleatorios cuánticos",
+   "note": "Superposiciones medidas: tres cúbits dan un número de 0 a 7."
+  },
+  "qsvt": {
+   "name": "Transformación cuántica de valores singulares",
+   "note": "Aún sin orden QISA; escrita con puertas. Prevista junto con la cubitización."
+  }
+ }
+}

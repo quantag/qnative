@@ -14,6 +14,9 @@
    so a state is one of four (|0>, |1>, |+>, |->): two bits per qubit, the protocol's own cost. */
 
 const ALPH = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';           // Crockford base 32: no I, L, O, U
+/* the page's language (<html lang>), English outside a browser; L(en, uk, de, fr, es, ar) picks the text */
+const LANG = (typeof document !== 'undefined' && document.documentElement.lang) || 'en';
+export function L(en, uk, de, fr, es, ar) { const v = { uk, de, fr, es, ar }[LANG]; return v === undefined ? en : v; }
 export const KEY_LEN = 8;                                    // 40 bits
 
 export function newKey(random = (n) => crypto.getRandomValues(new Uint8Array(n))) {
@@ -21,7 +24,7 @@ export function newKey(random = (n) => crypto.getRandomValues(new Uint8Array(n))
 }
 export function parseKey(text) {
   const k = String(text || '').toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-  if (k.length !== KEY_LEN || [...k].some((c) => !ALPH.includes(c))) throw new Error('A key is ' + KEY_LEN + ' letters and digits, like K7QX-4M2P');
+  if (k.length !== KEY_LEN || [...k].some((c) => !ALPH.includes(c))) throw new Error(L('A key is ' + KEY_LEN + ' letters and digits, like K7QX-4M2P', 'Ключ — це ' + KEY_LEN + ' літер і цифр, наприклад K7QX-4M2P', 'Ein Schlüssel hat ' + KEY_LEN + ' Buchstaben und Ziffern, etwa K7QX-4M2P', 'Une clé a ' + KEY_LEN + ' lettres et chiffres, par exemple K7QX-4M2P', 'Una clave tiene ' + KEY_LEN + ' letras y cifras, por ejemplo K7QX-4M2P', 'المفتاح ' + KEY_LEN + ' أحرف وأرقام، مثل K7QX-4M2P'));
   return k;
 }
 export function formatKey(k) { return k.slice(0, 4) + '-' + k.slice(4); }
@@ -51,9 +54,9 @@ export function stateFrom(key, n, m0, m1) { return ((m0 ^ pad(key, n, 0)) << 1) 
 export const WORD_MAX = 8;
 export function sendWord(key, n, text) {
   const bytes = [...String(text)].map((c) => c.charCodeAt(0));
-  if (!bytes.length) throw new Error('Type a word');
-  if (bytes.length > WORD_MAX) throw new Error('Up to ' + WORD_MAX + ' letters: each one is 16 bits to say');
-  if (bytes.some((b) => b < 32 || b > 126)) throw new Error('Latin letters, digits and signs only');
+  if (!bytes.length) throw new Error(L('Type a word', 'Введіть слово', 'Tippen Sie ein Wort', 'Tapez un mot', 'Escriba una palabra', 'اكتب كلمة'));
+  if (bytes.length > WORD_MAX) throw new Error(L('Up to ' + WORD_MAX + ' letters: each one is 16 bits to say', 'До ' + WORD_MAX + ' літер: кожна — це 16 бітів, які треба сказати', 'Höchstens ' + WORD_MAX + ' Buchstaben: jeder sind 16 Bits zum Ansagen', 'Au plus ' + WORD_MAX + ' lettres : chacune fait 16 bits à dire', 'Hasta ' + WORD_MAX + ' letras: cada una son 16 bits que decir', 'حتى ' + WORD_MAX + ' أحرف: كل حرف 16 بتًا تُقال'));
+  if (bytes.some((b) => b < 32 || b > 126)) throw new Error(L('Latin letters, digits and signs only', 'Лише латинські літери, цифри та знаки', 'Nur lateinische Buchstaben, Ziffern und Zeichen', 'Lettres latines, chiffres et signes uniquement', 'Solo letras latinas, cifras y signos', 'حروف لاتينية وأرقام ورموز فقط'));
   let bits = '';
   bytes.forEach((byte, k) => {
     for (let j = 7; j >= 0; j--) {
@@ -71,7 +74,7 @@ function hex(bits) {
 /* Bob's side: {raw: what his qubits give measured before any correction, text: after the corrections} */
 export function receiveWord(key, n, said) {
   const h = String(said).toUpperCase().replace(/\s/g, '');
-  if (!h || /[^0-9A-F]/.test(h) || h.length % 4) throw new Error('Alice says 4 hex digits (0-9, A-F) per letter');
+  if (!h || /[^0-9A-F]/.test(h) || h.length % 4) throw new Error(L('Alice says 4 hex digits (0-9, A-F) per letter', 'Аліса називає 4 шістнадцяткові цифри (0-9, A-F) на літеру', 'Alice sagt 4 Hexziffern (0-9, A-F) pro Buchstabe', 'Alice dit 4 chiffres hexadécimaux (0-9, A-F) par lettre', 'Alice dice 4 cifras hexadecimales (0-9, A-F) por letra', 'تقول أليس 4 أرقام سداسية عشرية (0-9، A-F) لكل حرف'));
   const bits = [...h].map((c) => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
   let raw = '', text = '';
   for (let k = 0; k < bits.length / 16; k++) {

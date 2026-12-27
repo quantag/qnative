@@ -1,0 +1,12 @@
+title: MBQC in 3D
+lead: Dieselbe Rechnung ohne Gatter: ein Graph verschränkter Qubits, dann Ein-Qubit-Messungen in fester Reihenfolge. Schreib einen Schaltkreis und sieh ihn als Messmuster; die Zeit läuft nach oben, die Qubits des Schaltkreises stehen auf einem Kreis. Mit einer VR-Brille betrittst du die Szene.
+
+<p>Schaltkreise aus dem Katalog:</p>
+{{presets}}
+
+<div class="mbqc-widget" data-circuit="h 0; cx 0 1" data-what="das Messmuster" data-title="Bell-Paar: das Messmuster"></div>
+
+<h2>Wie das Muster entsteht</h2>
+<p>Jedes Gatter wird mit zwei Bausteinen geschrieben. <b>J(a)</b> = H·RZ(a) ist eine Messung: Der aktuelle Knoten des Qubits wird mit einem neuen Knoten verschränkt und in der XY-Ebene unter dem Winkel −a gemessen, der neue Knoten trägt den Zustand weiter. <b>CZ</b> ist eine Kante zwischen den aktuellen Knoten zweier Qubits. H ist also eine Messung, RZ(a) und RX(a) sind zwei, CX ist H·CZ·H, und ein Toffoli sind sechs CX mit T-Gattern. Zwei H hintereinander heben sich auf und entfallen.</p>
+<p>Messungen unter Vielfachen von π/2 (blau) sind Pauli-Messungen: Sie brauchen keine früheren Ergebnisse und können alle zugleich am Anfang erfolgen. Die anderen (orange) wählen ihr Vorzeichen nach früheren Ergebnissen; sie bestimmen, wie viele Runden ein messbasierter Computer braucht. Der Graph wird in deinem Browser berechnet, und die Seite prüft ihn: Sind alle Ergebnisse 0, muss das Muster an den Ausgängen genau den Zustand des Schaltkreises hinterlassen.</p>
+<p>Andere Ansichten desselben Schaltkreises: <a href="3d.html">auf dem Chip</a> und <a href="geometry.html">die Geometrie des Zustands</a>.</p>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · QNative Lab</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">{{alternates}}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:site_name" content="QNative Lab">
+  <meta property="og:title" content="{{title}} · QNative Lab">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#161D50">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" sizes="any">
+  <link rel="stylesheet" href="../assets/fonts.css?v=20261227lab">
+  <link rel="stylesheet" href="../assets/learn.css?v=20261227lab">
+  <link rel="stylesheet" href="../assets/lab.css?v=20261227lab">
+  <script src="../assets/analytics.js?v=20261227lab"></script>
+  <script>
+    try { if (localStorage.getItem('qnative-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
+</head>
+<body class="lab page-{{name}}">
+<header class="top">
+  <a class="top__logo" href="index.html"><img src="../assets/logo.svg" alt="" width="30" height="32"><span>QNative</span><em>Lab</em></a>
+  <nav class="lab__sections" aria-label="Lab">
+    {{nav}}
+  </nav>
+  <nav class="top__links" aria-label="QNative">
+    <a href="https://qnative.site/ar/">الرئيسية</a>
+    <a href="https://learn.qnative.site/ar/">Learn</a>
+    <a href="https://edu.qnative.site/ar/">Edu</a>
+    <a href="https://docs.qnative.site/">التوثيق</a>
+    <a href="https://github.com/quantag/qnative-releases/releases/latest">تنزيل</a>
+  </nav>
+  {{langswitch}}
+  <button type="button" class="top__theme" aria-label="تبديل المظهر" title="تبديل المظهر">&#9790;</button>
+</header>
+<main class="content lab__main">
+  <h1>{{title}}</h1>
+  <p class="lead">{{lead}}</p>
+{{body}}
+</main>
+<footer class="foot">
+  <span>&copy; 2026 Quantag IT Solutions GmbH</span>
+  <a href="https://qnative.site/ar/legal-notice.html">الإشعار القانوني</a>
+  <a href="ibm.html">التشغيل على IBM Quantum</a>
+  <a href="privacy.html">الخصوصية</a>
+  <button type="button" class="foot__cookies" data-consent-open>إعدادات ملفات تعريف الارتباط</button>
+</footer>
+<script src="../assets/catalog-ar.js"></script>
+<script src="../assets/lab.js?v=20261227lab"></script>
+<script src="../assets/learn.js?v=20261227lab"></script>
+<script src="../assets/games.js?v=20261227lab"></script>
+<script src="../assets/ibm.js?v=20261227lab"></script>
+</body>
+</html>

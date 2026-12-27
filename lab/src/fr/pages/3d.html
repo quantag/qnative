@@ -1,0 +1,15 @@
+title: 3D et VR
+lead: Un circuit tel qu’il est écrit, sur une ligne de qubits, et compilé par QNative pour un processeur de 156 qubits : le placement sur le réseau heavy-hex, les échanges (SWAP) et les portes propres à la machine. Le temps monte vers le haut. Avec un casque VR, entrez dans la scène.
+
+<p>Circuits du catalogue :</p>
+{{presets}}
+
+<div class="q3d-widget" data-circuit="h 0; cx 0 1" data-what="le circuit en 3D, avant et après la compilation" data-title="Paire de Bell: le circuit en 3D, avant et après la compilation"></div>
+
+<p>Écrivez votre propre circuit dans le champ, une porte par ligne : <code>h 0</code>, <code>x 1</code>, <code>ry 0 1.2</code>, <code>cx 0 1</code>, <code>cz 0 2</code>, <code>swap 1 2</code>, <code>ccx 0 1 2</code>. Le compilateur et le placement sur la puce tournent dans votre navigateur ; les taux d’erreur de la puce viennent d’une calibration enregistrée d’une vraie machine.</p>
+
+<h2>Autres vues</h2>
+<div class="tiles">
+  <a href="mbqc.html"><b>MBQC en 3D</b><span>Le circuit comme état graphe et liste de mesures, comme l’exécute un ordinateur à mesures.</span></a>
+  <a href="geometry.html"><b>Géométrie de l’état</b><span>Les amplitudes après chaque porte, et l’état entier comme un chemin en 3D.</span></a>
+</div>

@@ -1,0 +1,40 @@
+title: Teleport
+lead: Teleportation für zwei Spieler auf zwei Geräten: Alice erstellt eine Sitzung und gibt Bob den Schlüssel, dann teleportiert sie ihm Zustände und Wörter und sagt ihm für jedes Qubit ihre zwei Bits. Oder übe allein als Bob.
+
+<div class="game-duo"></div>
+
+<h2>So funktioniert das Spiel zu zweit</h2>
+<p>Teleportation braucht zweierlei: Bell-Paare, die vor dem Spiel geteilt werden, und zwei gewöhnliche Bits pro Qubit, gesendet nach Alices Messung. In diesem Spiel steht der <b>Sitzungsschlüssel</b> für die Bell-Paare: Alice erstellt ihn, Bob bekommt ihn vor dem Spiel, und allein sagt er nichts über irgendeinen Zustand. Die <b>Bits</b> reisen so, wie das Protokoll es verlangt, über einen gewöhnlichen Kanal: Alice sagt sie Bob. Sie fallen zufällig, jedes Paar gleich wahrscheinlich, was auch immer Alice gesendet hat, also sagen auch sie allein nichts. Zusammen bringen Schlüssel und Bits Bobs Qubit in Alices Zustand, und die Seite führt den Schaltkreis des Protokolls auf dem Simulator aus.</p>
+<p>Zwei Grenzen, ehrlich gesagt. Die Seite hat keinen Server, also geht zwischen euren Geräten nichts außer dem, was ihr sagt; auf einem echten Quantencomputer wären die Bell-Paare echte, vorab geteilte Qubits. Und weil nur eure Worte übertragen werden, ist ein Zustand einer von vier (|0⟩, |1⟩, |+⟩, |−⟩): zwei Bits pro Qubit, der Preis des echten Protokolls. Echte Teleportation überträgt jeden Zustand auf der Kugel.</p>
+
+<h2>Allein üben</h2>
+<div class="game-teleport"></div>
+
+<h2>Wie das Spiel funktioniert</h2>
+<p>Jede Runde ist das Protokoll aus dem Kapitel <a href="https://learn.qnative.site/de/teleportation.html">Teleportation</a>, auf dem Simulator ausgeführt: Alices Qubit 0 wird in einem zufälligen Zustand vorbereitet, die Qubits 1 und 2 bilden ein Bell-Paar, Alice wendet <code>cx 0 1; h 0</code> an und misst ihre beiden Qubits. Ihre beiden Ergebnisse sind zufällig, jedes der vier Paare mit Wahrscheinlichkeit ¼, egal welcher Zustand ihrer war.</p>
+<p>Dein Qubit ist dann in Alices Zustand bis auf einen von vier bekannten Fehlern. Die Tabelle ist das ganze Spiel:</p>
+<table class="data">
+  <tr><th>Bit von Qubit 0</th><th>Bit von Qubit 1</th><th>Dein Qubit ist</th><th>Korrektur</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>nichts</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, dann Z</td></tr>
+</table>
+<p>Schau dir vor der Korrektur den orangefarbenen Pfeil an: X dreht die Bloch-Kugel um eine halbe Umdrehung um die x-Achse, Z um eine halbe Umdrehung um die z-Achse. Nach der richtigen Korrektur fallen die beiden Pfeile zusammen.</p>
+
+<h2>Ein Wort senden</h2>
+<p>Ein Buchstabe sind 8 Bits, also 8 Teleportationen und 16 Telefonbits. Für klassische Daten ist Teleportation nicht schneller und nicht billiger als das Telefon: Sie ist der Weg, <i>Quanten</i>zustände zu bewegen, die sich weder kopieren noch auslesen lassen. Kappe die Telefonleitung und schau zu: Bobs Qubits tragen ohne Alices Bits keine Information, und deshalb sendet Teleportation nie etwas schneller als das Licht.</p>
+
+<h2>Quantenschloss</h2>
+<p>Bobs Schloss ist ein Quantenzustand. Um deinen Schlüssel zu prüfen, muss er den Zustand des Qubits schätzen, das du teleportiert hast, und eine Kopie reicht nicht: Eine Messung liefert ein Bit und zerstört den Rest. Er misst viele Kopien in drei Basen und rekonstruiert den Bloch-Vektor (Quantenzustandstomografie). Je mehr Kopien, desto feiner die Prüfung. So prüfen auch Labore, ob eine Teleportation funktioniert hat.</p>
+
+<div class="run">
+<h3>Auf einem Flipper Zero spielen</h3>
+<p>Die App QNative hat Teleportation in ihrem Beispielmenü: der Schaltkreis dieser Seite auf dem Bildschirm des Flippers, ausgeführt auf dem Flipper selbst oder, mit einer WLAN-Platine, auf IBM Quantum. Zwischen zwei Flippern, mit den Bits per Funk, wird Teleportation als <a href="game-die.html">Quantenwürfel</a> gespielt. Die Bildschirme, die Installationsschritte und die Spielweise stehen in der Dokumentation (auf Englisch): <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Spiele auf dem Flipper Zero →</b></a></p>
+</div>
+
+<div class="run">
+<h3>Was drinsteckt</h3>
+<p>Ein Bell-Paar, zwei Messungen und zwei klassische Bits. Das Spiel führt dieses Protokoll in jeder Runde aus.</p>
+<p><a href="algorithms.html#teleportation"><b>Teleportation im Katalog →</b></a> · <a href="3d.html?c=teleportation">Der Schaltkreis auf dem Chip in 3D</a></p>
+</div>

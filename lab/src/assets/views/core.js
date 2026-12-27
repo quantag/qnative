@@ -7,6 +7,9 @@
 
 const PI = Math.PI;
 const EPS = 1e-12;
+/* the page's language (<html lang>), English outside a browser; L(en, uk, de, fr, es, ar) picks the text */
+const LANG = (typeof document !== 'undefined' && document.documentElement.lang) || 'en';
+export function L(en, uk, de, fr, es, ar) { const v = { uk, de, fr, es, ar }[LANG]; return v === undefined ? en : v; }
 
 /* ---------- a circuit as a measurement pattern on a graph state ----------
    Every gate is written with two primitives: J(a) = H·RZ(a) on one qubit and CZ on two. J(a) is one measurement:
@@ -44,7 +47,7 @@ export function primitives(circuit) {
       else if (op.g === 'rz') RZ(t, angleOf(op));
       else if (op.g === 'rx') RX(t, angleOf(op));
       else if (op.g === 'ry') { const a = angleOf(op); RZ(t, -PI / 2); RX(t, a); RZ(t, PI / 2); }
-      else throw new Error('"' + op.g + '" has no measurement pattern here');
+      else throw new Error('"' + op.g + L('" has no measurement pattern here', '" тут не має шаблону вимірювань', '" hat hier kein Messmuster', '" n’a pas ici de motif de mesures', '" no tiene aquí un patrón de mediciones', '" ليس له هنا نمط قياسات'));
     } else if (c.length === 1 && op.g === 'z') CZ(c[0], t);
     else if (c.length === 1 && op.g === 'x') CX(c[0], t);
     else if (c.length === 1 && op.g === 'p') {                  // controlled phase (inside qft)
@@ -54,7 +57,7 @@ export function primitives(circuit) {
       const [a, b] = c;
       H(t); CX(b, t); RZ(t, -PI / 4); CX(a, t); RZ(t, PI / 4); CX(b, t); RZ(t, -PI / 4); CX(a, t);
       RZ(b, PI / 4); RZ(t, PI / 4); H(t); CX(a, b); RZ(a, PI / 4); RZ(b, -PI / 4); CX(a, b);
-    } else throw new Error('a controlled "' + op.g + '" has no measurement pattern here');
+    } else throw new Error(L('a controlled "', 'керований "', 'ein kontrolliertes "', 'un "', 'un "', 'البوابة "') + op.g + L('" has no measurement pattern here', '" тут не має шаблону вимірювань', '" hat hier kein Messmuster', '" contrôlé n’a pas ici de motif de mesures', '" controlado no tiene aquí un patrón de mediciones', '" المتحكَّم بها ليس لها هنا نمط قياسات'));
   });
   return out;
 }
@@ -185,10 +188,10 @@ function label(op) {
 /* text -> {n, steps: [{label, re, im}]}: the state before the first gate and after each gate */
 export function trajectory(text, Q, maxSteps = 400) {
   const c = Q.parse(text), size = 1 << c.n;
-  if (c.ops.length + 1 > maxSteps) throw new Error('This view follows up to ' + (maxSteps - 1) + ' gates; the circuit has ' + c.ops.length);
+  if (c.ops.length + 1 > maxSteps) throw new Error(L('This view follows up to ' + (maxSteps - 1) + ' gates; the circuit has ' + c.ops.length, 'Цей вигляд показує до ' + (maxSteps - 1) + ' гейтів; у схемі їх ' + c.ops.length, 'Diese Ansicht folgt bis zu ' + (maxSteps - 1) + ' Gattern; der Schaltkreis hat ' + c.ops.length, 'Cette vue suit au plus ' + (maxSteps - 1) + ' portes ; le circuit en a ' + c.ops.length, 'Esta vista sigue hasta ' + (maxSteps - 1) + ' puertas; el circuito tiene ' + c.ops.length, 'يتتبع هذا العرض حتى ' + (maxSteps - 1) + ' بوابة؛ وفي الدارة ' + c.ops.length));
   const re = new Float64Array(size), im = new Float64Array(size);
   re[0] = 1;
-  const steps = [{ label: 'start', re: re.slice(), im: im.slice() }];
+  const steps = [{ label: L('start', 'початок', 'Start', 'début', 'inicio', 'البداية'), re: re.slice(), im: im.slice() }];
   c.ops.forEach((op) => { Q.apply(re, im, op); steps.push({ label: label(op), re: re.slice(), im: im.slice() }); });
   return { n: c.n, steps };
 }

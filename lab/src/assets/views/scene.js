@@ -5,6 +5,7 @@
 import * as THREE from '../q3d/three.module.js';
 import { OrbitControls } from '../q3d/OrbitControls.js';
 import { VRButton } from '../q3d/VRButton.js';
+import { L } from './core.js';
 
 export { THREE };
 
@@ -81,6 +82,8 @@ export function rod(a, b, radius, material) {
   return m;
 }
 
+const PLAY = () => L('▶ Play', '▶ Відтворити', '▶ Abspielen', '▶ Lecture', '▶ Reproducir', '▶ تشغيل');
+
 /* a circuit box with buttons, the scene, a slider, an error line and a note, in the style of the other widgets */
 export function widget(box, title, buttons) {
   const Q = window.QNativeLearn, el = Q.el;
@@ -88,15 +91,15 @@ export function widget(box, title, buttons) {
   box.appendChild(el('div', 'widget__title', box.dataset.title || title));
   const ta = el('textarea'); ta.rows = 3; ta.spellcheck = false;
   ta.value = (box.dataset.circuit || 'h 0; cx 0 1').split(/;\s*/).join('\n');
-  ta.setAttribute('aria-label', 'Circuit');
+  ta.setAttribute('aria-label', L('Circuit', 'Схема', 'Schaltkreis', 'Circuit', 'Circuito', 'الدارة'));
   const row = el('div', 'row');
   const btns = buttons.map((t) => { const b = el('button', '', t); b.type = 'button'; row.appendChild(b); return b; });
   box.appendChild(ta); box.appendChild(row);
   const st = stage(box);
   const ctl = el('div', 'row lab3d__step');
-  const play = el('button', '', '▶ Play'); play.type = 'button';
+  const play = el('button', '', PLAY()); play.type = 'button';
   const slider = document.createElement('input'); slider.type = 'range'; slider.min = 0; slider.max = 0; slider.value = 0;
-  slider.setAttribute('aria-label', 'Step');
+  slider.setAttribute('aria-label', L('Step', 'Крок', 'Schritt', 'Étape', 'Paso', 'الخطوة'));
   const at = el('span', 'lab3d__at', '');
   ctl.appendChild(play); ctl.appendChild(slider); ctl.appendChild(at);
   const err = el('div', 'err'), info = el('p', 'note');
@@ -107,11 +110,11 @@ export function widget(box, title, buttons) {
 /* Play runs the slider from where it is to the end */
 export function player(w, onStep, ms = 350) {
   let timer = null;
-  function stop() { clearInterval(timer); timer = null; w.play.textContent = '▶ Play'; }
+  function stop() { clearInterval(timer); timer = null; w.play.textContent = PLAY(); }
   w.play.addEventListener('click', () => {
     if (timer) { stop(); return; }
     if (+w.slider.value >= +w.slider.max) w.slider.value = 0;
-    w.play.textContent = '❚❚ Pause';
+    w.play.textContent = L('❚❚ Pause', '❚❚ Пауза', '❚❚ Pause', '❚❚ Pause', '❚❚ Pausa', '❚❚ إيقاف مؤقت');
     onStep(+w.slider.value);
     timer = setInterval(() => {
       if (+w.slider.value >= +w.slider.max) { stop(); return; }

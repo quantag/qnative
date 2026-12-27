@@ -1,0 +1,40 @@
+title: Teletransportación
+lead: Teletransportación para dos jugadores en dos dispositivos: Alice crea una sesión y le da la clave a Bob, luego le teletransporta estados y palabras y le dice sus dos bits por cada cúbit. O practique solo como Bob.
+
+<div class="game-duo"></div>
+
+<h2>Cómo funciona el juego para dos</h2>
+<p>La teletransportación necesita dos cosas: pares de Bell compartidos antes del juego y dos bits ordinarios por cúbit enviados tras la medición de Alice. En este juego la <b>clave de sesión</b> hace las veces de los pares de Bell: Alice la crea, Bob la recibe antes del juego, y sola no dice nada de ningún estado. Los <b>bits</b> viajan como exige el protocolo, por un canal ordinario: Alice se los dice a Bob. Salen al azar, cada par igual de probable envíe lo que envíe Alice, así que solos tampoco dicen nada. Juntos, la clave y los bits ponen el cúbit de Bob en el estado de Alice, y la página ejecuta el circuito del protocolo en el simulador.</p>
+<p>Dos límites, con honestidad. La página no tiene servidor, así que entre sus dispositivos no pasa nada más que lo que ustedes se dicen; en un ordenador cuántico real los pares de Bell serían cúbits reales compartidos de antemano. Y como solo pasan sus palabras, un estado es uno de cuatro (|0⟩, |1⟩, |+⟩, |−⟩): dos bits por cúbit, el precio del protocolo real. La teletransportación real mueve cualquier estado de la esfera.</p>
+
+<h2>Practicar solo</h2>
+<div class="game-teleport"></div>
+
+<h2>Cómo se juega</h2>
+<p>Cada ronda es el protocolo del capítulo <a href="https://learn.qnative.site/es/teleportation.html">La teletransportación</a>, ejecutado en el simulador: el cúbit 0 de Alice se prepara en un estado aleatorio, los cúbits 1 y 2 forman un par de Bell, Alice aplica <code>cx 0 1; h 0</code> y mide sus dos cúbits. Sus dos resultados son aleatorios, cada uno de los cuatro pares con probabilidad ¼, sea cual sea su estado.</p>
+<p>Su cúbit está entonces en el estado de Alice salvo uno de cuatro errores conocidos. Esta tabla es todo el juego:</p>
+<table class="data">
+  <tr><th>Bit del cúbit 0</th><th>Bit del cúbit 1</th><th>Su cúbit está en</th><th>Corrección</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>nada</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, luego Z</td></tr>
+</table>
+<p>Mire la flecha naranja antes de corregir: X da media vuelta a la esfera de Bloch alrededor del eje x, Z media vuelta alrededor del eje z. Tras la corrección correcta, las dos flechas coinciden.</p>
+
+<h2>Enviar una palabra</h2>
+<p>Una letra son 8 bits, así que 8 teletransportaciones y 16 bits por teléfono. La teletransportación no es ni más rápida ni más barata que el teléfono para datos clásicos: es la forma de mover estados <i>cuánticos</i>, que no se pueden copiar ni leer. Corte la línea telefónica y mire: los cúbits de Bob no llevan ninguna información sin los bits de Alice, y por eso la teletransportación nunca envía nada más rápido que la luz.</p>
+
+<h2>Cerradura cuántica</h2>
+<p>La cerradura de Bob es un estado cuántico. Para comprobar su llave, tiene que estimar el estado del cúbit que usted ha teletransportado, y una copia no basta: una medición da un bit y destruye el resto. Mide muchas copias en tres bases y reconstruye el vector de Bloch (tomografía de estado cuántico). Cuantas más copias, más fina es la comprobación. Así es también como los laboratorios comprueban que una teletransportación ha funcionado.</p>
+
+<div class="run">
+<h3>Jugar en un Flipper Zero</h3>
+<p>La aplicación QNative tiene la teletransportación en su menú de ejemplos: el circuito de esta página en la pantalla del Flipper, ejecutado en el propio Flipper o, con una placa WiFi, en IBM Quantum. Entre dos Flipper, con los bits enviados por radio, la teletransportación se juega en forma de <a href="game-die.html">dado cuántico</a>. Las pantallas, los pasos de instalación y cómo jugar están en la documentación: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a> (en inglés)</p>
+</div>
+
+<div class="run">
+<h3>Qué hay dentro</h3>
+<p>Un par de Bell, dos mediciones y dos bits clásicos. El juego ejecuta este protocolo en cada ronda.</p>
+<p><a href="algorithms.html#teleportation"><b>La teletransportación en el catálogo →</b></a> · <a href="3d.html?c=teleportation">El circuito en el chip en 3D</a></p>
+</div>

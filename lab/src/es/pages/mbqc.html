@@ -1,0 +1,12 @@
+title: MBQC en 3D
+lead: El mismo cálculo sin puertas: un grafo de cúbits entrelazados y luego mediciones de un cúbit en un orden fijo. Escriba un circuito y véalo como patrón de mediciones; el tiempo corre hacia arriba y los cúbits del circuito están sobre un círculo. Con unas gafas de VR, entre en la escena.
+
+<p>Circuitos del catálogo:</p>
+{{presets}}
+
+<div class="mbqc-widget" data-circuit="h 0; cx 0 1" data-what="el patrón de mediciones" data-title="Par de Bell: el patrón de mediciones"></div>
+
+<h2>Cómo se construye el patrón</h2>
+<p>Cada puerta se escribe con dos piezas. <b>J(a)</b> = H·RZ(a) es una medición: el nodo actual del cúbit se entrelaza con un nodo nuevo y se mide en el plano XY con el ángulo −a, y el nodo nuevo lleva el estado adelante. <b>CZ</b> es una arista entre los nodos actuales de dos cúbits. Así, H es una medición, RZ(a) y RX(a) son dos, CX es H·CZ·H, y una Toffoli son seis CX con puertas T. Dos H seguidas se cancelan y se omiten.</p>
+<p>Las mediciones en múltiplos de π/2 (azules) son mediciones de Pauli: no necesitan resultados anteriores y pueden hacerse todas a la vez, al principio. Las demás (naranjas) eligen su signo según resultados anteriores; fijan cuántas rondas necesita un ordenador basado en mediciones. El grafo se calcula en su navegador y la página lo comprueba: con todos los resultados a 0, el patrón debe dejar exactamente el estado del circuito en las salidas.</p>
+<p>Otras vistas del mismo circuito: <a href="3d.html">en el chip</a> y <a href="geometry.html">la geometría del estado</a>.</p>

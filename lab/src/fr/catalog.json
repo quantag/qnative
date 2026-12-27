@@ -1,0 +1,72 @@
+{
+ "families": {
+  "amp": "Amplification d’amplitude",
+  "hidden": "Structure cachée",
+  "sim": "Simulation de systèmes quantiques",
+  "var": "Algorithmes variationnels",
+  "proto": "Protocoles et aléatoire"
+ },
+ "levels": {
+  "one": "Une commande QISA",
+  "blocks": "Construit avec des blocs QISA",
+  "gates": "Portes seulement, pas encore de commande QISA"
+ },
+ "algorithms": {
+  "grover": {
+   "name": "Recherche de Grover",
+   "note": "Un état marqué, trouvé par amplification d’amplitude. Le circuit : 4 boîtes, le prix en 11, un tour."
+  },
+  "amplitude-estimation": {
+   "name": "Estimation d’amplitude",
+   "note": "Une amplitude lue par comptage, puis des statistiques."
+  },
+  "deutsch-jozsa": {
+   "name": "Deutsch-Jozsa",
+   "note": "Constante ou équilibrée en une requête. Le circuit : f(x) = x, une fonction équilibrée ; le qubit 0 lit 1."
+  },
+  "bernstein-vazirani": {
+   "name": "Bernstein-Vazirani",
+   "note": "Une chaîne cachée s en une requête. Le circuit : s = 11."
+  },
+  "simon": {
+   "name": "Algorithme de Simon",
+   "note": "Un décalage XOR caché ; les échantillons sont résolus par élimination de Gauss. Le circuit : s = 11, chaque échantillon y a y0 = y1."
+  },
+  "shor": {
+   "name": "Shor, recherche d’ordre",
+   "note": "Une période, la transformée de Fourier, les fractions continues."
+  },
+  "phase-estimation": {
+   "name": "Estimation de phase",
+   "note": "Une phase propre, une évolution contrôlée, la lecture de la phase."
+  },
+  "trotter": {
+   "name": "Simulation de Trotter-Suzuki",
+   "note": "Un hamiltonien, une formule de produit, des observables. Le circuit : un pas d’une chaîne d’Ising à deux spins."
+  },
+  "vqe": {
+   "name": "VQE pour la chimie",
+   "note": "Une énergie propre, un ansatz, la mesure de l’énergie et un optimiseur classique ; une heuristique."
+  },
+  "qaoa": {
+   "name": "QAOA",
+   "note": "Circuits de coût et de mélange en alternance ; une heuristique. Le circuit : une couche pour MaxCut sur une arête."
+  },
+  "bell": {
+   "name": "Paire de Bell et test CHSH",
+   "note": "L’intrication : des corrélations qu’aucun plan classique n’atteint."
+  },
+  "teleportation": {
+   "name": "Téléportation",
+   "note": "Un qubit déplacé avec une paire de Bell et deux bits classiques (mesure différée dans le circuit)."
+  },
+  "random": {
+   "name": "Nombres aléatoires quantiques",
+   "note": "Des superpositions mesurées : trois qubits donnent un nombre de 0 à 7."
+  },
+  "qsvt": {
+   "name": "Transformation quantique des valeurs singulières",
+   "note": "Pas encore de commande QISA ; écrite avec des portes. Prévue avec la qubitisation."
+  }
+ }
+}

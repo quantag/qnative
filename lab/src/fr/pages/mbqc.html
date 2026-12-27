@@ -1,0 +1,12 @@
+title: MBQC en 3D
+lead: Le même calcul sans portes : un graphe de qubits intriqués, puis des mesures à un qubit dans un ordre fixé. Écrivez un circuit et voyez-le comme un motif de mesures ; le temps monte vers le haut, les qubits du circuit sont sur un cercle. Avec un casque VR, entrez dans la scène.
+
+<p>Circuits du catalogue :</p>
+{{presets}}
+
+<div class="mbqc-widget" data-circuit="h 0; cx 0 1" data-what="le motif de mesures" data-title="Paire de Bell: le motif de mesures"></div>
+
+<h2>Comment le motif est construit</h2>
+<p>Chaque porte s’écrit avec deux pièces. <b>J(a)</b> = H·RZ(a) est une mesure : le nœud courant du qubit est intriqué avec un nouveau nœud et mesuré dans le plan XY à l’angle −a, et le nouveau nœud porte l’état plus loin. <b>CZ</b> est une arête entre les nœuds courants de deux qubits. Ainsi H est une mesure, RZ(a) et RX(a) en sont deux, CX est H·CZ·H, et une Toffoli vaut six CX avec des portes T. Deux H à la suite s’annulent et sont omises.</p>
+<p>Les mesures à des multiples de π/2 (en bleu) sont des mesures de Pauli : elles n’ont besoin d’aucun résultat antérieur et peuvent toutes se faire d’un coup, au début. Les autres (en orange) choisissent leur signe d’après des résultats antérieurs ; ce sont elles qui fixent le nombre de tours dont un ordinateur à mesures a besoin. Le graphe est calculé dans votre navigateur, et la page le vérifie : avec tous les résultats à 0, le motif doit laisser exactement l’état du circuit sur les sorties.</p>
+<p>Autres vues du même circuit : <a href="3d.html">sur la puce</a> et <a href="geometry.html">la géométrie de l’état</a>.</p>
