@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'website')
 sys.path.insert(0, HERE)
 import de  # noqa: E402
+from langmenu import langmenu  # noqa: E402
 import uk  # noqa: E402
 
 PAGES = {'index.html': '', 'qisa.html': 'qisa.html', 'privacy.html': 'privacy.html', 'legal-notice.html': 'legal-notice.html'}
@@ -26,18 +27,6 @@ def build(lang, name, path):
     texts, locale = LANGS[lang]
     s = open(os.path.join(SITE, name), encoding='utf-8').read()
 
-    # the flags: the English page marks US as current; move the mark to this language (before paths change)
-    missing = []
-    for code, pre in (('en', ''), ('uk', 'uk/'), ('de', 'de/')):
-        tag = f'href="/{pre}{path}" hreflang="{code}" lang="{code}"'
-        if tag not in s:
-            missing.append(tag)
-    s = s.replace(' aria-current="true"', '').replace('<a class="lang-flag on" ', '<a class="lang-flag" ')
-    s = s.replace(f'<a class="lang-flag" href="/{lang}/{path}" hreflang="{lang}" lang="{lang}"',
-                  f'<a class="lang-flag on" aria-current="true" href="/{lang}/{path}" hreflang="{lang}" lang="{lang}"')
-    flag_en = f'<a class="lang-flag" href="/{path}" hreflang="en"'
-    s = s.replace(flag_en, flag_en.replace('href="/', 'href="/@EN@'))   # keep the English link out of the path move
-
     # paths: the translated pages live one folder down
     s = s.replace('<html lang="en">', f'<html lang="{lang}">')
     s = re.sub(r'(href|src)="(assets/|favicon\.svg)', r'\1="../\2', s)
@@ -46,7 +35,10 @@ def build(lang, name, path):
     s = s.replace('<meta property="og:url" content="https://qnative.site/', f'<meta property="og:url" content="https://qnative.site/{lang}/')
     s = s.replace('<meta property="og:type" content="website">', f'<meta property="og:type" content="website">\n  <meta property="og:locale" content="{locale}">')
 
-    s = s.replace('href="/@EN@', 'href="/')
+    # the language menu: rebuilt for this language
+    hrefs = {'en': f'/{path}', 'uk': f'/uk/{path}', 'de': f'/de/{path}'}
+    s, n = re.subn(r'<details class="langmenu">.*?</details>', lambda m: langmenu(lang, hrefs), s, count=1, flags=re.S)
+    missing = [] if n else ['<details class="langmenu">']
 
     pairs = texts.PAGES.get(name, []) + texts.COMMON
     for en, tr in pairs:
