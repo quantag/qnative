@@ -1,0 +1,44 @@
+title: Planck et le quantum d’action
+lead: Le 14 décembre 1900, Max Planck expliqua le rayonnement des corps chauds par une hypothèse qu’il qualifia lui-même d’acte de désespoir : l’énergie s’échange par paquets.
+
+<h2>Le rayonnement du corps noir</h2>
+<p>Chauffez un morceau de fer et il rougeoie : rouge sombre, puis orange, puis blanc. La couleur dépend de la température, presque pas du matériau. Un corps idéal qui absorbe toute la lumière qu’il reçoit, un <b>corps noir</b>, émet un spectre qui ne dépend que de sa température. En pratique, c’est un four fermé percé d’un petit trou : la lumière qui entre par le trou est piégée, et la lumière qui en sort est le rayonnement en équilibre avec les parois.</p>
+<p>Dans les années 1890, le spectre avait été mesuré avec précision, surtout à la Physikalisch-Technische Reichsanstalt de Berlin, où il comptait pour l’industrie de l’éclairage. Il monte depuis les basses fréquences, atteint un maximum et chute fortement. Wilhelm Wien avait trouvé en 1893 que le pic se déplace proportionnellement à la température (loi du déplacement de Wien), et proposé en 1896 une formule qui décrivait bien les hautes fréquences.</p>
+
+<h2>La prédiction classique</h2>
+<p>La physique classique traite le rayonnement dans le four comme des ondes stationnaires, chacune avec une énergie moyenne kT fixée par la température T (k est la constante de Boltzmann). Le nombre d’ondes possibles croît comme le carré de la fréquence, donc l’énergie par fréquence croît sans limite. C’est la loi de Rayleigh–Jeans (Rayleigh 1900, Jeans 1905). Elle convient aux basses fréquences mais prédit une énergie totale infinie. Paul Ehrenfest appela plus tard cela la <b>catastrophe ultraviolette</b>.</p>
+
+<div class="planck-widget" data-title="La loi de Planck face à la prédiction classique"></div>
+
+<h2>La formule de Planck</h2>
+<p>En octobre 1900, de nouvelles mesures de Rubens et Kurlbaum montrèrent que la formule de Wien échouait aux basses fréquences. Planck trouva une formule qui interpolait entre les deux régimes et décrivait toutes les données. Pour la déduire, il présenta le 14 décembre 1900 à la Société allemande de physique une hypothèse : les oscillateurs des parois n’échangent de l’énergie avec le rayonnement que par multiples entiers d’une quantité de base,</p>
+<div class="eq">E = h ν</div>
+<p>où ν est la fréquence et h une nouvelle constante de la nature, aujourd’hui appelée <b>constante de Planck</b>. Depuis 2019, sa valeur est fixée exactement par la définition du kilogramme :</p>
+<div class="eq">h = 6,62607015 × 10<sup>−34</sup> J·s</div>
+<p>Avec cette hypothèse, l’énergie moyenne d’une onde de fréquence ν n’est pas kT mais</p>
+<div class="eq">⟨E⟩ = hν / (e<sup>hν/kT</sup> − 1)</div>
+<p>Pour les basses fréquences (hν ≪ kT), elle est proche de kT, la valeur classique. Pour les hautes fréquences, les paquets sont trop chers : les parois ont rarement assez d’énergie thermique pour en émettre ne serait-ce qu’un, et le spectre décroît exponentiellement. La catastrophe disparaît.</p>
+
+<h2>Un révolutionnaire malgré lui</h2>
+<p>Planck ne croyait pas avoir découvert que la lumière est faite de particules. Pendant des années, il considéra le quantum comme une propriété du processus d’émission et espéra pouvoir l’expliquer autrement. Trente ans plus tard, il écrivit que cela avait été « un acte de désespoir », accompli parce qu’« il fallait trouver à tout prix une interprétation théorique ». Il reçut le prix Nobel en 1918.</p>
+<p>La constante h, ou ħ = h/2π, apparaît dans toutes les formules de la mécanique quantique. Dans ce livre, vous la rencontrerez dans l’énergie d’un photon, dans le principe d’incertitude et dans l’équation de Schrödinger, qui fixe à quelle vitesse tourne l’état d’un qubit.</p>
+
+<div class="quiz" data-id="planck-1" data-answer="2">
+<p>Pourquoi la loi classique de Rayleigh–Jeans échouait-elle ?</p>
+<ol><li>Elle prédisait trop peu d’énergie aux basses fréquences</li><li>Elle ignorait la température</li><li>Elle prédisait une énergie croissant sans limite aux hautes fréquences</li><li>Elle supposait que la lumière est faite de particules</li></ol>
+<p class="quiz__why">Chaque onde reçoit l’énergie kT, et il y a toujours plus d’ondes aux fréquences plus élevées : le total diverge, c’est la catastrophe ultraviolette.</p>
+</div>
+<div class="quiz" data-id="planck-2" data-type="number" data-answer="3.98e-19" data-tol="0.02" data-unit="J">
+<p>Quelle est l’énergie d’un quantum de lumière verte de fréquence 6,0 × 10<sup>14</sup> Hz ? Prenez h = 6,63 × 10<sup>−34</sup> J·s.</p>
+<p class="quiz__why">E = hν = 6,63 × 10<sup>−34</sup> × 6,0 × 10<sup>14</sup> ≈ 3,98 × 10<sup>−19</sup> J, environ 2,5 eV.</p>
+</div>
+<div class="quiz" data-id="planck-3" data-answer="0">
+<p>Dans la loi de Planck, que devient l’énergie moyenne d’une onde quand hν est bien plus grand que kT ?</p>
+<ol><li>Elle décroît exponentiellement vers zéro</li><li>Elle tend vers kT</li><li>Elle croît comme ν²</li></ol>
+<p class="quiz__why">⟨E⟩ ≈ hν e<sup>−hν/kT</sup> : un quantum coûte bien plus que l’énergie thermique disponible.</p>
+</div>
+<div class="quiz" data-id="planck-4" data-answer="1">
+<p>À quelle date Planck a-t-il présenté l’hypothèse des quanta ?</p>
+<ol><li>14 mars 1879</li><li>14 décembre 1900</li><li>17 mars 1905</li><li>7 mars 1913</li></ol>
+<p class="quiz__why">À la séance de la Société allemande de physique à Berlin le 14 décembre 1900, souvent appelée l’acte de naissance de la théorie quantique.</p>
+</div>
