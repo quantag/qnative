@@ -1,0 +1,51 @@
+title: Ce qui fait un ordinateur quantique
+lead: Un ordinateur quantique est un ensemble de qubits qu’on peut préparer, modifier par des portes et mesurer, et garder tranquilles assez longtemps pour terminer un calcul. Cette leçon dit ce que cela exige et à quoi sert une telle machine.
+
+<h2>Le modèle</h2>
+<p>Presque tous les ordinateurs quantiques suivent le <b>modèle des circuits</b>, et le reste de ce cours aussi :</p>
+<ol>
+  <li>partir de n qubits, tous dans |0⟩ ;</li>
+  <li>appliquer une suite de portes, chacune une matrice unitaire agissant sur un ou deux qubits ;</li>
+  <li>mesurer les qubits et obtenir n bits classiques ;</li>
+  <li>recommencer de nombreuses fois, car une exécution donne un échantillon aléatoire.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Exécuter ici : tout un programme quantique en trois portes"></div>
+<p>Entre la première et la troisième étape, l’état est un vecteur à 2<sup>n</sup> amplitudes (<a href="tensor-product.html">le produit tensoriel</a>). L’ordinateur ne montre jamais ce vecteur. Un algorithme doit arranger les amplitudes pour que les quelques bits obtenus soient ceux qu’on veut.</p>
+
+<h2>Cinq exigences</h2>
+<p>En 2000, le physicien David DiVincenzo a dressé la liste de ce dont un système physique a besoin pour servir d’ordinateur quantique. Cette liste structure encore le domaine :</p>
+<table class="data">
+  <tr><th></th><th>exigence</th><th>ce que cela veut dire en pratique</th></tr>
+  <tr><td>1</td><td>Des qubits qui passent à l’échelle</td><td>des systèmes à deux états bien définis, et un moyen d’en fabriquer beaucoup</td></tr>
+  <tr><td>2</td><td>L’initialisation</td><td>tous les qubits peuvent être mis dans |0⟩ avant une exécution</td></tr>
+  <tr><td>3</td><td>Une longue cohérence</td><td>l’état survit bien plus longtemps que la durée d’une porte</td></tr>
+  <tr><td>4</td><td>Un ensemble universel de portes</td><td>des rotations à un qubit et au moins une porte intriquante à deux qubits</td></tr>
+  <tr><td>5</td><td>La mesure</td><td>chaque qubit peut être lu individuellement</td></tr>
+</table>
+<p>Les exigences 3 et 4 tirent en sens contraire. Un qubit facile à piloter est couplé au monde extérieur, et c’est aussi le monde extérieur qui détruit son état. Chaque type de matériel de la <a href="hardware.html">leçon suivante</a> est un compromis différent entre les deux.</p>
+
+<h2>À quoi il sert</h2>
+<p>Un ordinateur quantique n’est pas un ordinateur plus rapide. Pour la plupart des tâches quotidiennes, il n’apporte aucun gain. C’est un autre type de machine, plus rapide pour certains problèmes qui ont la bonne structure :</p>
+<ul>
+  <li><b>Simuler des systèmes quantiques</b> : molécules, matériaux, aimants. C’est le but original et le premier usage le plus probable (modules 6 et <a href="molecular-hamiltonian.html">7</a>).</li>
+  <li><b>Factorisation et logarithmes discrets</b> : l’algorithme de Shor, exponentiellement plus rapide que les meilleures méthodes classiques connues, et la raison pour laquelle on change la cryptographie.</li>
+  <li><b>Recherche et optimisation</b> : l’algorithme de Grover donne un gain quadratique. Savoir si des méthodes heuristiques donnent davantage est une question ouverte.</li>
+</ul>
+<p>L’image répandue « il essaie toutes les réponses à la fois » est fausse. Une superposition de toutes les réponses donne une réponse aléatoire quand on la mesure. Le gain vient de l’interférence, et seuls les problèmes dotés d’une structure exploitable le permettent.</p>
+
+<h2>L’ordinateur classique qui l’entoure</h2>
+<p>Aucun ordinateur quantique ne travaille seul. Un ordinateur classique compile le circuit vers les portes de la machine, envoie les impulsions de commande, recueille les résultats et décide souvent quoi exécuter ensuite. Des programmes comme <a href="vqe.html">VQE</a> sont des boucles entre les deux. Un processeur quantique se voit donc mieux comme un accélérateur à côté d’un processeur ordinaire, à la manière d’une carte graphique.</p>
+
+<h2>Deux époques</h2>
+<p><b>Les machines bruitées.</b> Les machines actuelles ont de quelques dizaines à quelques milliers de qubits physiques, et chaque porte échoue avec une probabilité comprise entre environ un sur cent et un sur dix mille. Un circuit de quelques milliers de portes est à la limite de ce qui donne un signal.</p>
+<p><b>Les machines tolérantes aux fautes.</b> Avec la <a href="noise.html">correction d’erreurs</a>, beaucoup de qubits physiques forment un qubit logique dont les erreurs peuvent être rendues aussi rares que nécessaire. Les algorithmes connus à avantage prouvé, dont celui de Shor, en ont besoin. Les premiers qubits logiques meilleurs que leurs composants physiques ont été montrés en laboratoire, et de grandes machines de ce type sont l’objectif des feuilles de route du matériel.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Une machine a d’excellents qubits, mais deux d’entre eux ne peuvent être mesurés qu’ensemble, jamais séparément. Quelle exigence n’est pas remplie ?
+    <details class="answer"><summary>Réponse</summary>La cinquième : la mesure des qubits individuels.</details></li>
+  <li>Une porte dure 50 nanosecondes et l’état survit 100 microsecondes. Combien de portes tiennent, à peu près ?
+    <details class="answer"><summary>Réponse</summary>100 µs / 50 ns = 2000 à la suite. En pratique moins, car les erreurs s’accumulent bien avant la fin.</details></li>
+  <li>Pourquoi une superposition des 2<sup>n</sup> entrées ne résout-elle pas d’un coup tout problème de recherche ?
+    <details class="answer"><summary>Réponse</summary>Une mesure renvoie une entrée aléatoire. Sans interférence qui augmente l’amplitude de la bonne réponse, on ne gagne rien.</details></li>
+</ol>

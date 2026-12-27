@@ -1,0 +1,48 @@
+title: Valeurs propres, matrices hermitiennes et unitaires
+lead: Deux familles de matrices font tourner la mécanique quantique. Les matrices unitaires sont ce qu’on peut faire à un état. Les matrices hermitiennes sont ce qu’on peut mesurer, et leurs valeurs propres sont les résultats.
+
+<h2>Vecteurs propres et valeurs propres</h2>
+<p>La plupart des vecteurs changent de direction quand une matrice agit sur eux. Un <b>vecteur propre</b>, non : la matrice le multiplie seulement par un nombre, sa <b>valeur propre</b> λ.</p>
+<div class="eq">A|v⟩ = λ|v⟩</div>
+<p>Pour Z, les vecteurs propres se lisent directement :</p>
+<div class="eq">Z|0⟩ = +1·|0⟩     Z|1⟩ = −1·|1⟩</div>
+<p>Pour X, ce sont les vecteurs |+⟩ et |−⟩ des leçons précédentes : <span class="math">X|+⟩ = |+⟩</span> et <span class="math">X|−⟩ = −|−⟩</span>.</p>
+{{fig:eigen|La matrice Z laisse |0⟩ en place et retourne |1⟩ : les deux restent sur leur droite, ce sont donc des vecteurs propres, de valeurs propres +1 et −1. Tout autre vecteur v change de direction.}}
+<p>Pour trouver les valeurs propres en général, résolvez <span class="math">det(A − λI) = 0</span>. Pour une matrice 2 × 2 (a b; c d), le déterminant vaut ad − bc, donc pour X :</p>
+<div class="eq">det [[−λ 1; 1 −λ]] = λ² − 1 = 0,   λ = ±1</div>
+
+<h2>Matrices hermitiennes : ce qu’on peut mesurer</h2>
+<p>Une matrice est <b>hermitienne</b> si elle est égale à sa propre dague : <span class="math">A† = A</span>. Les matrices hermitiennes ont deux propriétés qui en font les bons objets pour les mesures :</p>
+<ul>
+  <li>leurs valeurs propres sont des nombres réels, comme doit l’être la lecture d’un instrument ;</li>
+  <li>les vecteurs propres de valeurs propres différentes sont orthogonaux, et forment donc une base.</li>
+</ul>
+<p>Une grandeur mesurable, une <b>observable</b>, est une matrice hermitienne. Une mesure renvoie l’une de ses valeurs propres et laisse le système dans le vecteur propre correspondant.
+Les matrices X, Y et Z sont hermitiennes, chacune de valeurs propres +1 et −1. L’énergie d’un système est l’observable appelée <b>hamiltonien</b>, et trouver sa plus petite valeur propre est la tâche de <a href="vqe.html">VQE</a>.</p>
+<p>Le résultat moyen de nombreuses mesures de A dans l’état |ψ⟩ est la <b>valeur moyenne</b> (ou valeur attendue) :</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩</div>
+<p>Pour Z dans l’état α|0⟩ + β|1⟩, cela donne <span class="math">|α|² − |β|²</span> : plus un fois la probabilité de 0, moins un fois la probabilité de 1.</p>
+
+<h2>Matrices unitaires : ce qu’on peut faire</h2>
+<p>Une matrice est <b>unitaire</b> si sa dague est son inverse :</p>
+<div class="eq">U†U = I</div>
+<p>Une matrice unitaire conserve les produits scalaires, donc les longueurs : si |ψ⟩ a la longueur 1, U|ψ⟩ aussi. Les probabilités font toujours un total de un après la porte. C’est pourquoi toute porte quantique est une matrice unitaire, et pourquoi toute porte peut être défaite en appliquant U†.</p>
+<p>Les valeurs propres d’une matrice unitaire sont des nombres de module 1, de la forme <span class="math">e<sup>iφ</sup></span>. L’algorithme qui lit l’angle φ, l’estimation de phase, est le cœur de l’algorithme de Shor.</p>
+<p>X, Y, Z et H sont à la fois hermitiennes et unitaires, ce qui est rare. S et T sont seulement unitaires :</p>
+<div class="eq">S†S = [[1 0; 0 −i]] [[1 0; 0 i]] = [[1 0; 0 1]]</div>
+<div class="qsim" data-circuit="h 0; s 0; sdg 0; h 0" data-title="Exécuter ici : sdg est la dague de s, donc le circuit revient à 0"></div>
+
+<h2>De l’une à l’autre</h2>
+<p>Les deux familles sont liées. Si H est hermitienne, alors <span class="math">U = e<sup>−iHt</sup></span> est unitaire. C’est ainsi qu’un système de hamiltonien H évolue pendant le temps t, et c’est de là que viennent les portes de rotation : <code>rz</code> d’angle θ vaut <span class="math">e<sup>−iθZ/2</sup></span>.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Trouvez les valeurs propres de <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Réponse</summary>det(Y − λI) = λ² − (−i)(i) = λ² − 1 = 0, donc λ = ±1.</details></li>
+  <li><span class="math">S = (1 0; 0 i)</span> est-elle hermitienne ?
+    <details class="answer"><summary>Réponse</summary>Non : S† a −i là où S a i. Ses valeurs propres 1 et i ne sont pas toutes deux réelles.</details></li>
+  <li>Que vaut ⟨X⟩ dans l’état |0⟩, et dans l’état |+⟩ ?
+    <details class="answer"><summary>Réponse</summary>⟨0|X|0⟩ = ⟨0|1⟩ = 0 : les résultats +1 et −1 sortent aussi souvent l’un que l’autre. ⟨+|X|+⟩ = 1 : le résultat est toujours +1.</details></li>
+  <li>Pourquoi la matrice (1 1; 0 1) ne peut-elle pas être une porte quantique ?
+    <details class="answer"><summary>Réponse</summary>Elle n’est pas unitaire : elle envoie |1⟩ sur (1, 1), de longueur √2, et les probabilités ne feraient plus un total de un.</details></li>
+</ol>

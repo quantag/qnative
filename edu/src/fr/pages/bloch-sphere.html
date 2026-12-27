@@ -1,0 +1,40 @@
+title: La sphère de Bloch
+lead: Chaque état d’un qubit est un point d’une sphère. Les portes sont des rotations de cette sphère. Cette image porte le nom du physicien Felix Bloch.
+
+<h2><span class="level level--1">1 minute</span>Une flèche sur un globe</h2>
+<p>Placez |0⟩ au pôle Nord et |1⟩ au pôle Sud. Tout autre état d’un qubit est ailleurs sur le globe.
+Plus la flèche pointe vers le sud, plus les chances de lire 1 sont grandes. La direction autour de l’axe, la longitude, est la phase : elle ne change pas les chances, mais les portes la voient.</p>
+<p>Appuyez sur les portes et regardez la flèche. Faites glisser la sphère pour la voir sous un autre angle.</p>
+<div class="bloch-widget" data-title="Les portes tournent la flèche"></div>
+<p>À essayer : H amène le pôle Nord au point x de l’équateur. Z le fait ensuite tourner d’un demi-tour le long de l’équateur. H de nouveau le descend au pôle Sud.
+Vous venez de construire un X à partir de H, Z, H.</p>
+
+<h2><span class="level level--2">Les maths</span>Deux angles</h2>
+<p>Comme la phase globale ne compte pas et que les probabilités font un total de un, un qubit n’a besoin que de deux nombres réels, les angles θ et φ :</p>
+<div class="eq">|ψ⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sin(θ/2) |1⟩</div>
+<p>Le point sur la sphère est <span class="math">(sin θ cos φ, sin θ sin φ, cos θ)</span>. Notez le demi-angle : |0⟩ et |1⟩ sont perpendiculaires en tant que vecteurs,
+et opposés sur la sphère.</p>
+<table class="data">
+  <tr><th>état</th><th>θ, φ</th><th>où</th></tr>
+  <tr><td class="math">|0⟩</td><td>0°</td><td>pôle Nord</td></tr>
+  <tr><td class="math">|1⟩</td><td>180°</td><td>pôle Sud</td></tr>
+  <tr><td class="math">|+⟩ = (|0⟩ + |1⟩)/√2</td><td>90°, 0°</td><td>+x sur l’équateur</td></tr>
+  <tr><td class="math">|−⟩ = (|0⟩ − |1⟩)/√2</td><td>90°, 180°</td><td>−x sur l’équateur</td></tr>
+  <tr><td class="math">(|0⟩ + i|1⟩)/√2</td><td>90°, 90°</td><td>+y sur l’équateur</td></tr>
+</table>
+<p>Les portes X, Y et Z sont des demi-tours autour des axes x, y et z. S est un quart de tour autour de z et T un huitième.
+<code>rx</code>, <code>ry</code> et <code>rz</code> tournent de l’angle que vous donnez. H est un demi-tour autour de l’axe situé à mi-chemin entre x et z.</p>
+
+<h2><span class="level level--3">Pro</span>Où l’image s’arrête</h2>
+<ul>
+  <li><b>Un seul qubit.</b> Deux qubits ne sont pas deux sphères : une paire intriquée n’a pas de flèche pour chaque qubit (<a href="entanglement.html">l’intrication</a>).
+  Un état de n qubits a 2<sup>n</sup> amplitudes, et c’est de cette croissance que l’informatique quantique tire son espace.</li>
+  <li><b>À l’intérieur de la sphère.</b> Un état bruité est un point à l’intérieur de la boule. Le déphasage tire le point vers l’axe z, la relaxation le tire vers le pôle Nord.</li>
+  <li><b>Les portes du matériel.</b> Sur beaucoup de machines, une rotation autour de z ne coûte rien : elle se fait en décalant la phase des impulsions de commande suivantes.
+  Les compilateurs réécrivent donc les circuits en rotations autour de z plus un petit ensemble d’impulsions physiques, comme √X.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Tournez un qubit d’un tiers vers le bas avec <code>ry</code> et lisez-le 1000 fois. La part attendue de uns est sin²(θ/2) = sin²(30°) = 25 % :</p>
+<pre><code>=QCOUNTS("ry 0 pi/3", 1000)</code></pre>
+<div class="qsim" data-circuit="ry 0 pi/3"></div></div>

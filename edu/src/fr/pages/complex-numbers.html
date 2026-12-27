@@ -1,0 +1,49 @@
+title: Les nombres complexes
+lead: Les amplitudes quantiques sont des nombres complexes. Il vous faut en connaître quatre choses : comment les additionner et les multiplier, le conjugué, le module et la forme avec un angle.
+
+<h2>Pourquoi on en a besoin</h2>
+<p>Une probabilité est un nombre entre 0 et 1, et les probabilités ne peuvent que s’additionner. La mécanique quantique travaille avec des <b>amplitudes</b>, qui peuvent aussi s’annuler.
+Pour cela, une amplitude a besoin d’une direction en plus d’une taille. Un nombre avec une taille et une direction dans un plan est un nombre complexe.</p>
+
+<h2>L’algèbre</h2>
+<p>Un nombre complexe s’écrit <span class="math">z = a + bi</span>, où a et b sont réels et <span class="math">i² = −1</span>. Le nombre a est la partie réelle et b la partie imaginaire.</p>
+<div class="eq">(a + bi) + (c + di) = (a + c) + (b + d)i</div>
+<div class="eq">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</div>
+<p>Exemple : <span class="math">(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i</span>.</p>
+<p>Le <b>conjugué</b> change le signe de la partie imaginaire : <span class="math">z* = a − bi</span>.
+La <b>taille</b> (le module) est <span class="math">|z| = √(a² + b²)</span>, et les deux sont liés :</p>
+<div class="eq">z z* = a² + b² = |z|²</div>
+<p>C’est la formule que la mécanique quantique utilise sans cesse : la probabilité d’un résultat est <span class="math">|amplitude|²</span>, un nombre réel jamais négatif.</p>
+
+<h2>Le plan et l’angle</h2>
+<p>Dessinez z comme le point (a, b) d’un plan. Sa distance à l’origine est r = |z|, et son angle avec l’axe réel est φ, la <b>phase</b>. La formule d’Euler relie les deux images :</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sin φ,     z = r e<sup>iφ</sup></div>
+{{fig:complex-plane|Un nombre complexe est un point du plan : a et b sont ses coordonnées, r sa distance à l’origine, φ son angle.}}
+<p>Sous cette forme, la multiplication est simple : les modules se multiplient et les angles s’additionnent.</p>
+<div class="eq">(r₁ e<sup>iφ₁</sup>)(r₂ e<sup>iφ₂</sup>) = r₁r₂ e<sup>i(φ₁ + φ₂)</sup></div>
+<p>Multiplier par <span class="math">e<sup>iφ</sup></span> est donc une rotation d’angle φ qui conserve le module. Valeurs utiles :</p>
+<table class="data">
+  <tr><th>φ</th><td>0</td><td>π/4</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+  <tr><th>e<sup>iφ</sup></th><td>1</td><td>(1 + i)/√2</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+{{fig:unit-circle|Les nombres de module 1 sont sur un cercle. Multiplier par l’un d’eux fait tourner le plan de son angle.}}
+<p>La valeur en π est la raison pour laquelle les amplitudes peuvent s’annuler : <span class="math">1 + e<sup>iπ</sup> = 0</span>.</p>
+
+<h2>Où vous les rencontrerez</h2>
+<ul>
+  <li>Les portes <code>s</code> et <code>t</code> multiplient l’amplitude de |1⟩ par <span class="math">i = e<sup>iπ/2</sup></span> et par <span class="math">e<sup>iπ/4</sup></span>.</li>
+  <li>La porte <code>z</code> la multiplie par −1. Cela ne change aucune probabilité, mais change ce que fait la porte suivante (<a href="qubit.html">le qubit</a>).</li>
+  <li>La <a href="fourier.html">transformée de Fourier</a> du module 6 est entièrement construite à partir des nombres <span class="math">e<sup>2πik/N</sup></span>.</li>
+</ul>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Calculez <span class="math">(2 + i)(2 − i)</span>.
+    <details class="answer"><summary>Réponse</summary>4 − 2i + 2i − i² = 5. Un nombre multiplié par son conjugué donne |z|², ici 2² + 1² = 5.</details></li>
+  <li>Quels sont le module et la phase de <span class="math">1 + i</span> ?
+    <details class="answer"><summary>Réponse</summary>Module √2, phase π/4 (45°). Donc 1 + i = √2 e<sup>iπ/4</sup>.</details></li>
+  <li>Une amplitude vaut <span class="math">(1 + i)/2</span>. Quelle est la probabilité de ce résultat ?
+    <details class="answer"><summary>Réponse</summary>|z|² = (1² + 1²)/4 = 1/2.</details></li>
+  <li>Calculez <span class="math">i⁴</span> et <span class="math">(e<sup>iπ/4</sup>)²</span>.
+    <details class="answer"><summary>Réponse</summary>i⁴ = 1 : quatre quarts de tour. (e<sup>iπ/4</sup>)² = e<sup>iπ/2</sup> = i : voilà pourquoi deux portes T font une porte S.</details></li>
+</ol>

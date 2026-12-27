@@ -43,8 +43,14 @@ NAV = [
 NAV_TR = {"uk": ["Курс", "1. Лінійна алгебра", "2. Квантова фізика", "3. Квантовий комп’ютер", "4. Схеми та гейти",
           "5. Приклади схем", "6. Алгоритми", "7. Квантова хімія", "8. Обчислення на основі вимірювань і топологічні"],
           "de": ["Kurs", "1. Lineare Algebra", "2. Quantenphysik", "3. Der Quantencomputer", "4. Schaltkreise und Gatter",
-                 "5. Beispielschaltkreise", "6. Algorithmen", "7. Quantenchemie", "8. Messbasiert und topologisch"]}
-TRANSLATIONS = ("uk", "de")
+                 "5. Beispielschaltkreise", "6. Algorithmen", "7. Quantenchemie", "8. Messbasiert und topologisch"],
+          "fr": ["Cours", "1. Algèbre linéaire", "2. Physique quantique", "3. L’ordinateur quantique", "4. Circuits et portes",
+                 "5. Exemples de circuits", "6. Algorithmes", "7. Chimie quantique", "8. Calcul par mesures et topologique"],
+          "es": ["Curso", "1. Álgebra lineal", "2. Física cuántica", "3. El ordenador cuántico", "4. Circuitos y puertas",
+                 "5. Circuitos de ejemplo", "6. Algoritmos", "7. Química cuántica", "8. Computación basada en medidas y topológica"],
+          "ar": ["المقرر", "1. الجبر الخطي", "2. الفيزياء الكمومية", "3. الحاسوب الكمومي", "4. الدارات والبوابات",
+                 "5. أمثلة على الدارات", "6. الخوارزميات", "7. الكيمياء الكمومية", "8. الحوسبة القائمة على القياس والطوبولوجية"]}
+TRANSLATIONS = tuple(t for t in ("uk", "de", "fr", "es", "ar") if (SRC / t / "pages").is_dir())
 # pages outside the course: in no menu and no pager, linked from the footer
 EXTRA = ["privacy", "dojo", "dojo-de"]
 # the Excel workbook of each lesson: src/workbooks.json, {page: {file, sheet, tasks}}; the files in src/downloads
@@ -103,25 +109,44 @@ def book(file):
     return file.replace("QNative-course-", "QNative-book-")
 
 
+# the Excel box in each translation: heading, then the paragraph with {sheet}, {book}, {title}, {file}, {tasks}, {addin}
+WORKBOOK_TR = {
+    "uk": ("Практика в Excel",
+           'Цей урок є розділом <b>{sheet}</b> підручника <a href="../downloads/{book}" download>{title} (Excel, англійською)</a>: '
+           'той самий текст зі схемами, які запускаються, щойно ви змінюєте їхні гейти, і вправами наприкінці. Робоча книга '
+           '<a href="../downloads/{file}" download>{title}: вправи (Excel)</a> містить лише завдання ({tasks}). Кожна відповідь '
+           'перевіряється під час введення, а схеми запускає <a href="{addin}">надбудова QNative</a> для Excel.'),
+    "de": ("Üben in Excel",
+           'Diese Lektion ist das Kapitel <b>{sheet}</b> des Lehrbuchs <a href="../downloads/{book}" download>{title} (Excel, auf Englisch)</a>: '
+           'derselbe Text mit Schaltkreisen, die laufen, sobald Sie ihre Gatter ändern, und den Übungen am Ende. Die Arbeitsmappe '
+           '<a href="../downloads/{file}" download>{title}: Übungen (Excel)</a> enthält nur die Aufgaben ({tasks}). Jede Antwort wird '
+           'bei der Eingabe geprüft, und Schaltkreise laufen mit dem <a href="{addin}">QNative-Add-in</a> für Excel.'),
+    "fr": ("S’exercer dans Excel",
+           'Cette leçon est le chapitre <b>{sheet}</b> du manuel <a href="../downloads/{book}" download>{title} (Excel, en anglais)</a> : '
+           'le même texte, avec des circuits qui s’exécutent dès que vous changez leurs portes, et les exercices à la fin. Le classeur '
+           '<a href="../downloads/{file}" download>{title} : exercices (Excel)</a> ne contient que les tâches ({tasks}). Chaque réponse '
+           'est vérifiée pendant la saisie, et les circuits s’exécutent avec le <a href="{addin}">complément QNative</a> pour Excel.'),
+    "es": ("Practicar en Excel",
+           'Esta lección es el capítulo <b>{sheet}</b> del libro de texto <a href="../downloads/{book}" download>{title} (Excel, en inglés)</a>: '
+           'el mismo texto, con circuitos que se ejecutan en cuanto cambia sus puertas, y los ejercicios al final. El libro '
+           '<a href="../downloads/{file}" download>{title}: ejercicios (Excel)</a> contiene solo las tareas ({tasks}). Cada respuesta '
+           'se comprueba al escribirla, y los circuitos se ejecutan con el <a href="{addin}">complemento QNative</a> para Excel.'),
+    "ar": ("تدرّب في Excel",
+           'هذا الدرس هو الفصل <b>{sheet}</b> من الكتاب المدرسي <a href="../downloads/{book}" download>{title} (Excel، بالإنجليزية)</a>: '
+           'النص نفسه، مع دارات تعمل بمجرد تغيير بواباتها، والتمارين في النهاية. ويحتوي المصنف '
+           '<a href="../downloads/{file}" download>{title}: تمارين (Excel)</a> على المهام وحدها ({tasks}). تُتحقق كل إجابة '
+           'أثناء كتابتها، وتعمل الدارات مع <a href="{addin}">وظيفة QNative الإضافية</a> لبرنامج Excel.'),
+}
+WORKBOOK_WORDS = {"uk": ("підручник", "вправи"), "de": ("Lehrbuch", "Übungen"), "fr": ("manuel", "exercices"),
+                  "es": ("libro de texto", "ejercicios"), "ar": ("الكتاب المدرسي", "التمارين")}
+
+
 def workbook_box(w):
-    if LANG == "de":
-        title = html.escape(module_title(w["file"]))
-        return (f'\n<div class="run"><h3>Üben in Excel</h3>\n'
-                f'<p>Diese Lektion ist das Kapitel <b>{html.escape(w["sheet"])}</b> des Lehrbuchs '
-                f'<a href="../downloads/{book(w["file"])}" download>{title} (Excel, auf Englisch)</a>: derselbe Text mit Schaltkreisen, '
-                f'die laufen, sobald Sie ihre Gatter ändern, und den Übungen am Ende. Die Arbeitsmappe '
-                f'<a href="../downloads/{w["file"]}" download>{title}: Übungen (Excel)</a> enthält nur die Aufgaben '
-                f'({w["tasks"]}). Jede Antwort wird bei der Eingabe geprüft, und Schaltkreise laufen mit dem '
-                f'<a href="{ADDIN}">QNative-Add-in</a> für Excel.</p>\n</div>\n')
-    if LANG == "uk":
-        title = html.escape(module_title(w["file"]))
-        return (f'\n<div class="run"><h3>Практика в Excel</h3>\n'
-                f'<p>Цей урок є розділом <b>{html.escape(w["sheet"])}</b> підручника '
-                f'<a href="../downloads/{book(w["file"])}" download>{title} (Excel, англійською)</a>: той самий текст зі схемами, '
-                f'які запускаються, щойно ви змінюєте їхні гейти, і вправами наприкінці. Робоча книга '
-                f'<a href="../downloads/{w["file"]}" download>{title}: вправи (Excel)</a> містить лише завдання '
-                f'({w["tasks"]}). Кожна відповідь перевіряється під час введення, а схеми запускає '
-                f'<a href="{ADDIN}">надбудова QNative</a> для Excel.</p>\n</div>\n')
+    if LANG != "en":
+        head, text = WORKBOOK_TR[LANG]
+        para = text.format(sheet=html.escape(w["sheet"]), book=book(w["file"]), title=html.escape(module_title(w["file"])),
+                           file=w["file"], tasks=w["tasks"], addin=ADDIN)
+        return f'\n<div class="run"><h3>{head}</h3>\n<p>{para}</p>\n</div>\n'
     tasks = f"{w['tasks']} task" + ("s" if w["tasks"] != 1 else "")
     title = html.escape(module_title(w["file"]))
     return (f'\n<div class="run"><h3>Practice in Excel</h3>\n'
@@ -136,7 +161,7 @@ def workbook_box(w):
 def workbook_list():
     files = sorted({w["file"] for w in WORKBOOKS.values()}, key=lambda f: int(f.split("-")[2]))
     if LANG != "en":
-        words = {"uk": ("підручник", "вправи"), "de": ("Lehrbuch", "Übungen")}[LANG]
+        words = WORKBOOK_WORDS[LANG]
         items = "".join(f'  <li>{html.escape(module_title(f))}: <a href="../downloads/{book(f)}" download>{words[0]}</a> · '
                         f'<a href="../downloads/{f}" download>{words[1]}</a></li>\n' for f in files)
         return f'<ul class="downloads">\n{items}</ul>'
@@ -145,7 +170,7 @@ def workbook_list():
     return f'<ul class="downloads">\n{items}</ul>'
 
 
-LIVE_LANGS = ("en", "uk", "de")
+LIVE_LANGS = ("en", "uk", "de", "fr")
 
 
 def langswitch(path):

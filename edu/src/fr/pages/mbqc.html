@@ -1,0 +1,45 @@
+title: États cluster et calcul par mesures
+lead: Un calcul quantique peut se faire sans aucune porte après le départ. Préparez un grand état intriqué, puis mesurez ses qubits un par un. Le choix des mesures est le programme. C’est le calcul quantique par mesures, MBQC, aussi appelé ordinateur quantique à sens unique.
+
+<h2>Les états cluster</h2>
+<p>Prenez des qubits aux points d’une grille. Mettez chacun dans |+⟩ et appliquez une CZ entre chaque paire de voisins. Le résultat est un <b>état cluster</b>. Pour un graphe quelconque à la place de la grille, on parle d’état de graphe.</p>
+{{fig:cluster-state|Un état cluster. Chaque trait est une porte CZ. Le calcul avance en mesurant les qubits colonne par colonne.}}
+<p>Toutes les portes CZ commutent, on peut donc les appliquer en même temps : l’état se fabrique avec un circuit de profondeur constante, quelle que soit sa taille. C’est un <a href="stabilizers.html">état stabilisateur</a> avec un stabilisateur par qubit, un X sur ce qubit et un Z sur chacun de ses voisins.</p>
+<p>L’état cluster lui-même ne sait rien de l’algorithme. C’est une ressource universelle, la même pour tout calcul d’une taille donnée.</p>
+
+<h2>Une porte par la mesure</h2>
+<p>La brique de base a deux qubits. Le qubit 0 contient un état |ψ⟩, le qubit 1 est dans |+⟩, et une CZ les relie. Mesurez maintenant le qubit 0 selon une direction de l’équateur de la <a href="bloch-sphere.html">sphère de Bloch</a> à l’angle θ. Le qubit 0 est détruit, et le qubit 1 reste dans</p>
+<div class="eq">X<sup>m</sup> · H · rz(−θ) |ψ⟩</div>
+<p>où m est le bit mesuré. L’état a avancé d’un pas le long de la chaîne, et en chemin une rotation d’un angle que vous avez choisi lui a été appliquée. Le facteur X<sup>m</sup> est un sous-produit connu du résultat aléatoire, comme dans la <a href="teleportation.html">téléportation</a>.</p>
+<p>La boîte l’exécute avec θ = 0, donc la porte est H. Le sous-produit est défait par une CX, comme dans la leçon sur la téléportation. Le qubit 1 finit avec 7,9 % de chances de donner 1, exactement ce que donne H appliquée à l’état de départ :</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1" data-title="Exécuter ici : le premier bit est le qubit 1, l’état après la porte"></div>
+<p>Comparez avec la même porte appliquée directement : <code>ry 0 1.0; h 0</code>.</p>
+
+<h2>Un calcul entier</h2>
+<ul>
+  <li>Une <b>ligne</b> du cluster est un qubit logique qui voyage de gauche à droite. Trois mesures d’affilée avec des angles choisis donnent n’importe quelle rotation à un qubit.</li>
+  <li>Les <b>liens entre lignes</b> donnent des portes à deux qubits. Une grille en deux dimensions suffit pour le calcul universel.</li>
+  <li><b>La rétroaction.</b> Les sous-produits ne sont pas corrigés un par un. Ils sont suivis en classique, et ils changent le signe de l’angle des mesures suivantes. Les mesures ont donc un ordre, et un ordinateur classique les pilote.</li>
+  <li><b>Les portes de Clifford ne coûtent pas de temps.</b> Pour les mesures qui réalisent H, S et CX, les angles n’ont pas besoin d’adaptation, donc toutes peuvent être faites dès le début, en même temps.</li>
+</ul>
+<p>Le modèle a été proposé par Robert Raussendorf et Hans Briegel en 2001. Il calcule exactement ce que calcule le modèle des circuits : chacun peut simuler l’autre avec un faible surcoût. Ce qui change, c’est ce en quoi le matériel doit exceller.</p>
+
+<h2>Qui en a besoin</h2>
+<p><b>Les photons.</b> Deux photons n’interagissent pas, donc une porte entre eux ne réussit que parfois (<a href="hardware.html">leçon 3.4</a>). Mais des états intriqués de photons peuvent être produits à l’avance, en jetant les tentatives ratées, et mesurer un photon est facile. Les ordinateurs quantiques photoniques sont donc conçus comme des machines à mesures, en général dans une variante où de petits états intriqués sont fusionnés au fil du calcul.</p>
+<p><b>La correction d’erreurs.</b> Les états cluster en trois dimensions portent une version du <a href="surface-code.html">code de surface</a>, une dimension jouant le rôle du temps. La chirurgie de réseau (lattice surgery), la façon habituelle de calculer avec les codes de surface, est aussi un calcul par mesures. Dans les machines tolérantes aux fautes de tout type, l’essentiel de ce qui se passe est de la mesure.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Un état cluster de cinq qubits en ligne, et la porte par mesure de cette leçon :</p>
+<pre><code>=QCOUNTS("h 0-4; cz 0 1; cz 1 2; cz 2 3; cz 3 4", 1000)
+=QCOUNTS("ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1", 1000)</code></pre>
+<p>Pour des mesures au milieu d’un circuit avec des portes qui dépendent des résultats, voir <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (en anglais).</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Combien de portes CZ faut-il pour un état cluster sur une grille de 3 lignes et 5 colonnes ?
+    <details class="answer"><summary>Réponse</summary>4 dans chacune des 3 lignes et 2 dans chacune des 5 colonnes : 12 + 10 = 22.</details></li>
+  <li>Écrivez le stabilisateur du qubit du milieu d’une ligne de trois.
+    <details class="answer"><summary>Réponse</summary>ZXZ : un X sur lui et un Z sur chaque voisin.</details></li>
+  <li>Pourquoi le MBQC est-il dit « à sens unique » ?
+    <details class="answer"><summary>Réponse</summary>Les mesures détruisent l’état cluster à mesure que le calcul avance. On ne peut ni le faire tourner à l’envers ni le réutiliser.</details></li>
+</ol>

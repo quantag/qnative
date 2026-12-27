@@ -1,0 +1,41 @@
+title: Portes sur plusieurs qubits et ensembles universels
+lead: Une poignée de portes suffit pour construire tout calcul quantique. Cette leçon ajoute les portes à plusieurs contrôles, montre comment construire des portes à partir d’autres et dit quels ensembles sont complets.
+
+<h2>Portes contrôlées</h2>
+<p>Une porte <b>contrôlée</b> applique une porte à un qubit U à la cible uniquement dans la partie de l’état où le contrôle vaut 1. CX est le X contrôlé, CZ le Z contrôlé. En matrice, avec le contrôle comme premier qubit :</p>
+<div class="eq">U contrôlée = [[I 0; 0 U]]</div>
+<p>Le contrôle n’est pas mesuré. S’il est en superposition, les deux choses se produisent en superposition, et les deux qubits deviennent <a href="entanglement.html">intriqués</a>.</p>
+<p>CZ a une propriété agréable : elle ne change que le signe de |11⟩, donc peu importe quel qubit on appelle le contrôle.</p>
+
+<h2>Construire des portes avec des portes</h2>
+<p>Comme <span class="math">HZH = X</span>, une CZ entre deux portes H sur la cible est une CX. Les machines dont la porte native à deux qubits est CZ fabriquent ainsi chaque CX :</p>
+<div class="qsim" data-circuit="x 0; h 1; cz 0 1; h 1" data-title="Exécuter ici : H, CZ, H agit comme cx 0 1"></div>
+<p>Trois portes CX dans des directions alternées échangent les états de deux qubits. C’est la porte SWAP, et c’est ce qu’un compilateur insère quand deux qubits ne sont pas voisins :</p>
+<div class="qsim" data-circuit="x 0; cx 0 1; cx 1 0; cx 0 1" data-title="Exécuter ici : le 1 passe du qubit 0 au qubit 1"></div>
+
+<h2>La porte de Toffoli</h2>
+<p><code>ccx</code>, la porte de Toffoli, inverse la cible seulement si les deux contrôles valent 1. Sur les états de base, elle calcule le ET de deux bits dans un troisième. Avec elle, et X pour le NON, tout circuit logique classique peut tourner sur un ordinateur quantique, de façon réversible. C’est ainsi qu’on construit l’arithmétique de l’algorithme de Shor et les oracles de l’algorithme de Grover.</p>
+<div class="qsim" data-circuit="x 0; x 1; ccx 0 1 2" data-title="Exécuter ici : retirez une des portes X et la cible reste à 0"></div>
+<p>Aucune machine n’a de Toffoli native. Elle est compilée en portes à un et deux qubits : la forme standard utilise 6 portes CX et 7 portes T. Les portes à plus de contrôles coûtent encore plus, d’où l’importance du nombre de contrôles dans toute estimation.</p>
+
+<h2>Ensembles universels</h2>
+<p>Un ensemble de portes est <b>universel</b> si toute unitaire sur un nombre quelconque de qubits peut être construite avec lui, avec la précision voulue.</p>
+<ul>
+  <li><b>Toutes les rotations à un qubit plus CX</b> forment un ensemble universel, exactement. C’est l’ensemble dans lequel on écrit d’habitude les circuits.</li>
+  <li><b>H, T et CX</b> forment aussi un ensemble universel, bien que fini. Les rotations d’angle quelconque sont approchées par de longs mots en H et T, et la longueur ne croît que lentement avec la précision (théorème de Solovay-Kitaev).</li>
+</ul>
+<p>Les portes intriquantes sont indispensables : sans elles, n qubits sont n flèches séparées, faciles à simuler.</p>
+
+<h2>Les portes de Clifford, et pourquoi T est spéciale</h2>
+<p>Les portes H, S et CX engendrent le <b>groupe de Clifford</b>. Les circuits qui n’utilisent qu’elles peuvent produire de grands états intriqués, et pourtant se simulent efficacement sur un ordinateur classique (théorème de Gottesman-Knill). Toute la puissance quantique vient de l’ajout d’une porte hors du groupe, comme T.</p>
+<p>Cela compte en pratique. Dans les machines à correction d’erreurs, les portes de Clifford sont bon marché et les portes T coûteuses, donc le coût d’un grand algorithme s’exprime par son <b>nombre de T</b>.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Que fait <code>cz 0 1</code> à l’état |+⟩|+⟩ ? Le résultat est-il intriqué ?
+    <details class="answer"><summary>Réponse</summary>Il donne (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2. Le test du produit de la leçon 1.5 échoue : ¼ · (−¼) ≠ ¼ · ¼. Il est intriqué.</details></li>
+  <li>Combien de portes CX coûte un SWAP, et un SWAP sur une machine dont la porte native est CZ ?
+    <details class="answer"><summary>Réponse</summary>Trois CX. Avec CZ : trois CZ entourées de portes H.</details></li>
+  <li>L’ensemble {H, S, CX} est-il universel ?
+    <details class="answer"><summary>Réponse</summary>Non. Il n’engendre que des circuits de Clifford. Ajouter T le rend universel.</details></li>
+</ol>

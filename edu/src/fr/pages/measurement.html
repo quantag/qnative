@@ -1,0 +1,33 @@
+title: La mesure
+lead: Un ordinateur quantique ne vous montre pas l’état. Il donne une chaîne de zéros et de uns par exécution, alors on exécute le circuit de nombreuses fois et on compte.
+
+<h2><span class="level level--1">1 minute</span>Pourquoi vous avez obtenu des comptages</h2>
+<p>Quand vous avez exécuté un circuit, le résultat était un tableau comme « 00 : 507, 11 : 493 ». Chaque exécution du circuit, appelée tir (shot), se termine par une mesure,
+et une mesure donne un simple 0 ou 1 pour chaque qubit. Les amplitudes fixent les chances, et vous ne les voyez qu’à travers les comptages.</p>
+<p>Exécutez ceci plusieurs fois avec 20 tirs, puis avec 10 000. La probabilité exacte ne change pas, mais votre estimation devient plus stable.</p>
+<div class="qsim" data-circuit="ry 0 1.2" data-shots="20"></div>
+
+<h2><span class="level level--2">Les maths</span>La règle de Born et l’erreur de comptage</h2>
+<p>Pour un état d’amplitudes <span class="math">a<sub>k</sub></span>, l’issue k apparaît avec la probabilité <span class="math">|a<sub>k</sub>|²</span>. C’est la règle de Born.
+Après la mesure, les qubits sont dans l’état qui a été lu, donc les amplitudes que vous aviez ont disparu : on ne peut pas mesurer deux fois la même copie pour en apprendre plus.</p>
+<p>Avec N tirs, une issue de probabilité p est comptée environ pN fois, à plus ou moins</p>
+<div class="eq">σ = √( p (1 − p) N )   comptages,   ou   √( p (1 − p) / N )   en proportion</div>
+<p>Pour p = 0,5 et 1000 tirs, cela fait ±16 comptages, soit ±1,6 %. Pour diviser l’erreur par deux, il faut quatre fois plus de tirs.
+Ce <span class="math">1/√N</span> est le tarif de tout résultat quantique qui est une moyenne.</p>
+<h3>Mesurer autre chose que 0 et 1</h3>
+<p>Une machine ne mesure que selon z. Pour mesurer selon x, tournez d’abord le qubit avec H, puis mesurez. La moyenne de Z sur un qubit est
+<span class="math">⟨Z⟩ = P(0) − P(1)</span>, un nombre entre −1 et 1. Les énergies sont des sommes de telles moyennes (<a href="vqe.html">VQE</a>).</p>
+
+<h2><span class="level level--3">Pro</span>Sur du matériel réel</h2>
+<ul>
+  <li><b>Erreurs de lecture.</b> Une machine lit parfois un 1 comme un 0 et inversement, typiquement autour d’un pour cent par qubit, davantage pour le 1.
+  Cela peut se mesurer et se corriger en partie (atténuation des erreurs de lecture).</li>
+  <li><b>Les tirs sont le budget.</b> Une moyenne connue à 0,001 près demande environ un million de tirs. Une énergie à nombreux termes le demande pour chaque groupe de termes mesurables ensemble.</li>
+  <li><b>Mesure en cours de circuit.</b> Les machines peuvent mesurer un qubit au milieu du circuit et choisir les portes suivantes selon le résultat (circuits dynamiques). La correction d’erreurs repose là-dessus.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Le second argument de <code>QCOUNTS</code> est le nombre de tirs. Le backend <code>exact</code> donne les probabilités sans bruit de tirage, et <code>simulator</code> tire des échantillons :</p>
+<pre><code>=QCOUNTS("ry 0 1.2", 20, "simulator")
+=QCOUNTS("ry 0 1.2", 10000, "simulator")</code></pre>
+<p>Plus sur les backends : <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en anglais).</p></div>
