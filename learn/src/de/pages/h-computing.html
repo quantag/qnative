@@ -1,0 +1,50 @@
+title: Von Feynman zu Quantencomputern
+lead: 1981 fragte Richard Feynman, wie man die Natur, die quantenhaft ist, mit Computern simulieren soll, die es nicht sind. Seine Antwort war, Computer aus Quantensystemen zu bauen. Vierzig Jahre später kannst du einen von einer Webseite aus bedienen.
+
+<h2>Die Idee</h2>
+<p>Der Zustand von n Qubits wird durch 2<sup>n</sup> komplexe Zahlen beschrieben. Ein klassischer Computer, der ihn verfolgt, braucht Speicher, der sich mit jedem Qubit verdoppelt: 30 Qubits brauchen 16 GB, 50 Qubits etwa 16 Petabyte. Auf einer Konferenz über die Physik des Rechnens am MIT im Mai 1981 wies Richard Feynman darauf hin, dass die Natur dadurch sehr schwer zu simulieren ist, und schlug den Ausweg vor: „Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical.“ Sein Vortrag erschien 1982 als „Simulating physics with computers“. Paul Benioff hatte schon 1980 gezeigt, dass ein Computer im Prinzip nach den Gesetzen der Quantenmechanik arbeiten kann, und Juri Manin machte 1980 einen ähnlichen Vorschlag.</p>
+<p>Der Browser-Simulator dieses Buchs hält alle 2<sup>n</sup> Zahlen und hört bei 10 Qubits auf. Der QNative-Simulator auf einem Laptop schafft etwa 30. Darüber hinaus kann nur ein Quantencomputer den Zustand halten.</p>
+
+<h2>Algorithmen</h2>
+<table class="data">
+  <tr><th>Jahr</th><th>Wer</th><th>Was</th></tr>
+  <tr><td>1985</td><td>David Deutsch</td><td>Der universelle Quantencomputer; das erste Problem, das ein Quantencomputer mit weniger Abfragen löst als jeder klassische</td></tr>
+  <tr><td>1992</td><td>Deutsch und Jozsa</td><td>Ein exponentieller Unterschied für ein künstliches Problem (<a href="deutsch-jozsa.html">Deutsch-Jozsa</a>)</td></tr>
+  <tr><td>1993–94</td><td>Bernstein und Vazirani; Simon</td><td>Quantenkomplexitätstheorie; Simons Problem, das Shor inspirierte</td></tr>
+  <tr><td>1994</td><td>Peter Shor</td><td>Faktorisierung und diskrete Logarithmen in Polynomialzeit: Ein Quantencomputer würde RSA brechen (<a href="shor.html">Der Shor-Algorithmus</a>)</td></tr>
+  <tr><td>1995–96</td><td>Shor; Steane</td><td>Quantenfehlerkorrigierende Codes: Quanteninformation lässt sich schützen</td></tr>
+  <tr><td>1996</td><td>Lov Grover</td><td>Suche unter N Einträgen in etwa √N Schritten (<a href="grover.html">Die Grover-Suche</a>)</td></tr>
+  <tr><td>1997–99</td><td>Kitaev; Aharonov und Ben-Or; Knill, Laflamme und Zurek</td><td>Das Schwellenwerttheorem: Unterhalb einer bestimmten Fehlerrate sind beliebig lange Rechnungen möglich</td></tr>
+  <tr><td>2014</td><td>Peruzzo, McClean und andere; Farhi, Goldstone und Gutmann</td><td>Variationsalgorithmen für verrauschte Geräte: <a href="vqe.html">VQE</a> für die Chemie und <a href="qaoa.html">QAOA</a> für die Optimierung</td></tr>
+</table>
+<p>Shors Algorithmus machte aus einer Kuriosität ein Fachgebiet: Regierungen und Unternehmen begannen, den Bau von Quantencomputern zu finanzieren, und Kryptografen begannen, Post-Quanten-Kryptografie zu entwerfen, die NIST 2024 standardisierte.</p>
+
+<h2>Hardware</h2>
+<p>1995 schlugen Ignacio Cirac und Peter Zoller einen Quantencomputer aus Ionen vor, die in einer elektromagnetischen Falle gehalten und mit Lasern gesteuert werden; im selben Jahr bauten David Wineland und Christopher Monroe am NIST das erste Quantenlogikgatter mit einem Ion. 2001 führte eine Gruppe bei IBM den Shor-Algorithmus auf einer 7-Qubit-NMR-Maschine aus und faktorisierte 15. 1999 zeigten Yasunobu Nakamura und Kollegen bei NEC ein supraleitendes Qubit; das Transmon-Design von 2007 aus Robert Schoelkopfs Gruppe in Yale wurde zum Arbeitspferd von IBM und Google.</p>
+<p>Im Mai 2016 stellte IBM einen 5-Qubit-Prozessor ins Internet, kostenlos für alle: der erste Quantencomputer in der Cloud. 2019 berichtete Google, sein 53-Qubit-Prozessor Sycamore habe Zufallsschaltkreise schneller abgetastet, als es die besten damaligen Supercomputer konnten, eine Behauptung der „Quantenüberlegenheit“, die klassische Algorithmen später anfochten. 2024 zeigte Google, dass ein logisches Qubit im Oberflächencode besser wird, wenn es wächst (<a href="surface-code.html">Der Oberflächencode</a>), ein wichtiger Schritt zur Fehlerkorrektur. Heute konkurrieren mehrere Technologien: supraleitende Schaltkreise (IBM, Google, Rigetti, IQM), gefangene Ionen (Quantinuum, IonQ), neutrale Atome (QuEra, Pasqal, Atom Computing), Photonen (PsiQuantum, Xanadu) und Spins in Silizium (Modul 3, <a href="quantum-computer.html">Was einen Quantencomputer ausmacht</a>).</p>
+
+<h2>Wo wir stehen</h2>
+<p>Heutige Maschinen haben von einigen Dutzend bis über tausend physische Qubits, mit Fehlerraten pro Zwei-Qubit-Gatter um 10<sup>−3</sup>. Das reicht für Experimente, für die Lehre und zum Testen von Algorithmen; es reicht noch nicht, um klassische Computer bei einem nützlichen Problem zu schlagen, und niemand hat das überzeugend geschafft. Ein fehlertoleranter Quantencomputer braucht viele physische Qubits pro logischem Qubit und Fehlerraten unterhalb der Schwelle; die großen Unternehmen planen solche Maschinen für das Ende dieses Jahrzehnts. Sei vorsichtig bei jedem, der dir heute einen Quantenvorteil verspricht.</p>
+<p>Was du heute tun kannst, ist das, wofür dieses Buch da ist: lernen, wie Quantencomputer funktionieren, indem du Schaltkreise ausführst, zuerst auf einem Simulator, dann auf einem echten Gerät von IBM, und selbst sehen, wie weit die Hardware gekommen ist und wo ihr Rauschen liegt.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Drei verschränkte Qubits: ein GHZ-Zustand"></div>
+<p>Wie du diesen Schaltkreis auf Hardware von IBM ausführst, steht unter <a href="ibm.html">Auf IBM Quantum ausführen</a>.</p>
+
+<div class="quiz" data-id="hcomp-1" data-type="number" data-answer="1024" data-tol="0">
+<p>Wie viele komplexe Zahlen beschreiben den Zustand von 10 Qubits?</p>
+<p class="quiz__why">2<sup>10</sup> = 1024. Jedes weitere Qubit verdoppelt die Anzahl.</p>
+</div>
+<div class="quiz" data-id="hcomp-2" data-answer="2">
+<p>Welcher Algorithmus brachte Regierungen dazu, Quantencomputing ernst zu nehmen, und warum?</p>
+<ol><li>Grovers, weil er alle Datenbanken beschleunigt</li><li>Deutsch-Jozsa, weil er exponentiell schneller ist</li><li>Shors, weil er weit verbreitete Public-Key-Kryptografie brechen würde</li><li>VQE, weil er die Chemie löst</li></ol>
+<p class="quiz__why">Große Zahlen effizient zu faktorisieren bricht RSA, das einen großen Teil des Internets schützt.</p>
+</div>
+<div class="quiz" data-id="hcomp-3" data-answer="0">
+<p>Wann wurde ein Quantencomputer erstmals für alle über das Internet zugänglich?</p>
+<ol><li>2016, IBM</li><li>2019, Google</li><li>2001, IBM</li><li>1995, NIST</li></ol>
+<p class="quiz__why">Das 5-Qubit-Gerät von IBM ging im Mai 2016 online.</p>
+</div>
+<div class="quiz" data-id="hcomp-4" data-answer="1">
+<p>Was besagt das Schwellenwerttheorem?</p>
+<ol><li>Quantencomputer brauchen mindestens 50 Qubits, um nützlich zu sein</li><li>Liegt die Fehlerrate pro Operation unter einer Schwelle, erlaubt die Fehlerkorrektur beliebig lange Rechnungen</li><li>Fehler wachsen exponentiell mit der Anzahl der Qubits</li></ol>
+<p class="quiz__why">Unterhalb der Schwelle senken mehr physische Qubits pro logischem Qubit die logische Fehlerrate.</p>
+</div>

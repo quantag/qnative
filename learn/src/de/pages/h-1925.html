@@ -1,0 +1,45 @@
+title: Matrizen und Wellen: 1925 und 1926
+lead: In achtzehn Monaten wurde das Flickwerk der alten Quantentheorie durch eine vollständige Theorie ersetzt, die zweimal gefunden wurde, in zwei Formen, die einander überhaupt nicht ähnlich sahen.
+
+<h2>Heisenberg auf Helgoland</h2>
+<p>Im Juni 1925 fuhr Werner Heisenberg, 23 Jahre alt und von Heuschnupfen geplagt, auf die Nordseeinsel Helgoland. Dort beschloss er, eine Theorie nur aus beobachtbaren Größen aufzubauen: den Frequenzen und Intensitäten der Spektrallinien, nicht aus Elektronenbahnen, die niemand sehen kann. Jede Linie gehört zu einem Paar von Zuständen, also schrieb er den Ort des Elektrons als Zahlentabelle mit zwei Indizes, x<sub>nm</sub>. Die Multiplikation zweier solcher Tabellen verlangte eine seltsame Regel, und mit ihr kam es auf die Reihenfolge an: x·p war nicht p·x.</p>
+<p>Zurück in Göttingen erkannte Max Born die Tabellen als <b>Matrizen</b>, die damals den meisten Physikern unbekannt waren. Mit Pascual Jordan fand er die zentrale Regel der neuen Theorie:</p>
+<div class="eq">x p − p x = iħ</div>
+<p>Im November 1925 veröffentlichten Born, Heisenberg und Jordan die vollständige <b>Matrizenmechanik</b> (die „Dreimännerarbeit“). Wolfgang Pauli leitete damit Anfang 1926 das Wasserstoffspektrum her, eine schwierige Rechnung, die die Zweifler überzeugte. In Cambridge las Paul Dirac Heisenbergs Arbeit und fand dieselbe Struktur unabhängig davon, indem er den Kommutator mit der Poisson-Klammer der klassischen Mechanik in Beziehung setzte.</p>
+
+<h2>Pauli und der Spin</h2>
+<p>1925 brachte zwei weitere Bausteine. Wolfgang Pauli formulierte das <b>Ausschließungsprinzip</b>: Keine zwei Elektronen in einem Atom können im selben Zustand sein. Es erklärte den Schalenaufbau der Atome und das Periodensystem. Damit es funktionierte, brauchte er eine vierte Quantenzahl mit zwei Werten. Im Herbst 1925 schlugen zwei junge niederländische Physiker, George Uhlenbeck und Samuel Goudsmit, vor, dass sie ein Eigendrehimpuls des Elektrons ist, der <b>Spin</b>, mit zwei Werten, auf und ab. Der Spin, das natürlichste Qubit der Natur, war schon 1922 im Experiment von Otto Stern und Walther Gerlach gesehen, aber nicht verstanden worden (Modul 2, <a href="experiments.html">Drei Experimente</a>).</p>
+
+<h2>Schrödingers Gleichung</h2>
+<p>Erwin Schrödinger in Zürich mochte die abstrakten Matrizen nicht. Er nahm de Broglies Materiewellen ernst und fragte, welcher Gleichung eine solche Welle gehorcht. In den Weihnachtsferien 1925, in einem Hotel in Arosa, fand er sie und veröffentlichte sie in der ersten Hälfte von 1926 in vier Arbeiten:</p>
+<div class="eq">iħ ∂ψ/∂t = H ψ</div>
+<p>Hier ist ψ die Wellenfunktion und H der Energieoperator, der <b>Hamilton-Operator</b>. Für das Wasserstoffatom haben die erlaubten stehenden Wellen der Gleichung genau Bohrs Energien, ohne zusätzliche Postulate. Die Physiker, die Wellengleichungen zu lösen wussten, nahmen die <b>Wellenmechanik</b> mit Erleichterung auf.</p>
+<p>Die beiden Theorien sahen völlig verschieden aus: die eine mit Zahlenmatrizen und ohne Bilder, die andere mit glatten Wellen. 1926 zeigten Schrödinger und unabhängig Carl Eckart, dass sie mathematisch äquivalent sind. In heutiger Sprache beschreiben beide einen Zustand als Vektor und eine Observable als Operator auf diesem Vektorraum. Matrizen erhält man, wenn man eine Basis wählt, und so wird ein Quantencomputer beschrieben: Der Zustand von n Qubits ist ein Vektor aus 2<sup>n</sup> komplexen Zahlen, und jedes Gatter ist eine Matrix.</p>
+
+<div class="qsim" data-circuit="h 0; s 0; h 0" data-title="Gatter sind Matrizen, und ihre Reihenfolge zählt"></div>
+<p>Probiere es aus: <code>h 0; s 0; h 0</code> liefert 0 und 1 mit gleicher Wahrscheinlichkeit. Vertausche nun zwei Gatter zu <code>s 0; h 0; h 0</code>: Das Ergebnis ist immer 0. Matrizen kommutieren nicht, genau wie Heisenberg es für x und p fand.</p>
+
+<h2>Borns Wahrscheinlichkeiten</h2>
+<p>Was ist ψ? Schrödinger hoffte zuerst, sie beschreibe das Elektron als verschmierte Ladungswolke. Das scheiterte: Ein Wellenpaket zerfließt, aber Elektronen kommen ganz an, an einem Punkt. Im Juni 1926 schlug Max Born bei der Untersuchung von Stößen in einer Fußnote vor, dass das Quadrat der Wellenfunktion die <b>Wahrscheinlichkeit</b> angibt, das Teilchen zu finden:</p>
+<div class="eq">P(x) = |ψ(x)|²</div>
+<p>Das ist die Bornsche Regel. Für ein Qubit im Zustand α|0⟩ + β|1⟩ besagt sie: Gemessen liefert es 0 mit Wahrscheinlichkeit |α|² und 1 mit Wahrscheinlichkeit |β|². Jedes Balkendiagramm, das ein Schaltkreis in diesem Buch zeichnet, ist die Bornsche Regel bei der Arbeit. Born erhielt dafür erst 1954 den Nobelpreis; Heisenberg erhielt den Preis für 1932, Schrödinger und Dirac den für 1933.</p>
+
+<div class="quiz" data-id="h1925-1" data-answer="2">
+<p>Was erkannte Born in Heisenbergs Zahlentabellen?</p>
+<ol><li>Fourier-Reihen</li><li>Differentialgleichungen</li><li>Matrizen</li><li>Wahrscheinlichkeiten</li></ol>
+<p class="quiz__why">Heisenbergs Multiplikationsregel für die Tabellen ist die Matrizenmultiplikation, und die ist nicht kommutativ.</p>
+</div>
+<div class="quiz" data-id="h1925-2" data-type="number" data-answer="0.36" data-tol="0.01">
+<p>Ein Qubit ist im Zustand 0,8|0⟩ + 0,6|1⟩. Mit welcher Wahrscheinlichkeit liefert eine Messung 1?</p>
+<p class="quiz__why">Nach der Bornschen Regel |0,6|² = 0,36. Die Wahrscheinlichkeiten 0,64 und 0,36 ergeben zusammen 1.</p>
+</div>
+<div class="quiz" data-id="h1925-3" data-answer="0">
+<p>Wer schlug vor, dass das Elektron einen Spin hat?</p>
+<ol><li>Uhlenbeck und Goudsmit</li><li>Stern und Gerlach</li><li>Pauli</li><li>Dirac</li></ol>
+<p class="quiz__why">Uhlenbeck und Goudsmit schlugen den Spin 1925 vor. Stern und Gerlach hatten seine Wirkung 1922 gesehen; Pauli lehnte die Idee zuerst ab; Dirac leitete ihn 1928 aus der Relativität her.</p>
+</div>
+<div class="quiz" data-id="h1925-4" data-answer="1">
+<p>In welchem Sinn sind Matrizenmechanik und Wellenmechanik dieselbe Theorie?</p>
+<ol><li>Sie stimmen nur für Wasserstoff überein</li><li>Beide beschreiben Zustände als Vektoren und Observablen als Operatoren; sie unterscheiden sich in der Wahl der Darstellung</li><li>Die Wellenmechanik ist der klassische Grenzfall der Matrizenmechanik</li></ol>
+<p class="quiz__why">Schrödinger und Eckart zeigten die Äquivalenz 1926; von Neumann gab 1932 den gemeinsamen Rahmen an, den Hilbertraum.</p>
+</div>

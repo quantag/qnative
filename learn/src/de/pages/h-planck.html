@@ -1,0 +1,44 @@
+title: Planck und das Wirkungsquantum
+lead: Am 14. Dezember 1900 erklärte Max Planck das Glühen heißer Körper mit einer Annahme, die er selbst einen Akt der Verzweiflung nannte: Energie wird in Paketen ausgetauscht.
+
+<h2>Hohlraumstrahlung</h2>
+<p>Erhitze ein Stück Eisen, und es glüht: dunkelrot, dann orange, dann weiß. Die Farbe hängt von der Temperatur ab, kaum vom Material. Ein idealisierter Körper, der alles auf ihn fallende Licht absorbiert, ein <b>schwarzer Körper</b>, sendet ein Spektrum aus, das nur von seiner Temperatur abhängt. In der Praxis ist er ein geschlossener Ofen mit einem kleinen Loch: Licht, das in das Loch fällt, ist gefangen, und das herauskommende Licht ist die Strahlung im Gleichgewicht mit den Wänden.</p>
+<p>In den 1890er-Jahren war das Spektrum genau vermessen, besonders an der Physikalisch-Technischen Reichsanstalt in Berlin, wo es für die Beleuchtungsindustrie wichtig war. Es steigt von niedrigen Frequenzen an, erreicht ein Maximum und fällt steil ab. Wilhelm Wien hatte 1893 gefunden, dass sich das Maximum proportional zur Temperatur verschiebt (Wiensches Verschiebungsgesetz), und 1896 eine Formel vorgeschlagen, die die hohen Frequenzen gut traf.</p>
+
+<h2>Die klassische Vorhersage</h2>
+<p>Die klassische Physik behandelt die Strahlung im Ofen als stehende Wellen, jede mit einer mittleren Energie kT, die durch die Temperatur T festgelegt ist (k ist die Boltzmann-Konstante). Die Anzahl möglicher Wellen wächst mit dem Quadrat der Frequenz, also wächst die Energie pro Frequenz ohne Grenze. Das ist das Rayleigh-Jeans-Gesetz (Rayleigh 1900, Jeans 1905). Es passt bei niedrigen Frequenzen, sagt aber eine unendliche Gesamtenergie voraus. Paul Ehrenfest nannte das später die <b>Ultraviolettkatastrophe</b>.</p>
+
+<div class="planck-widget" data-title="Plancks Gesetz gegen die klassische Vorhersage"></div>
+
+<h2>Plancks Formel</h2>
+<p>Im Oktober 1900 zeigten neue Messungen von Rubens und Kurlbaum, dass Wiens Formel bei niedrigen Frequenzen versagte. Planck fand eine Formel, die zwischen beiden Bereichen interpolierte und alle Daten traf. Um sie herzuleiten, legte er am 14. Dezember 1900 der Deutschen Physikalischen Gesellschaft eine Annahme vor: Die Oszillatoren in den Wänden tauschen Energie mit der Strahlung nur in ganzen Vielfachen einer Grundmenge aus,</p>
+<div class="eq">E = h ν</div>
+<p>wobei ν die Frequenz ist und h eine neue Naturkonstante, heute <b>Plancksches Wirkungsquantum</b> genannt. Seit 2019 ist ihr Wert durch die Definition des Kilogramms exakt festgelegt:</p>
+<div class="eq">h = 6,62607015 × 10<sup>−34</sup> J·s</div>
+<p>Mit dieser Annahme ist die mittlere Energie einer Welle der Frequenz ν nicht kT, sondern</p>
+<div class="eq">⟨E⟩ = hν / (e<sup>hν/kT</sup> − 1)</div>
+<p>Für niedrige Frequenzen (hν ≪ kT) liegt das nahe bei kT, dem klassischen Wert. Für hohe Frequenzen sind die Pakete zu teuer: Die Wände haben selten genug Wärmeenergie, um auch nur eines auszusenden, und das Spektrum fällt exponentiell ab. Die Katastrophe verschwindet.</p>
+
+<h2>Ein widerwilliger Revolutionär</h2>
+<p>Planck glaubte nicht, entdeckt zu haben, dass Licht aus Teilchen besteht. Jahrelang hielt er das Quantum für eine Eigenschaft des Emissionsvorgangs und hoffte, es lasse sich wegerklären. Dreißig Jahre später schrieb er, es sei „ein Akt der Verzweiflung“ gewesen, unternommen, weil „um jeden Preis eine theoretische Deutung gefunden werden musste“. 1918 erhielt er den Nobelpreis.</p>
+<p>Die Konstante h, oder ħ = h/2π, taucht in jeder Formel der Quantenmechanik auf. In diesem Buch begegnet sie dir in der Energie eines Photons, in der Unschärferelation und in der Schrödinger-Gleichung, die festlegt, wie schnell sich der Zustand eines Qubits dreht.</p>
+
+<div class="quiz" data-id="planck-1" data-answer="2">
+<p>Warum versagte das klassische Rayleigh-Jeans-Gesetz?</p>
+<ol><li>Es sagte bei niedrigen Frequenzen zu wenig Energie voraus</li><li>Es ignorierte die Temperatur</li><li>Es sagte eine bei hohen Frequenzen grenzenlos wachsende Energie voraus</li><li>Es nahm an, dass Licht aus Teilchen besteht</li></ol>
+<p class="quiz__why">Jede Welle erhält die Energie kT, und bei höherer Frequenz gibt es immer mehr Wellen: Die Summe divergiert, die Ultraviolettkatastrophe.</p>
+</div>
+<div class="quiz" data-id="planck-2" data-type="number" data-answer="3.98e-19" data-tol="0.02" data-unit="J">
+<p>Welche Energie hat ein Quantum grünen Lichts mit der Frequenz 6,0 × 10<sup>14</sup> Hz? Verwende h = 6,63 × 10<sup>−34</sup> J·s.</p>
+<p class="quiz__why">E = hν = 6,63 × 10<sup>−34</sup> × 6,0 × 10<sup>14</sup> ≈ 3,98 × 10<sup>−19</sup> J, etwa 2,5 eV.</p>
+</div>
+<div class="quiz" data-id="planck-3" data-answer="0">
+<p>Was passiert in Plancks Gesetz mit der mittleren Energie einer Welle, wenn hν viel größer als kT ist?</p>
+<ol><li>Sie fällt exponentiell gegen null</li><li>Sie nähert sich kT</li><li>Sie wächst wie ν²</li></ol>
+<p class="quiz__why">⟨E⟩ ≈ hν e<sup>−hν/kT</sup>: Ein Quantum kostet weit mehr als die verfügbare Wärmeenergie.</p>
+</div>
+<div class="quiz" data-id="planck-4" data-answer="1">
+<p>An welchem Tag stellte Planck die Quantenhypothese vor?</p>
+<ol><li>14. März 1879</li><li>14. Dezember 1900</li><li>17. März 1905</li><li>7. März 1913</li></ol>
+<p class="quiz__why">Auf der Sitzung der Deutschen Physikalischen Gesellschaft in Berlin am 14. Dezember 1900, oft der Geburtstag der Quantentheorie genannt.</p>
+</div>

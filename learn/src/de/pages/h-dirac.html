@@ -1,0 +1,38 @@
+title: Dirac: Relativität, Spin und Antimaterie
+lead: Schrödingers Gleichung ignoriert die Relativität. 1928 fand Paul Dirac eine Gleichung, die das nicht tut, und sie sagte ein Teilchen voraus, das niemand gesehen hatte.
+
+<h2>Das Problem</h2>
+<p>Schrödingers Gleichung behandelt Zeit und Raum verschieden: erste Ableitung nach der Zeit, zweite nach dem Ort. Einsteins Relativitätstheorie verlangt, dass sie gleich behandelt werden. Die naheliegende relativistische Wellengleichung, heute Klein-Gordon-Gleichung genannt (1926), lieferte Wahrscheinlichkeiten, die negativ sein konnten, und beschrieb den Spin des Elektrons nicht.</p>
+
+<h2>Die Dirac-Gleichung</h2>
+<p>Paul Dirac, ein berühmt schweigsamer und präziser Physiker in Cambridge, suchte eine Gleichung mit nur ersten Ableitungen nach Zeit und Ort. Er fand, dass das nur möglich ist, wenn die Wellenfunktion vier Komponenten hat und die Koeffizienten 4 × 4-Matrizen sind. Die im Januar 1928 veröffentlichte Gleichung lautet</p>
+<div class="eq">(iħ γ<sup>μ</sup> ∂<sub>μ</sub> − mc) ψ = 0</div>
+<p>Zwei Dinge kamen heraus, ohne hineingesteckt worden zu sein. Das Elektron hat Spin ½, mit genau dem magnetischen Moment, das Experimente gemessen hatten: Der Spin ist eine Folge der Verbindung von Quantenmechanik und Relativität. Und die Feinstruktur des Wasserstoffs kam exakt heraus und erklärte, was Sommerfeld von Hand angepasst hatte.</p>
+<p>In den vier Komponenten steckt ein Qubit. Zwei davon beschreiben Spin auf und Spin ab, die beiden Zustände, die den Spin des Elektrons zu einem natürlichen Qubit machen. Die Pauli-Matrizen X, Y und Z, denen du in diesem Buch als Gatter begegnest, führte Pauli 1927 genau für diesen Spin ein, und sie sind die Bausteine von Diracs γ-Matrizen.</p>
+
+<h2>Antimaterie</h2>
+<p>Die Gleichung hatte eine beunruhigende Eigenschaft: Zu jeder Lösung mit positiver Energie gibt es eine mit negativer Energie, und nichts hält ein Elektron davon ab, in sie zu fallen. Dirac schlug 1930 vor, dass alle Zustände negativer Energie bereits besetzt sind (der „Dirac-See“), und ein fehlendes Elektron im See, ein Loch, sähe aus wie ein Teilchen mit positiver Ladung. 1931 sagte er ein „Anti-Elektron“ mit der Masse des Elektrons und entgegengesetzter Ladung voraus.</p>
+<p>Im August 1932 fotografierte Carl Anderson in Pasadena Spuren der kosmischen Strahlung in einer Nebelkammer im Magnetfeld und fand ein Teilchen, das sich in die falsche Richtung krümmte: das <b>Positron</b>. Dirac teilte sich den Nobelpreis von 1933 mit Schrödinger; Anderson erhielt ihn 1936. Jedes Teilchen hat ein Antiteilchen; Positronen werden in Krankenhäusern täglich verwendet, in PET-Scannern.</p>
+
+<h2>Die Geburt der Quantenfeldtheorie</h2>
+<p>Schon 1927 hatte Dirac das elektromagnetische Feld selbst quantisiert: Seine Wellen werden zu einer Sammlung von Oszillatoren, jeder mit Energieniveaus im Abstand hν, und ein Photon ist eine Stufe auf einer solchen Leiter. Das erklärte Einsteins Lichtquanten und wie Atome sie aussenden und absorbieren. Jordan, Wigner, Heisenberg und Pauli übertrugen die Idee 1928–1929 auf Elektronen: Teilchen sind Anregungen von Feldern, und sie können erzeugt und vernichtet werden. Das ist die <b>Quantenfeldtheorie</b> (Modul 10).</p>
+<p>Die frühe Theorie lieferte für viele Größen unendliche Antworten. Den Ausweg, die <b>Renormierung</b>, fanden 1946–1949 Sin-Itiro Tomonaga, Julian Schwinger, Richard Feynman und Freeman Dyson, angestoßen durch Willis Lambs Messung einer winzigen Verschiebung in den Niveaus des Wasserstoffs (1947). Die daraus entstandene Quantenelektrodynamik sagt das magnetische Moment des Elektrons auf etwa ein Billionstel voraus, die genaueste Übereinstimmung zwischen Theorie und Experiment in der gesamten Wissenschaft.</p>
+
+<h2>Diracs Notation</h2>
+<p>Dirac gab der Quantenmechanik auch ihre Sprache. 1939 führte er die <b>Bra-Ket</b>-Notation ein: Ein Zustand ist ein Ket |ψ⟩, sein Dual ein Bra ⟨ψ|, und das Skalarprodukt ⟨φ|ψ⟩ eine Klammer (englisch bracket). John von Neumann hatte der Mathematik 1932 eine strenge Form gegeben, als Vektoren im Hilbertraum. Jeder Qubit-Zustand in diesem Buch, |0⟩, |1⟩, |+⟩, (|00⟩ + |11⟩)/√2, ist in Diracs Notation geschrieben (Modul 1, <a href="vectors.html">Vektoren und Dirac-Notation</a>).</p>
+
+<div class="quiz" data-id="dirac-1" data-answer="0">
+<p>Was kam aus der Dirac-Gleichung heraus, ohne von Hand hineingesteckt worden zu sein?</p>
+<ol><li>Der Spin ½ des Elektrons und sein magnetisches Moment</li><li>Die Masse des Elektrons</li><li>Die Ladung des Elektrons</li><li>Das Plancksche Wirkungsquantum</li></ol>
+<p class="quiz__why">Spin und das richtige magnetische Moment folgen aus der Struktur der relativistischen Gleichung. Masse und Ladung sind Eingaben.</p>
+</div>
+<div class="quiz" data-id="dirac-2" data-answer="2">
+<p>Wer entdeckte das Positron, und wie?</p>
+<ol><li>Dirac, durch Rechnung</li><li>Rutherford, mit Alphateilchen</li><li>Anderson, in einer Nebelkammer mit kosmischer Strahlung</li><li>Chadwick, mit Beryllium</li></ol>
+<p class="quiz__why">Anderson sah 1932 ein positiv geladenes Teilchen mit Elektronenmasse. Chadwick entdeckte im selben Jahr das Neutron.</p>
+</div>
+<div class="quiz" data-id="dirac-3" data-answer="1">
+<p>Was ist in der Quantenfeldtheorie ein Photon?</p>
+<ol><li>Eine kleine geladene Kugel</li><li>Ein Anregungsquant des elektromagnetischen Feldes</li><li>Ein Wellenpaket aus Elektronen</li></ol>
+<p class="quiz__why">Jede Mode des Feldes ist ein Oszillator; ein Photon ist eine Stufe auf ihrer Energieleiter.</p>
+</div>
