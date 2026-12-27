@@ -1,0 +1,48 @@
+title: Le spin
+lead: Le spin est un moment cinétique qui appartient à la particule elle-même. Pour l’électron, il a exactement deux valeurs, ce qui en fait le qubit de la nature.
+
+<h2>Stern et Gerlach</h2>
+<p>En 1922, Otto Stern et Walther Gerlach, à Francfort, envoyèrent un faisceau d’atomes d’argent à travers un champ magnétique fortement non uniforme. Un atome doté d’un petit moment magnétique est poussé vers le haut ou vers le bas selon l’orientation de ce moment. En classique, les moments pointent dans toutes les directions, et le faisceau devrait s’étaler en une bande. Au lieu de cela, il se sépara en deux taches distinctes (<a href="experiments.html">Trois expériences</a>). Le moment magnétique d’un atome d’argent, qui vient d’un électron non apparié, ne peut se trouver que dans deux orientations selon un axe quelconque : haut ou bas.</p>
+<p>En 1925, Uhlenbeck et Goudsmit l’expliquèrent par un moment cinétique intrinsèque de l’électron, le spin ½. Sa composante selon un axe quelconque, mesurée en unités de ħ, vaut +½ ou −½. En 1928, Dirac montra que le spin est exigé par la relativité (<a href="h-dirac.html">Dirac</a>).</p>
+
+<h2>Le spin comme qubit</h2>
+<p>Appelez le spin haut selon z |0⟩ (souvent noté |↑⟩) et le spin bas |1⟩. Les opérateurs de spin selon les trois axes sont les matrices de Pauli multipliées par ħ/2 :</p>
+<div class="eq">S<sub>x</sub> = (ħ/2) X   S<sub>y</sub> = (ħ/2) Y   S<sub>z</sub> = (ħ/2) Z</div>
+<div class="eq">X = [[0 1; 1 0]]   Y = [[0 −i; i 0]]   Z = [[1 0; 0 −1]]</div>
+<p>Le spin haut selon x est |+⟩ = (|0⟩ + |1⟩)/√2, le spin haut selon y est (|0⟩ + i|1⟩)/√2. Tout état d’un spin ½ est un spin haut selon une certaine direction de l’espace, la direction de son vecteur de Bloch. C’est pourquoi, pour un spin, la sphère de Bloch est une vraie sphère dans l’espace, et pas seulement une image.</p>
+
+<h2>Stern–Gerlach en série</h2>
+<p>Trois aimants à la suite montrent toute la mesure quantique :</p>
+<ol>
+  <li>Un aimant selon z sépare le faisceau. Ne gardez que le faisceau haut : tous les atomes sont maintenant |0⟩.</li>
+  <li>Un deuxième aimant selon z : tous les atomes vont vers le haut. La mesure se répète.</li>
+  <li>Un aimant selon x à la place : la moitié va en +x, la moitié en −x. Gardez le faisceau +x.</li>
+  <li>Un troisième aimant de nouveau selon z : moitié haut, moitié bas. La mesure selon x a effacé ce qu’avait établi la première mesure selon z.</li>
+</ol>
+<div class="qsim" data-circuit="h 0" data-title="Un atome haut mesuré selon x : H, puis mesure"></div>
+<p>Un ordinateur quantique ne mesure que selon z, donc « mesurer selon x » s’écrit H suivie d’une mesure. L’atome sorti du premier aimant en haut, |0⟩, donne la séparation 50/50 de l’étape 3. Écrivez <code>h 0; h 0</code> à la place : tourner vers la base x et revenir <i>sans</i> mesurer entre les deux restaure |0⟩, et le résultat est toujours 0. Ce qui a effacé l’information z à l’étape 4, c’est la mesure, pas la rotation.</p>
+
+<h2>Des spins dans un champ magnétique</h2>
+<p>Un spin dans un champ magnétique B selon z a une énergie proportionnelle à S<sub>z</sub> : haut et bas diffèrent de ΔE = gμ<sub>B</sub>B (pour l’électron, environ 0,116 meV, soit 28 GHz × h, par tesla). Un champ selon un autre axe fait précesser le spin autour de lui à la fréquence ΔE/h, la <b>fréquence de Larmor</b>. Une impulsion micro-onde ou radio à exactement cette fréquence fait tourner le spin de haut en bas : la <b>résonance magnétique</b>, la physique des appareils d’IRM et de la spectroscopie RMN. Les premiers algorithmes quantiques sur du vrai matériel, en 1998–2001, tournaient sur des spins nucléaires de molécules pilotés par RMN. Les qubits de spin dans le silicium, construits par Intel et des laboratoires de recherche, utilisent des spins d’électrons uniques pilotés de la même façon.</p>
+
+<h2>Spins plus élevés</h2>
+<p>Le spin vient par pas de ½ : le spin 1 a trois états (−1, 0, +1), le spin 3/2 quatre, et ainsi de suite. Les particules de spin demi-entier sont des fermions, celles de spin entier des bosons. Les systèmes à plus de deux niveaux s’appellent des <b>qudits</b> ; certains ordinateurs quantiques les utilisent, mais la plupart n’utilisent que deux niveaux, comme dans ce livre.</p>
+
+<div class="quiz" data-id="spin-1" data-answer="1">
+<p>En combien de faisceaux un aimant de Stern–Gerlach sépare-t-il un faisceau d’atomes d’argent ?</p>
+<ol><li>Une bande étalée</li><li>Deux</li><li>Trois</li><li>Autant qu’il y a d’atomes</li></ol>
+<p class="quiz__why">Deux taches : la composante du spin selon le champ a deux valeurs possibles.</p>
+</div>
+<div class="quiz" data-id="spin-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Des atomes dans l’état spin haut selon x traversent un aimant selon z. Quelle fraction va vers le haut ?</p>
+<p class="quiz__why">|+⟩ = (|0⟩ + |1⟩)/√2 : moitié haut, moitié bas.</p>
+</div>
+<div class="quiz" data-id="spin-3" data-answer="3">
+<p>Quelle matrice de Pauli est l’opérateur de spin selon y, au facteur ħ/2 près ?</p>
+<ol><li>[[0 1; 1 0]]</li><li>[[1 0; 0 −1]]</li><li>[[1 1; 1 −1]]/√2</li><li>[[0 −i; i 0]]</li></ol>
+<p class="quiz__why">Y = [[0 −i; i 0]]. La troisième matrice est Hadamard, pas un opérateur de spin.</p>
+</div>
+<div class="quiz" data-id="spin-4" data-type="number" data-answer="28" data-tol="0.05" data-unit="GHz">
+<p>Le spin de l’électron s’inverse à environ 28 GHz par tesla. Quelle est la fréquence de Larmor dans un champ de 1 T, en GHz ?</p>
+<p class="quiz__why">28 GHz × 1 = 28 GHz, dans le domaine des micro-ondes. C’est pourquoi les qubits de spin électronique sont pilotés par micro-ondes.</p>
+</div>

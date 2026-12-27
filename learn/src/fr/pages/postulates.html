@@ -1,0 +1,49 @@
+title: Les postulats
+lead: Toute la mécanique quantique découle de quelques règles. Les voici, chacune sous sa forme générale et sous la forme d’un ordinateur quantique.
+
+<p>Les manuels de physique énoncent les règles de la mécanique quantique sous forme de postulats : elles ne sont déduites de rien de plus profond, elles sont testées par chaque expérience. Les livres les comptent différemment ; en voici cinq.</p>
+
+<h2>1. Les états</h2>
+<p>L’état d’un système isolé est un vecteur unitaire |ψ⟩ d’un espace de Hilbert complexe. Des vecteurs qui ne diffèrent que par une phase globale, |ψ⟩ et e<sup>iθ</sup>|ψ⟩, décrivent le même état physique.</p>
+<p><b>Sur un ordinateur quantique :</b> l’état de n qubits est un vecteur de 2<sup>n</sup> amplitudes complexes dont les carrés des modules font un total de 1.</p>
+
+<h2>2. Les systèmes composés</h2>
+<p>L’espace des états d’un système formé de deux parties est le produit tensoriel de leurs espaces : 𝓗<sub>AB</sub> = 𝓗<sub>A</sub> ⊗ 𝓗<sub>B</sub>. Sa dimension est le produit des dimensions, elle croît donc exponentiellement avec le nombre de parties. La plupart de ses vecteurs ne sont pas des produits |a⟩ ⊗ |b⟩ : ils sont <a href="entanglement.html">intriqués</a>.</p>
+<p><b>Sur un ordinateur quantique :</b> deux qubits ont quatre amplitudes, pour 00, 01, 10 et 11 ; n qubits en ont 2<sup>n</sup> (<a href="tensor-product.html">Le produit tensoriel</a>).</p>
+
+<h2>3. L’évolution</h2>
+<p>Un système isolé évolue par un opérateur unitaire : |ψ(t)⟩ = U(t)|ψ(0)⟩. En temps continu, U est engendré par le hamiltonien via l’équation de Schrödinger, iħ d|ψ⟩/dt = H|ψ⟩.</p>
+<p><b>Sur un ordinateur quantique :</b> une porte est une matrice unitaire appliquée à l’état. Un circuit est un produit de telles matrices (<a href="evolution.html">L’évolution et le hamiltonien</a>).</p>
+
+<h2>4. La mesure</h2>
+<p>Une observable est un opérateur hermitien A = Σ a<sub>k</sub> P<sub>k</sub>, où P<sub>k</sub> projette sur les vecteurs propres de valeur propre a<sub>k</sub>. Mesurer A dans l’état |ψ⟩ donne le résultat a<sub>k</sub> avec la probabilité</p>
+<div class="eq">p(k) = ⟨ψ|P<sub>k</sub>|ψ⟩</div>
+<p>(la règle de Born), et laisse le système dans l’état P<sub>k</sub>|ψ⟩ / √p(k).</p>
+<p><b>Sur un ordinateur quantique :</b> mesurer un qubit dans la base de calcul donne 0 avec la probabilité |α|² et le laisse dans |0⟩, ou 1 avec la probabilité |β|² et le laisse dans |1⟩. Exécuter le circuit de nombreuses fois (les « tirs ») donne l’histogramme que vous voyez sous chaque circuit de ce livre (<a href="measurement.html">La mesure</a>).</p>
+
+<h2>5. Les particules identiques</h2>
+<p>L’état de plusieurs particules identiques est symétrique sous l’échange de deux particules (bosons : photons, atomes d’hélium 4) ou antisymétrique (fermions : électrons, protons, neutrons). L’antisymétrie donne le principe d’exclusion de Pauli : deux fermions ne peuvent pas partager un état.</p>
+<p><b>Sur un ordinateur quantique :</b> les qubits sont discernables, cette règle ne s’applique donc pas directement à eux. Elle compte quand un ordinateur quantique simule des électrons : transposer des fermions antisymétriques sur des qubits est le rôle de la transformation de Jordan–Wigner (<a href="fermion-mappings.html">Des électrons aux qubits</a>).</p>
+
+<h2>Ce que les postulats ne disent pas</h2>
+<p>Les postulats disent ce qui se passe lors d’une mesure, mais pas ce qu’est une mesure, ni où s’arrête l’évolution unitaire du postulat 3 et où commence le saut du postulat 4. C’est le <b>problème de la mesure</b>. Les interprétations de la mécanique quantique (Copenhague, mondes multiples, mécanique bohmienne, modèles d’effondrement, QBisme et d’autres) y répondent différemment, et jusqu’ici aucune expérience ne départage les principales, car elles font les mêmes prédictions. La théorie de la décohérence explique pourquoi le saut paraît soudain et irréversible pour les grands systèmes : le système mesuré s’intrique avec son environnement (<a href="noise.html">Le bruit et la correction d’erreurs</a>).</p>
+
+<div class="quiz" data-id="post-1" data-answer="2">
+<p>Deux états ne diffèrent que par une phase globale, |ψ⟩ et −|ψ⟩. Une mesure peut-elle les distinguer ?</p>
+<ol><li>Oui, une mesure dans la base X</li><li>Oui, par interférence avec un autre qubit</li><li>Non : c’est le même état physique</li></ol>
+<p class="quiz__why">Toutes les probabilités ⟨ψ|P|ψ⟩ sont inchangées par une phase globale. Seules les phases relatives entre composantes sont physiques.</p>
+</div>
+<div class="quiz" data-id="post-2" data-type="number" data-answer="32" data-tol="0">
+<p>Quelle est la dimension de l’espace des états de 5 qubits ?</p>
+<p class="quiz__why">2 × 2 × 2 × 2 × 2 = 2<sup>5</sup> = 32.</p>
+</div>
+<div class="quiz" data-id="post-3" data-answer="0">
+<p>Un qubit dans (|0⟩ + |1⟩)/√2 est mesuré et donne 1. Quel est son état juste après la mesure ?</p>
+<ol><li>|1⟩</li><li>(|0⟩ + |1⟩)/√2</li><li>|0⟩</li><li>(|0⟩ − |1⟩)/√2</li></ol>
+<p class="quiz__why">Par le postulat 4, l’état devient la projection normalisée sur le résultat : |1⟩. Une seconde mesure redonne 1.</p>
+</div>
+<div class="quiz" data-id="post-4" data-answer="1">
+<p>Quel postulat donne le principe d’exclusion de Pauli ?</p>
+<ol><li>L’évolution</li><li>Les particules identiques : les états de fermions sont antisymétriques</li><li>La mesure</li><li>Les systèmes composés</li></ol>
+<p class="quiz__why">Un état antisymétrique de deux fermions dans le même état à une particule est nul.</p>
+</div>
