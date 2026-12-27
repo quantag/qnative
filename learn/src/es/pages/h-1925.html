@@ -1,0 +1,45 @@
+title: Matrices y ondas: 1925 y 1926
+lead: En dieciocho meses, el remiendo de la antigua teoría cuántica fue sustituido por una teoría completa, hallada dos veces, en dos formas que no se parecían en nada.
+
+<h2>Heisenberg en Helgoland</h2>
+<p>En junio de 1925, Werner Heisenberg, de 23 años y con fiebre del heno, se fue a la isla de Helgoland, en el mar del Norte. Allí decidió construir una teoría solo a partir de magnitudes observables: las frecuencias e intensidades de las líneas espectrales, no las órbitas de los electrones que nadie puede ver. Cada línea pertenece a un par de estados, así que escribió la posición del electrón como una tabla de números con dos índices, x<sub>nm</sub>. Multiplicar dos de esas tablas exigía una regla extraña, y con ella el orden importaba: x·p no era p·x.</p>
+<p>De vuelta en Gotinga, Max Born reconoció en esas tablas <b>matrices</b>, entonces poco familiares para la mayoría de los físicos. Con Pascual Jordan encontró la regla central de la nueva teoría:</p>
+<div class="eq">x p − p x = iħ</div>
+<p>En noviembre de 1925, Born, Heisenberg y Jordan publicaron la <b>mecánica matricial</b> completa (el «artículo de los tres hombres»). Wolfgang Pauli la usó a principios de 1926 para deducir el espectro del hidrógeno, un cálculo difícil que convenció a los escépticos. En Cambridge, Paul Dirac leyó el artículo de Heisenberg y encontró de forma independiente la misma estructura, relacionando el conmutador con el corchete de Poisson de la mecánica clásica.</p>
+
+<h2>Pauli y el espín</h2>
+<p>1925 trajo otras dos piezas. Wolfgang Pauli enunció el <b>principio de exclusión</b>: dos electrones de un átomo no pueden estar en el mismo estado. Explicaba la estructura en capas de los átomos y la tabla periódica. Para que funcionara necesitaba un cuarto número cuántico con dos valores. En otoño de 1925, dos jóvenes físicos neerlandeses, George Uhlenbeck y Samuel Goudsmit, propusieron que se trataba de un momento angular intrínseco del electrón, el <b>espín</b>, con dos valores, arriba y abajo. El espín, el cúbit más natural de la naturaleza, ya se había visto sin entenderlo en el experimento de Otto Stern y Walther Gerlach de 1922 (módulo 2, <a href="experiments.html">Tres experimentos</a>).</p>
+
+<h2>La ecuación de Schrödinger</h2>
+<p>A Erwin Schrödinger, en Zúrich, no le gustaban las matrices abstractas. Tomándose en serio las ondas de materia de de Broglie, se preguntó qué ecuación obedece una onda así. En las vacaciones de Navidad de 1925, en un hotel de Arosa, la encontró, y la publicó en cuatro artículos en la primera mitad de 1926:</p>
+<div class="eq">iħ ∂ψ/∂t = H ψ</div>
+<p>Aquí ψ es la función de onda y H el operador de energía, el <b>hamiltoniano</b>. Para el átomo de hidrógeno, las ondas estacionarias que permite la ecuación tienen exactamente las energías de Bohr, sin postulados adicionales. Los físicos, que sabían resolver ecuaciones de onda, adoptaron la <b>mecánica ondulatoria</b> con alivio.</p>
+<p>Las dos teorías parecían completamente distintas: una con matrices de números y sin imagen, la otra con ondas suaves. En 1926, Schrödinger, y de forma independiente Carl Eckart, demostraron que son matemáticamente equivalentes. En lenguaje moderno, ambas describen un estado como un vector y un observable como un operador sobre ese espacio vectorial. Las matrices son lo que se obtiene al elegir una base, y así es como se describe un ordenador cuántico: el estado de n cúbits es un vector de 2<sup>n</sup> números complejos, y cada puerta es una matriz.</p>
+
+<div class="qsim" data-circuit="h 0; s 0; h 0" data-title="Las puertas son matrices, y su orden importa"></div>
+<p>Pruebe: <code>h 0; s 0; h 0</code> da 0 y 1 con la misma probabilidad. Ahora intercambie dos puertas para obtener <code>s 0; h 0; h 0</code>: el resultado es siempre 0. Las matrices no conmutan, como Heisenberg había encontrado para x y p.</p>
+
+<h2>Las probabilidades de Born</h2>
+<p>¿Qué es ψ? Schrödinger esperaba al principio que describiera el electrón extendido en una nube de carga. Fracasó: un paquete de ondas se extiende, pero los electrones llegan enteros, a un punto. En junio de 1926, Max Born, que estudiaba las colisiones, propuso en una nota a pie de página que el cuadrado de la función de onda da la <b>probabilidad</b> de encontrar la partícula:</p>
+<div class="eq">P(x) = |ψ(x)|²</div>
+<p>Es la regla de Born. Para un cúbit en el estado α|0⟩ + β|1⟩, dice: al medirlo, da 0 con probabilidad |α|² y 1 con probabilidad |β|². Cada histograma que dibuja un circuito de este libro es la regla de Born en acción. Born no recibió el premio Nobel por ello hasta 1954; Heisenberg recibió el de 1932, Schrödinger y Dirac el de 1933.</p>
+
+<div class="quiz" data-id="h1925-1" data-answer="2">
+<p>¿Qué reconoció Born en las tablas de números de Heisenberg?</p>
+<ol><li>Series de Fourier</li><li>Ecuaciones diferenciales</li><li>Matrices</li><li>Probabilidades</li></ol>
+<p class="quiz__why">La regla de multiplicación de las tablas de Heisenberg es la multiplicación de matrices, que no es conmutativa.</p>
+</div>
+<div class="quiz" data-id="h1925-2" data-type="number" data-answer="0.36" data-tol="0.01">
+<p>Un cúbit está en el estado 0,8|0⟩ + 0,6|1⟩. ¿Con qué probabilidad da 1 una medición?</p>
+<p class="quiz__why">Por la regla de Born, |0,6|² = 0,36. Las probabilidades 0,64 y 0,36 suman 1.</p>
+</div>
+<div class="quiz" data-id="h1925-3" data-answer="0">
+<p>¿Quién propuso que el electrón tiene espín?</p>
+<ol><li>Uhlenbeck y Goudsmit</li><li>Stern y Gerlach</li><li>Pauli</li><li>Dirac</li></ol>
+<p class="quiz__why">Uhlenbeck y Goudsmit propusieron el espín en 1925. Stern y Gerlach habían visto su efecto en 1922; Pauli se opuso al principio a la idea; Dirac lo dedujo de la relatividad en 1928.</p>
+</div>
+<div class="quiz" data-id="h1925-4" data-answer="1">
+<p>¿En qué sentido son la mecánica matricial y la mecánica ondulatoria la misma teoría?</p>
+<ol><li>Solo coinciden para el hidrógeno</li><li>Ambas describen los estados como vectores y los observables como operadores; difieren en la elección de la descripción</li><li>La mecánica ondulatoria es el límite clásico de la mecánica matricial</li></ol>
+<p class="quiz__why">Schrödinger y Eckart demostraron la equivalencia en 1926; von Neumann dio el marco común, el espacio de Hilbert, en 1932.</p>
+</div>

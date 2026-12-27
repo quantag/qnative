@@ -1,0 +1,60 @@
+title: El cúbit
+lead: Un bit vale 0 o 1. Un cúbit, el bit de un ordenador cuántico, puede ser más, pero cada vez que lo mira, muestra un 0 o un 1. Este capítulo da a un programa sus primeros cúbits.
+
+<h2 id="bits">Los bits</h2>
+<p>Todo en un ordenador corriente está hecho de bits. Un bit es un interruptor con dos posiciones, escritas 0 y 1. Ocho bits guardan una letra, millones guardan una foto. Un bit puede leerse tantas veces como se quiera, y leerlo no lo cambia.</p>
+<h2 id="qubits">Los cúbits</h2>
+<p>Un ordenador cuántico guarda la información en cúbits: diminutos sistemas físicos que obedecen la mecánica cuántica. En los ordenadores cuánticos de IBM, un cúbit es un circuito superconductor en un chip enfriado a una centésima de grado por encima del cero absoluto. Un cúbit tiene dos estados básicos, también llamados 0 y 1. Lo que lo hace especial es lo que pasa entre ellos, el tema de los capítulos siguientes. Aquí empezamos por lo que un cúbit tiene en común con un bit.</p>
+<h2 id="qubits-and-measure">QUBITS y MEASURE</h2>
+<pre class="baq">10 QUBITS 1
+20 MEASURE 0 INTO A
+30 PRINT "The qubit reads "; A</pre>
+<p><code>QUBITS 1</code> da al programa un cúbit. Los cúbits se numeran desde 0, así que este es el cúbit 0. Un cúbit nuevo está en el estado 0.</p>
+<p><code>MEASURE 0 INTO A</code> mira el cúbit 0 y pone lo que muestra, 0 o 1, en la variable ordinaria <code>A</code>. A partir de ahí, A es un número como cualquier otro: se puede mostrar, comparar y usar en cálculos.</p>
+<h2 id="x-the-not-gate">X: la puerta NOT</h2>
+<p>Las operaciones sobre cúbits se llaman <strong>puertas</strong>. La más sencilla es <code>X</code>: cambia 0 por 1 y 1 por 0, como el NO de la lógica corriente.</p>
+<pre class="baq">10 QUBITS 1
+20 X 0
+30 MEASURE 0 INTO A
+40 PRINT "After X the qubit reads "; A</pre>
+<p>Pruebe <code>X 0</code> dos veces, tres veces. Cada X lo invierte una vez más.</p>
+<h2 id="several-qubits">Varios cúbits</h2>
+<p><code>QUBITS 3</code> da los cúbits 0, 1 y 2. Cada puerta nombra el cúbit sobre el que actúa:</p>
+<pre class="baq">10 QUBITS 3
+20 X 0
+30 X 2
+40 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+50 PRINT A; B; C</pre>
+<p>El programa muestra 101. Un bucle también puede aplicar puertas, porque un número de cúbit puede ser cualquier expresión:</p>
+<pre class="baq">10 QUBITS 4
+20 FOR Q = 0 TO 3
+30 X Q
+40 NEXT
+50 FOR Q = 0 TO 3
+60 MEASURE Q INTO M
+70 PRINT M;
+80 NEXT</pre>
+<h2 id="looking-inside-show">Mirar dentro: SHOW</h2>
+<p>Un programa puede echar un vistazo a sus cúbits sin medirlos. Eso es imposible en un ordenador cuántico real, y justamente por eso un simulador es bueno para aprender. <code>SHOW 0</code> dibuja el cúbit 0 como una flecha en una esfera, la <a href="bloch-sphere.html">esfera de Bloch</a>. Arriba, en el polo norte, es 0. Abajo, en el polo sur, es 1.</p>
+<pre class="baq">10 QUBITS 1
+20 SHOW 0
+30 X 0
+40 SHOW 0</pre>
+<p>Bajo las esferas, el texto dice lo mismo con números: P(1) es la probabilidad de que una medición dé 1, y x, y, z indican hacia dónde apunta la flecha. <code>SHOW</code> sin número muestra como barras las probabilidades de cada combinación de todos los cúbits.</p>
+<h2 id="so-far-nothing-quantum">Hasta aquí, nada cuántico</h2>
+<p>Todo este capítulo podría hacerse con bits corrientes. Un cúbit que solo vale 0 o 1 no es más que un bit. El capítulo siguiente coloca la flecha en algún lugar entre los polos, y ahí empieza el cálculo cuántico.</p>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq5-1" data-answer="1" data-type="number" data-tol="0">
+<p>Un programa aplica <code>X 0</code> tres veces a un cúbit nuevo y luego lo mide. ¿Qué lee?</p>
+<p class="quiz__why">0, y luego 1, 0, 1: un número impar de inversiones da 1.</p>
+</div>
+<div class="quiz" data-id="bq5-2" data-answer="2">
+<p>Un programa contiene <code>QUBITS 2</code>. ¿Qué línea es un error?</p>
+<ol><li><code>X 0</code></li><li><code>X 1</code></li><li><code>X 2</code></li></ol>
+<p class="quiz__why">Dos cúbits se numeran 0 y 1. BASIQ se detiene con «qubits are numbered 0 to 1».</p>
+</div>
+<div class="quiz" data-id="bq5-3" data-answer="1">
+<p>¿Hacia dónde apunta la flecha de SHOW para un cúbit en el estado 1?</p>
+<ol><li>Arriba, hacia el polo norte</li><li>Abajo, hacia el polo sur</li><li>De lado, hacia el ecuador</li></ol>
+<p class="quiz__why">0 es el polo norte y 1 el polo sur de la esfera de Bloch.</p>
+</div>

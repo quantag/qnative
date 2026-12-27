@@ -1,0 +1,36 @@
+title: El cúbit
+lead: Un bit vale 0 o 1. Un cúbit se describe con dos números, y esos dos números deciden con qué frecuencia leerá 0 y con qué frecuencia 1.
+
+<h2><span class="level level--1">1 minuto</span>Dos números, una respuesta</h2>
+<p>Un bit clásico es como una moneda sobre la mesa: cara o cruz. Un cúbit se parece más a una flecha que puede apuntar en cualquier dirección.
+Cuando lo mide, sigue obteniendo solo 0 o 1. La dirección de la flecha decide las probabilidades.</p>
+<p>Mueva el primer control deslizante. Arriba el cúbit siempre da 0, abajo siempre 1, y en medio es cuestión de azar.</p>
+<div class="bloch-widget" data-gates="x h" data-measure="1" data-title="Un cúbit que puede girar y medir"></div>
+<p>Aquí ya se ven dos cosas. Primero, el mismo estado da respuestas distintas en intentos distintos. Segundo, después de medir,
+la flecha salta a la respuesta obtenida: medir cambia el cúbit.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>Amplitudes</h2>
+<p>El estado de un cúbit es un vector de dos números complejos, llamados amplitudes:</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩ = (( α; β ))</div>
+<p>Aquí <span class="math">|0⟩ = (1, 0)</span> y <span class="math">|1⟩ = (0, 1)</span> son los dos estados que se leen como 0 y como 1.
+Las probabilidades son los cuadrados de los módulos de las amplitudes, y suman uno:</p>
+<div class="eq">P(0) = |α|²,   P(1) = |β|²,   |α|² + |β|² = 1</div>
+<p>Por ejemplo, <span class="math">α = β = 1/√2 ≈ 0,707</span> da 0 y 1 la mitad de las veces cada uno. Este estado se escribe <span class="math">|+⟩</span>.</p>
+<p>Las amplitudes no son probabilidades. Pueden ser negativas o complejas, y de eso se trata precisamente: dos caminos hacia la misma respuesta pueden sumarse
+o anularse. <span class="math">|+⟩ = (|0⟩ + |1⟩)/√2</span> y <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span> dan los mismos recuentos 50/50,
+y sin embargo son estados distintos, y la puerta H los distingue: convierte el primero en un 0 seguro y el segundo en un 1 seguro.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Ejecutar aquí: dos veces H vuelve a 0, porque los caminos hacia 1 se anulan"></div>
+
+<h2><span class="level level--3">Pro</span>Lo que añade un cúbit físico</h2>
+<ul>
+  <li><b>La fase global no existe físicamente.</b> Multiplicar ambas amplitudes por el mismo <span class="math">e<sup>iγ</sup></span> no cambia ninguna medición.
+  Eso deja dos números reales para un cúbit, y por eso cabe en una esfera (<a href="bloch-sphere.html">lección siguiente</a>).</li>
+  <li><b>Un cúbit real olvida.</b> La relajación de energía (tiempo T1) lo arrastra hacia |0⟩, el desfase (tiempo T2) revuelve la fase entre α y β.
+  En los dispositivos superconductores actuales estos tiempos son del orden de cien microsegundos, y un circuito tiene que terminar mucho antes.</li>
+  <li><b>Un cúbit ruidoso no es un vector.</b> Se describe con una matriz densidad, y su flecha es más corta que 1. La imagen vectorial de esta lección es el caso ideal.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>En Excel, un cúbit girado por H y leído 1000 veces:</p>
+<pre><code>=QCOUNTS("h 0", 1000)</code></pre>
+<p>Obtiene dos filas, los resultados 0 y 1 con unos 500 cada uno. Vea <a href="https://docs.qnative.site/functions/qcounts.html">QCOUNTS</a> (en inglés) para la misma llamada en SQL y JavaScript.</p></div>

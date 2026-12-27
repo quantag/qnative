@@ -1,0 +1,27 @@
+title: Dado cuántico
+lead: Un dado cuyo número no existe antes de medirlo.
+
+<div class="game-die"></div>
+
+<h2>Cómo funciona</h2>
+<p>Una puerta de Hadamard pone un cúbit en el estado (|0⟩ + |1⟩)/√2: al medirlo, da 0 o 1 con probabilidad ½ cada uno. Tres cúbits así dan un número de 0 a 7, cada uno con probabilidad ⅛. Un dado tiene seis caras, así que los resultados 6 y 7 se descartan, y los cúbits se preparan y se miden de nuevo. Lo que queda es un dado equilibrado.</p>
+<p>Este azar es de otra naturaleza que los números aleatorios de un ordenador. El generador de un ordenador es una fórmula: con el mismo valor inicial, da la misma secuencia. Antes de medir un cúbit en superposición, la mecánica cuántica dice que ningún valor oculto decide el resultado. Es lo que demostraron los experimentos sobre la <a href="h-epr-bell.html">desigualdad de Bell</a>. En esta página, los dados los lanza el simulador, que usa los números aleatorios de su navegador; en un ordenador cuántico, vienen de los cúbits.</p>
+
+<h2>La versión para dos jugadores</h2>
+<p>En dos Flipper Zero, un jugador lanza el dado y el otro lo mide. Los tres cúbits del dado se <a href="teleportation.html">teletransportan</a> a tres cúbits del otro lado: nueve cúbits en línea en un solo chip de IBM, el circuito dibujado bajo el dado. Un trabajo de IBM de 100 ejecuciones da 100 lanzamientos. El primer Flipper, con una placa WiFi, ejecuta el trabajo; los bits de medición van al segundo Flipper por radio.</p>
+
+<div class="run">
+<h3>Jugar en dos Flipper Zero</h3>
+<p>La aplicación QuantGames juega este dado entre dos Flipper Zero: el Flipper de Alice teletransporta el dado, y sus seis bits van al Flipper de Bob por radio. Con una placa WiFi, el circuito se ejecuta en IBM Quantum. Las pantallas, los pasos de instalación y cómo jugar están en la documentación: <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a> (en inglés)</p>
+<p>Sin Flipper: <a href="https://docs.qnative.site/quantgames/">QuantGames en el navegador</a> muestra las dos pantallas de Flipper una al lado de otra.</p>
+</div>
+
+<div class="quiz" data-id="gd-1" data-type="number" data-answer="0.75" data-tol="0.001">
+<p>Se miden tres cúbits y se descartan los resultados 6 y 7. ¿Qué fracción de las preparaciones da un lanzamiento válido? Escríbala en forma decimal.</p>
+<p class="quiz__why">Se conservan 6 de los 8 resultados: 6/8 = 0,75. De media, un lanzamiento necesita 8/6 ≈ 1,33 preparaciones.</p>
+</div>
+<div class="quiz" data-id="gd-2" data-answer="0">
+<p>¿Qué puerta pone un cúbit en |0⟩ en una superposición igual de 0 y 1?</p>
+<ol><li>H</li><li>X</li><li>Z</li><li>CX</li></ol>
+<p class="quiz__why">H lleva |0⟩ a (|0⟩ + |1⟩)/√2. X intercambia 0 y 1, Z cambia un signo, y CX necesita dos cúbits.</p>
+</div>

@@ -1,0 +1,68 @@
+title: La superposición y RUN
+lead: La puerta de Hadamard H pone un cúbit en una superposición de 0 y 1: una moneda que gira en el aire. Una medición la hace caer, y RUN cuenta cómo cae a lo largo de muchas ejecuciones.
+
+<h2 id="h-a-coin-in-the-air">H: una moneda en el aire</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C</pre>
+<p>Después de <code>H 0</code>, la flecha de la esfera de Bloch apunta hacia el ecuador, a medio camino entre 0 y 1. El texto indica P(1) = 0.5: una medición da 1 con probabilidad un medio. Ejecute el programa varias veces: a veces muestra 0, a veces 1.</p>
+<p>El cúbit no es en secreto 0 o en secreto 1 antes de la medición, como lo sería una moneda bajo un cubilete. La mecánica cuántica dice que el resultado solo se decide en el momento en que se mide el cúbit. Experimentos realizados desde los años setenta, premiados con el <a href="h-epr-bell.html">premio Nobel de Física de 2022</a>, lo han confirmado.</p>
+<h2 id="run-many-runs-at-once">RUN: muchas ejecuciones de una vez</h2>
+<p>Pulsar mil veces Run sería pesado. La instrucción <code>RUN</code> lo hace por usted:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+50 RUN 1000 TIMES</pre>
+<p><code>RUN 1000 TIMES</code> ejecuta todas las líneas anteriores 1000 veces, cada vez desde el principio, con cúbits nuevos y todas las variables a 0. No muestra cada ejecución. Reúne lo que cada ejecución ha mostrado y enseña cuántas veces salió cada resultado, el más frecuente primero, por ejemplo:</p>
+<pre class="out">1000 runs on the simulator:
+   511 x  Tails
+   489 x  Heads</pre>
+<p>Los números se acercan a 500 pero rara vez son exactamente 500, igual que 1000 monedas reales rara vez dan exactamente 500 caras. Una ejecución se llama un <strong>disparo</strong> (en inglés, shot). Los ordenadores cuánticos siempre se usan así: un programa hace muchos disparos, y la respuesta está en los recuentos.</p>
+<p>Las reglas de RUN: va solo en su línea, aparece como mucho una vez en un programa, y las líneas que lo siguen se ejecutan una vez, después de la tabla. <code>RUN</code> sin número hace 1000 disparos.</p>
+<h2 id="interference-h-twice">La interferencia: H dos veces</h2>
+<p>Si H fuera lanzar una moneda, dos H seguidas serían dos lanzamientos, y el resultado seguiría siendo aleatorio. Pruebe:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 H 0
+50 SHOW 0
+60 MEASURE 0 INTO C
+70 PRINT C
+80 RUN 1000 TIMES</pre>
+<p>Los 1000 disparos dan todos 0. La segunda H deshace la primera. Una superposición no es «0 o 1, no se sabe cuál». Es un estado con su propia dirección, y dos H devuelven la flecha al polo norte. En el lenguaje de las ondas, los dos caminos hacia 1 se anulan y los dos caminos hacia 0 se suman. Es la <strong>interferencia</strong>, y todo algoritmo cuántico la usa.</p>
+<h2 id="measuring-changes-the-qubit">Medir cambia el cúbit</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 H 0
+50 MEASURE 0 INTO B
+60 PRINT B
+70 RUN 1000 TIMES</pre>
+<p>Esta vez, el resultado de la segunda medición vuelve a ser aleatorio. La medición de la línea 30 hizo caer la moneda, y la interferencia de las dos H desapareció. Medir un cúbit no es solo leerlo: es cambiarlo. Borre la línea 30 y vuelva a ejecutar para comparar.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Escriba un programa con tres cúbits, cada uno puesto en superposición con H y medido, que muestre los tres resultados como un número de 0 a 7 (A * 4 + B * 2 + C) y se ejecute 800 veces. ¿Cuántas veces más o menos debería salir cada número?</p>
+<details class="answer"><summary>Una solución</summary>
+<pre class="baq">10 QUBITS 3
+20 H 0 : H 1 : H 2
+30 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+40 PRINT A * 4 + B * 2 + C
+50 RUN 800 TIMES</pre>
+<p>Cada uno de los 8 números sale unas 100 veces. Es un dado cuántico de ocho caras. El juego del <a href="game-die.html">dado cuántico</a> lo convierte en un dado de seis caras.</p>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq6-1" data-answer="0.5" data-type="number" data-tol="0.001">
+<p>Después de <code>H 0</code> sobre un cúbit nuevo, ¿cuál es la probabilidad de medir 1? Escríbala en forma decimal.</p>
+<p class="quiz__why">H coloca el cúbit en el ecuador de la esfera de Bloch: 0 y 1, cada uno con probabilidad 0,5.</p>
+</div>
+<div class="quiz" data-id="bq6-2" data-answer="0" data-type="number" data-tol="0">
+<p>Un programa aplica <code>H 0</code> dos veces a un cúbit nuevo y lo mide con RUN 1000 TIMES. ¿Cuántos disparos dan 1?</p>
+<p class="quiz__why">La segunda H deshace la primera: el cúbit ha vuelto a 0 y cada disparo lee 0.</p>
+</div>
+<div class="quiz" data-id="bq6-3" data-answer="1">
+<p>¿Qué muestra <code>RUN 1000 TIMES</code>?</p>
+<ol><li>La salida de cada una de las 1000 ejecuciones</li><li>Cuántas veces apareció cada salida distinta</li><li>Solo la salida de la última ejecución</li></ol>
+<p class="quiz__why">RUN reúne lo que mostró cada disparo y cuenta los distintos resultados.</p>
+</div>

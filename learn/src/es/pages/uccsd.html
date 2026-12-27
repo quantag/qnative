@@ -1,0 +1,55 @@
+title: El ansatz UCCSD
+lead: Para hallar la energía de una molécula con VQE hace falta un circuito capaz de preparar su estado fundamental. UCCSD construye ese circuito a partir de la química: partir de Hartree-Fock y dejar que los electrones salten a orbitales vacíos.
+
+<h2>La idea</h2>
+<p>El estado de <a href="hartree-fock.html">Hartree-Fock</a> es una buena primera aproximación, y es trivial de preparar: una puerta X en cada cúbit de un espín-orbital ocupado. El estado fundamental verdadero le añade pequeñas cantidades de otras configuraciones, en las que algunos electrones han subido:</p>
+<ul>
+  <li>una <b>excitación simple</b> mueve un electrón de un orbital ocupado i a un orbital vacío a;</li>
+  <li>una <b>excitación doble</b> mueve dos electrones a la vez, de i, j a a, b.</li>
+</ul>
+<p>Las dobles llevan la mayor parte de la correlación, porque la repulsión actúa entre pares. Las simples permiten que los orbitales se ajusten.</p>
+
+<h2>Coupled cluster unitario</h2>
+<p>Reúna todas las excitaciones en un operador, cada una con su propia amplitud θ:</p>
+<div class="eq">T = Σ θ<sub>ia</sub> a<sub>a</sub>†a<sub>i</sub> + Σ θ<sub>ijab</sub> a<sub>a</sub>†a<sub>b</sub>†a<sub>j</sub>a<sub>i</sub></div>
+<p>El coupled cluster clásico aplica e<sup>T</sup>, que no es unitario y por tanto no puede ser un circuito. La versión unitaria usa</p>
+<div class="eq">|ψ(θ)⟩ = e<sup>T − T†</sup> |Hartree-Fock⟩</div>
+<p>T − T† es antihermítico, así que su exponencial es <a href="eigenvalues.html">unitaria</a>. Con simples y dobles esto es <b>UCCSD</b>. Con todos los θ a cero el circuito no hace nada y el estado es el propio Hartree-Fock, lo que convierte el cero en un punto de partida natural para el optimizador.</p>
+
+<h2>Del operador a las puertas</h2>
+<p>Tras la <a href="fermion-mappings.html">correspondencia con cúbits</a>, cada excitación se convierte en una suma de cadenas de Pauli: 2 para una simple y 8 para una doble en Jordan-Wigner. La exponencial de la suma se aproxima por el producto de las exponenciales de sus partes, un paso de la fórmula de Trotter. Cada parte es una <b>rotación de Pauli</b></p>
+<div class="eq">e<sup>−iθP/2</sup>,   P una cadena de Pauli como X₃X₂X₁Y₀</div>
+<p>y una rotación de Pauli sobre k cúbits se compila en un <code>rz</code> entre dos escaleras de k − 1 puertas CX, con puertas de un cúbit que convierten X e Y en Z.</p>
+<p>Para H₂ en STO-3G: 4 cúbits, 2 simples y 1 doble, así que 3 parámetros y 2 + 2 + 8 = 12 rotaciones de Pauli. Por simetría las dos simples resultan ser cero, y un solo número, la amplitud de la doble, lleva toda la energía de correlación.</p>
+
+<h2>Cómo crece</h2>
+<table class="data">
+  <tr><th>molécula, STO-3G</th><th>cúbits</th><th>parámetros UCCSD</th></tr>
+  <tr><td>H₂</td><td>4</td><td>3</td></tr>
+  <tr><td>LiH</td><td>12</td><td>92</td></tr>
+  <tr><td>agua, 4 electrones en 4 orbitales</td><td>8</td><td>26</td></tr>
+</table>
+<p>El número de dobles crece como (ocupados)² × (vacíos)², y cada una son varias rotaciones de muchos cúbits. Ya para moléculas pequeñas el circuito tiene miles de puertas de dos cúbits, más de las que los dispositivos actuales pueden ejecutar con una señal útil. En simuladores y para aprender es el estándar.</p>
+
+<h2>Alternativas</h2>
+<ul>
+  <li><b>Ansätze eficientes para el hardware</b>: capas de rotaciones y puertas de entrelazamiento nativas sin química dentro. Poco profundos, pero el optimizador puede perderse y no se conservan las simetrías.</li>
+  <li><b>ADAPT-VQE</b>: hace crecer el ansatz una excitación cada vez, añadiendo siempre la que más baja la energía. Circuitos mucho más cortos para la misma precisión, a cambio de más mediciones.</li>
+  <li><b>Estimación de fase</b> (<a href="fourier.html">lección 6.4</a>): sin ansatz alguno, pero necesita una máquina tolerante a fallos.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p><a href="https://docs.qnative.site/functions/quccsd.html">QUCCSD</a> (en inglés) devuelve el ansatz como filas: las puertas X del estado de Hartree-Fock y luego las excitaciones como rotaciones de Pauli con sus parámetros. Sus argumentos son los electrones y los orbitales, y la misma correspondencia que la del hamiltoniano:</p>
+<pre><code>=QUCCSD(2, 2)                 hydrogen: 2 electrons in 2 orbitals
+=QUCCSD(2, 2, "parity")       for a Hamiltonian in the parity mapping
+=QUCCSD(4, 4, , , "d")        doubles only</code></pre></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cómo se prepara el estado de Hartree-Fock de H₂ en 4 cúbits en Jordan-Wigner, con los orbitales de espín arriba primero?
+    <details class="answer"><summary>Respuesta</summary><code>x 0; x 2</code>.</details></li>
+  <li>¿Por qué e<sup>T − T†</sup> y no e<sup>T</sup>?
+    <details class="answer"><summary>Respuesta</summary>Un circuito es una unitaria. e<sup>T</sup> no es unitario; la exponencial de un operador antihermítico sí lo es.</details></li>
+  <li>Una rotación de Pauli actúa sobre 4 cúbits. ¿Cuántas puertas CX necesita su circuito estándar?
+    <details class="answer"><summary>Respuesta</summary>Seis: una escalera de 3 antes del rz y 3 después.</details></li>
+</ol>

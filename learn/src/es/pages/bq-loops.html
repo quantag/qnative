@@ -1,0 +1,75 @@
+title: Bucles y azar
+lead: A los ordenadores se les da bien hacer lo mismo muchas veces. FOR repite un bloque de líneas, GOTO salta, y RND introduce el azar en un programa.
+
+<h2 id="for--next">FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> pone I a 1 y ejecuta las líneas hasta <code>NEXT</code>. Al llegar a NEXT, I aumenta en 1 y las líneas se ejecutan de nuevo, hasta que I haya valido 5. La variable después de NEXT puede omitirse.</p>
+<p><code>STEP</code> cambia cuánto aumenta I, incluso hacia atrás:</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p>Un <code>PRINT</code> sin nada detrás termina la línea.</p>
+<h2 id="adding-up">Hacer una suma</h2>
+<p>Un bucle y una variable juntos hacen sumas. Este programa suma los números del 1 al 100, la suma que el joven Carl Friedrich Gauss habría hallado de cabeza:</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+<h2 id="goto-and-end">GOTO y END</h2>
+<p><code>GOTO 20</code> salta a la línea 20 y sigue desde allí. Para eso existen los números de línea. Junto con un IF, GOTO hace un bucle que se repite hasta que ocurre algo:</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> detiene el programa. <code>IF N &lt; 100 THEN 20</code> es una forma corta de <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>Un GOTO hacia atrás sin salida se repite para siempre: <code>10 GOTO 10</code>. En el editor, <strong>Stop</strong> detiene un programa así.</p>
+<h2 id="chance-rnd">El azar: RND</h2>
+<p><code>RND(6)</code> es un número entero del 1 al 6, como un dado. <code>RND</code> solo es un número entre 0 y 1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>Ejecútelo varias veces: los números cambian. No son realmente aleatorios. El ordenador los calcula con una fórmula a partir de un valor inicial, así que el mismo valor inicial volvería a dar los mismos números. En el capítulo 6 encontrará un azar de otra naturaleza.</p>
+<h2 id="a-game-guess-the-number">Un juego: adivine el número</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>Todo lo que contienen los cuatro primeros capítulos está aquí: variables, INPUT, IF, GOTO y RND. Con una estrategia inteligente, partiendo cada vez por la mitad lo que queda, nunca necesita más de 7 intentos. (Higher significa «mayor», Lower «menor».)</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Escriba un programa que lance dos dados 10 veces y muestre cada pareja y su suma. Después haga que cuente cuántas veces la suma fue 7.</p>
+<details class="answer"><summary>Una solución</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq4-1" data-answer="4" data-type="number" data-tol="0">
+<p>¿Por cuántos números pasa <code>FOR K = 1 TO 10 STEP 3</code>?</p>
+<p class="quiz__why">K vale 1, 4, 7 y 10: cuatro números. El siguiente, 13, supera 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-answer="5050" data-type="number" data-tol="0">
+<p>¿Qué suma muestra el programa «Hacer una suma»?</p>
+<p class="quiz__why">1 + 100, 2 + 99, ... forman 50 parejas de 101: 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>¿Por qué RND no es realmente aleatorio?</p>
+<ol><li>Se calcula con una fórmula a partir de un valor inicial</li><li>Solo da números enteros</li><li>Es el mismo en todos los programas</li></ol>
+<p class="quiz__why">Los números aleatorios de un ordenador salen de una fórmula: con el mismo valor inicial, la misma secuencia. Parecen aleatorios, lo que basta para los juegos.</p>
+</div>

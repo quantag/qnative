@@ -1,0 +1,77 @@
+title: Decidir con IF
+lead: Un programa se vuelve interesante cuando hace cosas distintas según la situación. IF ... THEN ... ELSE (si ... entonces ... si no) es su manera de decidir.
+
+<h2 id="if--then">IF ... THEN</h2>
+<pre class="baq">10 INPUT "What is the temperature outside"; T
+20 IF T &lt; 0 THEN PRINT "It is freezing. Take gloves."
+30 IF T &gt;= 25 THEN PRINT "Summer! Take water."
+40 PRINT "Have a nice day."</pre>
+<p>Después de <code>IF</code> viene una <strong>condición</strong>, algo que es verdadero o falso. Cuando es verdadera, se ejecutan las instrucciones que siguen a <code>THEN</code>. Cuando es falsa, el programa continúa en la línea siguiente. La línea 40 se ejecuta en cualquier caso.</p>
+<p>Las comparaciones son:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Se escribe</th>
+<th>Significa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td>igual</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code></td>
+<td>distinto</td>
+</tr>
+<tr>
+<td><code>&lt;</code> y <code>&gt;</code></td>
+<td>menor que, mayor que</td>
+</tr>
+<tr>
+<td><code>&lt;=</code> y <code>&gt;=</code></td>
+<td>menor o igual, mayor o igual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="else-one-or-the-other">ELSE: lo uno o lo otro</h2>
+<pre class="baq">10 INPUT "Give me a whole number"; N
+20 IF N MOD 2 = 0 THEN PRINT N; " is even" ELSE PRINT N; " is odd"</pre>
+<p>Con <code>ELSE</code> se ejecuta exactamente una de las dos partes. El IF completo, con THEN y ELSE, se escribe en una sola línea.</p>
+<h2 id="several-statements-after-then">Varias instrucciones después de THEN</h2>
+<p>Los dos puntos <code>:</code> ponen varias instrucciones en una línea. Después de THEN se ejecutan todas, o ninguna:</p>
+<pre class="baq">10 INPUT "Password (a number)"; P
+20 IF P = 1234 THEN PRINT "Welcome!" : PRINT "You have 3 new messages." ELSE PRINT "Wrong password."</pre>
+<h2 id="and-or-not">AND, OR, NOT</h2>
+<p>Las condiciones pueden combinarse. <code>AND</code> (y) es verdadero cuando las dos partes lo son, <code>OR</code> (o) cuando al menos una lo es, y <code>NOT</code> (no) convierte lo verdadero en falso y al revés.</p>
+<pre class="baq">10 INPUT "Your age"; AGE
+20 IF AGE &gt;= 13 AND AGE &lt;= 19 THEN PRINT "You are a teenager."
+30 IF AGE &lt; 6 OR AGE &gt;= 65 THEN PRINT "Free entry to the museum."
+40 IF NOT (AGE = 18) THEN PRINT "Not eighteen."</pre>
+<h2 id="a-secret-true-is-1">Un secreto: verdadero vale 1</h2>
+<p>Para el ordenador, una condición es un número: 1 para verdadero y 0 para falso. Se puede mostrar:</p>
+<pre class="baq">10 PRINT 5 &gt; 3
+20 PRINT 5 &lt; 3</pre>
+<p>Será útil más adelante, cuando los cúbits medidos den 0 y 1.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Escriba un programa que pida una nota de examen de 0 a 100 y muestre «passed» (aprobado) cuando sea 50 o más, y «try again» (inténtelo de nuevo) en caso contrario. Después añada: cuando la nota sea 90 o más, muestra también «excellent».</p>
+<details class="answer"><summary>Una solución</summary>
+<pre class="baq">10 INPUT "Score"; S
+20 IF S &gt;= 50 THEN PRINT "passed" ELSE PRINT "try again"
+30 IF S &gt;= 90 THEN PRINT "excellent"</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq3-1" data-answer="1">
+<p>N vale 7. ¿Qué línea muestra algo?</p>
+<ol><li><code>IF N &gt; 7 THEN PRINT "yes"</code></li><li><code>IF N &gt;= 7 THEN PRINT "yes"</code></li><li><code>IF N &lt;&gt; 7 THEN PRINT "yes"</code></li></ol>
+<p class="quiz__why">7 no es mayor que 7, pero sí mayor o igual que 7. <code>&lt;&gt;</code> significa «distinto», lo que es falso para 7.</p>
+</div>
+<div class="quiz" data-id="bq3-2" data-answer="0" data-type="number" data-tol="0">
+<p>¿Qué muestra <code>PRINT 2 &gt; 3 OR 1 &gt; 2</code>?</p>
+<p class="quiz__why">Las dos comparaciones son falsas, así que OR también es falso, y falso se muestra como 0.</p>
+</div>
+<div class="quiz" data-id="bq3-3" data-answer="2">
+<p>A vale 1 y B vale 0. ¿Qué condición es verdadera?</p>
+<ol><li><code>A = 1 AND B = 1</code></li><li><code>A = 0 OR B = 1</code></li><li><code>A = 1 AND NOT (B = 1)</code></li></ol>
+<p class="quiz__why">A = 1 es verdadero y B = 1 es falso, así que NOT (B = 1) es verdadero, y verdadero AND verdadero es verdadero.</p>
+</div>

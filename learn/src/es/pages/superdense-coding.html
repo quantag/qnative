@@ -1,0 +1,37 @@
+title: La codificación superdensa
+lead: La imagen especular de la teletransportación: con un par de Bell compartido, un cúbit lleva dos bits clásicos.
+
+<h2>La tarea</h2>
+<p>Medir un cúbit da un bit, así que parece que un cúbit puede llevar un bit y no más. Es cierto para un cúbit aislado. Si Alice y Bob comparten de antemano un <a href="bell.html">par de Bell</a>, Alice puede enviar a Bob dos bits enviándole un solo cúbit.</p>
+
+<h2>El protocolo</h2>
+<ol>
+  <li><b>Compartir.</b> <code>h 0; cx 0 1</code>. Alice se queda con el cúbit 0, Bob con el cúbit 1.</li>
+  <li><b>Codificar.</b> Alice aplica a su cúbit una de cuatro operaciones, según los dos bits que quiere enviar:
+    <table class="data">
+      <tr><th>mensaje</th><td>00</td><td>01</td><td>10</td><td>11</td></tr>
+      <tr><th>Alice aplica</th><td>nada</td><td><code>z 0</code></td><td><code>x 0</code></td><td><code>x 0; z 0</code></td></tr>
+    </table></li>
+  <li><b>Enviar.</b> Envía su cúbit a Bob. Ahora él tiene los dos.</li>
+  <li><b>Decodificar.</b> Bob deshace el circuito de Bell, <code>cx 0 1; h 0</code>, y mide. El resultado es el mensaje.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 0; cx 0 1; h 0" data-title="Ejecutar aquí: Alice envía 10. Sustituya 'x 0' por 'z 0', por ambas, o bórrela"></div>
+
+<h2>Por qué funciona</h2>
+<p>Las cuatro operaciones de Alice convierten el par compartido en los cuatro <b>estados de Bell</b>:</p>
+<div class="eq">(|00⟩ + |11⟩)/√2,  (|00⟩ − |11⟩)/√2,  (|01⟩ + |10⟩)/√2,  (|01⟩ − |10⟩)/√2</div>
+<p>Estos cuatro son ortogonales entre sí, así que una medición puede distinguirlos con certeza. Pero tiene que ser una medición sobre los dos cúbits juntos. Es lo que hacen las dos puertas de Bob: llevan los cuatro estados de Bell a 00, 01, 10 y 11.</p>
+<p>Lo notable es que Alice solo tocó su propio cúbit y aun así llevó el par entre cuatro estados perfectamente distinguibles. Quien intercepte solo su cúbit no aprende nada: por sí solo es un bit aleatorio en los cuatro casos.</p>
+
+<h2>Lo que muestra</h2>
+<p>El entrelazamiento es un recurso que se puede almacenar y gastar. Un par compartido más un cúbit enviado compran dos bits. En la <a href="teleportation.html">teletransportación</a>, un par compartido más dos bits enviados compran un cúbit. Ninguno de los dos envía información más rápido que la luz, porque siempre tiene que viajar algo.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Sin un par compartido, ¿cuántos bits puede enviar Alice con un cúbit?
+    <details class="answer"><summary>Respuesta</summary>Uno. Este límite se conoce como cota de Holevo.</details></li>
+  <li>Una espía mide el cúbit de Alice por el camino. ¿Qué ve?
+    <details class="answer"><summary>Respuesta</summary>0 o 1 con igual probabilidad para cada mensaje. El mensaje está en las correlaciones entre los dos cúbits.</details></li>
+  <li>¿Qué estado de Bell prepara <code>h 0; cx 0 1; z 0</code>?
+    <details class="answer"><summary>Respuesta</summary>(|00⟩ − |11⟩)/√2: Z cambia el signo de la parte en la que el cúbit 0 vale 1.</details></li>
+</ol>

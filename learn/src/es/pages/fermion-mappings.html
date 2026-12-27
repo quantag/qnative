@@ -1,0 +1,52 @@
+title: De los electrones a los cúbits
+lead: Los electrones obedecen una regla de signos que los cúbits no siguen. Una correspondencia traduce el hamiltoniano electrónico a cadenas de Pauli conservando esa regla. Jordan-Wigner es la más sencilla, y la de paridad y la de Bravyi-Kitaev son variantes con costes distintos.
+
+<h2>Números de ocupación</h2>
+<p>Con los orbitales fijados, un estado de los electrones se describe diciendo qué espín-orbitales están ocupados. Es un bit por cada espín-orbital, así que un cúbit por cada uno: 1 para ocupado, 0 para vacío.</p>
+{{fig:occupation|El estado de Hartree-Fock de H₂ en la base más pequeña: los dos electrones en el orbital más bajo, uno con cada espín. En el orden que usa QNative, primero los orbitales de espín arriba, los cúbits 0 y 2 valen 1.}}
+
+<h2>Crear y quitar electrones</h2>
+<p>El hamiltoniano se escribe con dos tipos de operadores para cada espín-orbital p: <span class="math">a<sub>p</sub>†</span> pone un electrón en él y <span class="math">a<sub>p</sub></span> lo quita. En este lenguaje</p>
+<div class="eq">H = Σ h<sub>pq</sub> a<sub>p</sub>†a<sub>q</sub> + ½ Σ h<sub>pqrs</sub> a<sub>p</sub>†a<sub>q</sub>†a<sub>r</sub>a<sub>s</sub> + constante</div>
+<p>Los números h son las integrales de la <a href="hartree-fock.html">lección anterior</a>. La primera suma mueve un electrón del orbital q al p, la segunda mueve dos a la vez: es la repulsión.</p>
+<p>La regla de signos fermiónica está en cómo se combinan estos operadores: intercambiar dos de ellos sobre orbitales distintos da un signo menos, <span class="math">a<sub>p</sub>a<sub>q</sub> = −a<sub>q</sub>a<sub>p</sub></span>. Los operadores sobre cúbits distintos simplemente conmutan. La correspondencia tiene que arreglar eso.</p>
+
+<h2>Jordan-Wigner</h2>
+<p>En un cúbit, la matriz que convierte |1⟩ en |0⟩ es <span class="math">(X + iY)/2</span>. La correspondencia de Jordan-Wigner la usa y añade una cadena de puertas Z en todos los cúbits anteriores:</p>
+<div class="eq">a<sub>p</sub> = Z₀ Z₁ … Z<sub>p−1</sub> · (X<sub>p</sub> + iY<sub>p</sub>)/2</div>
+<p>La cadena de Z cuenta los electrones de los orbitales anteriores a p y da −1 si su número es impar. Es exactamente el signo que recoge un electrón cuando se le hace pasar por delante de los demás.</p>
+<p>Sustituir en H convierte cada término en una suma de <b>cadenas de Pauli</b> con coeficientes reales. Para H₂ en STO-3G el resultado tiene 4 cúbits y 14 cadenas además de la constante, por ejemplo</p>
+<div class="eq">H = −0,0906 + 0,1722 Z₀ − 0,2258 Z₁ + 0,1209 Z₁Z₀ + … + 0,0452 X₃X₂X₁X₀ + …</div>
+<p><b>El coste.</b> Jordan-Wigner es sencilla, y la ocupación de un orbital es un cúbit. Pero las cadenas de Z pueden ser tan largas como todo el registro, lo que significa largas cadenas de puertas de dos cúbits.</p>
+
+<h2>Paridad y Bravyi-Kitaev</h2>
+<ul>
+  <li><b>Correspondencia de paridad.</b> El cúbit p guarda la paridad del número de electrones en los orbitales 0 a p en lugar de la ocupación de p. Las cadenas de Z desaparecen, y lo largo pasa a ser la actualización. Su beneficio práctico: el número de electrones de cada espín es fijo, así que dos cúbits contienen siempre valores conocidos y se pueden eliminar. H₂ necesita 2 cúbits en lugar de 4.</li>
+  <li><b>Bravyi-Kitaev.</b> Guarda una mezcla de ocupaciones y paridades en una disposición de árbol, de modo que cada operador toca solo unos log₂ n cúbits en lugar de n.</li>
+</ul>
+<p>Las tres describen la misma física y dan las mismas energías. Difieren en cuántas puertas necesitan los circuitos.</p>
+
+<h2>Reducción por simetría</h2>
+<p>Las moléculas tienen simetrías: el número de electrones, su espín, los planos de simetría de la geometría. Cada simetría fija el valor de alguna combinación de cúbits en el estado fundamental, y cada uno de esos cúbits se puede eliminar. Es la <b>reducción por simetría</b> (tapering). H₂ se reduce a un solo cúbit:</p>
+<div class="eq">H = −0,3211 + 0,7959 Z + 0,1809 X</div>
+<p>Ahora puede resolver la molécula de hidrógeno con las herramientas del módulo 1. El estado |1⟩ da −0,3211 − 0,7959 = −1,1170 Ha, la energía de Hartree-Fock. El valor propio más bajo es</p>
+<div class="eq">−0,3211 − √(0,7959² + 0,1809²) = −1,1373 Ha</div>
+<p>la energía exacta. Intente alcanzarla con una rotación:</p>
+<div class="vqe-widget" data-hamiltonian="I -0.32112415; Z 0.79587485; X 0.1809312" data-ansatz="ry 0 p0; rz 0 p1" data-ground="−1.137306"></div>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La correspondencia es una palabra en las opciones de <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> (en inglés). Cada llamada devuelve el hamiltoniano como filas de una cadena de Pauli y su coeficiente:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735")                    Jordan-Wigner, 4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "parity")          2 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "bravyi-kitaev")   4 qubits
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "taper")           1 qubit: the three rows above</code></pre></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>En Jordan-Wigner, ¿qué estado de la base de 4 cúbits es «electrones en los espín-orbitales 0 y 2»? Escríbalo con el cúbit 0 al final.
+    <details class="answer"><summary>Respuesta</summary>0101.</details></li>
+  <li>¿Qué longitud tiene la cadena de Z de a<sub>p</sub> para p = 9 en Jordan-Wigner?
+    <details class="answer"><summary>Respuesta</summary>Nueve puertas Z, en los cúbits 0 a 8.</details></li>
+  <li>Con el hamiltoniano de un cúbit de H₂, ¿cuál es la energía del estado |0⟩, y qué le dice?
+    <details class="answer"><summary>Respuesta</summary>−0,3211 + 0,7959 = +0,4748 Ha. Está muy por encima de los demás: es el estado con los dos electrones en el orbital superior.</details></li>
+</ol>

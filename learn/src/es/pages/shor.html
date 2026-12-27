@@ -1,0 +1,52 @@
+title: El algoritmo de Shor
+lead: Factorizar un número grande en primos les lleva a los ordenadores clásicos más tiempo que la edad del universo, y buena parte de la criptografía actual se basa en ello. En 1994, Peter Shor mostró que un ordenador cuántico puede hacerlo de forma eficiente.
+
+<h2>Por qué importa la factorización</h2>
+<p>Multiplicar dos primos de mil cifras no le lleva tiempo a un ordenador. Volver a encontrarlos a partir del producto es, por lo que se sabe, imposible en la práctica: el mejor método clásico necesita un tiempo que crece casi exponencialmente con el número de cifras. El criptosistema RSA se basa en esa diferencia. El algoritmo de Shor necesita un tiempo que crece solo como una pequeña potencia del número de cifras.</p>
+
+<h2>De la factorización a un período</h2>
+<p>El ordenador cuántico hace un trabajo concreto dentro de un procedimiento clásico. Para factorizar N:</p>
+<ol>
+  <li>Elegir un número a entre 1 y N que no comparta ningún factor con N.</li>
+  <li>Mirar la sucesión a⁰, a¹, a², … módulo N. Se repite. Hallar su <b>período</b> r, el menor r con a<sup>r</sup> = 1 módulo N. <i>Este es el paso cuántico.</i></li>
+  <li>Si r es par, entonces <span class="math">a<sup>r</sup> − 1 = (a<sup>r/2</sup> − 1)(a<sup>r/2</sup> + 1)</span> es múltiplo de N. Los máximos comunes divisores de N con los dos paréntesis son, la mayoría de las veces, los factores. Si no, elegir otro a.</li>
+</ol>
+<p><b>Ejemplo.</b> N = 15, a = 7. Las potencias de 7 módulo 15 son 1, 7, 4, 13, 1, 7, 4, 13 …, así que r = 4. Entonces 7² = 49, y</p>
+<div class="eq">mcd(49 − 1, 15) = 3,    mcd(49 + 1, 15) = 5</div>
+<p>Los pasos 1 y 3 son fáciles clásicamente: el algoritmo de Euclides para el mcd tiene más de dos mil años. Solo el período es difícil.</p>
+
+<h2>Hallar el período</h2>
+<p>Se usan dos registros: un registro de conteo y un registro de trabajo.</p>
+<ol>
+  <li>Poner el registro de conteo en una superposición de todos los x.</li>
+  <li>Calcular a<sup>x</sup> mod N en el registro de trabajo. Ahora cada x está emparejado con su valor.</li>
+  <li>Todos los x que comparten un valor difieren en múltiplos de r, así que el registro de conteo es periódico con período r.</li>
+  <li>Aplicar la <a href="fourier.html">transformada de Fourier</a> inversa al registro de conteo y medir. El resultado está cerca de un múltiplo de 2<sup>t</sup>/r.</li>
+  <li>A partir de unos pocos de estos resultados, la aritmética clásica (fracciones continuas) da r.</li>
+</ol>
+<p>Es la <a href="fourier.html">estimación de fase</a> para la unitaria «multiplicar por a módulo N».</p>
+
+<h3>Ejecutar uno pequeño</h3>
+<p>La exponenciación modular para N = 15 necesita más puertas de las que debería contener una página, así que esta caja usa un sustituto con el mismo período: f(x) = x mod 4, que simplemente copia los dos bits más bajos de x en los cúbits 4 y 5. El período es 4, como para 7<sup>x</sup> mod 15.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 4; cx 1 5; iqft 0-3" data-title="Ejecutar aquí: mire los cuatro últimos bits de cada resultado"></div>
+<p>El registro de conteo son los cuatro últimos bits. Solo lee 0000, 0100, 1000 o 1100: los números 0, 4, 8 y 12, los múltiplos de 16/r. De 4 o 12 se obtiene 16/4 = 4, así que r = 4.</p>
+
+<h2>Lo que hace falta de verdad</h2>
+<p>La parte cara es el paso 2, la aritmética. Para un N de 2048 bits, el tamaño que se usa en la práctica, el circuito tiene miles de cúbits lógicos y miles de millones de puertas, que tienen que funcionar todas. Eso necesita <a href="noise.html">corrección de errores</a>.</p>
+<p>Las estimaciones publicadas del hardware necesario no han dejado de bajar y rondan hoy el millón de cúbits físicos o menos, funcionando durante días. No existe ninguna máquina así. En los dispositivos actuales, el algoritmo de Shor solo ha factorizado números como 15 y 21, con circuitos simplificados conociendo la respuesta.</p>
+<p>La respuesta no espera: los datos cifrados hoy se pueden almacenar y descifrar más tarde. Ya se han normalizado y se están desplegando nuevos esquemas de clave pública que el algoritmo de Shor no rompe, la <b>criptografía poscuántica</b>. Los cifrados simétricos como AES solo se debilitan con la <a href="grover.html">búsqueda de Grover</a>, y unas claves más largas lo remedian.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La búsqueda de período es un solo comando, QPERIOD. Usted escribe la función como una fórmula en x; QNative ejecuta la transformada cuántica de Fourier y las fracciones continuas, y comprueba el período sobre la función. Para 15 con a = 7, en Excel:</p>
+<pre><code>=QPERIOD("7^x mod 15", 8)</code></pre>
+<p>La respuesta es 4, así que 7<sup>2</sup> &plusmn; 1 = 48 y 50 comparten los factores 3 y 5 con 15. En SQL es <code>SELECT qperiod('7^x mod 15', 8);</code>, en Python <code>qnative.period("7^x mod 15", 8)</code>, en BASIQ <code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code>. Vea <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a> (en inglés).</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Halle el período de a = 2 módulo 15 y úselo para factorizar 15.
+    <details class="answer"><summary>Respuesta</summary>2, 4, 8, 16 = 1: r = 4. 2² = 4, mcd(3, 15) = 3 y mcd(5, 15) = 5.</details></li>
+  <li>Para N = 15 y a = 14 el período es 2. ¿Qué falla?
+    <details class="answer"><summary>Respuesta</summary>14¹ + 1 = 15 es múltiplo de N, así que los mcd dan 1 y 15: ningún factor. Elija otro a.</details></li>
+  <li>¿Por qué el algoritmo de Shor no rompe AES?
+    <details class="answer"><summary>Respuesta</summary>No tiene ningún período oculto que encontrar. Solo se aplica la aceleración cuadrática genérica de la búsqueda de Grover.</details></li>
+</ol>

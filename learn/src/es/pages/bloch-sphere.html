@@ -1,0 +1,40 @@
+title: La esfera de Bloch
+lead: Cada estado de un cúbit es un punto de una esfera. Las puertas son rotaciones de esa esfera. Esta imagen lleva el nombre del físico Felix Bloch.
+
+<h2><span class="level level--1">1 minuto</span>Una flecha sobre un globo</h2>
+<p>Ponga |0⟩ en el polo norte y |1⟩ en el polo sur. Cualquier otro estado de un cúbit está en otro lugar del globo.
+Cuánto apunta la flecha hacia el sur fija la probabilidad de leer 1. La dirección alrededor del eje, la longitud geográfica, es la fase: no cambia las probabilidades, pero las puertas la ven.</p>
+<p>Pulse las puertas y observe la flecha. Arrastre la esfera para mirarla desde otro lado.</p>
+<div class="bloch-widget" data-title="Las puertas giran la flecha"></div>
+<p>Cosas que probar: H lleva el polo norte al punto x del ecuador. Z lo gira entonces media vuelta por el ecuador. H de nuevo lo baja al polo sur.
+Acaba de construir una X a partir de H, Z, H.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>Dos ángulos</h2>
+<p>Como la fase global no importa y las probabilidades suman uno, un cúbit solo necesita dos números reales, los ángulos θ y φ:</p>
+<div class="eq">|ψ⟩ = cos(θ/2) |0⟩ + e<sup>iφ</sup> sen(θ/2) |1⟩</div>
+<p>El punto de la esfera es <span class="math">(sen θ cos φ, sen θ sen φ, cos θ)</span>. Observe el ángulo mitad: |0⟩ y |1⟩ son perpendiculares como vectores,
+y opuestos en la esfera.</p>
+<table class="data">
+  <tr><th>estado</th><th>θ, φ</th><th>dónde</th></tr>
+  <tr><td class="math">|0⟩</td><td>0°</td><td>polo norte</td></tr>
+  <tr><td class="math">|1⟩</td><td>180°</td><td>polo sur</td></tr>
+  <tr><td class="math">|+⟩ = (|0⟩ + |1⟩)/√2</td><td>90°, 0°</td><td>+x en el ecuador</td></tr>
+  <tr><td class="math">|−⟩ = (|0⟩ − |1⟩)/√2</td><td>90°, 180°</td><td>−x en el ecuador</td></tr>
+  <tr><td class="math">(|0⟩ + i|1⟩)/√2</td><td>90°, 90°</td><td>+y en el ecuador</td></tr>
+</table>
+<p>Las puertas X, Y y Z son medias vueltas alrededor de los ejes x, y y z. S es un cuarto de vuelta alrededor de z y T un octavo.
+<code>rx</code>, <code>ry</code> y <code>rz</code> giran el ángulo que se les dé. H es media vuelta alrededor del eje situado a medio camino entre x y z.</p>
+
+<h2><span class="level level--3">Pro</span>Dónde termina la imagen</h2>
+<ul>
+  <li><b>Un solo cúbit.</b> Dos cúbits no son dos esferas: un par entrelazado no tiene una flecha para cada cúbit (<a href="entanglement.html">entrelazamiento</a>).
+  Un estado de n cúbits tiene 2<sup>n</sup> amplitudes, y ese crecimiento es de donde la computación cuántica saca su espacio.</li>
+  <li><b>Dentro de la esfera.</b> Un estado ruidoso es un punto dentro de la bola. El desfase arrastra el punto hacia el eje z, la relajación lo lleva al polo norte.</li>
+  <li><b>Puertas en hardware.</b> En muchos dispositivos, una rotación alrededor de z no cuesta nada: se hace desplazando la fase de los pulsos de control posteriores.
+  Por eso los compiladores reescriben los circuitos en rotaciones z más un pequeño conjunto de pulsos físicos, como √X.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Gire un cúbit un tercio del camino hacia abajo con <code>ry</code> y léalo 1000 veces. La fracción esperada de unos es sen²(θ/2) = sen²(30°) = 25 %:</p>
+<pre><code>=QCOUNTS("ry 0 pi/3", 1000)</code></pre>
+<div class="qsim" data-circuit="ry 0 pi/3"></div></div>

@@ -1,0 +1,56 @@
+title: Productos escalares, proyectores y cambio de base
+lead: El producto escalar mide cuánto se solapan dos estados. Con él llegan los proyectores, la relación de completitud y la regla del cambio de base, las herramientas diarias de todo cálculo cuántico.
+
+<h2>El producto escalar en n dimensiones</h2>
+<p>Un estado de n cúbits es un vector con N = 2<sup>n</sup> componentes complejas. El producto escalar de dos vectores así generaliza el caso de dos componentes de <a href="vectors.html">Vectores y notación de Dirac</a>:</p>
+<div class="eq">⟨ψ|φ⟩ = ψ<sub>0</sub>* φ<sub>0</sub> + ψ<sub>1</sub>* φ<sub>1</sub> + … + ψ<sub>N−1</sub>* φ<sub>N−1</sub></div>
+<p>Tiene tres propiedades, y todo espacio con un producto así (y sin agujeros, una condición técnica) es un <b>espacio de Hilbert</b>:</p>
+<ul>
+  <li>Simetría hermítica: ⟨φ|ψ⟩ = ⟨ψ|φ⟩*.</li>
+  <li>Linealidad en el ket: ⟨ψ|(a|φ⟩ + b|χ⟩) = a⟨ψ|φ⟩ + b⟨ψ|χ⟩.</li>
+  <li>Positividad: ⟨ψ|ψ⟩ ≥ 0, y 0 solo para el vector nulo.</li>
+</ul>
+<p>La conjugación es esencial. Sin ella, la «longitud» de (( 1; i )) sería 1 + i² = 0.</p>
+
+<h2>La desigualdad de Cauchy–Schwarz</h2>
+<div class="eq">|⟨ψ|φ⟩|² ≤ ⟨ψ|ψ⟩ ⟨φ|φ⟩</div>
+<p>Para estados normalizados dice |⟨ψ|φ⟩|² ≤ 1, y eso es lo que convierte el solapamiento en una probabilidad. La igualdad se da exactamente cuando los dos vectores son múltiplos uno del otro: el mismo estado físico. El principio de incertidumbre del módulo siguiente es Cauchy–Schwarz aplicada a dos operadores.</p>
+
+<h2>Productos exteriores y proyectores</h2>
+<p>Un ket por un bra, en ese orden, es una matriz: el <b>producto exterior</b>.</p>
+<div class="eq">|0⟩⟨0| = [[1 0; 0 0]]   |1⟩⟨1| = [[0 0; 0 1]]   |0⟩⟨1| = [[0 1; 0 0]]</div>
+<p>Para un |φ⟩ normalizado, la matriz P = |φ⟩⟨φ| es el <b>proyector</b> sobre |φ⟩: P|ψ⟩ = |φ⟩⟨φ|ψ⟩ conserva la parte de |ψ⟩ en la dirección de |φ⟩ y elimina el resto. Proyectar dos veces es lo mismo que proyectar una, P² = P. Una medición en mecánica cuántica se describe con proyectores: la probabilidad del resultado φ es ⟨ψ|P|ψ⟩ = |⟨φ|ψ⟩|², y después el estado es P|ψ⟩, normalizado.</p>
+
+<h2>La completitud</h2>
+<p>Para cualquier base ortonormal |e<sub>0</sub>⟩, …, |e<sub>N−1</sub>⟩, los proyectores suman la identidad:</p>
+<div class="eq">Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>| = I</div>
+<p>Esta «descomposición de la identidad» es el truco más usado de la mecánica cuántica: insértela en cualquier lugar y un vector se descompone en sus componentes, |ψ⟩ = Σ<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>|ψ⟩. Las probabilidades de una medición suman 1 por la misma razón: Σ |⟨e<sub>k</sub>|ψ⟩|² = ⟨ψ|I|ψ⟩ = 1.</p>
+
+<h2>Cambiar de base</h2>
+<p>El mismo estado tiene componentes distintas en bases distintas. En la base |+⟩ = (|0⟩ + |1⟩)/√2, |−⟩ = (|0⟩ − |1⟩)/√2, las componentes de |ψ⟩ = α|0⟩ + β|1⟩ son</p>
+<div class="eq">⟨+|ψ⟩ = (α + β)/√2   ⟨−|ψ⟩ = (α − β)/√2</div>
+<p>La matriz que transforma las componentes antiguas en las nuevas tiene como filas los bras de la nueva base. Para la base ±, es la matriz de Hadamard H. Por eso un ordenador cuántico, que solo sabe medir en la base computacional, mide en la base X aplicando primero H.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="|−⟩ medido en la base X: siempre el segundo estado de la base"></div>
+<p>Las dos primeras puertas preparan |−⟩ = Z H|0⟩. La última H pasa a la base ±, donde |−⟩ es el segundo vector de la base: el resultado es siempre 1.</p>
+
+<h2>Gram–Schmidt</h2>
+<p>A partir de cualquier conjunto de vectores independientes se puede construir una base ortonormal: tomar el primero y normalizarlo; al segundo, restarle su proyección sobre el primero y normalizar; al tercero, restarle sus proyecciones sobre los dos primeros; y así sucesivamente. En química cuántica, así se transforman orbitales que se solapan en un conjunto ortonormal antes de convertirse en cúbits (módulo 7).</p>
+
+<div class="quiz" data-id="ip-1" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>¿Cuánto vale |⟨+|0⟩|², la probabilidad de encontrar |0⟩ en el estado |+⟩?</p>
+<p class="quiz__why">⟨+|0⟩ = 1/√2, así que la probabilidad es ½.</p>
+</div>
+<div class="quiz" data-id="ip-2" data-answer="1">
+<p>¿Cuál de estas afirmaciones es cierta para cualquier proyector P = |φ⟩⟨φ| con |φ⟩ normalizado?</p>
+<ol><li>P es unitario</li><li>P² = P</li><li>P tiene determinante 1</li><li>P = I</li></ol>
+<p class="quiz__why">P² = |φ⟩⟨φ|φ⟩⟨φ| = |φ⟩⟨φ| porque ⟨φ|φ⟩ = 1. Un proyector en dos dimensiones tiene los valores propios 1 y 0, así que no es unitario ni tiene determinante 1.</p>
+</div>
+<div class="quiz" data-id="ip-3" data-type="number" data-answer="0" data-tol="0">
+<p>¿Cuál es la «longitud al cuadrado» del vector (( 1; i )) si se olvida conjugar, es decir, 1·1 + i·i?</p>
+<p class="quiz__why">1 + i² = 0: un vector no nulo tendría longitud cero. Con el conjugado, 1 + (−i)(i) = 2.</p>
+</div>
+<div class="quiz" data-id="ip-4" data-answer="0">
+<p>¿Cuáles son las componentes de |1⟩ en la base ±?</p>
+<ol><li>1/√2 y −1/√2</li><li>1/√2 y 1/√2</li><li>0 y 1</li><li>1 y 0</li></ol>
+<p class="quiz__why">⟨+|1⟩ = 1/√2 y ⟨−|1⟩ = −1/√2, así que |1⟩ = (|+⟩ − |−⟩)/√2.</p>
+</div>

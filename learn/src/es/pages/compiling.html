@@ -1,0 +1,64 @@
+title: Del circuito al dispositivo
+lead: El circuito que usted escribe y el circuito que se ejecuta son distintos. Un compilador, a menudo llamado transpilador, reescribe el suyo para una máquina concreta. Conocer sus pasos explica la mayor parte de lo que se ve en los resultados reales.
+
+<h2>Paso 1: las puertas propias del dispositivo</h2>
+<p>Cada máquina tiene un pequeño conjunto de <b>puertas nativas</b>, las operaciones que sus pulsos de control realizan directamente. Un procesador superconductor típico tiene una rotación alrededor de z, la puerta √X, X y una puerta de dos cúbits como CZ. Todo lo demás se reescribe.</p>
+<p>Una rotación alrededor de z es especial: en la mayoría de los dispositivos se hace desplazando la fase de todos los pulsos posteriores, así que no lleva tiempo ni añade error. Cualquier puerta de un cúbit se puede escribir con dos puertas √X y tres rotaciones z como mucho. La puerta H, por ejemplo, es</p>
+<div class="eq">H = rz(π/2) · √X · rz(π/2)   salvo una fase global</div>
+<div class="qsim" data-circuit="rz 0 pi/2; sx 0; rz 0 pi/2; rz 0 pi/2; sx 0; rz 0 pi/2" data-title="Ejecutar aquí: H escrita en puertas nativas, aplicada dos veces, vuelve a 0"></div>
+
+<h2>Paso 2: qué cúbit va dónde</h2>
+<p>En un chip, una puerta de dos cúbits solo funciona entre vecinos. El patrón de vecinos es el <b>mapa de acoplamiento</b>. Los procesadores de IBM, por ejemplo, usan un patrón llamado heavy-hex, en el que cada cúbit tiene dos o tres vecinos.</p>
+<p>El compilador elige primero qué cúbit físico contiene cada uno de sus cúbits (la <b>disposición</b>). Luego, allí donde su circuito pide una puerta entre cúbits que no son vecinos, inserta puertas SWAP para juntarlos (el <b>enrutamiento</b>). Cada SWAP son tres puertas de dos cúbits.</p>
+<p>Esta es la razón principal por la que un circuito crece. Un circuito en el que cada cúbit habla con todos los demás, como la transformada de Fourier, puede volverse varias veces más profundo en un chip. En los iones atrapados, donde cualquier par puede interactuar, el enrutamiento no cuesta nada.</p>
+
+<h2>Verlo en 3D, o en realidad virtual</h2>
+<p>La vista de abajo muestra el mismo circuito dos veces. <b>Tal como se escribió</b>: sus cúbits en una línea, el tiempo hacia arriba, una forma por puerta. <b>Compilado para IBM Quantum</b>: los 156 cúbits de un procesador IBM Heron (aquí ibm_fez) en su retículo heavy-hex, con el circuito después de que el compilador de QNative lo haya dispuesto en cúbits vecinos bien calibrados, lo haya enrutado y haya reescrito cada puerta en CZ, RZ, SX y X. Es el compilador que QNative usa para las ejecuciones reales, funcionando en su navegador. Los cúbits que su circuito no usa aparecen atenuados.</p>
+<p>Arrastre para girar la escena, desplace para hacer zoom. Con unas gafas de RV (Meta Quest o cualquier navegador WebXR), pulse <b>Enter VR</b> y camine a través del circuito. Pruebe <code>cx 0 3</code> en cuatro cúbits, o un estado GHZ de ocho, y vea crecer el número de puertas.</p>
+<div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
+<p>La calibración usada aquí es una instantánea que acompaña al modelo de ese dispositivo en Qiskit, no la de hoy. Con su propia cuenta de IBM, <b>Ejecutar en IBM</b> compila con la calibración de hoy (<a href="ibm.html">Ejecutar en IBM Quantum</a>).</p>
+<p>Más vistas de un circuito, con los circuitos del catálogo de algoritmos, están en <a href="https://lab.qnative.site/3d.html">QNative Lab</a> (en inglés): sobre el chip, como patrón de medición sobre un estado grafo (MBQC), y el camino del estado puerta a puerta.</p>
+
+<h2>Paso 3: acortarlo</h2>
+<p>Después el compilador simplifica: se eliminan las puertas vecinas que se anulan, las secuencias de puertas de un cúbit se fusionan en una, los bloques de dos cúbits se resintetizan con menos puertas. Los niveles de optimización más altos se esfuerzan más y tardan más.</p>
+<p>Un buen compilador usa también los <b>datos de calibración</b> del día. Los cúbits de un mismo chip difieren en calidad en un factor de varias veces, así que colocar el circuito en los mejores puede importar más que cualquier otro paso.</p>
+
+<h2>Las cifras que hay que vigilar</h2>
+<table class="data">
+  <tr><th>cifra</th><th>por qué importa</th></tr>
+  <tr><td>Número de puertas de dos cúbits</td><td>son las puertas menos precisas, así que su número fija el error</td></tr>
+  <tr><td>Profundidad</td><td>el número de capas de puertas. Fija cuánto tiempo tienen que mantenerse coherentes los cúbits</td></tr>
+  <tr><td>Anchura</td><td>cuántos cúbits se usan, ayudantes incluidos</td></tr>
+</table>
+<p>Una previsión aproximada del éxito de una ejecución, según la <a href="noise.html">lección 3.5</a>, es <span class="math">(1 − p)<sup>N</sup></span>, con N el número de puertas de dos cúbits y p su error. Compare los circuitos con estas cifras después de compilar, no antes.</p>
+
+<h2>Después de las puertas</h2>
+<p>Por debajo de las puertas hay un nivel más. Cada puerta nativa se convierte en un <b>pulso</b> de microondas o láser con forma, programado en el tiempo, y a veces los cúbits en reposo reciben pulsos adicionales que los protegen (desacoplamiento dinámico). La mayoría de los usuarios nunca trabaja a este nivel, pero es donde se deciden los errores de las puertas.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Cuando elige el backend de un dispositivo, QNative compila el circuito para él: puertas nativas, disposición y enrutamiento en el mapa de acoplamiento del dispositivo. Vea <a href="https://docs.qnative.site/runtimes/transpiler.html">The device compiler</a> (en inglés) para los pasos y sus resultados.</p></div>
+
+<div class="quiz" data-id="comp-1" data-answer="2">
+<p>¿En qué puertas se convierte un circuito en los procesadores Heron de IBM?</p>
+<ol><li>H, CX y T</li><li>Cualquier puerta que escriba el usuario</li><li>CZ, RZ, SX y X</li><li>Solo SWAP y la medición</li></ol>
+<p class="quiz__why">Son las puertas nativas de los procesadores Heron de IBM. Todo lo demás se reescribe en ellas.</p>
+</div>
+<div class="quiz" data-id="comp-2" data-type="number" data-answer="3" data-tol="0">
+<p>¿Cuántas puertas CZ o CX cuesta un SWAP?</p>
+<p class="quiz__why">Tres: SWAP = CX CX CX en direcciones alternas.</p>
+</div>
+<div class="quiz" data-id="comp-3" data-answer="1">
+<p>¿Por qué mira el compilador los datos de calibración al elegir la disposición?</p>
+<ol><li>Para encontrar los cúbits más cercanos al centro del chip</li><li>Los cúbits y los acopladores difieren en su tasa de error, y los mejores dan mejores resultados</li><li>Los datos de calibración fijan el número de disparos</li></ol>
+<p class="quiz__why">Los errores de lectura y de las puertas de dos cúbits varían varias veces de un extremo a otro de un chip; una buena disposición evita los peores.</p>
+</div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>En una línea de cúbits 0-1-2-3 necesita <code>cx 0 3</code>. ¿Cuántos SWAP adicionales hacen falta como mínimo, y cuántas puertas de dos cúbits son?
+    <details class="answer"><summary>Respuesta</summary>Dos SWAP acercan los estados, por ejemplo moviendo el estado del cúbit 0 a la posición 2. Son 6 puertas de dos cúbits adicionales, 7 con la propia CX.</details></li>
+  <li>¿Por qué en muchos dispositivos las rotaciones z se llaman «virtuales»?
+    <details class="answer"><summary>Respuesta</summary>No se envía ningún pulso. La referencia de fase de los pulsos siguientes se desplaza por software, lo que no cuesta tiempo ni añade error.</details></li>
+  <li>Dos versiones compiladas de un circuito: A tiene 40 puertas de dos cúbits y profundidad 60, B tiene 55 y profundidad 30. ¿Cuál es mejor?
+    <details class="answer"><summary>Respuesta</summary>Depende del dispositivo. Si dominan los errores de puerta, A. Si los cúbits pierden la coherencia rápido, B. En la práctica se estiman las dos, o se ejecutan las dos.</details></li>
+</ol>

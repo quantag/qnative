@@ -1,0 +1,50 @@
+title: El hamiltoniano molecular
+lead: La química es la mecánica cuántica de los electrones que se mueven alrededor de los núcleos. Esta lección plantea el problema en el que se espera que los ordenadores cuánticos ayuden primero: la energía de los electrones de una molécula.
+
+<h2>Lo que quieren saber los químicos</h2>
+<p>¿Reaccionarán estas dos moléculas? ¿A qué velocidad? ¿Qué forma adopta esta molécula, de qué color es, con qué fuerza se une a esa proteína? Casi todas estas preguntas se reducen a <b>energías</b>: de la molécula en su estado más bajo, en estados excitados y a lo largo del camino de una reacción. Una diferencia de energía de unas milésimas de hartree decide si una reacción ocurre en un segundo o en un año.</p>
+
+<h2>El hamiltoniano</h2>
+<p>Los núcleos son miles de veces más pesados que los electrones y se mueven despacio. En la <b>aproximación de Born-Oppenheimer</b> se mantienen quietos en posiciones elegidas, y se resuelve solo para los electrones. Su energía es el observable</p>
+<div class="eq">H = (energía cinética de los electrones) + (atracción hacia los núcleos) + (repulsión entre electrones) + (repulsión entre núcleos)</div>
+<p>El último término es una constante para núcleos fijos. El valor propio más bajo de H es la <b>energía del estado fundamental</b> de la molécula en esa geometría (<a href="eigenvalues.html">lección 1.4</a>). Repítalo para muchas geometrías y obtendrá la superficie de energía sobre la que ocurre la química.</p>
+{{fig:energy-curve|La energía de una molécula de dos átomos frente a la distancia entre ellos. El mínimo es la longitud de enlace y su profundidad la energía de enlace. La aproximación de Hartree-Fock de la lección siguiente es buena cerca del mínimo y falla cuando el enlace se estira.}}
+
+<h2>Por qué es difícil</h2>
+<p>Sin la repulsión entre electrones, el problema se dividiría en un pequeño problema para cada electrón. Con ella, el movimiento de cada electrón depende de dónde están todos los demás. El estado de N electrones repartidos en M orbitales vive en un espacio cuyo tamaño crece como el número de formas de colocarlos, que es exponencial:</p>
+<table class="data">
+  <tr><th>sistema</th><th>espín-orbitales</th><th>tamaño del espacio</th></tr>
+  <tr><td>H₂, base más pequeña</td><td>4</td><td>6 estados con dos electrones</td></tr>
+  <tr><td>agua, base más pequeña</td><td>14</td><td>unos 1000</td></tr>
+  <tr><td>50 electrones en 100 espín-orbitales</td><td>100</td><td>unos 10²⁹</td></tr>
+</table>
+<p>La química clásica tiene aproximaciones ingeniosas: Hartree-Fock, la teoría del funcional de la densidad, coupled cluster. Funcionan muy bien para la mayoría de las moléculas. Tienen dificultades donde muchos electrones están fuertemente entrelazados entre sí: enlaces estirados, metales de transición, los centros activos de algunas enzimas y catalizadores. Estos sistemas <b>fuertemente correlacionados</b> son donde se espera que importe un ordenador cuántico.</p>
+
+<h2>Por qué encaja un ordenador cuántico</h2>
+<p>La dificultad es que el estado tiene exponencialmente muchas amplitudes. Un ordenador cuántico contiene un estado así de forma natural: n cúbits llevan 2<sup>n</sup> amplitudes (<a href="tensor-product.html">lección 1.5</a>). Un cúbit por cada espín-orbital basta para representar cualquier estado de los electrones. Es el argumento de Feynman de la <a href="evolution.html">lección 2.4</a>, aplicado a las moléculas.</p>
+
+<h2>Unidades y precisión</h2>
+<ul>
+  <li>Las energías se dan en <b>hartree</b> (Ha). Un hartree son 27,2 electronvoltios, o 627,5 kcal/mol.</li>
+  <li>La <b>precisión química</b> es de 1 kcal/mol, unos 1,6 mHa. Las velocidades de reacción a temperatura ambiente cambian en un factor de cinco por cada kcal/mol, así que los resultados peores que esto tienen un uso limitado.</li>
+  <li>La energía total del agua es de unos −75 Ha. La precisión química es, por tanto, un error relativo de dos partes en cien mil.</li>
+</ul>
+
+<h2>El recorrido de este módulo</h2>
+<ol>
+  <li>Elegir orbitales y hallar el mejor estado de una sola configuración: <a href="hartree-fock.html">Hartree-Fock</a>.</li>
+  <li>Escribir H en función de esos orbitales y <a href="fermion-mappings.html">llevarlo a cúbits</a>.</li>
+  <li>Preparar un estado de prueba con un <a href="uccsd.html">ansatz</a> y minimizar su energía con <a href="vqe.html">VQE</a>.</li>
+  <li>Mantenerlo pequeño con un <a href="active-space.html">espacio activo</a>.</li>
+  <li><a href="molecules.html">Tres moléculas</a>, paso a paso.</li>
+</ol>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Convierta la precisión química, 1,6 mHa, a electronvoltios.
+    <details class="answer"><summary>Respuesta</summary>0,0016 × 27,2 ≈ 0,043 eV.</details></li>
+  <li>¿Qué fija la aproximación de Born-Oppenheimer, y qué deja por resolver?
+    <details class="answer"><summary>Respuesta</summary>Se fijan las posiciones de los núcleos. Queda el problema cuántico de los electrones, una vez para cada geometría.</details></li>
+  <li>¿Cuántos cúbits representan los electrones de una molécula descrita con 20 orbitales espaciales?
+    <details class="answer"><summary>Respuesta</summary>40: cada orbital espacial alberga un electrón de espín arriba y uno de espín abajo, así que hay 40 espín-orbitales.</details></li>
+</ol>

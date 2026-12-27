@@ -1,0 +1,58 @@
+title: Variables y preguntas
+lead: Una variable es una caja con un nombre que contiene un número. Gracias a las variables, un programa recuerda cosas, y con INPUT se las pregunta a usted.
+
+<h2 id="a-box-with-a-name">Una caja con un nombre</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> pone el número 5 en una caja llamada <code>APPLES</code> (manzanas). Allí donde el programa escriba después <code>APPLES</code>, el ordenador usa el número que contiene. La palabra <code>LET</code> puede omitirse: <code>APPLES = 5</code> hace lo mismo.</p>
+<p>Los nombres están hechos de letras y cifras y empiezan por una letra: <code>A</code>, <code>SCORE</code>, <code>M1</code>. Mayúsculas y minúsculas son lo mismo, así que <code>score</code> y <code>SCORE</code> son una sola caja. Una variable que nunca ha recibido un valor contiene 0.</p>
+<h2 id="changing-a-variable">Cambiar una variable</h2>
+<p>El <code>=</code> de LET no es el <code>=</code> de las matemáticas. Significa «calcula el lado derecho y luego pon el resultado en la caja de la izquierda». Así que esta línea tiene sentido, aunque en matemáticas no lo tendría:</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>La línea 20 saca el 10 de la caja, le suma 1 y vuelve a guardar 11. Contar así es una de las cosas más habituales en los programas.</p>
+<h2 id="asking-with-input">Preguntar con INPUT</h2>
+<p><code>INPUT</code> detiene el programa, muestra una pregunta y espera a que escriba un número. El número va a una variable.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>Ejecútelo: aparece un campo bajo la salida. Escriba un número y pulse Intro. El texto entre comillas es la pregunta; BASIQ añade un signo de interrogación. En BASIQ, las variables solo contienen números, así que INPUT pide un número.</p>
+<h2 id="a-small-calculator">Una pequeña calculadora</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>Pruebe con 7 y 2. ¿Qué pasa si el segundo número es 0?</p>
+<h2 id="more-arithmetic">Más aritmética</h2>
+<p>Algunas funciones útiles:</p>
+<ul>
+<li><code>INT(x)</code>: la parte entera, <code>INT(3.7)</code> vale 3.</li>
+<li><code>ABS(x)</code>: sin el signo, <code>ABS(-2)</code> vale 2.</li>
+<li><code>SQR(x)</code>: la raíz cuadrada, <code>SQR(16)</code> vale 4.</li>
+<li><code>a MOD b</code>: el resto de una división, <code>17 MOD 5</code> vale 2.</li>
+<li><code>SIN(x)</code> y <code>COS(x)</code> de un ángulo en grados, y <code>PI</code>. Volverá a encontrarlos con los cúbits.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+<h2 id="your-turn">Su turno</h2>
+<p>Escriba un programa que pregunte el lado de un cuadrado y muestre su área y su perímetro.</p>
+<details class="answer"><summary>Una solución</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq2-1" data-answer="8" data-type="number" data-tol="0">
+<p>¿Qué muestra este programa? <code>10 N = 3</code>, <code>20 N = N + 5</code>, <code>30 PRINT N</code></p>
+<p class="quiz__why">La línea 20 saca 3 de N, le suma 5 y vuelve a guardar 8.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-answer="0" data-type="number" data-tol="0">
+<p>La única línea de un programa es <code>10 PRINT TOTAL</code>. ¿Qué muestra?</p>
+<p class="quiz__why">Una variable que nunca ha recibido un valor contiene 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-answer="3" data-type="number" data-tol="0">
+<p>¿Cuánto vale <code>23 MOD 4</code>?</p>
+<p class="quiz__why">23 = 5 * 4 + 3: el resto es 3.</p>
+</div>

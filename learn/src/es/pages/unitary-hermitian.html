@@ -1,0 +1,57 @@
+title: Matrices unitarias y hermíticas
+lead: Dos tipos de matrices sostienen toda la mecánica cuántica. Las matrices unitarias son lo que puede hacer con un estado; las matrices hermíticas son lo que puede medir.
+
+<h2>La adjunta</h2>
+<p>La <b>adjunta</b> (o conjugada hermítica) A<sup>†</sup> de una matriz es su traspuesta con cada coeficiente conjugado. Es lo que convierte un ket en un bra: (|ψ⟩)<sup>†</sup> = ⟨ψ|. Dos reglas: (AB)<sup>†</sup> = B<sup>†</sup>A<sup>†</sup>, y ⟨φ|A|ψ⟩* = ⟨ψ|A<sup>†</sup>|φ⟩.</p>
+<div class="eq">A = [[1 2i; 3 4]]   A<sup>†</sup> = [[1 3; −2i 4]]</div>
+
+<h2>Las matrices unitarias: lo que puede hacer</h2>
+<p>Una matriz U es <b>unitaria</b> si U<sup>†</sup>U = I. Entonces se conserva el producto escalar de dos vectores cualesquiera, ⟨Uφ|Uψ⟩ = ⟨φ|ψ⟩, y también las longitudes: un estado normalizado sigue normalizado, las probabilidades siguen sumando 1. La ecuación de Schrödinger hace evolucionar todo sistema cerrado mediante una matriz unitaria, y cada puerta de un ordenador cuántico es una.</p>
+<p>Consecuencias:</p>
+<ul>
+  <li><b>Reversibilidad.</b> U<sup>−1</sup> = U<sup>†</sup>: toda puerta puede deshacerse. Por eso un circuito cuántico no puede simplemente borrar un bit; la medición y el reinicio son los únicos pasos irreversibles.</li>
+  <li><b>Columnas.</b> Las columnas de U forman una base ortonormal, y sus filas también.</li>
+  <li><b>Valores propios</b> de módulo 1: son fases e<sup>iθ</sup>.</li>
+</ul>
+<table class="data">
+  <tr><th>Puerta</th><th>Matriz</th><th>Inversa</th></tr>
+  <tr><td>X</td><td>[[0 1; 1 0]]</td><td>la propia X</td></tr>
+  <tr><td>H</td><td>[[1 1; 1 −1]]/√2</td><td>la propia H</td></tr>
+  <tr><td>S</td><td>[[1 0; 0 i]]</td><td>S<sup>†</sup> = [[1 0; 0 −i]]</td></tr>
+  <tr><td>T</td><td>[[1 0; 0 e<sup>iπ/4</sup>]]</td><td>T<sup>†</sup></td></tr>
+</table>
+<div class="qsim" data-circuit="h 0; t 0; s 0; sdg 0; tdg 0; h 0" data-title="Cada puerta deshecha en orden inverso: vuelta a |0⟩"></div>
+
+<h2>Las matrices hermíticas: lo que puede medir</h2>
+<p>Una matriz A es <b>hermítica</b> si A<sup>†</sup> = A. Las matrices hermíticas son los observables de la mecánica cuántica: la energía, la posición, el espín según un eje. Tres hechos las hacen adecuadas:</p>
+<ul>
+  <li>Sus valores propios son reales: los resultados posibles de una medición son números reales.</li>
+  <li>Los vectores propios de valores propios distintos son ortogonales, y siempre existe una base ortonormal de vectores propios (el <b>teorema espectral</b>): A = Σ<sub>k</sub> a<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>|.</li>
+  <li>El resultado medio de medir A en el estado |ψ⟩ es el <b>valor esperado</b> ⟨A⟩ = ⟨ψ|A|ψ⟩, un número real.</li>
+</ul>
+<p>Las matrices de Pauli X, Y, Z son a la vez hermíticas y unitarias: son a la vez puertas y observables. Medir Z da +1 para |0⟩ y −1 para |1⟩; ⟨Z⟩ = P(0) − P(1). En VQE (módulo 6), la energía de una molécula es una suma de valores esperados de Pauli como estos.</p>
+
+<h2>De lo hermítico a lo unitario</h2>
+<p>Los dos tipos están relacionados por la exponencial. Si H es hermítica, entonces</p>
+<div class="eq">U = e<sup>−iHt/ħ</sup></div>
+<p>es unitaria. Es la solución de la ecuación de Schrödinger: la energía (hermítica) genera la evolución temporal (unitaria). Lo mismo vale para las puertas: la rotación R<sub>x</sub>(θ) = e<sup>−iθX/2</sup> la genera el observable X, R<sub>z</sub>(θ) = e<sup>−iθZ/2</sup> la genera Z. Toda matriz unitaria puede escribirse así para alguna H hermítica.</p>
+
+<div class="quiz" data-id="uh-1" data-answer="2">
+<p>¿Por qué una puerta cuántica tiene que ser unitaria?</p>
+<ol><li>Para tener determinante cero</li><li>Para que sus valores propios sean reales</li><li>Para que el estado siga normalizado y las probabilidades sumen 1</li><li>Para poder medirla</li></ol>
+<p class="quiz__why">Las matrices unitarias conservan los productos escalares, y por tanto las longitudes, y por tanto la probabilidad total.</p>
+</div>
+<div class="quiz" data-id="uh-2" data-answer="1">
+<p>¿Cuál de estas matrices es hermítica pero no unitaria?</p>
+<ol><li>X</li><li>[[1 0; 0 2]]</li><li>S</li><li>H</li></ol>
+<p class="quiz__why">diag(1, 2) es igual a su adjunta, pero cambia las longitudes. X y H son ambas cosas; S es unitaria pero no hermítica (S<sup>†</sup> ≠ S).</p>
+</div>
+<div class="quiz" data-id="uh-3" data-type="number" data-answer="0.6" data-tol="0.001">
+<p>Un cúbit da 0 con probabilidad 0,8 y 1 con probabilidad 0,2. ¿Cuánto vale ⟨Z⟩?</p>
+<p class="quiz__why">⟨Z⟩ = (+1)(0,8) + (−1)(0,2) = 0,6.</p>
+</div>
+<div class="quiz" data-id="uh-4" data-answer="3">
+<p>¿Cuál es la inversa de la puerta T?</p>
+<ol><li>T</li><li>S</li><li>Z</li><li>T<sup>†</sup>, escrita tdg</li></ol>
+<p class="quiz__why">Para una matriz unitaria, la inversa es la adjunta: T<sup>†</sup> = diag(1, e<sup>−iπ/4</sup>).</p>
+</div>

@@ -1,0 +1,48 @@
+title: EPR, Bell y los experimentos
+lead: En 1935, Einstein usó el entrelazamiento para sostener que la mecánica cuántica es incompleta. En 1964, John Bell convirtió el argumento en una prueba. Los experimentos, culminados en 2015, desmintieron la esperanza de Einstein.
+
+<h2>EPR, 1935</h2>
+<p>En mayo de 1935, Albert Einstein, Boris Podolsky y Nathan Rosen publicaron «¿Puede considerarse completa la descripción mecanocuántica de la realidad física?». Consideraban dos partículas que han interactuado y luego se han separado, en un estado en el que sus posiciones están perfectamente correlacionadas, y sus cantidades de movimiento también. Mida la posición de la partícula A y conocerá la posición de B sin tocarla. Mida en cambio la cantidad de movimiento de A y conocerá la de B. Si nada de lo que se hace a A puede perturbar a B a lo lejos (localidad), entonces B debía tener desde el principio tanto una posición como una cantidad de movimiento definidas, «elementos de realidad». La mecánica cuántica no los contiene, así que, concluían, es incompleta.</p>
+<p>Bohr respondió en la misma revista que el argumento suponía una noción de realidad que no se aplica a los sistemas cuánticos. La mayoría de los físicos se pusieron del lado de Bohr y volvieron al trabajo, puesto que las predicciones eran las mismas en ambos casos. Schrödinger, en su correspondencia con Einstein, dio nombre al fenómeno: el <b>entrelazamiento</b> (Verschränkung), «el rasgo característico de la mecánica cuántica».</p>
+
+<h2>La forma moderna</h2>
+<p>David Bohm reformuló el argumento en 1951 con dos espines en lugar de posiciones y cantidades de movimiento. En el lenguaje de los cúbits: un par de Bell (|00⟩ + |11⟩)/√2. Mida los dos cúbits en la misma base, y los resultados coinciden siempre, aunque cada uno por separado sea una moneda equilibrada.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Un par de Bell: los dos resultados coinciden siempre"></div>
+<p>Una explicación con variables ocultas parece fácil: cada par se crea con valores a juego escritos de antemano, como dos sobres cerrados con la misma carta. Einstein habría quedado satisfecho.</p>
+
+<h2>El teorema de Bell, 1964</h2>
+<p>John Bell, físico del CERN que trabajaba en los fundamentos de la cuántica en sus ratos libres, demostró en 1964 que la imagen de los sobres no puede funcionar si los cúbits se miden según ejes <i>distintos</i>. Toda teoría de variables ocultas locales, con valores fijados de antemano y sin influencias más rápidas que la luz, debe obedecer una desigualdad sobre las correlaciones; la mecánica cuántica la viola. En 1969, John Clauser, Michael Horne, Abner Shimony y Richard Holt la pusieron en la forma que usan los experimentos, la <b>desigualdad CHSH</b>: cierta combinación de cuatro correlaciones vale como mucho 2 para cualquier teoría local, mientras que la mecánica cuántica alcanza 2√2 ≈ 2,83.</p>
+<p>El mismo hecho en forma de juego: con el mejor plan clásico, dos jugadores que no pueden comunicarse ganan el juego CHSH el 75 % de las veces; con un par de Bell compartido, el 85 %. Puede jugarlo en <a href="game-chsh.html">Superar el límite clásico</a>.</p>
+
+<h2>Los experimentos</h2>
+<table class="data">
+  <tr><th>Año</th><th>Quién</th><th>Qué</th></tr>
+  <tr><td>1972</td><td>Freedman y Clauser, Berkeley</td><td>Primera prueba con fotones entrelazados procedentes de átomos de calcio: la desigualdad se viola</td></tr>
+  <tr><td>1982</td><td>Aspect, Dalibard y Roger, Orsay</td><td>Ajustes de los analizadores cambiados durante el vuelo de los fotones, lo que cierra el resquicio de señales lentas entre las estaciones</td></tr>
+  <tr><td>1998</td><td>Weihs, Zeilinger y otros, Innsbruck</td><td>Ajustes elegidos por generadores aleatorios rápidos, estaciones a 400 m una de otra</td></tr>
+  <tr><td>2015</td><td>Hensen, Hanson y otros, Delft; grupos en Viena y el NIST</td><td>Pruebas «sin resquicios»: ajustes, distancias y eficiencia de detección lo bastante buenos para cerrar a la vez los principales resquicios</td></tr>
+</table>
+<p>Cada prueba coincide con la mecánica cuántica. La naturaleza no se describe con variables ocultas locales. Los sobres cerrados de Einstein quedan excluidos, pero tampoco ninguna señal va más rápida que la luz: cada lado por separado sigue viendo resultados aleatorios. En 2022, Alain Aspect, John Clauser y Anton Zeilinger recibieron el premio Nobel «por experimentos con fotones entrelazados, que establecen la violación de las desigualdades de Bell y abren el camino a la ciencia de la información cuántica».</p>
+
+<h2>De la paradoja al recurso</h2>
+<p>Lo que Einstein consideraba inaceptable se ha convertido en una herramienta. En 1993, Charles Bennett y sus colegas mostraron cómo usar un par entrelazado y dos bits clásicos para <a href="teleportation.html">teletransportar</a> un estado cuántico; el grupo de Zeilinger en Innsbruck lo hizo con fotones en 1997. Artur Ekert propuso en 1991 una distribución de claves criptográficas cuya seguridad se basa en una prueba de Bell. Hoy el entrelazamiento se mide, se produce a demanda y se contabiliza como un recurso, igual que la energía. Puede teletransportar usted mismo un cúbit en el juego <a href="game-teleport.html">Teletransportación</a>.</p>
+
+<div class="quiz" data-id="epr-1" data-answer="1">
+<p>¿Qué concluyeron EPR en 1935?</p>
+<ol><li>La mecánica cuántica es falsa</li><li>La mecánica cuántica es incompleta</li><li>Las señales pueden ir más rápidas que la luz</li><li>El entrelazamiento puede servir para comunicarse</li></ol>
+<p class="quiz__why">Aceptaban las predicciones pero sostenían que la teoría deja fuera elementos de realidad.</p>
+</div>
+<div class="quiz" data-id="epr-2" data-type="number" data-answer="2.83" data-tol="0.01">
+<p>La combinación CHSH de correlaciones vale como mucho 2 para variables ocultas locales. ¿Cuál es el mayor valor que permite la mecánica cuántica? Dé dos decimales.</p>
+<p class="quiz__why">2√2 ≈ 2,83, la cota de Tsirelson.</p>
+</div>
+<div class="quiz" data-id="epr-3" data-answer="3">
+<p>¿Puede Alice usar su mitad de un par de Bell para enviar a Bob un mensaje más rápido que la luz?</p>
+<ol><li>Sí, eligiendo cuándo medir</li><li>Sí, eligiendo la base de medición</li><li>Solo a distancias cortas</li><li>No: los resultados de Bob por separado son aleatorios, haga lo que haga Alice</li></ol>
+<p class="quiz__why">Las correlaciones solo aparecen al comparar las dos listas de resultados, lo que requiere un canal ordinario.</p>
+</div>
+<div class="quiz" data-id="epr-4" data-answer="0">
+<p>¿En qué año se hicieron las primeras pruebas de Bell sin resquicios?</p>
+<ol><li>2015</li><li>1982</li><li>1972</li><li>2022</li></ol>
+<p class="quiz__why">Delft, Viena y el NIST en 2015. 1982 es el experimento de Aspect; 2022, el premio Nobel.</p>
+</div>

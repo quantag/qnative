@@ -1,0 +1,32 @@
+title: Un par de Bell
+lead: Ejecutó <code>h 0; cx 0 1</code> y obtuvo solo 00 y 11. Es el circuito entrelazador más pequeño, y lo primero que se ejecuta en cualquier ordenador cuántico.
+
+<h2><span class="level level--1">1 minuto</span>Qué ocurrió</h2>
+<p>La puerta H convirtió el cúbit 0 en una mezcla a partes iguales de 0 y 1. La puerta CX copió después ese valor indeciso en el cúbit 1: invertir el cúbit 1 si el cúbit 0 vale 1.
+Los dos cúbits son ahora un solo objeto. Cada uno por separado es aleatorio, y juntos coinciden siempre.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>En un simulador obtiene solo 00 y 11, cerca de la mitad cada uno. En un dispositivo real aparecen también unos pocos por ciento de 01 y 10. Son errores del dispositivo, y su proporción es una medida sencilla de su calidad.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>El estado, puerta a puerta</h2>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<p>Los resultados se escriben con el cúbit 0 al final. Como matrices, con las amplitudes en el orden 00, 01, 10, 11:</p>
+<div class="eq">[[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]] · 1/√2 (( 1; 1; 0; 0 )) = 1/√2 (( 1; 0; 0; 1 ))</div>
+<p>Las probabilidades son los cuadrados: 1/2 para 00, 1/2 para 11 y cero para el resto. Con N disparos, el recuento de 00 es N/2 con un margen de √N/2: con 1000 disparos, 500 ± 16.</p>
+<p>Hay cuatro estados de Bell. Añada <code>x 1</code> para obtener 01 y 10 en su lugar, añada <code>z 0</code> para cambiar el signo entre las dos partes. Un signo no se ve en estos recuentos. Se ve al medir según x (<a href="entanglement.html">entrelazamiento</a>).</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 1" data-title="Ejecutar aquí: otro estado de Bell"></div>
+
+<h2><span class="level level--3">Pro</span>Qué dicen los recuentos sobre un dispositivo</h2>
+<ul>
+  <li><b>De dónde vienen los resultados erróneos.</b> Sobre todo de los errores de lectura y del error de la única puerta de dos cúbits. Un presupuesto aproximado para un dispositivo superconductor actual: en torno al 1 % por la lectura de cada cúbit y unas décimas de por ciento por la puerta.</li>
+  <li><b>Los recuentos no son la fidelidad.</b> Un estado puede dar 00 y 11 perfectos y haber perdido su fase. Para acotar la fidelidad hace falta también la medición según x, el segundo circuito de la lección sobre el entrelazamiento.</li>
+  <li><b>Qué cúbits.</b> En un dispositivo, los dos cúbits tienen que ser vecinos, o el compilador añade intercambios. Elegir un buen par a partir de los datos de calibración cambia el resultado más que cualquier cosa del circuito.</li>
+  <li><b>Para qué se usa.</b> Los pares de Bell son la unidad de la comunicación cuántica y de la teletransportación, y la pieza básica de los códigos correctores de errores.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p><b>Excel.</b> Escriba en una celda:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></pre>
+<p><b>Flipper Zero.</b> En la aplicación QNative, ponga H en el cúbit 0 en la primera columna. En la segunda columna ponga un punto de control en el cúbit 0 y X en el cúbit 1, y ejecute. Vea <a href="https://docs.qnative.site/runtimes/flipper.html">QNative on a Flipper Zero</a> (en inglés).</p>
+<p><b>Un ordenador cuántico de IBM.</b> La misma llamada con el backend <code>ibm</code>. Necesita una cuenta de IBM Quantum, y cada llamada es un trabajo en el dispositivo:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000, "ibm")</code></pre>
+<p>Vea <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en inglés) para la configuración, y el <a href="https://docs.qnative.site/playground.html">Playground</a> para ejecutarlo en el navegador con el propio runtime de QNative.</p></div>

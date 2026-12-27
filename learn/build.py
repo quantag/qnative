@@ -239,10 +239,53 @@ FR_TITLES = {
     "lattice-gauge": "Les champs de jauge sur réseau", "schwinger": "Le modèle de Schwinger sur des qubits",
     "qft-outlook": "Où va la théorie quantique des champs",
 }
+ES_MODULES = {0: "Historia de la mecánica cuántica", 1: "Álgebra lineal", 2: "Física cuántica", 3: "El ordenador cuántico",
+              4: "Circuitos y puertas", 5: "Ejemplos de circuitos", 6: "Algoritmos", 7: "Química cuántica",
+              8: "Computación basada en mediciones y topológica", 9: "Información cuántica",
+              10: "De los sistemas de muchas partículas a los campos cuánticos"}
+ES_SECTIONS = {"Start": "Inicio", "Games": "Juegos", "BASIQ: program in quantum BASIC": "BASIQ: programar en BASIC cuántico"}
+ES_TITLES = {
+    "index": "Bienvenida", "progress": "Mi progreso", "ibm": "Ejecutar en IBM Quantum",
+    "games": "Todos los juegos", "game-teleport": "Teletransportación", "game-die": "Dado cuántico", "game-chsh": "Superar el límite clásico",
+    "basiq-language": "Qué es BASIQ", "bq-first": "1. Su primer programa", "bq-variables": "2. Variables y preguntas",
+    "bq-decisions": "3. Decidir con IF", "bq-loops": "4. Bucles y azar", "bq-qubit": "5. El cúbit",
+    "bq-superposition": "6. La superposición y RUN", "bq-angles": "7. Ángulos y fases", "bq-entanglement": "8. El entrelazamiento",
+    "bq-algorithms": "9. Un juego y una búsqueda", "bq-teleport": "10. La teletransportación",
+    "bq-ibm": "11. En un ordenador cuántico real", "bq-reference": "Referencia de BASIQ",
+    "h-1900": "La física en 1900", "h-planck": "Planck y el cuanto de acción", "h-einstein": "Einstein y el cuanto de luz",
+    "h-bohr": "El átomo de Bohr", "h-de-broglie": "Las ondas de materia", "h-1925": "Matrices y ondas: 1925 y 1926",
+    "h-copenhagen": "La incertidumbre, la regla de Born y Solvay 1927", "h-dirac": "Dirac: relatividad, espín y antimateria",
+    "h-epr-bell": "EPR, Bell y los experimentos", "h-computing": "De Feynman a los ordenadores cuánticos",
+    "complex-numbers": "Los números complejos", "vectors": "Vectores y kets", "inner-product": "Productos escalares y bases",
+    "matrices": "Matrices y operadores", "eigenvalues": "Valores propios", "unitary-hermitian": "Matrices unitarias y hermíticas",
+    "tensor-product": "Productos tensoriales",
+    "experiments": "Los experimentos", "postulates": "Los postulados", "superposition": "La superposición", "measurement": "La medición",
+    "uncertainty": "La incertidumbre", "evolution": "La evolución en el tiempo", "spin": "El espín", "no-cloning": "La no clonación",
+    "qubit": "El cúbit", "bloch-sphere": "La esfera de Bloch", "quantum-computer": "Tipos de ordenadores cuánticos",
+    "hardware": "El hardware hoy", "noise": "El ruido",
+    "gates": "Puertas de un cúbit", "entanglement": "El entrelazamiento", "multi-qubit-gates": "Puertas de varios cúbits",
+    "universality": "Conjuntos universales de puertas", "compiling": "Compilar para un dispositivo",
+    "bell": "Los estados de Bell", "ghz": "Los estados GHZ", "teleportation": "La teletransportación", "superdense-coding": "La codificación superdensa",
+    "random-numbers": "Los números aleatorios", "chsh": "La prueba CHSH",
+    "deutsch-jozsa": "Deutsch-Jozsa", "bernstein-vazirani": "Bernstein-Vazirani", "grover": "La búsqueda de Grover",
+    "fourier": "La transformada cuántica de Fourier", "phase-estimation": "La estimación de fase", "shor": "El algoritmo de Shor",
+    "vqe": "VQE", "qaoa": "QAOA",
+    "molecular-hamiltonian": "El hamiltoniano molecular", "hartree-fock": "Hartree-Fock",
+    "fermion-mappings": "Los fermiones en cúbits", "uccsd": "UCCSD", "active-space": "Los espacios activos",
+    "molecules": "Las moléculas paso a paso",
+    "stabilizers": "Los estabilizadores", "mbqc": "La computación basada en mediciones", "surface-code": "El código de superficie",
+    "topological-qubits": "Los cúbits topológicos",
+    "density-matrix": "Las matrices densidad", "channels": "Los canales cuánticos", "entropy": "Entropía e información",
+    "error-correction": "Los códigos de corrección de errores", "fault-tolerance": "La tolerancia a fallos",
+    "oscillator": "El oscilador armónico", "second-quantization": "La segunda cuantización", "fock-space": "El espacio de Fock",
+    "lattice-models": "Modelos en red: Ising, Heisenberg, Hubbard", "free-field": "El campo escalar libre",
+    "lattice-gauge": "Los campos gauge en red", "schwinger": "El modelo de Schwinger en cúbits",
+    "qft-outlook": "Hacia dónde va la teoría cuántica de campos",
+}
 TRANSLATIONS = tuple(t for t in ("uk", "de", "fr", "es", "ar") if (SRC / t / "pages").is_dir())   # built once src/<lang>/pages exists
-MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES, "fr": FR_MODULES}
-SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS, "fr": FR_SECTIONS}
-TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES, "fr": FR_TITLES}
+MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES, "fr": FR_MODULES, "es": ES_MODULES}
+SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS, "fr": FR_SECTIONS, "es": ES_SECTIONS}
+TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES, "fr": FR_TITLES, "es": ES_TITLES}
 LANG = "en"                                          # set by build()
 
 
@@ -358,7 +401,7 @@ def same_as_edu(name, lang="en"):
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
-LIVE_LANGS = ("en", "uk", "de", "fr")
+LIVE_LANGS = ("en", "uk", "de", "fr", "es")
 
 
 def langswitch(path):

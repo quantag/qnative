@@ -1,0 +1,48 @@
+title: El espín
+lead: El espín es un momento angular que pertenece a la propia partícula. Para el electrón tiene exactamente dos valores, lo que lo convierte en el cúbit de la naturaleza.
+
+<h2>Stern y Gerlach</h2>
+<p>En 1922, Otto Stern y Walther Gerlach, en Fráncfort, enviaron un haz de átomos de plata a través de un campo magnético muy poco uniforme. Un átomo con un pequeño momento magnético es empujado hacia arriba o hacia abajo según la orientación de ese momento. En la física clásica, los momentos apuntan en todas las direcciones, y el haz debería extenderse en una banda. En cambio, se separó en dos manchas distintas (<a href="experiments.html">Tres experimentos</a>). El momento magnético de un átomo de plata, que procede de un electrón desapareado, solo puede estar en dos orientaciones según cualquier eje: arriba o abajo.</p>
+<p>En 1925, Uhlenbeck y Goudsmit lo explicaron con un momento angular intrínseco del electrón, el espín ½. Su componente según cualquier eje, medida en unidades de ħ, vale +½ o −½. En 1928, Dirac demostró que la relatividad exige el espín (<a href="h-dirac.html">Dirac</a>).</p>
+
+<h2>El espín como cúbit</h2>
+<p>Llame |0⟩ al espín arriba según z (a menudo escrito |↑⟩) y |1⟩ al espín abajo. Los operadores de espín según los tres ejes son las matrices de Pauli multiplicadas por ħ/2:</p>
+<div class="eq">S<sub>x</sub> = (ħ/2) X   S<sub>y</sub> = (ħ/2) Y   S<sub>z</sub> = (ħ/2) Z</div>
+<div class="eq">X = [[0 1; 1 0]]   Y = [[0 −i; i 0]]   Z = [[1 0; 0 −1]]</div>
+<p>El espín arriba según x es |+⟩ = (|0⟩ + |1⟩)/√2, el espín arriba según y es (|0⟩ + i|1⟩)/√2. Todo estado de un espín ½ es un espín arriba según alguna dirección del espacio, la dirección de su vector de Bloch. Por eso, para un espín, la esfera de Bloch es una esfera real en el espacio, y no solo una imagen.</p>
+
+<h2>Stern–Gerlach en serie</h2>
+<p>Tres imanes seguidos muestran toda la medición cuántica:</p>
+<ol>
+  <li>Un imán según z separa el haz. Quédese solo con el haz de arriba: todos los átomos son ahora |0⟩.</li>
+  <li>Un segundo imán según z: todos los átomos van hacia arriba. La medición se repite.</li>
+  <li>Un imán según x en su lugar: la mitad va a +x, la mitad a −x. Quédese con el haz +x.</li>
+  <li>Un tercer imán de nuevo según z: mitad arriba, mitad abajo. La medición según x ha borrado lo que había establecido la primera medición según z.</li>
+</ol>
+<div class="qsim" data-circuit="h 0" data-title="Un átomo arriba medido según x: H y luego medición"></div>
+<p>Un ordenador cuántico solo mide según z, así que «medir según x» se escribe como H seguida de una medición. El átomo que salió arriba del primer imán, |0⟩, da la división 50/50 del paso 3. Escriba <code>h 0; h 0</code> en su lugar: girar a la base x y volver <i>sin</i> medir entre medias restaura |0⟩, y el resultado es siempre 0. Lo que borró la información z en el paso 4 fue la medición, no la rotación.</p>
+
+<h2>Espines en un campo magnético</h2>
+<p>Un espín en un campo magnético B según z tiene una energía proporcional a S<sub>z</sub>: arriba y abajo difieren en ΔE = gμ<sub>B</sub>B (para el electrón, unos 0,116 meV, es decir 28 GHz × h, por tesla). Un campo según otro eje hace que el espín precese a su alrededor con la frecuencia ΔE/h, la <b>frecuencia de Larmor</b>. Un pulso de microondas o de radio exactamente a esa frecuencia hace girar el espín de arriba abajo: la <b>resonancia magnética</b>, la física de los aparatos de resonancia magnética y de la espectroscopia RMN. Los primeros algoritmos cuánticos en hardware real, en 1998–2001, se ejecutaron en espines nucleares de moléculas controlados por RMN. Los cúbits de espín en silicio, construidos por Intel y laboratorios de investigación, usan espines de electrones individuales controlados de la misma forma.</p>
+
+<h2>Espines mayores</h2>
+<p>El espín viene en pasos de ½: el espín 1 tiene tres estados (−1, 0, +1), el espín 3/2 cuatro, y así sucesivamente. Las partículas de espín semientero son fermiones; las de espín entero, bosones. Los sistemas con más de dos niveles se llaman <b>cúdits</b>; algunos ordenadores cuánticos los usan, pero la mayoría usan solo dos niveles, como en este libro.</p>
+
+<div class="quiz" data-id="spin-1" data-answer="1">
+<p>¿En cuántos haces separa un imán de Stern–Gerlach un haz de átomos de plata?</p>
+<ol><li>Una banda extendida</li><li>Dos</li><li>Tres</li><li>Tantos como átomos haya</li></ol>
+<p class="quiz__why">Dos manchas: la componente del espín según el campo tiene dos valores posibles.</p>
+</div>
+<div class="quiz" data-id="spin-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Átomos en el estado de espín arriba según x atraviesan un imán según z. ¿Qué fracción va hacia arriba?</p>
+<p class="quiz__why">|+⟩ = (|0⟩ + |1⟩)/√2: mitad arriba, mitad abajo.</p>
+</div>
+<div class="quiz" data-id="spin-3" data-answer="3">
+<p>¿Qué matriz de Pauli es el operador de espín según y, salvo el factor ħ/2?</p>
+<ol><li>[[0 1; 1 0]]</li><li>[[1 0; 0 −1]]</li><li>[[1 1; 1 −1]]/√2</li><li>[[0 −i; i 0]]</li></ol>
+<p class="quiz__why">Y = [[0 −i; i 0]]. La tercera matriz es la de Hadamard, no un operador de espín.</p>
+</div>
+<div class="quiz" data-id="spin-4" data-type="number" data-answer="28" data-tol="0.05" data-unit="GHz">
+<p>El espín del electrón se invierte a unos 28 GHz por tesla. ¿Cuál es la frecuencia de Larmor en un campo de 1 T, en GHz?</p>
+<p class="quiz__why">28 GHz × 1 = 28 GHz, en el rango de las microondas. Por eso los cúbits de espín electrónico se controlan con microondas.</p>
+</div>
