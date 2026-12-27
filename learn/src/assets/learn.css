@@ -28,9 +28,11 @@ pre code { background: none; padding: 0; }
 .top__logo em { font-style: normal; color: var(--accent); }
 .top__links { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
 .top__links a { color: var(--fg-muted); }
-.top__lang { border: 1px solid var(--card-border); border-radius: 6px; padding: 2px 8px; font-size: 13px; font-weight: 600;
-  letter-spacing: .5px; color: var(--fg); }
-.top__lang:hover { text-decoration: none; border-color: var(--fg-muted); }
+.top__langs { display: inline-flex; align-items: center; gap: 6px; }
+.top__flag { display: inline-flex; line-height: 0; padding: 2px; border-radius: 4px; opacity: .55; transition: opacity .15s ease; }
+.top__flag img { width: 22px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px var(--card-border); }
+.top__flag:hover, .top__flag.on { opacity: 1; }
+.top__flag.on { box-shadow: 0 0 0 1px var(--fg-muted); }
 .top__theme { background: none; border: 1px solid var(--card-border); color: var(--fg); border-radius: 50%; width: 34px;
   height: 34px; cursor: pointer; font-size: 16px; }
 
@@ -147,7 +149,8 @@ svg.circ { display: block; color: var(--fg); }
   .side__title { margin-top: 10px; }
   .content { padding: 24px 20px 40px; }
   .top__links a:not(.top__games) { display: none; }
-  .top { gap: 14px; padding: 0 16px; }
+  .top { gap: 10px; padding: 0 12px; }
+  .top__langs { gap: 2px; }
   .foot { flex-wrap: wrap; gap: 8px 20px; }
   .bloch, .vqe { grid-template-columns: 1fr; }
   h1 { font-size: 28px; }
