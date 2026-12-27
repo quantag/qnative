@@ -135,15 +135,15 @@ function viewer(box) {
   };
 }
 
-const LANG = document.documentElement.lang || 'en', U = (en, uk, de) => { const v = { uk, de }[LANG]; return v === undefined ? en : v; };
+const LANG = document.documentElement.lang || 'en', U = (en, uk, de, fr, es, ar) => { const v = { uk, de, fr, es, ar }[LANG]; return v === undefined ? en : v; };
 
 document.querySelectorAll('.q3d-widget').forEach((box) => {
   box.classList.add('widget');
   const el = Q.el;
-  box.appendChild(el('div', 'widget__title', box.dataset.title || U('The circuit in 3D, before and after compiling', 'Схема в 3D до і після компіляції', 'Der Schaltkreis in 3D, vor und nach dem Kompilieren')));
+  box.appendChild(el('div', 'widget__title', box.dataset.title || U('The circuit in 3D, before and after compiling', 'Схема в 3D до і після компіляції', 'Der Schaltkreis in 3D, vor und nach dem Kompilieren', 'Le circuit en 3D, avant et après compilation', 'El circuito en 3D, antes y después de compilar', 'الدارة ثلاثية الأبعاد، قبل الترجمة وبعدها')));
   const ta = el('textarea'); ta.rows = 3; ta.spellcheck = false; ta.value = (box.dataset.circuit || 'h 0; cx 0 1').split(/;\s*/).join('\n');
-  ta.setAttribute('aria-label', U('Circuit', 'Схема', 'Schaltkreis'));
-  const row = el('div', 'row'), a = el('button', 'primary', U('As written', 'Як написано', 'Wie geschrieben')), b = el('button', '', U('Compiled for IBM Quantum', 'Скомпільовано для IBM Quantum', 'Für IBM Quantum kompiliert'));
+  ta.setAttribute('aria-label', U('Circuit', 'Схема', 'Schaltkreis', 'Circuit', 'Circuito', 'الدارة'));
+  const row = el('div', 'row'), a = el('button', 'primary', U('As written', 'Як написано', 'Wie geschrieben', 'Tel qu’écrit', 'Tal como está escrito', 'كما كُتبت')), b = el('button', '', U('Compiled for IBM Quantum', 'Скомпільовано для IBM Quantum', 'Für IBM Quantum kompiliert', 'Compilé pour IBM Quantum', 'Compilado para IBM Quantum', 'مترجمة لـ IBM Quantum'));
   a.type = b.type = 'button'; row.appendChild(a); row.appendChild(b);
   const info = el('p', 'note'), err = el('div', 'err');
   box.appendChild(ta); box.appendChild(row);
@@ -159,9 +159,9 @@ document.querySelectorAll('.q3d-widget').forEach((box) => {
         v.show(d, false);
         info.textContent = U(`As written: ${d.hardware.nodes.length} qubits on a line, ${d.stats.gates} gates (${d.stats.two} on two or more qubits), depth ${d.stats.depth}. Time runs upwards. Drag to turn, scroll to zoom.`,
           `Як написано: кубітів у ряд ${d.hardware.nodes.length}, гейтів ${d.stats.gates} (на двох і більше кубітах ${d.stats.two}), глибина ${d.stats.depth}. Час іде вгору. Тягніть, щоб повернути, прокручуйте, щоб масштабувати.`,
-          `Wie geschrieben: ${d.hardware.nodes.length} Qubits auf einer Linie, ${d.stats.gates} Gatter (${d.stats.two} auf zwei oder mehr Qubits), Tiefe ${d.stats.depth}. Die Zeit läuft nach oben. Ziehen zum Drehen, Scrollen zum Zoomen.`);
+          `Wie geschrieben: ${d.hardware.nodes.length} Qubits auf einer Linie, ${d.stats.gates} Gatter (${d.stats.two} auf zwei oder mehr Qubits), Tiefe ${d.stats.depth}. Die Zeit läuft nach oben. Ziehen zum Drehen, Scrollen zum Zoomen.`, `Tel qu’écrit : ${d.hardware.nodes.length} qubits sur une ligne, ${d.stats.gates} portes (${d.stats.two} sur deux qubits ou plus), profondeur ${d.stats.depth}. Le temps va vers le haut. Faites glisser pour tourner, la molette pour zoomer.`, `Tal como está escrito: ${d.hardware.nodes.length} cúbits en una línea, ${d.stats.gates} puertas (${d.stats.two} sobre dos o más cúbits), profundidad ${d.stats.depth}. El tiempo avanza hacia arriba. Arrastra para girar, usa la rueda para acercar.`, `كما كُتبت: ${d.hardware.nodes.length} كيوبتات على خط، ${d.stats.gates} بوابة (${d.stats.two} على كيوبتين أو أكثر)، العمق ${d.stats.depth}. الزمن يجري إلى الأعلى. اسحب للتدوير، ومرّر للتكبير.`);
       } else {
-        info.textContent = U('Compiling for an IBM Heron processor…', 'Компіляція для процесора IBM Heron…', 'Kompiliere für einen IBM-Heron-Prozessor…');
+        info.textContent = U('Compiling for an IBM Heron processor…', 'Компіляція для процесора IBM Heron…', 'Kompiliere für einen IBM-Heron-Prozessor…', 'Compilation pour un processeur IBM Heron…', 'Compilando para un procesador IBM Heron…', 'جارٍ الترجمة لمعالج IBM Heron…');
         const d = await compiled(ta.value);
         v.show(d, true);
         const lay = d.layout.map(([q, p]) => q + '→' + p).join(', '), day = String(d.date || '').slice(0, 10);
@@ -173,7 +173,7 @@ document.querySelectorAll('.q3d-widget').forEach((box) => {
             `вибраних за малими похибками в знімку калібрування від ${day}; інші кубіти бліді.`,
           `Von QNative für einen IBM-Heron-Prozessor kompiliert (156 Qubits, Heavy-Hex; Aufbau und Kalibrierung von ibm_fez): ${d.stats.gates} Gatter in den eigenen Gattern des Geräts CZ, RZ, SX und X, ` +
             `${d.stats.two} CZ, Tiefe ${d.stats.depth}. Deine Qubits sitzen auf den Geräte-Qubits ${lay}, ` +
-            `gewählt nach geringen Fehlern in einer Kalibrier-Momentaufnahme vom ${day}; die übrigen Qubits sind blass.`);
+            `gewählt nach geringen Fehlern in einer Kalibrier-Momentaufnahme vom ${day}; die übrigen Qubits sind blass.`, `Compilé par QNative pour un processeur IBM Heron (156 qubits, heavy-hex ; disposition et étalonnage d’ibm_fez) : ${d.stats.gates} portes parmi les portes propres de l’appareil CZ, RZ, SX et X, ` + `${d.stats.two} CZ, profondeur ${d.stats.depth}. Vos qubits sont placés sur les qubits ${lay} de l’appareil, ` + `choisis pour leurs faibles erreurs dans un instantané d’étalonnage du ${day} ; les autres qubits sont estompés.`, `Compilado por QNative para un procesador IBM Heron (156 cúbits, heavy-hex; disposición y calibración de ibm_fez): ${d.stats.gates} puertas en las puertas propias del dispositivo CZ, RZ, SX y X, ` + `${d.stats.two} CZ, profundidad ${d.stats.depth}. Tus cúbits están en los cúbits ${lay} del dispositivo, ` + `elegidos por sus bajos errores en una instantánea de calibración del ${day}; los demás cúbits aparecen atenuados.`, `ترجمها QNative لمعالج IBM Heron (156 كيوبت، heavy-hex، بتخطيط ومعايرة ibm_fez): ${d.stats.gates} بوابة من بوابات الجهاز الأصلية CZ وRZ وSX وX، ` + `${d.stats.two} CZ، العمق ${d.stats.depth}. تجلس كيوبتاتك على كيوبتات الجهاز ${lay}، ` + `المختارة لقلة أخطائها في لقطة معايرة بتاريخ ${day}، أما الكيوبتات الأخرى فباهتة.`);
       }
     } catch (e) { err.textContent = e.message; }
   }
