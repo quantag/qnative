@@ -1,0 +1,53 @@
+title: La transformée de Fourier et l’estimation de phase
+lead: La transformée de Fourier quantique transforme une période cachée en quelque chose qu’une mesure peut voir. L’estimation de phase s’en sert pour lire une valeur propre d’une unitaire. Ces deux outils sont le moteur de l’algorithme de Shor et de la chimie quantique sur les machines futures.
+
+<h2>La transformée</h2>
+<p>Prenez n qubits et lisez leurs états de base comme les nombres x = 0 … N−1, avec N = 2<sup>n</sup>. La transformée de Fourier quantique (QFT) est l’unitaire</p>
+<div class="eq">|x⟩  →  (1/√N) Σ<sub>y</sub> e<sup>2πi·xy/N</sup> |y⟩</div>
+<p>Chaque sortie a une amplitude de même module. L’information sur x est entièrement dans les phases : les amplitudes font x fois le tour du <a href="complex-numbers.html">cercle unité</a> quand y va de 0 à N−1.</p>
+<p>Pour un qubit, la QFT est la porte H. Pour n qubits, elle demande environ n²/2 portes : un H sur chaque qubit et des rotations contrôlées d’angles π/2, π/4, π/8 … entre eux. Une transformée de Fourier rapide classique sur les mêmes 2<sup>n</sup> nombres demande environ n·2<sup>n</sup> étapes. Le piège : le résultat est dans les amplitudes, et une mesure ne donne qu’un seul y.</p>
+
+<h2>Ce qu’elle fait d’une période</h2>
+<p>La QFT n’est donc pas un moyen plus rapide de calculer un spectre. Elle est utile quand l’état a une <b>période</b>, car alors la transformée se concentre sur quelques valeurs, et un seul échantillon en dit long.</p>
+<p>L’état <span class="math">(|0⟩ + |4⟩)/√2</span> sur trois qubits se répète avec la période 4. Après la QFT, il ne reste que des multiples de N/4 = 2 :</p>
+<div class="qsim" data-circuit="h 2; qft 0-2" data-title="Exécuter ici : un état de période 4 ne donne que des nombres pairs"></div>
+<p>En général, un état de période r donne des résultats proches des multiples de N/r. Mesurez, et vous apprenez quelque chose sur r. C’est l’étape quantique de l’<a href="shor.html">algorithme de Shor</a>.</p>
+
+<h2>L’estimation de phase</h2>
+<p>Une unitaire U a des valeurs propres de module 1 (<a href="eigenvalues.html">leçon 1.4</a>) :</p>
+<div class="eq">U|u⟩ = e<sup>2πiφ</sup> |u⟩,   0 ≤ φ &lt; 1</div>
+<p>L’estimation quantique de phase (QPE) trouve φ, étant donnés l’état propre |u⟩ et la possibilité d’appliquer des versions contrôlées de U.</p>
+<ol>
+  <li>Prenez t qubits de comptage, chacun dans |+⟩, et l’état propre |u⟩ sur d’autres qubits.</li>
+  <li>Depuis le qubit de comptage k, appliquez un U contrôlé, répété 2<sup>k</sup> fois. Par <a href="bernstein-vazirani.html">retour de phase</a>, le qubit k reçoit la phase e<sup>2πiφ·2<sup>k</sup></sup> sur sa partie |1⟩.</li>
+  <li>Les qubits de comptage sont maintenant exactement dans la transformée de Fourier du nombre 2<sup>t</sup>φ. Appliquez la QFT inverse et mesurez : le résultat est φ en fraction binaire à t bits.</li>
+</ol>
+
+<h3>Exécutez-la</h3>
+<p>Prenez U = T. Son état propre |1⟩ a la valeur propre e<sup>iπ/4</sup>, donc φ = 1/8. Le qubit 3 contient |1⟩ et les qubits 0 à 2 comptent. Comme la cible est un état propre, chaque puissance contrôlée de T ne met qu’une phase sur son contrôle : T pour le qubit 0, T² = S pour le qubit 1, T⁴ = Z pour le qubit 2.</p>
+<div class="qsim" data-circuit="x 3; h 0-2; t 0; s 1; z 2; iqft 0-2" data-title="Exécuter ici : les trois derniers bits sont 001, le nombre 1 sur 8"></div>
+<p>Les qubits de comptage lisent 001, donc φ = 1/8. Avec trois bits de comptage, la réponse est exacte ici. Pour un φ qui n’est pas un multiple de 1/8, les résultats se regroupent autour des valeurs les plus proches, et davantage de qubits de comptage donnent davantage de chiffres.</p>
+
+<h2>Pourquoi c’est important</h2>
+<ul>
+  <li><b>La factorisation.</b> Dans l’algorithme de Shor, U est « multiplier par a modulo N », et ses phases révèlent la période.</li>
+  <li><b>La chimie.</b> Avec <span class="math">U = e<sup>−iHt</sup></span>, la phase est une énergie du hamiltonien H. C’est l’alternative précise et tolérante aux fautes à <a href="vqe.html">VQE</a> : la précision s’améliore proportionnellement au temps d’exécution au lieu de sa racine carrée.</li>
+  <li><b>Systèmes linéaires, comptage, estimation d’amplitude</b> contiennent tous l’estimation de phase.</li>
+</ul>
+<p>Le prix est la profondeur : pour t chiffres, le circuit applique U environ 2<sup>t</sup> fois, de façon entièrement cohérente. C’est hors de portée des machines bruitées actuelles, sauf pour des cas jouets, et c’est une raison majeure du besoin de correction d’erreurs.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Les instructions <code>qft</code> et <code>iqft</code> prennent une plage de qubits, le premier qubit de la plage étant le bit de poids faible :</p>
+<pre><code>=QCOUNTS("h 2; qft 0-2", 1000)
+=QCOUNTS("x 3; h 0-2; t 0; s 1; z 2; iqft 0-2", 1000)</code></pre>
+<p>Voir <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a> (en anglais).</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Que fait la QFT à |0⟩ sur n qubits ?
+    <details class="answer"><summary>Réponse</summary>x = 0 donne toutes les phases égales à 1 : la superposition égale de tous les y, comme H sur chaque qubit.</details></li>
+  <li>Dans la boîte d’estimation de phase, remplacez <code>t 0; s 1; z 2</code> par les phases pour U = S (φ = 1/4). Que doivent lire les qubits de comptage ?
+    <details class="answer"><summary>Réponse</summary>S pour le qubit 0, S² = Z pour le qubit 1, S⁴ = I pour le qubit 2 : <code>s 0; z 1</code>. Ils lisent 010, le nombre 2 sur 8, soit 1/4.</details></li>
+  <li>Un état sur 8 qubits (N = 256) a la période 16. Quels résultats la QFT peut-elle donner ?
+    <details class="answer"><summary>Réponse</summary>Les multiples de 256/16 = 16 : 0, 16, 32, … 240.</details></li>
+</ol>

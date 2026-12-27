@@ -1,0 +1,43 @@
+title: L’algorithme de Bernstein-Vazirani
+lead: Une chaîne cachée de n bits trouvée avec une question au lieu de n. C’est le circuit de Deutsch-Jozsa lu autrement, et l’exemple le plus net du retour de phase.
+
+<h2>Le problème</h2>
+<p>Une boîte noire contient une chaîne secrète s de n bits. Pour un x donné, elle renvoie la parité des bits de x aux positions où s a un 1 :</p>
+<div class="eq">f(x) = s·x = s₀x₀ XOR s₁x₁ XOR … XOR s<sub>n−1</sub>x<sub>n−1</sub></div>
+<p>En classique, on trouve s en interrogeant n fois : les entrées 100…0, 010…0 et ainsi de suite révèlent un bit chacune, et aucune stratégie ne fait mieux. L’algorithme quantique interroge une fois.</p>
+
+<h2>Le retour de phase</h2>
+<p>Les oracles se construisent d’habitude comme « ajouter f(x) à un qubit auxiliaire » : <span class="math">|x⟩|y⟩ → |x⟩|y XOR f(x)⟩</span>. Pour cette f, c’est une CX depuis chaque qubit où s a un 1 vers l’auxiliaire.</p>
+<p>Préparez l’auxiliaire dans <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span>. L’inverser transforme |−⟩ en −|−⟩. Donc chaque fois que f(x) = 1, l’état prend un signe moins, et l’auxiliaire lui-même ne change pas :</p>
+<div class="eq">|x⟩|−⟩  →  (−1)<sup>f(x)</sup> |x⟩|−⟩</div>
+<p>Le signe a été « renvoyé » sur l’entrée. Une CX semble agir sur sa cible, et ici elle n’a changé que son contrôle. C’est ainsi que l’oracle de bit devient l’oracle de phase de la <a href="deutsch-jozsa.html">leçon précédente</a>.</p>
+
+<h2>L’algorithme</h2>
+<ol>
+  <li>Mettre l’auxiliaire dans |−⟩ : X, puis H. Appliquer H aux n qubits d’entrée.</li>
+  <li>Appliquer l’oracle une fois.</li>
+  <li>Appliquer H aux qubits d’entrée et les mesurer. Le résultat est s.</li>
+</ol>
+<p><b>Pourquoi.</b> Après l’oracle, chaque qubit d’entrée i est dans <span class="math">(|0⟩ + (−1)<sup>s<sub>i</sub></sup>|1⟩)/√2</span> : il est |+⟩ là où s a un 0 et |−⟩ là où s a un 1. La porte H finale transforme |+⟩ en 0 et |−⟩ en 1. Les qubits ne sont jamais intriqués entre eux, et chacun lit simplement son propre bit de s.</p>
+
+<h2>Exécutez-le</h2>
+<p>Le secret est s = 101, qubit 0 en dernier. Les qubits 0 à 2 sont l’entrée et le qubit 3 est l’auxiliaire. L’oracle, ce sont les deux portes CX au milieu.</p>
+<div class="qsim" data-circuit="x 3; h 0-3; cx 0 3; cx 2 3; h 0-3" data-title="Exécuter ici : les trois derniers bits du résultat sont le secret"></div>
+<p>Le résultat est 1101 : l’auxiliaire, revenu à 1, puis 101. Changez l’oracle, par exemple en <code>cx 1 3</code> seul, et le résultat suit.</p>
+
+<h2>Sur de vraies machines</h2>
+<p>Ce circuit est un banc d’essai populaire. La bonne réponse est une seule chaîne connue, donc la part des tirs qui la donnent est un score direct, et le circuit peut être aussi large que la machine. Ses portes CX se rejoignent toutes sur un seul qubit auxiliaire, donc sur une puce le compilateur doit les <a href="compiling.html">router</a>, et le score baisse avec le nombre de uns dans s.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<pre><code>=QCOUNTS("x 3; h 0-3; cx 0 3; cx 2 3; h 0-3", 1000)</code></pre>
+<p>Sur le simulateur, chaque tir donne 1101. Sur une machine, la part de 1101 est le score.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Écrivez l’oracle pour s = 011 sur trois qubits d’entrée avec l’auxiliaire sur le qubit 3.
+    <details class="answer"><summary>Réponse</summary><code>cx 0 3; cx 1 3</code> : les uns de s sont aux positions 0 et 1.</details></li>
+  <li>L’auxiliaire est laissé dans |0⟩ au lieu de |−⟩. Que mesure le circuit sur les qubits d’entrée ?
+    <details class="answer"><summary>Réponse</summary>Aucun signe n’est renvoyé de façon définie : l’auxiliaire s’intrique plutôt avec l’entrée. Les qubits d’entrée ne donnent alors s que la moitié du temps, et 00…0 sinon.</details></li>
+  <li>Combien de portes à deux qubits le circuit demande-t-il pour un secret de 20 bits contenant 7 uns ?
+    <details class="answer"><summary>Réponse</summary>Sept, avant routage.</details></li>
+</ol>
