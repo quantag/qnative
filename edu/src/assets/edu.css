@@ -28,6 +28,9 @@ pre code { background: none; padding: 0; }
 .top__logo em { font-style: normal; color: var(--accent); }
 .top__links { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
 .top__links a { color: var(--fg-muted); }
+.top__lang { border: 1px solid var(--card-border); border-radius: 6px; padding: 2px 8px; font-size: 13px; font-weight: 600;
+  letter-spacing: .5px; color: var(--fg); }
+.top__lang:hover { text-decoration: none; border-color: var(--fg-muted); }
 .top__theme { background: none; border: 1px solid var(--card-border); color: var(--fg); border-radius: 50%; width: 34px;
   height: 34px; cursor: pointer; font-size: 16px; }
 

@@ -10,6 +10,9 @@ A page is edu/src/pages/<name>.html: a first line `title: ...`, a second line `l
 In the HTML, [[1 0; 0 1]] is a matrix, (( a; b )) a column vector, and {{fig:name|caption}} the picture
 edu/src/figures/name.svg with its caption.
 Every link is relative, so the site works at edu.qnative.site/ and in a folder such as qnative.site/edu/.
+
+Ukrainian: edu/src/uk/ holds the same pages in Ukrainian (uk/pages, uk/template.html, and uk/figures for pictures
+with text). They are built into edu/site/uk/ with the menu titles of UK_NAV; every page needs its Ukrainian file.
 """
 import html
 import json
@@ -33,6 +36,9 @@ NAV = [
     ("7. Quantum chemistry", ["molecular-hamiltonian", "hartree-fock", "fermion-mappings", "uccsd", "active-space", "molecules"]),
     ("8. Measurement-based and topological", ["stabilizers", "mbqc", "surface-code", "topological-qubits"]),
 ]
+# the same sections in Ukrainian
+UK_NAV = ["Курс", "1. Лінійна алгебра", "2. Квантова фізика", "3. Квантовий комп’ютер", "4. Схеми та гейти",
+          "5. Приклади схем", "6. Алгоритми", "7. Квантова хімія", "8. Обчислення на основі вимірювань і топологічні"]
 # pages outside the course: in no menu and no pager, linked from the footer
 EXTRA = ["privacy", "dojo", "dojo-de"]
 # the Excel workbook of each lesson: src/workbooks.json, {page: {file, sheet, tasks}}; the files in src/downloads
@@ -55,13 +61,17 @@ def vector(m):
     return f'<table class="mx"><tbody>{body}</tbody></table>'
 
 
+LANG = "en"   # set by build_lang
+
+
 def figure(m):
-    svg = (SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
+    own = SRC / "uk" / "figures" / f"{m.group(1)}.svg"
+    svg = (own if LANG == "uk" and own.exists() else SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
     return f'<figure class="fig">{svg}<figcaption>{m.group(2).strip()}</figcaption></figure>'
 
 
 def load(name):
-    text = (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
+    text = ((SRC / "uk" if LANG == "uk" else SRC) / "pages" / f"{name}.html").read_text(encoding="utf-8")
     title, lead, body = text.split("\n", 2)
     assert title.startswith("title:") and lead.startswith("lead:"), name
     body = re.sub(r"\{\{fig:([a-z0-9-]+)\|(.+?)\}\}", figure, body, flags=re.S)
@@ -70,11 +80,15 @@ def load(name):
     if name in WORKBOOKS:
         body += workbook_box(WORKBOOKS[name])
     body = body.replace("{{workbooks}}", workbook_list())
+    if LANG == "uk":      # one folder down
+        body = re.sub(r'(href|src)="(downloads/|assets/)', r'\1="../\2', body)
     return title[6:].strip(), lead[5:].strip(), body
 
 
 def module_title(file):
     n = int(file.split("-")[2])
+    if LANG == "uk":
+        return UK_NAV[n]
     return next(section for section, _ in NAV if section.startswith(f"{n}. "))
 
 
@@ -84,6 +98,15 @@ def book(file):
 
 
 def workbook_box(w):
+    if LANG == "uk":
+        title = html.escape(module_title(w["file"]))
+        return (f'\n<div class="run"><h3>Практика в Excel</h3>\n'
+                f'<p>Цей урок є розділом <b>{html.escape(w["sheet"])}</b> підручника '
+                f'<a href="../downloads/{book(w["file"])}" download>{title} (Excel, англійською)</a>: той самий текст зі схемами, '
+                f'які запускаються, щойно ви змінюєте їхні гейти, і вправами наприкінці. Робоча книга '
+                f'<a href="../downloads/{w["file"]}" download>{title}: вправи (Excel)</a> містить лише завдання '
+                f'({w["tasks"]}). Кожна відповідь перевіряється під час введення, а схеми запускає '
+                f'<a href="{ADDIN}">надбудова QNative</a> для Excel.</p>\n</div>\n')
     tasks = f"{w['tasks']} task" + ("s" if w["tasks"] != 1 else "")
     title = html.escape(module_title(w["file"]))
     return (f'\n<div class="run"><h3>Practice in Excel</h3>\n'
@@ -97,24 +120,57 @@ def workbook_box(w):
 
 def workbook_list():
     files = sorted({w["file"] for w in WORKBOOKS.values()}, key=lambda f: int(f.split("-")[2]))
+    if LANG == "uk":
+        items = "".join(f'  <li>{html.escape(module_title(f))}: <a href="../downloads/{book(f)}" download>підручник</a> · '
+                        f'<a href="../downloads/{f}" download>вправи</a></li>\n' for f in files)
+        return f'<ul class="downloads">\n{items}</ul>'
     items = "".join(f'  <li>{html.escape(module_title(f))}: <a href="downloads/{book(f)}" download>textbook</a> · '
                     f'<a href="downloads/{f}" download>exercises</a></li>\n' for f in files)
     return f'<ul class="downloads">\n{items}</ul>'
 
 
+def alternates(name):
+    """hreflang links and the language switch of a page that has both languages"""
+    path = "" if name == "index" else f"{name}.html"
+    links = (f'\n  <link rel="alternate" hreflang="en" href="{SITE_URL}/{path}">'
+             f'\n  <link rel="alternate" hreflang="uk" href="{SITE_URL}/uk/{path}">'
+             f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
+    if LANG == "uk":
+        switch = f'<a class="top__lang" href="../{path or "index.html"}" hreflang="en" lang="en" title="English">EN</a>'
+    else:
+        switch = f'<a class="top__lang" href="uk/{path or "index.html"}" hreflang="uk" lang="uk" title="Українська">УКР</a>'
+    return links, switch
+
+
 def build():
+    global LANG
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "assets", OUT / "assets")
     shutil.copytree(SRC / "downloads", OUT / "downloads")
-
-    template = (SRC / "template.html").read_text(encoding="utf-8")
     order = [p for _, pages in NAV for p in pages]
-    pages = {p: load(p) for p in order + EXTRA}
-    for i, name in enumerate(order + EXTRA):
+    for LANG in ("en", "uk"):
+        build_lang(order, EXTRA if LANG == "en" else [e for e in EXTRA if not e.endswith("-de")])
+    # for search engines: the lessons at the portal's public address, in both languages
+    urls = ["" if p == "index" else f"{p}.html" for p in order]
+    urls += ["uk/" + u for u in urls]
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+
+def build_lang(order, extra):
+    out = OUT / "uk" if LANG == "uk" else OUT
+    out.mkdir(exist_ok=True)
+    base = SITE_URL + ("/uk" if LANG == "uk" else "")
+    template = ((SRC / "uk" if LANG == "uk" else SRC) / "template.html").read_text(encoding="utf-8")
+    pages = {p: load(p) for p in order + extra}
+    for i, name in enumerate(order + extra):
         title, lead, body = pages[name]
         nav = []
-        for section, names in NAV:
+        for k, (section, names) in enumerate(NAV):
+            section = UK_NAV[k] if LANG == "uk" else section
             nav.append(f'<p class="side__title">{html.escape(section)}</p><ul>')
             for n in names:
                 cur = ' class="current" aria-current="page"' if n == name else ""
@@ -129,7 +185,7 @@ def build():
         jsonld = ""
         if name == "index":      # the course as a record a search engine reads
             course = {"@context": "https://schema.org", "@type": "Course", "name": re.sub(r"<[^>]+>", "", title),
-                      "description": html.unescape(description), "url": SITE_URL + "/", "inLanguage": "en",
+                      "description": html.unescape(description), "url": base + "/", "inLanguage": LANG,
                       "isAccessibleForFree": True,
                       "provider": {"@type": "Organization", "name": "Quantag IT Solutions GmbH",
                                    "url": "https://qnative.site/"}}
@@ -137,20 +193,16 @@ def build():
                       + json.dumps(course, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
                 .replace("{{description}}", html.escape(description, quote=True))
-                .replace("{{url}}", SITE_URL + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{url}}", base + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{alternates}}", alternates(name)[0] if name in order or name == "privacy" else "")
+                .replace("{{langswitch}}", alternates(name)[1] if name in order or name in ("privacy", "dojo") else "")
                 .replace("{{jsonld}}", jsonld)
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
         if name.endswith("-de"):
             page = page.replace('<html lang="en">', '<html lang="de">', 1)
-        (OUT / f"{name}.html").write_text(page, encoding="utf-8")
-    # for search engines: the lessons at the portal's public address
-    urls = ["" if p == "index" else f"{p}.html" for p in order]
-    (OUT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    print(f"{len(order) + len(EXTRA)} pages in {OUT}")
+        (out / f"{name}.html").write_text(page, encoding="utf-8")
+    print(f"{len(order) + len(extra)} pages in {out}")
 
 
 if __name__ == "__main__":
