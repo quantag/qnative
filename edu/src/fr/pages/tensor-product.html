@@ -1,0 +1,40 @@
+title: Le produit tensoriel
+lead: Un qubit est un vecteur à 2 composantes. Le produit tensoriel est la règle qui construit le vecteur de plusieurs qubits à partir de ceux de chacun, et c’est la raison pour laquelle la description croît comme 2 puissance n.
+
+<h2>Combiner deux vecteurs</h2>
+<p>Le produit tensoriel de deux vecteurs multiplie chaque composante du premier par tout le second vecteur :</p>
+<div class="eq">(( a; b )) ⊗ (( c; d )) = (( ac; ad; bc; bd ))</div>
+{{fig:tensor|Chaque composante du premier vecteur multiplie tout le second vecteur. Les quatre résultats correspondent aux issues 00, 01, 10 et 11.}}
+<p>Deux vecteurs à 2 composantes en donnent un à 4. Les quatre composantes correspondent aux quatre issues conjointes 00, 01, 10 et 11. Dans les kets, on omet en général le signe ⊗ :</p>
+<div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (( 0; 1; 0; 0 ))</div>
+<p>Avec n qubits, le vecteur a 2<sup>n</sup> composantes : 8 pour trois qubits, environ mille pour dix, environ 10<sup>15</sup> pour cinquante. Un simulateur classique doit toutes les stocker. Un ordinateur quantique ne les stocke pas : il est l’état.</p>
+
+<h2>Combiner deux matrices</h2>
+<p>La même règle vaut pour les matrices : chaque composante de la première est multipliée par toute la seconde matrice. Une porte A sur un qubit et une porte B sur l’autre agissent ensemble comme A ⊗ B :</p>
+<div class="eq">X ⊗ I = [[0 0 1 0; 0 0 0 1; 1 0 0 0; 0 1 0 0]]</div>
+<p>La règle qui rend cela utile : des portes sur des qubits différents agissent indépendamment.</p>
+<div class="eq">(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩</div>
+<p>Une porte sur un qubit parmi plusieurs est cette porte tensorisée avec l’identité sur tous les autres.</p>
+
+<h2>Quel qubit est lequel</h2>
+<p>Dans ce cours et dans QNative, une issue s’écrit avec le qubit 0 en dernier, comme l’écrit Qiskit. Ainsi |01⟩ signifie que le qubit 1 vaut 0 et le qubit 0 vaut 1, et une chaîne de Pauli comme <code>XI</code> est X sur le qubit 1 et l’identité sur le qubit 0. Beaucoup de manuels numérotent à partir de la gauche. Vérifiez la convention avant de comparer des formules.</p>
+<div class="qsim" data-circuit="x 0" data-title="Exécuter ici : ajoutez une deuxième ligne « h 1 » et regardez quel bit change"></div>
+
+<h2>Des vecteurs qui ne sont pas des produits</h2>
+<p>Tout produit de deux vecteurs est un vecteur à 4 composantes, mais tout vecteur à 4 composantes n’est pas un produit. D’après la règle ci-dessus, un produit (ac, ad, bc, bd) vérifie toujours</p>
+<div class="eq">(première composante)(dernière) = (deuxième)(troisième)</div>
+<p>car les deux côtés valent abcd. Le vecteur <span class="math">(1, 0, 0, 1)/√2</span>, c’est-à-dire <span class="math">(|00⟩ + |11⟩)/√2</span>, échoue au test : ½ à gauche, 0 à droite.
+On ne peut pas le séparer en un état du premier qubit et un état du second. De tels états sont dits <b>intriqués</b>, et la leçon <a href="entanglement.html">4.2</a> leur est consacrée.</p>
+<p>Il en va de même pour les matrices : CX n’est pas un produit A ⊗ B de deux portes à un qubit. Les portes qui ne sont pas des produits sont celles qui créent l’intrication.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Écrivez <span class="math">|+⟩ ⊗ |0⟩</span> comme une colonne à quatre composantes.
+    <details class="answer"><summary>Réponse</summary>(1, 0, 1, 0)/√2, c’est-à-dire (|00⟩ + |10⟩)/√2.</details></li>
+  <li>Combien d’amplitudes décrivent 20 qubits ?
+    <details class="answer"><summary>Réponse</summary>2²⁰ = 1 048 576.</details></li>
+  <li><span class="math">(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</span> est-il un état produit ?
+    <details class="answer"><summary>Réponse</summary>Oui. Le test donne ¼ = ¼, et c’est bien |+⟩ ⊗ |+⟩.</details></li>
+  <li><span class="math">(|01⟩ − |10⟩)/√2</span> est-il un état produit ?
+    <details class="answer"><summary>Réponse</summary>Non : première fois dernière vaut 0, deuxième fois troisième vaut −½. Il est intriqué.</details></li>
+</ol>

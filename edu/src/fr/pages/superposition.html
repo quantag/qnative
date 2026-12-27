@@ -1,0 +1,32 @@
+title: États et superposition
+lead: La première règle de la mécanique quantique : l’état d’un système est un vecteur de longueur 1, et toute combinaison d’états permis est de nouveau un état permis.
+
+<h2>La règle</h2>
+<p>Prenez un système à deux états qu’une mesure peut distinguer : spin haut et bas, un photon polarisé horizontalement ou verticalement, un atome dans son niveau d’énergie le plus bas ou le suivant. Appelez-les |0⟩ et |1⟩. Alors tout vecteur</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1</div>
+<p>est aussi un état possible du système. C’est le <b>principe de superposition</b>. Les nombres complexes α et β sont les amplitudes, dans la notation de la <a href="vectors.html">leçon 1.2</a>.</p>
+
+<h2>Ce qu’une superposition n’est pas</h2>
+<p><b>Ce n’est pas de l’ignorance.</b> « Le qubit vaut en réalité 0 ou 1 et on ne sait pas lequel » décrit une pièce sous un gobelet. Une pièce sous un gobelet ne peut pas produire d’interférence. L’état |+⟩ = (|0⟩ + |1⟩)/√2 le peut : appliquez H et vous obtenez 0 à chaque fois. Une pièce secrètement à 0 ou à 1 donnerait 50/50 après H.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Exécuter ici : une superposition revient à un 0 certain"></div>
+<p><b>Ce n’est pas « 0 et 1 en même temps »</b> en un sens utilisable. Une mesure donne un bit. Ce que la superposition possède, c’est une valeur bien définie d’autre chose. |+⟩ donne une réponse aléatoire à la question « 0 ou 1 ? », et une réponse certaine à la question « + ou − ? ».</p>
+
+<h2>La phase relative</h2>
+<p>Les états <span class="math">(|0⟩ + |1⟩)/√2</span> et <span class="math">(|0⟩ − |1⟩)/√2</span> ont les mêmes probabilités pour 0 et 1. Ils diffèrent par la <b>phase relative</b> entre les deux termes, et ils sont orthogonaux : une mesure dans la bonne base les distingue avec certitude.</p>
+<p>Une phase devant tout le vecteur, c’est autre chose. <span class="math">|ψ⟩</span> et <span class="math">e<sup>iγ</sup>|ψ⟩</span> donnent les mêmes probabilités pour toute mesure possible, ils sont donc le même état physique. Cette <b>phase globale</b> peut toujours être omise.</p>
+
+<h2>Plusieurs systèmes</h2>
+<p>Pour deux systèmes, les états distinguables sont 00, 01, 10 et 11, et la règle est la même : toute combinaison normalisée des quatre est un état. Les combinaisons qui ne sont pas des <a href="tensor-product.html">produits</a> sont les états intriqués. Il n’a fallu rien supposer de nouveau pour eux. L’intrication est le principe de superposition appliqué à plus d’un système.</p>
+
+<h2>Pourquoi on ne la voit pas tous les jours</h2>
+<p>Une superposition ne survit que tant que le système ne laisse aucune trace de « lequel » dans son environnement. Un photon égaré ou une collision avec une molécule d’air suffit comme trace. Pour un gros objet chaud, cela arrive en un temps bien trop court pour être remarqué. Ce processus s’appelle la <b>décohérence</b>. Construire un ordinateur quantique, c’est surtout l’ingénierie de la tenir à distance.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li><span class="math">|+⟩</span> et <span class="math">−|+⟩</span> sont-ils des états différents ?
+    <details class="answer"><summary>Réponse</summary>Non. Ils diffèrent par la phase globale −1.</details></li>
+  <li><span class="math">(|0⟩ + i|1⟩)/√2</span> et <span class="math">(|0⟩ − i|1⟩)/√2</span> sont-ils des états différents ?
+    <details class="answer"><summary>Réponse</summary>Oui. La phase relative diffère, et leur produit scalaire vaut 0.</details></li>
+  <li>Une source donne |0⟩ ou |1⟩ au hasard, moitié-moitié. Une autre donne |+⟩ à chaque fois. Comment distinguer les sources ?
+    <details class="answer"><summary>Réponse</summary>Appliquez H et mesurez. La seconde source donne toujours 0. La première donne encore 0 et 1 chacun la moitié du temps.</details></li>
+</ol>

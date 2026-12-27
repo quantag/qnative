@@ -1,0 +1,99 @@
+title: L’informatique quantique, du premier vecteur au premier algorithme
+lead: Un cours pour les étudiants de première année. Il commence par l’algèbre linéaire nécessaire, passe par la physique et les machines, et se termine par des algorithmes que vous exécutez vous-même. Les mathématiques du lycée suffisent pour commencer.
+
+<p>Chaque leçon contient des exemples détaillés, de courts exercices avec leurs réponses et des circuits que vous pouvez modifier et exécuter dans la page. Les mêmes circuits fonctionnent avec <a href="https://qnative.site/fr/">QNative</a> dans Excel, sur un microcontrôleur ou sur un ordinateur quantique.
+Chaque module a aussi <a href="#workbooks">un manuel et un cahier d’exercices dans Excel</a> (en anglais).</p>
+
+<h2>1. Algèbre linéaire</h2>
+<p>La langue de tout le sujet : un état quantique est un vecteur, et tout ce qu’on lui fait est une matrice.</p>
+<ul class="toc">
+  <li><span>1.1</span><a href="complex-numbers.html">Les nombres complexes</a></li>
+  <li><span>1.2</span><a href="vectors.html">Vecteurs et notation de Dirac</a></li>
+  <li><span>1.3</span><a href="matrices.html">Les matrices comme transformations</a></li>
+  <li><span>1.4</span><a href="eigenvalues.html">Valeurs propres, matrices hermitiennes et unitaires</a></li>
+  <li><span>1.5</span><a href="tensor-product.html">Le produit tensoriel</a></li>
+</ul>
+
+<h2>2. Physique quantique</h2>
+<p>Ce que fait la nature et qui a rendu ces mathématiques nécessaires.</p>
+<ul class="toc">
+  <li><span>2.1</span><a href="experiments.html">Trois expériences : les fentes d’Young, Stern-Gerlach, les polariseurs</a></li>
+  <li><span>2.2</span><a href="superposition.html">États et superposition</a></li>
+  <li><span>2.3</span><a href="measurement.html">La mesure</a></li>
+  <li><span>2.4</span><a href="evolution.html">L’évolution et le hamiltonien</a></li>
+  <li><span>2.5</span><a href="no-cloning.html">Le non-clonage et l’incertitude</a></li>
+</ul>
+
+<h2>3. L’ordinateur quantique</h2>
+<p>De quoi la machine est faite, et quels types existent.</p>
+<ul class="toc">
+  <li><span>3.1</span><a href="qubit.html">Le qubit</a></li>
+  <li><span>3.2</span><a href="bloch-sphere.html">La sphère de Bloch</a></li>
+  <li><span>3.3</span><a href="quantum-computer.html">Ce qui fait un ordinateur quantique</a></li>
+  <li><span>3.4</span><a href="hardware.html">Les types d’ordinateurs quantiques : circuits supraconducteurs, ions piégés, atomes neutres, photons, spins, recuiseurs</a></li>
+  <li><span>3.5</span><a href="noise.html">Le bruit et la correction d’erreurs</a></li>
+</ul>
+
+<h2>4. Circuits et portes</h2>
+<ul class="toc">
+  <li><span>4.1</span><a href="gates.html">Portes et matrices</a></li>
+  <li><span>4.2</span><a href="entanglement.html">Deux qubits et l’intrication</a></li>
+  <li><span>4.3</span><a href="multi-qubit-gates.html">Portes à plusieurs qubits et ensembles universels</a></li>
+  <li><span>4.4</span><a href="compiling.html">D’un circuit à une machine</a></li>
+</ul>
+
+<h2>5. Exemples de circuits</h2>
+<ul class="toc">
+  <li><span>5.1</span><a href="bell.html">Une paire de Bell</a></li>
+  <li><span>5.2</span><a href="ghz.html">Les états GHZ</a></li>
+  <li><span>5.3</span><a href="teleportation.html">La téléportation</a></li>
+  <li><span>5.4</span><a href="superdense-coding.html">Le codage superdense</a></li>
+  <li><span>5.5</span><a href="random-numbers.html">Les nombres aléatoires</a></li>
+</ul>
+
+<h2>6. Algorithmes</h2>
+<ul class="toc">
+  <li><span>6.1</span><a href="deutsch-jozsa.html">Deutsch-Jozsa</a></li>
+  <li><span>6.2</span><a href="bernstein-vazirani.html">Bernstein-Vazirani</a></li>
+  <li><span>6.3</span><a href="grover.html">La recherche de Grover</a></li>
+  <li><span>6.4</span><a href="fourier.html">La transformée de Fourier et l’estimation de phase</a></li>
+  <li><span>6.5</span><a href="shor.html">L’algorithme de Shor</a></li>
+  <li><span>6.6</span><a href="vqe.html">VQE : l’énergie la plus basse</a></li>
+  <li><span>6.7</span><a href="qaoa.html">QAOA</a></li>
+</ul>
+<h2>7. Chimie quantique</h2>
+<p>L’application que les premiers ordinateurs quantiques utiles devraient servir : les énergies des molécules.</p>
+<ul class="toc">
+  <li><span>7.1</span><a href="molecular-hamiltonian.html">Le hamiltonien moléculaire</a></li>
+  <li><span>7.2</span><a href="hartree-fock.html">Orbitales et Hartree-Fock</a></li>
+  <li><span>7.3</span><a href="fermion-mappings.html">Des électrons aux qubits : Jordan-Wigner et autres correspondances</a></li>
+  <li><span>7.4</span><a href="uccsd.html">L’ansatz UCCSD</a></li>
+  <li><span>7.5</span><a href="active-space.html">Les espaces actifs</a></li>
+  <li><span>7.6</span><a href="molecules.html">H₂, LiH et H₂O pas à pas</a></li>
+</ul>
+<h2>8. Calcul quantique par mesures et topologique</h2>
+<p>D’autres façons de calculer qu’une suite de portes, et la voie vers des qubits protégés du bruit.</p>
+<ul class="toc">
+  <li><span>8.1</span><a href="stabilizers.html">Les stabilisateurs</a></li>
+  <li><span>8.2</span><a href="mbqc.html">États cluster et calcul par mesures (MBQC)</a></li>
+  <li><span>8.3</span><a href="surface-code.html">Le code de surface</a></li>
+  <li><span>8.4</span><a href="topological-qubits.html">Anyons et qubits topologiques</a></li>
+</ul>
+
+<h2 id="workbooks">Manuels et cahiers d’exercices dans Excel</h2>
+<p>Chaque module a un manuel dans Excel, avec un chapitre par leçon : le texte de la leçon, avec ses circuits vivants dans les cellules. Changez une porte, et le diagramme et chaque étape de l’exécution suivent ; chaque chapitre se termine par des exercices, vérifiés pendant la saisie, et la feuille de sommaire tient le score. Le cahier d’exercices contient les mêmes exercices seuls. Les deux fonctionnent avec le <a href="https://docs.qnative.site/runtimes/excel.html">complément QNative</a> pour Excel sous Windows, sur Mac ou sur le web. Les classeurs sont en anglais.</p>
+{{workbooks}}
+
+<h2 id="minecraft">Pour les plus jeunes : Quantum Dojo dans Minecraft</h2>
+<p>Un monde pour Minecraft Bedrock et Minecraft Education, pour les 10 à 14 ans, en anglais et en allemand. Lumi l’allay guide le joueur à travers Bitland : cinq stations sur les sorts X et H, l’interférence, les jumeaux intriqués et la téléportation, chacune avec une courte question, et un duel contre le comte Décohérence pour la ceinture jaune. Les lanternes du jeu sont un petit simulateur de trois qubits au plus, pas un ordinateur quantique.</p>
+<ul class="downloads">
+  <li><a href="downloads/QuantumDojo.mcworld" download>Quantum Dojo (monde)</a> : ouvrez le fichier et Minecraft importe un monde prêt.</li>
+  <li><a href="downloads/QuantumDojo.mcpack" download>Quantum Dojo (add-on)</a> : à ajouter à votre propre monde ; le dojo est construit là où vous vous trouvez à votre première connexion.</li>
+</ul>
+<p>Pour <strong>Minecraft Java Edition</strong> (1.21.5 ou plus récent, sans mods) : les mêmes stations, questions et duel, faits de commandes dans un pack de données. On répond aux questions avec les boutons 1, 2 et 3 de chaque station.</p>
+<ul class="downloads">
+  <li><a href="downloads/QuantumDojo-Java-world.zip" download>Quantum Dojo pour Java (monde)</a> : décompressez-le dans le dossier <code>saves</code> de Minecraft et ouvrez « Quantum Dojo ».</li>
+  <li><a href="downloads/QuantumDojo-Java-datapack.zip" download>Quantum Dojo pour Java (pack de données)</a> : ajoutez-le à un nouveau monde sous Plus, Packs de données ; le dojo est construit là où vous vous trouvez.</li>
+</ul>
+<p>Comment installer et jouer, pour les enfants et les adultes qui les aident : <a href="dojo.html">le guide du joueur</a>.</p>
+<p>Ce n’est pas un produit officiel de Minecraft. Non approuvé par Mojang ou Microsoft et sans lien avec eux.</p>

@@ -1,0 +1,39 @@
+title: Le non-clonage et l’incertitude
+lead: Deux choses que l’information classique permet et que les états quantiques interdisent : faire une copie, et connaître toutes les propriétés à la fois. Les deux découlent de l’algèbre linéaire du module 1.
+
+<h2>Le non-clonage</h2>
+<p>Copier un fichier est l’opération la plus ordinaire sur un ordinateur. Pour un état quantique inconnu, c’est impossible : aucun appareil ne prend |ψ⟩ et un qubit vierge pour rendre deux copies de |ψ⟩, pour tout |ψ⟩.</p>
+<h3>Pourquoi</h3>
+<p>Supposons qu’un unitaire U copie les deux états de base :</p>
+<div class="eq">U|0⟩|0⟩ = |0⟩|0⟩,    U|1⟩|0⟩ = |1⟩|1⟩</div>
+<p>Un tel U existe : c’est la porte CX. Donnons-lui maintenant la superposition |+⟩. Une matrice est <a href="matrices.html">linéaire</a>, donc le résultat est déjà décidé :</p>
+<div class="eq">U (|0⟩ + |1⟩)/√2 |0⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Mais deux copies de |+⟩ seraient</p>
+<div class="eq">|+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</div>
+<p>Ce sont des états différents. La machine qui copie 0 et 1 transforme une superposition en paire intriquée. Comparez les deux :</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Exécuter ici : « copier » une superposition avec CX"></div>
+<div class="qsim" data-circuit="h 0; h 1" data-title="Exécuter ici : deux vraies copies du même état"></div>
+<h3>Ce qui en découle</h3>
+<ul>
+  <li><b>On ne peut pas apprendre un état inconnu à partir d’une copie.</b> Si on le pouvait, on le reconstruirait autant de fois qu’on veut. Un qubit donne un bit quand on le mesure.</li>
+  <li><b>Pas de sauvegarde.</b> Un ordinateur quantique ne peut pas sauvegarder son état à mi-parcours. La correction d’erreurs doit fonctionner sans jamais copier ni lire les données, et elle y parvient (<a href="stabilizers.html">module 8</a>).</li>
+  <li><b>Sécurité.</b> Un espion ne peut pas copier des qubits en transit et doit les perturber pour apprendre quoi que ce soit. La distribution quantique de clés repose là-dessus.</li>
+  <li><b>La téléportation déplace, elle ne copie pas.</b> L’original est détruit au passage (<a href="teleportation.html">leçon 5.3</a>).</li>
+</ul>
+
+<h2>L’incertitude</h2>
+<p>Un état n’a une valeur bien définie d’une observable que s’il est l’un de ses <a href="eigenvalues.html">vecteurs propres</a>. Pour Z, ce sont |0⟩ et |1⟩. Pour X, ce sont |+⟩ et |−⟩. Aucun vecteur n’est vecteur propre des deux, car les deux matrices ne commutent pas : ZX = −XZ.</p>
+<p>Un qubit ne peut donc pas avoir à la fois un Z bien défini et un X bien défini. Mieux l’un est connu, plus l’autre est aléatoire. Dans |0⟩, la valeur de Z est certaine et X donne ±1 chacun la moitié du temps. C’est ce qu’ont montré les atomes de l’<a href="experiments.html">expérience de Stern-Gerlach</a>.</p>
+<p>L’énoncé général est la <b>relation d’incertitude</b>. Pour deux observables A et B, avec ΔA la dispersion des résultats de A :</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨AB − BA⟩|</div>
+<p>Pour la position et la quantité de mouvement, le membre de droite vaut ħ/2, ce qui est la forme originale de Heisenberg. Ce n’est pas une affirmation sur des instruments maladroits. Un état avec des valeurs nettes des deux n’existe pas.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>CX avec le contrôle dans |1⟩ et la cible dans |0⟩ donne |11⟩. Pourquoi n’est-ce pas du clonage ?
+    <details class="answer"><summary>Réponse</summary>Il copie les deux états de base, qui portent des bits classiques. Le théorème parle d’un seul appareil qui marche pour tout état, superpositions comprises.</details></li>
+  <li>Si l’on vous dit qu’un qubit est soit |0⟩, soit |1⟩, pouvez-vous le copier ?
+    <details class="answer"><summary>Réponse</summary>Oui : mesurez-le et préparez-en autant que vous voulez, ou utilisez CX. Des états connus ou orthogonaux peuvent être copiés.</details></li>
+  <li>Un qubit est dans |+⟩. Quelles sont les dispersions de X et de Z ?
+    <details class="answer"><summary>Réponse</summary>ΔX = 0 : le résultat est toujours +1. Z donne ±1 avec la même probabilité, sa moyenne est donc 0 et ΔZ = 1, la plus grande possible.</details></li>
+</ol>
