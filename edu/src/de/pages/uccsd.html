@@ -1,0 +1,55 @@
+title: Der UCCSD-Ansatz
+lead: Um die Energie eines Moleküls mit VQE zu finden, braucht man einen Schaltkreis, der seinen Grundzustand vorbereiten kann. UCCSD baut diesen Schaltkreis aus der Chemie: Beginne bei Hartree-Fock und lass Elektronen in leere Orbitale springen.
+
+<h2>Die Idee</h2>
+<p>Der <a href="hartree-fock.html">Hartree-Fock</a>-Zustand ist eine gute erste Schätzung, und er ist trivial vorzubereiten: ein X-Gatter auf jedem Qubit eines besetzten Spinorbitals. Der wahre Grundzustand fügt kleine Anteile anderer Konfigurationen hinzu, in denen Elektronen nach oben verschoben wurden:</p>
+<ul>
+  <li>eine <b>Einfachanregung</b> verschiebt ein Elektron von einem besetzten Orbital i in ein leeres Orbital a;</li>
+  <li>eine <b>Doppelanregung</b> verschiebt zwei Elektronen auf einmal, von i, j nach a, b.</li>
+</ul>
+<p>Doppelanregungen tragen den größten Teil der Korrelation, weil die Abstoßung zwischen Paaren wirkt. Einfachanregungen lassen die Orbitale sich anpassen.</p>
+
+<h2>Unitäres Coupled Cluster</h2>
+<p>Fasse alle Anregungen in einem Operator zusammen, jede mit ihrer eigenen Amplitude θ:</p>
+<div class="eq">T = Σ θ<sub>ia</sub> a<sub>a</sub>†a<sub>i</sub> + Σ θ<sub>ijab</sub> a<sub>a</sub>†a<sub>b</sub>†a<sub>j</sub>a<sub>i</sub></div>
+<p>Klassisches Coupled Cluster wendet e<sup>T</sup> an, das nicht unitär ist und daher kein Schaltkreis sein kann. Die unitäre Version verwendet</p>
+<div class="eq">|ψ(θ)⟩ = e<sup>T − T†</sup> |Hartree-Fock⟩</div>
+<p>T − T† ist antihermitesch, also ist seine Exponentialfunktion <a href="eigenvalues.html">unitär</a>. Mit Einfach- und Doppelanregungen ist das <b>UCCSD</b>. Sind alle θ null, tut der Schaltkreis nichts, und der Zustand ist Hartree-Fock selbst, was null zu einem natürlichen Startpunkt für den Optimierer macht.</p>
+
+<h2>Vom Operator zu Gattern</h2>
+<p>Nach der <a href="fermion-mappings.html">Abbildung auf Qubits</a> wird jede Anregung zu einer Summe von Pauli-Strings: 2 für eine Einfach- und 8 für eine Doppelanregung bei Jordan-Wigner. Die Exponentialfunktion der Summe wird durch das Produkt der Exponentialfunktionen ihrer Teile angenähert, ein Schritt der Trotter-Formel. Jeder Teil ist eine <b>Pauli-Drehung</b></p>
+<div class="eq">e<sup>−iθP/2</sup>,   P ein Pauli-String wie X₃X₂X₁Y₀</div>
+<p>und eine Pauli-Drehung auf k Qubits übersetzt sich in ein <code>rz</code> zwischen zwei Leitern aus k − 1 CX-Gattern, mit Ein-Qubit-Gattern, die X und Y in Z verwandeln.</p>
+<p>Für H₂ in STO-3G: 4 Qubits, 2 Einfach- und 1 Doppelanregung, also 3 Parameter und 2 + 2 + 8 = 12 Pauli-Drehungen. Aus Symmetriegründen sind die beiden Einfachanregungen null, und eine einzige Zahl, die Amplitude der Doppelanregung, trägt die ganze Korrelationsenergie.</p>
+
+<h2>Wie es wächst</h2>
+<table class="data">
+  <tr><th>Molekül, STO-3G</th><th>Qubits</th><th>UCCSD-Parameter</th></tr>
+  <tr><td>H₂</td><td>4</td><td>3</td></tr>
+  <tr><td>LiH</td><td>12</td><td>92</td></tr>
+  <tr><td>Wasser, 4 Elektronen in 4 Orbitalen</td><td>8</td><td>26</td></tr>
+</table>
+<p>Die Anzahl der Doppelanregungen wächst wie (besetzt)² × (leer)², und jede ist mehrere Mehr-Qubit-Drehungen. Schon für kleine Moleküle hat der Schaltkreis tausende Zwei-Qubit-Gatter, mehr, als heutige Geräte mit brauchbarem Signal ausführen können. Auf Simulatoren und zum Lernen ist er der Standard.</p>
+
+<h2>Alternativen</h2>
+<ul>
+  <li><b>Hardware-effiziente Ansätze</b>: Schichten aus Drehungen und nativen verschränkenden Gattern ohne Chemie darin. Flach, aber der Optimierer kann sich verirren, und Symmetrien bleiben nicht erhalten.</li>
+  <li><b>ADAPT-VQE</b>: lässt den Ansatz Anregung für Anregung wachsen und fügt immer die hinzu, die die Energie am stärksten senkt. Viel kürzere Schaltkreise bei gleicher Genauigkeit, um den Preis von mehr Messungen.</li>
+  <li><b>Phasenschätzung</b> (<a href="fourier.html">Lektion 6.4</a>): gar kein Ansatz, aber sie braucht eine fehlertolerante Maschine.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p><a href="https://docs.qnative.site/functions/quccsd.html">QUCCSD</a> liefert den Ansatz als Zeilen: die X-Gatter des Hartree-Fock-Zustands, dann die Anregungen als Pauli-Drehungen mit ihren Parametern. Seine Argumente sind die Elektronen und die Orbitale und dieselbe Abbildung wie die des Hamiltonoperators:</p>
+<pre><code>=QUCCSD(2, 2)                 Wasserstoff: 2 Elektronen in 2 Orbitalen
+=QUCCSD(2, 2, "parity")       für einen Hamiltonoperator in der Paritätsabbildung
+=QUCCSD(4, 4, , , "d")        nur Doppelanregungen</code></pre></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie bereitest du den Hartree-Fock-Zustand von H₂ auf 4 Qubits bei Jordan-Wigner vor, mit den Spin-nach-oben-Orbitalen zuerst?
+    <details class="answer"><summary>Antwort</summary><code>x 0; x 2</code>.</details></li>
+  <li>Warum e<sup>T − T†</sup> und nicht e<sup>T</sup>?
+    <details class="answer"><summary>Antwort</summary>Ein Schaltkreis ist unitär. e<sup>T</sup> ist nicht unitär; die Exponentialfunktion eines antihermiteschen Operators schon.</details></li>
+  <li>Eine Pauli-Drehung wirkt auf 4 Qubits. Wie viele CX-Gatter braucht ihr Standardschaltkreis?
+    <details class="answer"><summary>Antwort</summary>Sechs: eine Leiter aus 3 vor dem rz und 3 danach.</details></li>
+</ol>
