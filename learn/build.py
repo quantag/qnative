@@ -313,7 +313,7 @@ def same_as_edu(name, lang="en"):
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
-LIVE_LANGS = ("en", "uk")                      # add "de" once every German page exists
+LIVE_LANGS = ("en", "uk", "de")
 
 
 def langswitch(path):
