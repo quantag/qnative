@@ -1,0 +1,52 @@
+title: L’algorithme de Shor
+lead: Factoriser un grand nombre en nombres premiers prend aux ordinateurs classiques plus longtemps que l’âge de l’univers, et une grande partie de la cryptographie actuelle repose là-dessus. En 1994, Peter Shor a montré qu’un ordinateur quantique peut le faire efficacement.
+
+<h2>Pourquoi la factorisation compte</h2>
+<p>Multiplier deux nombres premiers de mille chiffres ne prend aucun temps à un ordinateur. Les retrouver à partir du produit est, à notre connaissance, sans espoir : la meilleure méthode classique demande un temps qui croît presque exponentiellement avec le nombre de chiffres. Le cryptosystème RSA est construit sur cet écart. L’algorithme de Shor demande un temps qui ne croît que comme une petite puissance du nombre de chiffres.</p>
+
+<h2>De la factorisation à une période</h2>
+<p>L’ordinateur quantique fait une tâche précise à l’intérieur d’une procédure classique. Pour factoriser N :</p>
+<ol>
+  <li>Choisir un nombre a entre 1 et N sans facteur commun avec N.</li>
+  <li>Regarder la suite a⁰, a¹, a², … modulo N. Elle se répète. Trouver sa <b>période</b> r, le plus petit r tel que a<sup>r</sup> = 1 modulo N. <i>C’est l’étape quantique.</i></li>
+  <li>Si r est pair, alors <span class="math">a<sup>r</sup> − 1 = (a<sup>r/2</sup> − 1)(a<sup>r/2</sup> + 1)</span> est un multiple de N. Les plus grands communs diviseurs de N avec les deux parenthèses sont, la plupart du temps, les facteurs. Sinon, choisir un autre a.</li>
+</ol>
+<p><b>Exemple.</b> N = 15, a = 7. Les puissances de 7 modulo 15 sont 1, 7, 4, 13, 1, 7, 4, 13 …, donc r = 4. Alors 7² = 49, et</p>
+<div class="eq">pgcd(49 − 1, 15) = 3,    pgcd(49 + 1, 15) = 5</div>
+<p>Les étapes 1 et 3 sont faciles en classique : l’algorithme d’Euclide pour le pgcd a plus de deux mille ans. Seule la période est difficile.</p>
+
+<h2>Trouver la période</h2>
+<p>On utilise deux registres : un registre de comptage et un registre de travail.</p>
+<ol>
+  <li>Mettre le registre de comptage dans une superposition de tous les x.</li>
+  <li>Calculer a<sup>x</sup> mod N dans le registre de travail. Chaque x est maintenant associé à sa valeur.</li>
+  <li>Tous les x qui partagent une valeur diffèrent de multiples de r, donc le registre de comptage est périodique de période r.</li>
+  <li>Appliquer la <a href="fourier.html">transformée de Fourier</a> inverse au registre de comptage et mesurer. Le résultat est proche d’un multiple de 2<sup>t</sup>/r.</li>
+  <li>À partir de quelques résultats de ce type, l’arithmétique classique (fractions continues) donne r.</li>
+</ol>
+<p>C’est l’<a href="fourier.html">estimation de phase</a> pour l’unitaire « multiplier par a modulo N ».</p>
+
+<h3>Exécutez-en un petit</h3>
+<p>L’exponentiation modulaire pour N = 15 demande plus de portes qu’une page ne devrait en contenir, donc cette boîte utilise un substitut de même période : f(x) = x mod 4, qui copie simplement les deux bits de poids faible de x dans les qubits 4 et 5. La période est 4, comme pour 7<sup>x</sup> mod 15.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 4; cx 1 5; iqft 0-3" data-title="Exécuter ici : regardez les quatre derniers bits de chaque résultat"></div>
+<p>Le registre de comptage, ce sont les quatre derniers bits. Il ne lit que 0000, 0100, 1000 ou 1100 : les nombres 0, 4, 8 et 12, les multiples de 16/r. De 4 ou 12, on tire 16/4 = 4, donc r = 4.</p>
+
+<h2>Ce qu’il faut pour de vrai</h2>
+<p>La partie coûteuse est l’étape 2, l’arithmétique. Pour un N de 2048 bits, la taille utilisée en pratique, le circuit a des milliers de qubits logiques et des milliards de portes, qui doivent toutes fonctionner. Cela exige la <a href="noise.html">correction d’erreurs</a>.</p>
+<p>Les estimations publiées du matériel nécessaire ont baissé régulièrement et sont aujourd’hui d’environ un million de qubits physiques ou moins, fonctionnant pendant des jours. Aucune machine de ce type n’existe. Sur les machines actuelles, l’algorithme de Shor n’a factorisé que des nombres comme 15 et 21, avec des circuits simplifiés grâce à la connaissance de la réponse.</p>
+<p>La riposte n’attend pas : des données chiffrées aujourd’hui peuvent être stockées et déchiffrées plus tard. De nouveaux schémas à clé publique que l’algorithme de Shor ne casse pas, la <b>cryptographie post-quantique</b>, ont été normalisés et sont en cours de déploiement. Les chiffrements symétriques comme AES ne sont qu’affaiblis par la <a href="grover.html">recherche de Grover</a>, et des clés plus longues y remédient.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La recherche de période est une seule commande, QPERIOD. Vous écrivez la fonction comme une formule en x ; QNative exécute la transformée de Fourier quantique et les fractions continues, et vérifie la période sur la fonction. Pour 15 avec a = 7, dans Excel :</p>
+<pre><code>=QPERIOD("7^x mod 15", 8)</code></pre>
+<p>La réponse est 4, donc 7<sup>2</sup> &plusmn; 1 = 48 et 50 partagent les facteurs 3 et 5 avec 15. En SQL, c’est <code>SELECT qperiod('7^x mod 15', 8);</code>, en Python <code>qnative.period("7^x mod 15", 8)</code>, en BASIQ <code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code>. Voir <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a> (en anglais).</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Trouvez la période de a = 2 modulo 15 et servez-vous-en pour factoriser 15.
+    <details class="answer"><summary>Réponse</summary>2, 4, 8, 16 = 1 : r = 4. 2² = 4, pgcd(3, 15) = 3 et pgcd(5, 15) = 5.</details></li>
+  <li>Pour N = 15 et a = 14, la période est 2. Qu’est-ce qui ne va pas ?
+    <details class="answer"><summary>Réponse</summary>14¹ + 1 = 15 est un multiple de N, donc les pgcd donnent 1 et 15 : aucun facteur. Choisir un autre a.</details></li>
+  <li>Pourquoi AES n’est-il pas cassé par l’algorithme de Shor ?
+    <details class="answer"><summary>Réponse</summary>Il n’a pas de période cachée à trouver. Seule l’accélération quadratique générique de la recherche de Grover s’applique.</details></li>
+</ol>
