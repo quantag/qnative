@@ -1,0 +1,64 @@
+title: Du circuit à la machine
+lead: Le circuit que vous écrivez et celui qui s’exécute sont différents. Un compilateur, souvent appelé transpileur, réécrit le vôtre pour une machine précise. Connaître ses étapes explique l’essentiel de ce qu’on voit dans les résultats réels.
+
+<h2>Étape 1 : les portes propres à la machine</h2>
+<p>Chaque machine a un petit ensemble de <b>portes natives</b>, les opérations que ses impulsions de commande réalisent directement. Un processeur supraconducteur typique a une rotation autour de z, la porte √X, X et une porte à deux qubits comme CZ. Tout le reste est réécrit.</p>
+<p>Une rotation autour de z est spéciale : sur la plupart des machines, elle se fait en décalant la phase de toutes les impulsions suivantes, elle ne prend donc aucun temps et n’ajoute aucune erreur. Toute porte à un qubit s’écrit avec au plus deux portes √X et trois rotations autour de z. La porte H, par exemple, vaut</p>
+<div class="eq">H = rz(π/2) · √X · rz(π/2)   à une phase globale près</div>
+<div class="qsim" data-circuit="rz 0 pi/2; sx 0; rz 0 pi/2; rz 0 pi/2; sx 0; rz 0 pi/2" data-title="Exécuter ici : H écrite en portes natives, appliquée deux fois, revient à 0"></div>
+
+<h2>Étape 2 : quel qubit va où</h2>
+<p>Sur une puce, une porte à deux qubits ne fonctionne qu’entre voisins. Le motif des voisinages est la <b>carte de couplage</b>. Les processeurs d’IBM, par exemple, utilisent un motif appelé heavy-hex, où chaque qubit a deux ou trois voisins.</p>
+<p>Le compilateur choisit d’abord quel qubit physique porte chacun de vos qubits (le <b>placement</b>). Ensuite, partout où votre circuit demande une porte entre qubits non voisins, il insère des portes SWAP pour les rapprocher (le <b>routage</b>). Chaque SWAP vaut trois portes à deux qubits.</p>
+<p>C’est la principale raison pour laquelle un circuit grossit. Un circuit où chaque qubit parle à tous les autres, comme la transformée de Fourier, peut devenir plusieurs fois plus profond sur une puce. Sur les ions piégés, où toute paire peut interagir, le routage ne coûte rien.</p>
+
+<h2>Le voir en 3D, ou en VR</h2>
+<p>La vue ci-dessous montre deux fois le même circuit. <b>Tel qu’écrit</b> : vos qubits sur une ligne, le temps qui monte, une forme par porte. <b>Compilé pour IBM Quantum</b> : les 156 qubits d’un processeur IBM Heron (ici ibm_fez) sur son réseau heavy-hex, avec le circuit après que le compilateur de QNative l’a placé sur des qubits voisins bien calibrés, routé, et a réécrit chaque porte en CZ, RZ, SX et X. C’est le compilateur que QNative utilise pour les vraies exécutions, qui tourne dans votre navigateur. Les qubits que votre circuit n’utilise pas sont estompés.</p>
+<p>Faites glisser pour tourner la scène, faites défiler pour zoomer. Avec un casque VR (Meta Quest ou tout navigateur WebXR), appuyez sur <b>Enter VR</b> et marchez à travers le circuit. Essayez <code>cx 0 3</code> sur quatre qubits, ou un état GHZ de huit, et regardez le nombre de portes grandir.</p>
+<div class="q3d-widget" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3; cx 0 3"></div>
+<p>La calibration utilisée ici est un instantané fourni avec le modèle de cette machine dans Qiskit, pas celle du jour. Avec votre propre compte IBM, <b>Exécuter sur IBM</b> compile avec la calibration du jour (<a href="ibm.html">Exécuter sur IBM Quantum</a>).</p>
+<p>D’autres vues d’un circuit, avec les circuits du catalogue d’algorithmes, se trouvent dans <a href="https://lab.qnative.site/3d.html">QNative Lab</a> : sur la puce, comme motif de mesure sur un état de graphe (MBQC), et le chemin de l’état porte après porte.</p>
+
+<h2>Étape 3 : raccourcir</h2>
+<p>Le compilateur simplifie ensuite : les portes voisines qui s’annulent sont supprimées, les suites de portes à un qubit sont fusionnées en une seule, les blocs à deux qubits sont resynthétisés avec moins de portes. Les niveaux d’optimisation plus élevés cherchent davantage et prennent plus de temps.</p>
+<p>Un bon compilateur utilise aussi les <b>données de calibration</b> du jour. Les qubits d’une même puce diffèrent en qualité d’un facteur de plusieurs fois, donc placer le circuit sur les meilleurs peut compter plus que toute autre étape.</p>
+
+<h2>Les chiffres à surveiller</h2>
+<table class="data">
+  <tr><th>chiffre</th><th>pourquoi il compte</th></tr>
+  <tr><td>Nombre de portes à deux qubits</td><td>ce sont les portes les moins précises, donc leur nombre fixe l’erreur</td></tr>
+  <tr><td>Profondeur</td><td>le nombre de couches de portes. Elle fixe combien de temps les qubits doivent rester cohérents</td></tr>
+  <tr><td>Largeur</td><td>combien de qubits sont utilisés, auxiliaires compris</td></tr>
+</table>
+<p>Une prévision grossière du succès d’une exécution, tirée de la <a href="noise.html">leçon 3.5</a>, est <span class="math">(1 − p)<sup>N</sup></span>, avec N le nombre de portes à deux qubits et p leur erreur. Comparez les circuits avec ces chiffres après compilation, pas avant.</p>
+
+<h2>Après les portes</h2>
+<p>Sous les portes, il existe encore un niveau. Chaque porte native devient une <b>impulsion</b> micro-onde ou laser mise en forme, placée dans le temps, et les qubits au repos reçoivent parfois des impulsions supplémentaires qui les protègent (découplage dynamique). La plupart des utilisateurs ne travaillent jamais à ce niveau, mais c’est là que se décident les erreurs de porte.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Quand vous choisissez le backend d’une machine, QNative compile le circuit pour elle : portes natives, placement et routage sur sa carte de couplage. Voir <a href="https://docs.qnative.site/runtimes/transpiler.html">The device compiler</a> (en anglais) pour les étapes et leurs résultats.</p></div>
+
+<div class="quiz" data-id="comp-1" data-answer="2">
+<p>En quelles portes un circuit est-il transformé sur les processeurs Heron d’IBM ?</p>
+<ol><li>H, CX et T</li><li>N’importe quelle porte écrite par l’utilisateur</li><li>CZ, RZ, SX et X</li><li>Seulement SWAP et la mesure</li></ol>
+<p class="quiz__why">Ce sont les portes natives des processeurs Heron d’IBM. Tout le reste est réécrit dans ces portes.</p>
+</div>
+<div class="quiz" data-id="comp-2" data-type="number" data-answer="3" data-tol="0">
+<p>Combien de portes CZ ou CX coûte un SWAP ?</p>
+<p class="quiz__why">Trois : SWAP = CX CX CX dans des directions alternées.</p>
+</div>
+<div class="quiz" data-id="comp-3" data-answer="1">
+<p>Pourquoi le compilateur regarde-t-il les données de calibration quand il choisit le placement ?</p>
+<ol><li>Pour trouver les qubits les plus proches du centre de la puce</li><li>Les qubits et les coupleurs diffèrent par leur taux d’erreur, et les meilleurs donnent de meilleurs résultats</li><li>Les données de calibration fixent le nombre de tirs</li></ol>
+<p class="quiz__why">Les erreurs de lecture et de porte à deux qubits varient de plusieurs fois d’un bout à l’autre d’une puce ; un bon placement évite les pires.</p>
+</div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Sur une ligne de qubits 0-1-2-3, il vous faut <code>cx 0 3</code>. Combien de SWAP supplémentaires faut-il au moins, et combien de portes à deux qubits cela fait-il ?
+    <details class="answer"><summary>Réponse</summary>Deux SWAP rapprochent les états, par exemple en déplaçant l’état du qubit 0 en position 2. Cela fait 6 portes à deux qubits supplémentaires, 7 avec la CX elle-même.</details></li>
+  <li>Pourquoi les rotations autour de z sont-elles dites « virtuelles » sur beaucoup de machines ?
+    <details class="answer"><summary>Réponse</summary>Aucune impulsion n’est envoyée. La référence de phase des impulsions suivantes est décalée par logiciel, ce qui ne coûte aucun temps et n’ajoute aucune erreur.</details></li>
+  <li>Deux versions compilées d’un circuit : A a 40 portes à deux qubits et une profondeur de 60, B en a 55 et une profondeur de 30. Laquelle est meilleure ?
+    <details class="answer"><summary>Réponse</summary>Cela dépend de la machine. Si les erreurs de porte dominent, A. Si les qubits perdent vite leur cohérence, B. En pratique, on estime les deux, ou on exécute les deux.</details></li>
+</ol>

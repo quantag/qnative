@@ -1,0 +1,57 @@
+title: Matrices unitaires et hermitiennes
+lead: Deux sortes de matrices portent toute la mécanique quantique. Les matrices unitaires sont ce que vous pouvez faire à un état ; les matrices hermitiennes sont ce que vous pouvez mesurer.
+
+<h2>L’adjointe</h2>
+<p>L’<b>adjointe</b> (ou conjuguée hermitienne) A<sup>†</sup> d’une matrice est sa transposée dont chaque coefficient est conjugué. C’est ce qui transforme un ket en bra : (|ψ⟩)<sup>†</sup> = ⟨ψ|. Deux règles : (AB)<sup>†</sup> = B<sup>†</sup>A<sup>†</sup>, et ⟨φ|A|ψ⟩* = ⟨ψ|A<sup>†</sup>|φ⟩.</p>
+<div class="eq">A = [[1 2i; 3 4]]   A<sup>†</sup> = [[1 3; −2i 4]]</div>
+
+<h2>Les matrices unitaires : ce que vous pouvez faire</h2>
+<p>Une matrice U est <b>unitaire</b> si U<sup>†</sup>U = I. Alors le produit scalaire de deux vecteurs quelconques est conservé, ⟨Uφ|Uψ⟩ = ⟨φ|ψ⟩, ainsi que les longueurs : un état normalisé reste normalisé, les probabilités font toujours un total de 1. L’équation de Schrödinger fait évoluer tout système fermé par une matrice unitaire, et chaque porte d’un ordinateur quantique en est une.</p>
+<p>Conséquences :</p>
+<ul>
+  <li><b>Réversibilité.</b> U<sup>−1</sup> = U<sup>†</sup> : toute porte peut être défaite. C’est pourquoi un circuit quantique ne peut pas simplement effacer un bit ; la mesure et la réinitialisation sont les seules étapes irréversibles.</li>
+  <li><b>Colonnes.</b> Les colonnes de U forment une base orthonormée, ses lignes aussi.</li>
+  <li><b>Valeurs propres</b> de module 1 : ce sont des phases e<sup>iθ</sup>.</li>
+</ul>
+<table class="data">
+  <tr><th>Porte</th><th>Matrice</th><th>Inverse</th></tr>
+  <tr><td>X</td><td>[[0 1; 1 0]]</td><td>X elle-même</td></tr>
+  <tr><td>H</td><td>[[1 1; 1 −1]]/√2</td><td>H elle-même</td></tr>
+  <tr><td>S</td><td>[[1 0; 0 i]]</td><td>S<sup>†</sup> = [[1 0; 0 −i]]</td></tr>
+  <tr><td>T</td><td>[[1 0; 0 e<sup>iπ/4</sup>]]</td><td>T<sup>†</sup></td></tr>
+</table>
+<div class="qsim" data-circuit="h 0; t 0; s 0; sdg 0; tdg 0; h 0" data-title="Chaque porte défaite dans l’ordre inverse : retour à |0⟩"></div>
+
+<h2>Les matrices hermitiennes : ce que vous pouvez mesurer</h2>
+<p>Une matrice A est <b>hermitienne</b> si A<sup>†</sup> = A. Les matrices hermitiennes sont les observables de la mécanique quantique : l’énergie, la position, le spin selon un axe. Trois faits les rendent adaptées :</p>
+<ul>
+  <li>Leurs valeurs propres sont réelles : les résultats possibles d’une mesure sont des nombres réels.</li>
+  <li>Les vecteurs propres de valeurs propres différentes sont orthogonaux, et il existe toujours une base orthonormée de vecteurs propres (le <b>théorème spectral</b>) : A = Σ<sub>k</sub> a<sub>k</sub> |e<sub>k</sub>⟩⟨e<sub>k</sub>|.</li>
+  <li>Le résultat moyen de la mesure de A dans l’état |ψ⟩ est la <b>valeur moyenne</b> ⟨A⟩ = ⟨ψ|A|ψ⟩, un nombre réel.</li>
+</ul>
+<p>Les matrices de Pauli X, Y, Z sont à la fois hermitiennes et unitaires : ce sont à la fois des portes et des observables. Mesurer Z donne +1 pour |0⟩ et −1 pour |1⟩ ; ⟨Z⟩ = P(0) − P(1). Dans VQE (module 6), l’énergie d’une molécule est une somme de telles valeurs moyennes de Pauli.</p>
+
+<h2>De l’hermitien à l’unitaire</h2>
+<p>Les deux sortes sont liées par l’exponentielle. Si H est hermitienne, alors</p>
+<div class="eq">U = e<sup>−iHt/ħ</sup></div>
+<p>est unitaire. C’est la solution de l’équation de Schrödinger : l’énergie (hermitienne) engendre l’évolution temporelle (unitaire). Il en va de même pour les portes : la rotation R<sub>x</sub>(θ) = e<sup>−iθX/2</sup> est engendrée par l’observable X, R<sub>z</sub>(θ) = e<sup>−iθZ/2</sup> par Z. Toute matrice unitaire peut s’écrire ainsi pour une certaine H hermitienne.</p>
+
+<div class="quiz" data-id="uh-1" data-answer="2">
+<p>Pourquoi une porte quantique doit-elle être unitaire ?</p>
+<ol><li>Pour avoir un déterminant nul</li><li>Pour que ses valeurs propres soient réelles</li><li>Pour que l’état reste normalisé et que les probabilités fassent un total de 1</li><li>Pour pouvoir être mesurée</li></ol>
+<p class="quiz__why">Les matrices unitaires conservent les produits scalaires, donc les longueurs, donc la probabilité totale.</p>
+</div>
+<div class="quiz" data-id="uh-2" data-answer="1">
+<p>Laquelle de ces matrices est hermitienne mais pas unitaire ?</p>
+<ol><li>X</li><li>[[1 0; 0 2]]</li><li>S</li><li>H</li></ol>
+<p class="quiz__why">diag(1, 2) est égale à son adjointe, mais elle change les longueurs. X et H sont les deux ; S est unitaire mais pas hermitienne (S<sup>†</sup> ≠ S).</p>
+</div>
+<div class="quiz" data-id="uh-3" data-type="number" data-answer="0.6" data-tol="0.001">
+<p>Un qubit donne 0 avec la probabilité 0,8 et 1 avec la probabilité 0,2. Que vaut ⟨Z⟩ ?</p>
+<p class="quiz__why">⟨Z⟩ = (+1)(0,8) + (−1)(0,2) = 0,6.</p>
+</div>
+<div class="quiz" data-id="uh-4" data-answer="3">
+<p>Quelle est l’inverse de la porte T ?</p>
+<ol><li>T</li><li>S</li><li>Z</li><li>T<sup>†</sup>, écrite tdg</li></ol>
+<p class="quiz__why">Pour une matrice unitaire, l’inverse est l’adjointe : T<sup>†</sup> = diag(1, e<sup>−iπ/4</sup>).</p>
+</div>

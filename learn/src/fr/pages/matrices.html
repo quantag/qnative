@@ -1,0 +1,38 @@
+title: Les matrices comme transformations
+lead: Une matrice transforme un vecteur en un autre. Dans un ordinateur quantique, chaque porte est une matrice, et exécuter un circuit revient à multiplier par des matrices, dans l’ordre.
+
+<h2>Une matrice agit sur un vecteur</h2>
+<p>Une matrice 2 × 2 multipliée par une colonne donne une colonne. Chaque composante du résultat est une ligne de la matrice multipliée par la colonne :</p>
+<div class="eq">[[a b; c d]] (( x; y )) = (( ax+by; cx+dy ))</div>
+<p>Les colonnes d’une matrice disent ce qu’elle fait à la base : la première colonne est l’image de |0⟩, la seconde celle de |1⟩. Pour la porte X :</p>
+<div class="eq">X = [[0 1; 1 0]]    X|0⟩ = |1⟩,   X|1⟩ = |0⟩</div>
+{{fig:matrix-h|Une matrice se connaît par ce qu’elle fait aux vecteurs de base. La porte H envoie |0⟩ sur |+⟩ et |1⟩ sur |−⟩.}}
+<p>L’action est <b>linéaire</b> : <span class="math">A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩</span>. Savoir ce qu’une porte fait aux états de base, c’est savoir ce qu’elle fait à tout état.</p>
+
+<h2>Multiplier des matrices</h2>
+<p>Appliquer A puis B est une seule matrice, le produit BA. La composante en ligne r et colonne c du produit est la ligne r de la matrice de gauche multipliée par la colonne c de celle de droite.</p>
+<div class="eq">Z X = [[1 0; 0 −1]] [[0 1; 1 0]] = [[0 1; −1 0]]</div>
+<div class="eq">X Z = [[0 1; 1 0]] [[1 0; 0 −1]] = [[0 −1; 1 0]]</div>
+<p>Deux remarques. L’ordre compte : <span class="math">ZX = −XZ</span>, les matrices ne <b>commutent</b> pas.
+Et l’ordre d’écriture est l’inverse de l’ordre dans le temps : dans <span class="math">BA|ψ⟩</span>, la matrice A agit en premier. Un circuit se lit de gauche à droite, sa formule de droite à gauche.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="Exécuter ici : H, puis Z, puis H est la matrice HZH = X"></div>
+
+<h2>L’identité et l’inverse</h2>
+<p>La matrice identité I ne change rien. L’inverse de A la défait : <span class="math">A⁻¹A = I</span>. Pour les portes de cette leçon, <span class="math">XX = I</span> et <span class="math">ZZ = I</span> : chacune est son propre inverse.</p>
+
+<h2>La transposée conjuguée</h2>
+<p>La <b>dague</b> d’une matrice, A†, est sa transposée avec chaque composante conjuguée : les lignes deviennent des colonnes, et i devient −i.</p>
+<div class="eq">S = [[1 0; 0 i]]    S† = [[1 0; 0 −i]]</div>
+<p>C’est l’opération qui transforme un ket en bra : <span class="math">(|ψ⟩)† = ⟨ψ|</span>, et <span class="math">(A|ψ⟩)† = ⟨ψ|A†</span>. La leçon suivante l’utilise pour dire quelles matrices sont permises comme portes.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Calculez <span class="math">H|1⟩</span> pour <span class="math">H = 1/√2 (1 1; 1 −1)</span>.
+    <details class="answer"><summary>Réponse</summary>La seconde colonne de H : (1, −1)/√2 = |−⟩.</details></li>
+  <li>Calculez la matrice <span class="math">HH</span>.
+    <details class="answer"><summary>Réponse</summary>½ (1+1, 1−1 ; 1−1, 1+1) = I. H se défait elle-même.</details></li>
+  <li>Un circuit applique S puis H. Quel produit le décrit, HS ou SH ?
+    <details class="answer"><summary>Réponse</summary>HS : la matrice la plus proche de l’état agit en premier.</details></li>
+  <li>Calculez la dague de <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Réponse</summary>Transposée : (0 i; −i 0). Conjuguée : (0 −i; i 0). Donc Y† = Y.</details></li>
+</ol>

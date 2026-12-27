@@ -1,0 +1,40 @@
+title: Les états GHZ
+lead: La paire de Bell étendue à de nombreux qubits : tout à zéro et tout à un en superposition. Il porte le nom de Greenberger, Horne et Zeilinger, et c’est le premier test standard d’une machine à plusieurs qubits.
+
+<h2>Le circuit</h2>
+<p>Une porte H, puis une chaîne de portes CX qui fait passer la superposition :</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3" data-title="Exécuter ici : un état GHZ de 4 qubits"></div>
+<p>Seuls deux résultats apparaissent, 0000 et 1111. L’état est</p>
+<div class="eq">|GHZ⟩ = (|00…0⟩ + |11…1⟩)/√2</div>
+<p>Pas à pas pour trois qubits, qubit 0 écrit en dernier :</p>
+<div class="eq">|000⟩ → (|000⟩ + |001⟩)/√2 → (|000⟩ + |011⟩)/√2 → (|000⟩ + |111⟩)/√2</div>
+
+<h2>Plus fort que les paires</h2>
+<p>Mesurez un seul qubit d’un état GHZ, et tous les autres sont fixés d’un coup. Perdez un qubit, et les autres restent sans aucune intrication : juste un mélange classique de tout à zéro et tout à un. L’intrication appartient à l’ensemble et à aucune paire à l’intérieur.</p>
+<p>L’état GHZ donne aussi le conflit le plus net avec l’idée que les résultats sont fixés à l’avance. Mesurez les trois qubits selon x, c’est-à-dire appliquez d’abord H à chacun. La mécanique quantique dit que le nombre de uns est toujours pair :</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; h 0; h 1; h 2" data-title="Exécuter ici : seuls 000, 011, 101 et 110 apparaissent"></div>
+<p>Toute attribution de valeurs prédéterminées qui reproduit les autres mesures de cet état (deux qubits selon y et un selon x) prédit ici un nombre impair, à chaque fois. Pour une paire de Bell, le conflit ne se voit que dans les statistiques. Ici, une seule exécution suffit en principe.</p>
+
+<h2>Des circuits moins profonds</h2>
+<p>La chaîne ci-dessus a une profondeur qui croît avec le nombre de qubits. En partant du milieu vers l’extérieur, ou en arbre, on atteint n qubits en environ log n couches sur une machine où les paires nécessaires sont connectées :</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 0 2; cx 1 3" data-title="Exécuter ici : le même état en moins de couches"></div>
+
+<h2>Comme banc d’essai</h2>
+<p>Sur une vraie machine, de mauvais résultats apparaissent à côté des deux bons, et la part de tout à zéro plus tout à un baisse quand la chaîne s’allonge. Un seul qubit inversé n’importe où gâche le résultat, donc cette part suit à peu près le produit de toutes les fidélités de porte et de lecture.</p>
+<p>Les comptages seuls ne prouvent pas l’état : une machine qui aurait perdu la phase entre les deux parties donnerait les mêmes comptages. Le test complet mesure aussi la parité selon x, comme ci-dessus. Le plus grand état GHZ qu’une machine peut préparer avec une fidélité supérieure à un demi est une façon courante de dire combien de qubits elle sait vraiment intriquer.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Dans Excel, un état GHZ de 5 qubits, sur le simulateur et sur une machine IBM :</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000)
+=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000, "ibm")</code></pre>
+<p>Sur un Flipper Zero, l’application QNative montre ce circuit sur 4 qubits : H, puis un point de contrôle avec X dans chaque colonne suivante.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Combien de portes CX faut-il pour un état GHZ de n qubits ?
+    <details class="answer"><summary>Réponse</summary>n − 1, en chaîne ou en arbre.</details></li>
+  <li>Chaque CX a une fidélité de 0,99 et chaque lecture de 0,98. Estimez la part de bons résultats pour 10 qubits.
+    <details class="answer"><summary>Réponse</summary>0,99⁹ · 0,98¹⁰ ≈ 0,91 · 0,82 ≈ 0,75.</details></li>
+  <li>Vous mesurez un qubit d’un état GHZ à 3 qubits et obtenez 1. Quel est l’état des deux autres ?
+    <details class="answer"><summary>Réponse</summary>|11⟩, un état produit. L’intrication a disparu.</details></li>
+</ol>

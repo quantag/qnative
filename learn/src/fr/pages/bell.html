@@ -1,0 +1,32 @@
+title: Une paire de Bell
+lead: Vous avez exécuté <code>h 0; cx 0 1</code> et obtenu seulement 00 et 11. C’est le plus petit circuit intriquant, et la première chose à exécuter sur tout ordinateur quantique.
+
+<h2><span class="level level--1">1 minute</span>Ce qui s’est passé</h2>
+<p>La porte H a fait du qubit 0 un mélange égal de 0 et de 1. La porte CX a ensuite recopié cette valeur indécise sur le qubit 1 : inverser le qubit 1 si le qubit 0 vaut 1.
+Les deux qubits forment maintenant un seul objet. Chacun seul est aléatoire, et ensemble ils concordent toujours.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>Sur un simulateur, vous n’obtenez que 00 et 11, environ la moitié chacun. Sur une vraie machine, quelques pour cent de 01 et 10 apparaissent aussi. Ce sont des erreurs de la machine, et leur part est une mesure simple de sa qualité.</p>
+
+<h2><span class="level level--2">Les maths</span>L’état, porte après porte</h2>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<p>Les résultats s’écrivent qubit 0 en dernier. En matrices, avec les amplitudes dans l’ordre 00, 01, 10, 11 :</p>
+<div class="eq">[[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]] · 1/√2 (( 1; 1; 0; 0 )) = 1/√2 (( 1; 0; 0; 1 ))</div>
+<p>Les probabilités sont les carrés : 1/2 pour 00, 1/2 pour 11 et zéro pour le reste. Avec N tirs, le nombre de 00 vaut N/2 à √N/2 près : pour 1000 tirs, 500 ± 16.</p>
+<p>Il existe quatre états de Bell. Ajoutez <code>x 1</code> pour obtenir 01 et 10 à la place, ajoutez <code>z 0</code> pour changer le signe entre les deux parties. Un signe ne se voit pas dans ces comptages. Il se voit quand on mesure selon x (<a href="entanglement.html">intrication</a>).</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 1" data-title="Exécuter ici : un autre état de Bell"></div>
+
+<h2><span class="level level--3">Pro</span>Ce que les comptages disent d’une machine</h2>
+<ul>
+  <li><b>D’où viennent les mauvais résultats.</b> Surtout des erreurs de lecture et de l’erreur de l’unique porte à deux qubits. Un budget grossier pour une machine supraconductrice actuelle : environ 1 % pour la lecture de chaque qubit et quelques dixièmes de pour cent pour la porte.</li>
+  <li><b>Les comptages ne sont pas la fidélité.</b> Un état peut donner des 00 et 11 parfaits et avoir perdu sa phase. Pour borner la fidélité, il faut aussi la mesure selon x, le second circuit de la leçon sur l’intrication.</li>
+  <li><b>Quels qubits.</b> Sur une machine, les deux qubits doivent être voisins, sinon le compilateur ajoute des swaps. Choisir une bonne paire d’après les données de calibration change plus le résultat que quoi que ce soit dans le circuit.</li>
+  <li><b>À quoi elle sert.</b> Les paires de Bell sont l’unité de la communication quantique et de la téléportation, et la brique de base des codes correcteurs d’erreurs.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p><b>Excel.</b> Tapez dans une cellule :</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></pre>
+<p><b>Flipper Zero.</b> Dans l’application QNative, placez H sur le qubit 0 dans la première colonne. Dans la deuxième colonne, placez un point de contrôle sur le qubit 0 et X sur le qubit 1, puis exécutez. Voir <a href="https://docs.qnative.site/runtimes/flipper.html">QNative on a Flipper Zero</a> (en anglais).</p>
+<p><b>Un ordinateur quantique IBM.</b> Le même appel avec le backend <code>ibm</code>. Il faut un compte IBM Quantum, et chaque appel est une tâche sur la machine :</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000, "ibm")</code></pre>
+<p>Voir <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en anglais) pour la configuration, et le <a href="https://docs.qnative.site/playground.html">Playground</a> pour l’exécuter dans le navigateur avec le runtime QNative lui-même.</p></div>

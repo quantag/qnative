@@ -1,0 +1,68 @@
+title: La superposition et RUN
+lead: La porte de Hadamard H met un qubit dans une superposition de 0 et de 1 : une pièce qui tourne en l’air. Une mesure la fait retomber, et RUN compte comment elle retombe sur de nombreuses exécutions.
+
+<h2 id="h-a-coin-in-the-air">H : une pièce en l’air</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C</pre>
+<p>Après <code>H 0</code>, la flèche de la sphère de Bloch pointe vers l’équateur, à mi-chemin entre 0 et 1. Le texte indique P(1) = 0.5 : une mesure donne 1 avec une probabilité d’un demi. Exécutez le programme plusieurs fois : parfois il affiche 0, parfois 1.</p>
+<p>Le qubit n’est pas secrètement 0 ou secrètement 1 avant la mesure, comme le serait une pièce sous un gobelet. La mécanique quantique dit que le résultat n’est décidé qu’au moment où le qubit est mesuré. Des expériences menées depuis les années 1970, récompensées par le <a href="h-epr-bell.html">prix Nobel de physique 2022</a>, l’ont confirmé.</p>
+<h2 id="run-many-runs-at-once">RUN : de nombreuses exécutions d’un coup</h2>
+<p>Appuyer mille fois sur Run serait fastidieux. L’instruction <code>RUN</code> le fait pour vous :</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+50 RUN 1000 TIMES</pre>
+<p><code>RUN 1000 TIMES</code> exécute toutes les lignes qui le précèdent 1000 fois, chaque fois depuis le début, avec de nouveaux qubits et toutes les variables à 0. Il ne montre pas chaque exécution. Il rassemble ce que chaque exécution a affiché et montre combien de fois chaque résultat est sorti, le plus fréquent en premier, par exemple :</p>
+<pre class="out">1000 runs on the simulator:
+   511 x  Tails
+   489 x  Heads</pre>
+<p>Les nombres sont proches de 500 mais rarement exactement 500, tout comme 1000 vraies pièces donnent rarement exactement 500 faces. Une exécution s’appelle un <strong>shot</strong>. Les ordinateurs quantiques s’utilisent toujours ainsi : un programme fait de nombreux shots, et la réponse est dans les comptages.</p>
+<p>Les règles de RUN : il est seul sur sa ligne, il apparaît au plus une fois dans un programme, et les lignes qui le suivent s’exécutent une fois, après le tableau. <code>RUN</code> sans nombre fait 1000 shots.</p>
+<h2 id="interference-h-twice">L’interférence : deux fois H</h2>
+<p>Si H était un lancer de pièce, deux H à la suite seraient deux lancers, et le résultat serait toujours aléatoire. Essayez :</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 H 0
+50 SHOW 0
+60 MEASURE 0 INTO C
+70 PRINT C
+80 RUN 1000 TIMES</pre>
+<p>Les 1000 shots donnent tous 0. Le second H défait le premier. Une superposition n’est pas « 0 ou 1, on ne sait pas lequel ». C’est un état avec sa propre direction, et deux H ramènent la flèche au pôle nord. Dans le langage des ondes, les deux chemins vers 1 s’annulent et les deux chemins vers 0 s’additionnent. C’est l’<strong>interférence</strong>, et tout algorithme quantique s’en sert.</p>
+<h2 id="measuring-changes-the-qubit">Mesurer change le qubit</h2>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 H 0
+50 MEASURE 0 INTO B
+60 PRINT B
+70 RUN 1000 TIMES</pre>
+<p>Cette fois, le résultat de la seconde mesure est de nouveau aléatoire. La mesure de la ligne 30 a fait retomber la pièce, et l’interférence des deux H a disparu. Mesurer un qubit, ce n’est pas seulement le lire : c’est le changer. Supprimez la ligne 30 et relancez pour comparer.</p>
+<h2 id="your-turn">À vous</h2>
+<p>Écrivez un programme à trois qubits, chacun mis en superposition avec H et mesuré, qui affiche les trois résultats sous forme d’un nombre de 0 à 7 (A * 4 + B * 2 + C) et s’exécute 800 fois. Combien de fois environ chaque nombre devrait-il sortir ?</p>
+<details class="answer"><summary>Une solution</summary>
+<pre class="baq">10 QUBITS 3
+20 H 0 : H 1 : H 2
+30 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+40 PRINT A * 4 + B * 2 + C
+50 RUN 800 TIMES</pre>
+<p>Chacun des 8 nombres sort environ 100 fois. C’est un dé quantique à huit faces. Le jeu du <a href="game-die.html">dé quantique</a> en fait un dé à six faces.</p>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq6-1" data-answer="0.5" data-type="number" data-tol="0.001">
+<p>Après <code>H 0</code> sur un nouveau qubit, quelle est la probabilité de mesurer 1 ? Écrivez-la sous forme décimale.</p>
+<p class="quiz__why">H place le qubit sur l’équateur de la sphère de Bloch : 0 et 1, chacun avec la probabilité 0,5.</p>
+</div>
+<div class="quiz" data-id="bq6-2" data-answer="0" data-type="number" data-tol="0">
+<p>Un programme applique <code>H 0</code> deux fois à un nouveau qubit et le mesure avec RUN 1000 TIMES. Combien de shots donnent 1 ?</p>
+<p class="quiz__why">Le second H défait le premier : le qubit est revenu à 0 et chaque shot lit 0.</p>
+</div>
+<div class="quiz" data-id="bq6-3" data-answer="1">
+<p>Que montre <code>RUN 1000 TIMES</code> ?</p>
+<ol><li>La sortie de chacune des 1000 exécutions</li><li>Combien de fois chaque sortie différente est apparue</li><li>Seulement la sortie de la dernière exécution</li></ol>
+<p class="quiz__why">RUN rassemble ce que chaque shot a affiché et compte les différents résultats.</p>
+</div>

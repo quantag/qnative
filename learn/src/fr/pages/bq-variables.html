@@ -1,0 +1,58 @@
+title: Variables et questions
+lead: Une variable est une boîte avec un nom qui contient un nombre. Grâce aux variables, un programme se souvient de choses, et avec INPUT il vous les demande.
+
+<h2 id="a-box-with-a-name">Une boîte avec un nom</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> met le nombre 5 dans une boîte appelée <code>APPLES</code> (pommes). Partout où le programme écrit ensuite <code>APPLES</code>, l’ordinateur utilise le nombre qu’elle contient. Le mot <code>LET</code> peut être omis : <code>APPLES = 5</code> fait la même chose.</p>
+<p>Les noms sont faits de lettres et de chiffres et commencent par une lettre : <code>A</code>, <code>SCORE</code>, <code>M1</code>. Majuscules et minuscules sont identiques, donc <code>score</code> et <code>SCORE</code> sont une seule boîte. Une variable qui n’a jamais reçu de valeur contient 0.</p>
+<h2 id="changing-a-variable">Modifier une variable</h2>
+<p>Le <code>=</code> de LET n’est pas le <code>=</code> des mathématiques. Il signifie « calcule le côté droit, puis mets le résultat dans la boîte de gauche ». Cette ligne a donc un sens, alors qu’en mathématiques elle n’en aurait pas :</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>La ligne 20 sort le 10 de la boîte, ajoute 1 et remet 11. Compter ainsi est l’une des choses les plus courantes dans les programmes.</p>
+<h2 id="asking-with-input">Demander avec INPUT</h2>
+<p><code>INPUT</code> arrête le programme, affiche une question et attend que vous tapiez un nombre. Le nombre va dans une variable.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>Exécutez-le : un champ apparaît sous la sortie. Tapez un nombre et appuyez sur Entrée. Le texte entre guillemets est la question ; BASIQ ajoute un point d’interrogation. En BASIQ, les variables ne contiennent que des nombres, donc INPUT demande un nombre.</p>
+<h2 id="a-small-calculator">Une petite calculatrice</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>Essayez avec 7 et 2. Que se passe-t-il si le deuxième nombre est 0 ?</p>
+<h2 id="more-arithmetic">Plus d’arithmétique</h2>
+<p>Quelques fonctions utiles :</p>
+<ul>
+<li><code>INT(x)</code> : la partie entière, <code>INT(3.7)</code> vaut 3.</li>
+<li><code>ABS(x)</code> : sans le signe, <code>ABS(-2)</code> vaut 2.</li>
+<li><code>SQR(x)</code> : la racine carrée, <code>SQR(16)</code> vaut 4.</li>
+<li><code>a MOD b</code> : le reste d’une division, <code>17 MOD 5</code> vaut 2.</li>
+<li><code>SIN(x)</code> et <code>COS(x)</code> d’un angle en degrés, et <code>PI</code>. Vous les retrouverez avec les qubits.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+<h2 id="your-turn">À vous</h2>
+<p>Écrivez un programme qui demande le côté d’un carré et affiche son aire et son périmètre.</p>
+<details class="answer"><summary>Une solution</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq2-1" data-answer="8" data-type="number" data-tol="0">
+<p>Qu’affiche ce programme ? <code>10 N = 3</code>, <code>20 N = N + 5</code>, <code>30 PRINT N</code></p>
+<p class="quiz__why">La ligne 20 sort 3 de N, ajoute 5 et remet 8.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-answer="0" data-type="number" data-tol="0">
+<p>La seule ligne d’un programme est <code>10 PRINT TOTAL</code>. Qu’affiche-t-il ?</p>
+<p class="quiz__why">Une variable qui n’a jamais reçu de valeur contient 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-answer="3" data-type="number" data-tol="0">
+<p>Combien vaut <code>23 MOD 4</code> ?</p>
+<p class="quiz__why">23 = 5 * 4 + 3 : le reste est 3.</p>
+</div>

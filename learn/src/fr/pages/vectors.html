@@ -1,0 +1,44 @@
+title: Vecteurs et notation de Dirac
+lead: Un état quantique est une colonne de nombres complexes. La notation bra-ket de Dirac est une façon compacte d’écrire ces colonnes et les produits entre elles.
+
+<h2>Les kets : des vecteurs colonnes</h2>
+<p>Un vecteur à deux composantes complexes s’écrit comme un <b>ket</b> :</p>
+<div class="eq">|ψ⟩ = (( α; β ))</div>
+<p>Les vecteurs s’additionnent composante par composante et se multiplient par des nombres composante par composante. Deux vecteurs ont leur propre nom, et ensemble ils forment la base de calcul :</p>
+<div class="eq">|0⟩ = (( 1; 0 ))   |1⟩ = (( 0; 1 ))</div>
+<p>Tout vecteur à deux composantes est une combinaison d’eux. Une telle combinaison s’appelle une <b>superposition</b> :</p>
+<div class="eq">(( α; β )) = α|0⟩ + β|1⟩</div>
+
+<h2>Les bras et le produit scalaire</h2>
+<p>Le <b>bra</b> ⟨ψ| est le même vecteur couché en ligne, avec chaque composante conjuguée :</p>
+<div class="eq">⟨ψ| = ( α*  β* )</div>
+<p>Un bra fois un ket donne un seul nombre, le <b>produit scalaire</b>. Pour <span class="math">|φ⟩ = γ|0⟩ + δ|1⟩</span> :</p>
+<div class="eq">⟨ψ|φ⟩ = α*γ + β*δ</div>
+<p>Trois faits portent l’essentiel du cours :</p>
+<ul>
+  <li><b>Longueur.</b> <span class="math">⟨ψ|ψ⟩ = |α|² + |β|²</span> est le carré de la longueur du vecteur. Un état quantique a toujours la longueur 1 : il est <b>normalisé</b>.</li>
+  <li><b>Orthogonalité.</b> Si <span class="math">⟨ψ|φ⟩ = 0</span>, les vecteurs sont orthogonaux. Les états qu’une mesure peut distinguer avec certitude sont orthogonaux : <span class="math">⟨0|1⟩ = 0</span>.</li>
+  <li><b>Recouvrement.</b> <span class="math">|⟨φ|ψ⟩|²</span> est la probabilité qu’un système dans l’état |ψ⟩ soit trouvé dans l’état |φ⟩ quand on le teste. En particulier <span class="math">α = ⟨0|ψ⟩</span>, et |α|² est la probabilité de lire 0.</li>
+</ul>
+
+<h2>Les bases</h2>
+<p>Une <b>base</b> est un ensemble de vecteurs orthogonaux de longueur 1 à partir desquels on peut construire tout vecteur. |0⟩ et |1⟩ forment une base. En voici une autre, utilisée sans cesse :</p>
+<div class="eq">|+⟩ = 1/√2 (( 1; 1 ))   |−⟩ = 1/√2 (( 1; −1 ))</div>
+<p>Vérification : <span class="math">⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0</span>, et les deux ont la longueur 1. Le même état a des coordonnées différentes dans des bases différentes :
+<span class="math">|0⟩ = (|+⟩ + |−⟩)/√2</span>. Choisir la base dans laquelle mesurer est une grande partie de la conception d’un algorithme quantique.</p>
+
+{{fig:basis|Un état à amplitudes réelles dessiné comme une flèche de longueur 1. Ses composantes selon |0⟩ et |1⟩ sont α et β. La paire |+⟩, |−⟩ est la même paire d’axes tournée de 45°. Avec des amplitudes complexes, l’image demande plus de dimensions, et l’algèbre reste la même.}}
+<h2>Plus de composantes</h2>
+<p>Rien ne change pour des vecteurs plus longs. Deux qubits sont un vecteur à 4 composantes, trois qubits un vecteur à 8, n qubits un vecteur à 2<sup>n</sup>. Le produit scalaire reste la somme des composantes conjuguées multipliées par les composantes.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li><span class="math">(3/5)|0⟩ + (4i/5)|1⟩</span> est-il normalisé ?
+    <details class="answer"><summary>Réponse</summary>Oui : (3/5)² + |4i/5|² = 9/25 + 16/25 = 1.</details></li>
+  <li>Normalisez le vecteur <span class="math">|0⟩ + 2|1⟩</span>.
+    <details class="answer"><summary>Réponse</summary>Le carré de sa longueur vaut 1 + 4 = 5, donc divisez par √5 : (|0⟩ + 2|1⟩)/√5.</details></li>
+  <li>Calculez <span class="math">⟨+|0⟩</span>. Quelle est la probabilité qu’un qubit dans |0⟩ soit trouvé dans |+⟩ ?
+    <details class="answer"><summary>Réponse</summary>⟨+|0⟩ = 1/√2, donc la probabilité vaut 1/2.</details></li>
+  <li>Calculez ⟨ψ|φ⟩ pour <span class="math">|ψ⟩ = (|0⟩ + i|1⟩)/√2</span> et <span class="math">|φ⟩ = (|0⟩ − i|1⟩)/√2</span>.
+    <details class="answer"><summary>Réponse</summary>(1·1 + (i)*·(−i))/2 = (1 + (−i)(−i))/2 = (1 − 1)/2 = 0. Ils sont orthogonaux : n’oubliez pas de conjuguer le bra.</details></li>
+</ol>

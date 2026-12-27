@@ -1,0 +1,38 @@
+title: L’évolution et le hamiltonien
+lead: Entre les mesures, un état quantique change de façon continue, et ce changement est fixé par l’énergie du système. C’est l’équation de Schrödinger, et chaque porte en est un petit morceau.
+
+<h2>La règle</h2>
+<p>L’énergie d’un système est une observable, une <a href="eigenvalues.html">matrice hermitienne</a> appelée hamiltonien H. Elle décide comment l’état évolue dans le temps :</p>
+<div class="eq">iħ d/dt |ψ(t)⟩ = H |ψ(t)⟩</div>
+<p>Ici ħ est la constante de Planck divisée par 2π. Si H ne change pas avec le temps, la solution est une seule matrice appliquée à l’état de départ :</p>
+<div class="eq">|ψ(t)⟩ = U(t) |ψ(0)⟩,   U(t) = e<sup>−iHt/ħ</sup></div>
+<p>Comme H est hermitienne, U est <b>unitaire</b>. L’évolution conserve donc la longueur de l’état, peut être déroulée à l’envers et ne détruit jamais d’information. La seule étape de la mécanique quantique aléatoire et irréversible est la mesure.</p>
+
+<h2>Ce que fait un état propre de l’énergie</h2>
+<p>Si |E⟩ est un vecteur propre de H d’énergie E, l’exponentielle le multiplie seulement par un nombre :</p>
+<div class="eq">U(t)|E⟩ = e<sup>−iEt/ħ</sup> |E⟩</div>
+<p>Une phase devant tout l’état ne change rien, donc un état d’énergie bien définie ne bouge pas. C’est un <b>état stationnaire</b>. Tout ce qui se passe dans le monde quantique se passe dans des superpositions d’énergies différentes, où les phases tournent à des vitesses différentes.</p>
+
+<h2>Exemple : un spin dans un champ magnétique</h2>
+<p>Un spin dans un champ selon z a le hamiltonien <span class="math">H = (ħω/2) Z</span> : les énergies de |0⟩ et |1⟩ diffèrent de ħω. Alors</p>
+<div class="eq">U(t) = e<sup>−iωtZ/2</sup> = [[e^−iωt/2 0; 0 e^iωt/2]]</div>
+<p>C’est exactement la porte <code>rz</code> d’angle θ = ωt. Sur la <a href="bloch-sphere.html">sphère de Bloch</a>, la flèche tourne autour de l’axe z à la fréquence ω. Les physiciens appellent cela la précession.</p>
+<p>Partez de |+⟩, laissez tourner d’un angle θ, et demandez « + ou − ? » en appliquant H avant la mesure. La probabilité de « − », lue comme 1, vaut sin²(θ/2). Changez l’angle et exécutez :</p>
+<div class="qsim" data-circuit="h 0; rz 0 1.0; h 0" data-title="Exécuter ici : un spin en précession sur un angle de 1,0"></div>
+<p>Pour θ = 1,0, la valeur exacte est sin²(0,5) = 23,0 %. Pour θ = π, l’état est devenu |−⟩ et la réponse est toujours 1.</p>
+
+<h2>Les portes sont une évolution pilotée</h2>
+<p>Un ordinateur quantique n’a pas de portes au sens où une puce a des transistors. Il a des qubits avec un hamiltonien que l’électronique de commande peut modifier : une impulsion micro-onde, une impulsion laser, un changement de flux magnétique. Activer un terme pendant le bon temps produit l’unitaire voulu. Une impulsion qui tourne la flèche de π autour de x est la porte X. Une porte à deux qubits est un couplage entre deux qubits activé pendant un temps fixé.</p>
+
+<h2>Simuler la nature</h2>
+<p>L’idée originale de l’ordinateur quantique, de Richard Feynman en 1981, prend cela à l’envers. Pour prédire une molécule ou un aimant, il faut <span class="math">e<sup>−iHt</sup></span> pour son hamiltonien, et sur un ordinateur classique cette matrice a 2<sup>n</sup> lignes. Un ordinateur quantique peut l’appliquer directement, comme une suite de portes. Dans QNative, c’est la fonction <a href="https://docs.qnative.site/functions/qevolve.html">QEVOLVE</a> (en anglais).</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Un qubit de hamiltonien <span class="math">H = (ħω/2) Z</span> part de |0⟩. Quelle est la probabilité de lire 1 après le temps t ?
+    <details class="answer"><summary>Réponse</summary>Zéro à tout instant. |0⟩ est un état propre de H et ne reçoit qu’une phase.</details></li>
+  <li>Le même qubit part de |+⟩. Au bout de combien de temps est-il pour la première fois dans |−⟩ ?
+    <details class="answer"><summary>Réponse</summary>Quand la phase relative vaut π : ωt = π, donc t = π/ω.</details></li>
+  <li>Pourquoi U(t) doit-elle être unitaire ?
+    <details class="answer"><summary>Réponse</summary>Les probabilités de toutes les issues doivent toujours faire un total de un à chaque instant, donc la longueur de l’état doit rester 1. Les matrices qui conservent les longueurs sont les unitaires.</details></li>
+</ol>

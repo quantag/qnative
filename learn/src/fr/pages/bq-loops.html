@@ -1,0 +1,75 @@
+title: Boucles et hasard
+lead: Les ordinateurs sont doués pour refaire la même chose de nombreuses fois. FOR répète un bloc de lignes, GOTO saute, et RND fait entrer le hasard dans un programme.
+
+<h2 id="for--next">FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> met I à 1 et exécute les lignes jusqu’à <code>NEXT</code>. Arrivé à NEXT, I augmente de 1 et les lignes s’exécutent à nouveau, jusqu’à ce que I ait valu 5. La variable après NEXT peut être omise.</p>
+<p><code>STEP</code> change de combien I augmente, même à reculons :</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p>Un <code>PRINT</code> sans rien derrière termine la ligne.</p>
+<h2 id="adding-up">Faire une somme</h2>
+<p>Une boucle et une variable ensemble font des sommes. Ce programme additionne les nombres de 1 à 100, la somme que le jeune Carl Friedrich Gauss aurait trouvée de tête :</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+<h2 id="goto-and-end">GOTO et END</h2>
+<p><code>GOTO 20</code> saute à la ligne 20 et continue à partir de là. C’est pour cela que les numéros de ligne existent. Avec un IF, GOTO fait une boucle qui tourne jusqu’à ce que quelque chose se produise :</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> arrête le programme. <code>IF N &lt; 100 THEN 20</code> est une forme courte de <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>Un GOTO en arrière sans porte de sortie tourne indéfiniment : <code>10 GOTO 10</code>. Dans l’éditeur, <strong>Stop</strong> arrête un tel programme.</p>
+<h2 id="chance-rnd">Le hasard : RND</h2>
+<p><code>RND(6)</code> est un nombre entier de 1 à 6, comme un dé. <code>RND</code> seul est un nombre entre 0 et 1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>Exécutez-le plusieurs fois : les nombres changent. Ils ne sont pas vraiment aléatoires. L’ordinateur les calcule avec une formule à partir d’une valeur de départ, donc le même départ redonnerait les mêmes nombres. Au chapitre 6, vous rencontrerez un hasard d’une autre nature.</p>
+<h2 id="a-game-guess-the-number">Un jeu : devinez le nombre</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>Tout ce que contiennent les quatre premiers chapitres s’y trouve : variables, INPUT, IF, GOTO et RND. Avec une stratégie astucieuse, en coupant à chaque fois en deux ce qui reste, il ne vous faut jamais plus de 7 essais. (Higher veut dire « plus grand », Lower « plus petit ».)</p>
+<h2 id="your-turn">À vous</h2>
+<p>Écrivez un programme qui lance deux dés 10 fois et affiche chaque paire et sa somme. Faites-lui ensuite compter combien de fois la somme a valu 7.</p>
+<details class="answer"><summary>Une solution</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq4-1" data-answer="4" data-type="number" data-tol="0">
+<p>Par combien de nombres passe <code>FOR K = 1 TO 10 STEP 3</code> ?</p>
+<p class="quiz__why">K vaut 1, 4, 7 et 10 : quatre nombres. Le suivant, 13, dépasse 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-answer="5050" data-type="number" data-tol="0">
+<p>Quelle somme affiche le programme « Faire une somme » ?</p>
+<p class="quiz__why">1 + 100, 2 + 99, ... font 50 paires de 101 : 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>Pourquoi RND n’est-il pas vraiment aléatoire ?</p>
+<ol><li>Il est calculé par une formule à partir d’une valeur de départ</li><li>Il ne donne que des nombres entiers</li><li>Il est le même dans tous les programmes</li></ol>
+<p class="quiz__why">Les nombres aléatoires d’un ordinateur viennent d’une formule : à partir du même départ, la même suite. Ils ont l’air aléatoires, ce qui suffit pour les jeux.</p>
+</div>

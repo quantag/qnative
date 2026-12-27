@@ -1,0 +1,72 @@
+title: Votre premier programme
+lead: Un programme est une liste d’instructions qu’un ordinateur exécute l’une après l’autre. Ici, vous écrivez votre premier programme, vous le modifiez et vous l’exécutez, le tout dans cette page.
+
+<h2 id="what-you-need">Ce qu’il vous faut</h2>
+<p>Rien d’autre que cette page. Chaque boîte sombre avec un bouton <strong>Run</strong> ci-dessous est un petit éditeur : le programme est en haut, et Run le lance. Ce qu’affiche le programme apparaît dessous. Vous pouvez modifier le programme à votre guise. <strong>Reset</strong> ramène la version du livre, et <strong>Open in the editor</strong> l’ouvre dans l’éditeur BASIQ complet, où vous pouvez l’enregistrer dans un fichier.</p>
+<p>Vous n’avez besoin de rien savoir de la programmation ni de la physique quantique. Les quatre premiers chapitres enseignent le BASIC classique, le langage dans lequel des millions de personnes ont écrit leur premier programme sur les ordinateurs familiaux des années 1980. À partir du chapitre 5, le même langage reçoit des qubits.</p>
+<p class="note">Les programmes restent en anglais : les mots du langage BASIQ (PRINT, IF, GOTO…) sont anglais, tout comme les boutons de l’éditeur. Vous pouvez remplacer les textes entre guillemets par du français.</p>
+<h2 id="hello-world">Hello, world</h2>
+<p>Par tradition, le premier programme dans un nouveau langage affiche un salut. Appuyez sur <strong>Run</strong> :</p>
+<pre class="baq">10 PRINT "Hello, world!"</pre>
+<p>La ligne a trois parties :</p>
+<ul>
+<li><code>10</code> est le <strong>numéro de ligne</strong>. Il donne un nom à la ligne, pour que d’autres lignes puissent s’y référer plus tard. En BASIQ, les numéros de ligne sont facultatifs, mais ils rendent les programmes faciles à commenter : « regardez la ligne 10 ».</li>
+<li><code>PRINT</code> est une <strong>instruction</strong>. PRINT écrit quelque chose à l’écran.</li>
+<li><code>"Hello, world!"</code> est un <strong>texte</strong>. Les guillemets marquent où il commence et où il finit. Tout ce qui est entre eux est affiché exactement tel qu’écrit.</li>
+</ul>
+<p>Remplacez le texte entre les guillemets par votre nom et appuyez de nouveau sur Run. Essayez ensuite une deuxième ligne : ajoutez <code>20 PRINT "This is my first program."</code> sur une nouvelle ligne.</p>
+<h2 id="lines-run-in-order">Les lignes s’exécutent dans l’ordre</h2>
+<p>Un programme de plusieurs lignes s’exécute de haut en bas. Les numéros de ligne doivent aussi croître de haut en bas ; ils vont en général de 10 en 10, pour laisser de la place à une ligne ajoutée plus tard entre deux, comme 15 entre 10 et 20.</p>
+<pre class="baq">10 PRINT "One"
+20 PRINT "Two"
+30 PRINT "Three"</pre>
+<p>Échangez les lignes 20 et 30 dans l’éditeur et exécutez : BASIQ s’arrête avec « line numbers must grow from top to bottom » (les numéros de ligne doivent croître de haut en bas). Les lignes sans numéro peuvent se trouver n’importe où, et beaucoup de programmes de ce livre omettent les numéros sauf là où un <code>GOTO</code> en a besoin.</p>
+<h2 id="the-computer-as-a-calculator">L’ordinateur comme calculatrice</h2>
+<p>Sans guillemets, PRINT calcule. <code>+</code> et <code>-</code> sont comme d’habitude, <code>*</code> signifie multiplier, <code>/</code> diviser et <code>^</code> « puissance ».</p>
+<pre class="baq">10 PRINT 2 + 3
+20 PRINT 7 * 6
+30 PRINT 10 / 4
+40 PRINT 2 ^ 10
+50 PRINT (1 + 2) * 3</pre>
+<p>Le programme affiche 5, 42, 2.5, 1024 et 9. La multiplication passe avant l’addition, comme à l’école, et les parenthèses changent l’ordre. Notez que BASIQ écrit les décimales avec un point : 2.5.</p>
+<h2 id="text-and-numbers-on-one-line">Texte et nombres sur une ligne</h2>
+<p>Un point-virgule <code>;</code> met des éléments bout à bout sur une ligne. Une virgule <code>,</code> passe à la colonne suivante, ce qui est pratique pour les tableaux. Un point-virgule tout à la fin garde le PRINT suivant sur la même ligne.</p>
+<pre class="baq">10 PRINT "2 + 3 = "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT 1, 22, 333
+40 PRINT "same ";
+50 PRINT "line"</pre>
+<pre class="out">2 + 3 = 5
+A         B         C
+1         22        333
+same line</pre>
+<h2 id="remarks">Les remarques</h2>
+<p>Une ligne qui commence par <code>REM</code> (pour « remark », remarque) est une note pour les humains. L’ordinateur la saute. Une apostrophe <code>'</code> commence une remarque en fin de ligne.</p>
+<pre class="baq">10 REM My calculator
+20 PRINT 365 * 24    ' hours in a year</pre>
+<h2 id="when-something-is-wrong">Quand quelque chose ne va pas</h2>
+<p>Les ordinateurs sont stricts. Une instruction mal orthographiée ou un guillemet manquant arrête le programme avec une erreur qui indique la ligne :</p>
+<pre class="baq">10 PRINT "Fine"
+20 PRNT "Oops"</pre>
+<pre class="out">error: line 20: unknown statement: PRNT</pre>
+<p>Les erreurs sont normales, même pour des programmeurs expérimentés. Lisez le message, corrigez la ligne, relancez. Corrigez la ligne 20 ci-dessus.</p>
+<h2 id="your-turn">À vous</h2>
+<p>Écrivez un programme qui affiche combien il y a de secondes dans une journée, avec une phrase autour du nombre, comme <code>A day has 86400 seconds.</code></p>
+<details class="answer"><summary>Une solution</summary>
+<pre class="baq">10 PRINT "A day has "; 24 * 60 * 60; " seconds."</pre>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq1-1" data-answer="14" data-type="number" data-tol="0">
+<p>Qu’affiche <code>PRINT 2 + 3 * 4</code> ?</p>
+<p class="quiz__why">La multiplication passe d’abord : 3 * 4 = 12, puis 2 + 12 = 14. Avec des parenthèses, <code>(2 + 3) * 4</code> donne 20.</p>
+</div>
+<div class="quiz" data-id="bq1-2" data-answer="1">
+<p>Un programme a les lignes 10, 30 et 20, écrites dans cet ordre. Que se passe-t-il à l’exécution ?</p>
+<ol><li>Les lignes s’exécutent dans l’ordre 10, 20, 30</li><li>BASIQ s’arrête : les numéros de ligne doivent croître de haut en bas</li><li>Seule la ligne 10 s’exécute</li></ol>
+<p class="quiz__why">En BASIQ, les lignes s’exécutent telles qu’écrites, de haut en bas, et les numéros de ligne doivent croître dans ce sens, donc l’erreur est signalée avant que quoi que ce soit ne s’exécute.</p>
+</div>
+<div class="quiz" data-id="bq1-3" data-answer="2">
+<p>Qu’affiche <code>PRINT "2 + 2"</code> ?</p>
+<ol><li>4</li><li>2 + 2 = 4</li><li>2 + 2</li></ol>
+<p class="quiz__why">Entre guillemets, c’est un texte, affiché exactement tel qu’écrit. Sans guillemets, <code>PRINT 2 + 2</code> calcule et affiche 4.</p>
+</div>

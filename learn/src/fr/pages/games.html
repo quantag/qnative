@@ -1,0 +1,20 @@
+title: Jeux
+lead: De petits jeux construits sur de vrais effets quantiques. Chacun tourne sur le simulateur de votre navigateur ; les règles viennent des mêmes circuits que les chapitres du livre.
+
+<div class="cards">
+  <a href="game-teleport.html"><b>Téléportation</b><span>Alice vous téléporte un qubit. Vous recevez ses deux bits et devez choisir la bonne correction avant de regarder. Envoyez ensuite un mot entier, et essayez le verrou quantique.</span></a>
+  <a href="game-die.html"><b>Dé quantique</b><span>Un dé dont le nombre n’existe pas avant d’être mesuré : trois qubits en superposition, téléportés à l’autre joueur. Le même jeu tourne entre deux Flipper Zero.</span></a>
+  <a href="game-chsh.html"><b>Battre la limite classique</b><span>Alice et Bob ne peuvent pas se parler, et pourtant, avec une paire de Bell partagée, ils gagnent le jeu CHSH 85 % du temps. Aucune stratégie classique ne gagne plus de 75 %.</span></a>
+</div>
+<p>Les jeux existent aussi dans <a href="https://lab.qnative.site/play.html">QNative Lab</a>, à côté du catalogue d’algorithmes et des vues 3D et VR.</p>
+
+<h2>Depuis le Flipper Zero</h2>
+<p>Les jeux ont commencé sur le <a href="https://docs.qnative.site/runtimes/flipper.html">Flipper Zero</a> : QNative exécute des circuits sur l’appareil, et avec une carte WiFi il les envoie à un ordinateur quantique IBM. Dans les jeux à deux joueurs, les deux Flipper communiquent par radio, et seuls des bits classiques voyagent entre eux. Les qubits d’une partie se trouvent sur une seule puce IBM : la radio transporte les résultats de mesure, exactement comme dans le protocole de téléportation, où deux bits classiques doivent voyager par un canal ordinaire.</p>
+
+<h2>Toutes les plateformes</h2>
+<table class="data">
+  <tr><th>Jeu</th><th>Ici</th><th>Flipper Zero</th><th>Ailleurs</th></tr>
+  <tr><td>Téléportation</td><td><a href="game-teleport.html">jouer</a></td><td>exemple dans <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a></td><td><a href="https://docs.qnative.site/quantgames/">QuantGames</a> (navigateur)</td></tr>
+  <tr><td>Dé quantique</td><td><a href="game-die.html">jouer</a></td><td><a href="https://github.com/quantag/qnative-releases/releases/latest/download/quantgames.fap">quantgames.fap</a>, deux Flipper</td><td><a href="https://docs.qnative.site/quantgames/">QuantGames</a> (navigateur)</td></tr>
+  <tr><td>Battre la limite classique</td><td><a href="game-chsh.html">jouer</a></td><td>paire de Bell dans <a href="https://github.com/quantag/qnative-releases/releases/latest/download/qnative.fap">qnative.fap</a></td><td>Roblox <a href="https://docs.qnative.site/runtimes/roblox.html">Qubit Lab</a></td></tr>
+</table>

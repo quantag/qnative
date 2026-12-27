@@ -1,0 +1,49 @@
+title: L’incertitude
+lead: Deux observables qui ne commutent pas ne peuvent pas être nettes toutes les deux. Le principe d’incertitude découle en trois lignes des règles que vous connaissez déjà, et un qubit le montre sous sa forme la plus simple.
+
+<h2>La dispersion d’une mesure</h2>
+<p>Mesurez une observable A de nombreuses fois sur le même état |ψ⟩. La moyenne est ⟨A⟩ = ⟨ψ|A|ψ⟩. La dispersion est l’écart type</p>
+<div class="eq">ΔA = √( ⟨A²⟩ − ⟨A⟩² )</div>
+<p>ΔA = 0 exactement quand |ψ⟩ est un vecteur propre de A : alors chaque mesure donne le même résultat.</p>
+
+<h2>La relation de Robertson</h2>
+<p>Pour deux observables quelconques A et B et tout état,</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨[A, B]⟩|</div>
+<p>où [A, B] = AB − BA est le commutateur. Howard Robertson l’a démontrée en 1929. La preuve est l’inégalité de Cauchy–Schwarz de <a href="inner-product.html">Produits scalaires, projecteurs et changement de base</a> appliquée aux vecteurs (A − ⟨A⟩)|ψ⟩ et (B − ⟨B⟩)|ψ⟩, dont les longueurs sont ΔA et ΔB.</p>
+<p>Pour la position et la quantité de mouvement, [x, p] = iħ, et la relation devient celle de Heisenberg, Δx · Δp ≥ ħ/2. Si A et B commutent, le membre de droite est nul : il existe des états où les deux sont nettes, leurs vecteurs propres communs.</p>
+
+<h2>L’incertitude d’un qubit</h2>
+<p>Les matrices de Pauli ne commutent pas : [X, Z] = −2iY. Pour un qubit, Robertson donne ΔX · ΔZ ≥ |⟨Y⟩|. Un énoncé plus fort et plus simple vaut pour les qubits :</p>
+<div class="eq">⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1</div>
+<p>Les trois moyennes sont les coordonnées du vecteur de Bloch (<a href="bloch-sphere.html">La sphère de Bloch</a>), et sa longueur vaut au plus 1. Si ⟨Z⟩ = ±1 (net dans la base Z), alors ⟨X⟩ = ⟨Y⟩ = 0 : complètement aléatoire dans les bases X et Y. Inclinez l’état et vous échangez de la netteté en Z contre de la netteté en X.</p>
+<div class="qsim" data-circuit="ry 0 pi/4" data-title="Incliné de 45° : en partie net en Z"></div>
+<div class="qsim" data-circuit="ry 0 pi/4; h 0" data-title="Le même état mesuré dans la base X"></div>
+<p>Dans la base Z, cet état donne 0 avec la probabilité cos²(22,5°) ≈ 85 % ; dans la base X, 85 % pour 0 aussi. Aucune des deux n’est nette. Mettez l’angle à 0 et Z devient net tandis que X devient une pièce ; mettez-le à pi/2 et c’est l’inverse.</p>
+
+<h2>Énergie et temps</h2>
+<p>On cite souvent une relation ΔE · Δt ≳ ħ/2, mais le temps n’est pas une observable en mécanique quantique, et la relation a un autre sens : un état qui change sensiblement en un temps Δt doit avoir une dispersion d’énergie d’au moins environ ħ/(2Δt) (Mandelstam et Tamm, 1945). Pour un ordinateur quantique, cela fixe une limite de vitesse : une porte qui inverse un qubit en un temps t demande une commande d’énergie de l’ordre de ħ/t. Cela explique aussi pourquoi les états excités de courte durée de vie ont des raies spectrales larges.</p>
+
+<h2>Ce que l’incertitude n’est pas</h2>
+<ul>
+  <li>Ce n’est pas une perturbation due à une mesure maladroite. La première explication de Heisenberg utilisait un microscope qui bouscule l’électron, mais la relation vaut pour l’état lui-même, avant toute mesure.</li>
+  <li>Ce n’est pas l’ignorance d’une valeur nette cachée. Les expériences sur l’inégalité de Bell excluent de telles valeurs (<a href="h-epr-bell.html">EPR, Bell et les expériences</a>).</li>
+</ul>
+
+<div class="quiz" data-id="unc-1" data-answer="1">
+<p>Quand deux observables peuvent-elles être nettes en même temps dans un certain état ?</p>
+<ol><li>Jamais</li><li>Quand elles commutent ; elles ont alors des vecteurs propres communs</li><li>Seulement pour la position et la quantité de mouvement</li><li>Quand leurs valeurs propres sont égales</li></ol>
+<p class="quiz__why">Des opérateurs hermitiens qui commutent ont une base commune de vecteurs propres, et dans chacun d’eux les deux sont nets.</p>
+</div>
+<div class="quiz" data-id="unc-2" data-type="number" data-answer="0" data-tol="0">
+<p>Un qubit est dans |0⟩. Que vaut ⟨X⟩ ?</p>
+<p class="quiz__why">|0⟩ = (|+⟩ + |−⟩)/√2 : résultats +1 et −1 avec la même probabilité, donc ⟨X⟩ = 0.</p>
+</div>
+<div class="quiz" data-id="unc-3" data-type="number" data-answer="0.8" data-tol="0.001">
+<p>Un qubit a ⟨Z⟩ = 0,6 et ⟨Y⟩ = 0, et c’est un état pur (vecteur de Bloch de longueur 1). Que vaut |⟨X⟩| ?</p>
+<p class="quiz__why">⟨X⟩² = 1 − 0,36 − 0 = 0,64, donc |⟨X⟩| = 0,8.</p>
+</div>
+<div class="quiz" data-id="unc-4" data-answer="2">
+<p>De quoi découle Δx · Δp ≥ ħ/2 ?</p>
+<ol><li>De la taille finie des microscopes</li><li>De la relativité restreinte</li><li>Du commutateur [x, p] = iħ et de l’inégalité de Cauchy–Schwarz</li><li>De la seule règle de Born</li></ol>
+<p class="quiz__why">C’est la relation de Robertson pour x et p.</p>
+</div>

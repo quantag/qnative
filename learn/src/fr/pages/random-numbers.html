@@ -1,0 +1,40 @@
+title: Les nombres aléatoires
+lead: Le plus simple circuit quantique utile tient en une porte. Un qubit en superposition égale, une fois mesuré, est une pièce que personne n’aurait pu prédire, par les lois de la physique et non par manque de connaissance.
+
+<h2>Le circuit</h2>
+<p>Appliquez H à n qubits et mesurez. Chacun des 2<sup>n</sup> résultats a la même probabilité, et chaque bit mesuré est indépendant des autres.</p>
+<div class="qsim" data-circuit="h 0-2" data-title="Exécuter ici : trois bits aléatoires, huit résultats équiprobables"></div>
+<p><code>h 0-2</code> est un raccourci pour H sur les qubits 0, 1 et 2.</p>
+
+<h2>En quoi c’est différent des nombres aléatoires d’un ordinateur</h2>
+<p>Les nombres aléatoires d’un programme ordinaire sont <b>pseudo-aléatoires</b> : produits par une formule à partir d’une valeur de départ, la graine. Qui connaît la graine connaît tous les nombres. C’est bien pour les simulations et dangereux pour les clés cryptographiques.</p>
+<p>Une source physique classique, comme le bruit électronique, est imprévisible en pratique. Le résultat de la mesure de |+⟩ est imprévisible par principe : selon la mécanique quantique, rien, nulle part, ne le détermine à l’avance (<a href="superposition.html">leçon 2.2</a>). Les générateurs quantiques de nombres aléatoires du commerce s’en servent, le plus souvent avec des photons.</p>
+<p>La boîte ci-dessus est un exemple honnête de la différence. Elle tourne dans votre navigateur, donc ses « mesures » sont des nombres pseudo-aléatoires. Seule l’exécution sur une machine est la vraie chose.</p>
+
+<h2>Ce qu’ajoute une vraie machine</h2>
+<ul>
+  <li><b>Le biais.</b> Les erreurs de lecture et la relaxation rendent 0 un peu plus probable que 1. Les bits bruts ne sont pas parfaitement équilibrés.</li>
+  <li><b>L’extraction.</b> Des bits biaisés sont transformés en bits moins nombreux mais équilibrés. La plus ancienne méthode est celle de von Neumann : prendre les bits par paires, sortir 0 pour la paire 01, 1 pour 10, et jeter 00 et 11.</li>
+  <li><b>La confiance.</b> Comment savoir que les bits viennent d’un processus quantique et non d’un enregistrement ? Le hasard certifié répond avec des tests que seuls des qubits intriqués peuvent réussir, en s’appuyant sur les expériences de Bell et <a href="ghz.html">GHZ</a>.</li>
+</ul>
+
+<h2>Autres distributions</h2>
+<p>Une rotation au lieu de H donne une pièce biaisée avec le biais voulu : après <code>ry</code> d’angle θ, la probabilité de 1 est sin²(θ/2).</p>
+<div class="qsim" data-circuit="ry 0 pi/3" data-title="Exécuter ici : une pièce qui montre 1 un quart du temps"></div>
+<p>Les circuits qui intriquent les qubits produisent des distributions sur de nombreux bits difficiles à échantillonner en classique. Cette observation est à l’origine des expériences de « suprématie quantique », et c’est l’idée de l’échantillonnage comme tâche de calcul.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La fonction <a href="https://docs.qnative.site/functions/qrand.html">QRAND</a> (en anglais) renvoie des nombres aléatoires entre 0 et 1. Sur le backend par défaut, ils sont pseudo-aléatoires. Avec le backend <code>ibm</code>, les bits sont des mesures de qubits :</p>
+<pre><code>=QRAND()               one number
+=QRAND(5, 3)           5 rows and 3 columns of numbers
+=QRAND(1, 1, "ibm")    one number from measured qubits</code></pre></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Combien de qubits donnent un nombre uniformément aléatoire de 0 à 255 ?
+    <details class="answer"><summary>Réponse</summary>Huit : 2⁸ = 256 résultats.</details></li>
+  <li>Une machine donne 1 avec la probabilité 0,48. Quelle est la probabilité que la méthode de von Neumann sorte un bit d’une paire, et ce bit est-il équilibré ?
+    <details class="answer"><summary>Réponse</summary>Les paires 01 et 10 ont chacune la probabilité 0,52 · 0,48 ≈ 0,25, donc un bit sort d’environ la moitié des paires. Il est exactement équilibré, car les deux paires sont équiprobables.</details></li>
+  <li>Pourquoi le résultat de <code>h 0</code> sur un simulateur n’est-il pas vraiment aléatoire ?
+    <details class="answer"><summary>Réponse</summary>Le simulateur calcule exactement les probabilités puis tire le résultat avec le générateur pseudo-aléatoire de l’ordinateur.</details></li>
+</ol>

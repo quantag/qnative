@@ -1,0 +1,42 @@
+title: Téléportation
+lead: Alice vous envoie un qubit par téléportation. Vous détenez une moitié d’une paire de Bell, elle vous téléphone deux bits, et le reste dépend de vous.
+
+<div class="game-teleport"></div>
+
+<h2>Comment se joue la partie</h2>
+<p>Chaque manche est le protocole du chapitre <a href="teleportation.html">La téléportation</a>, exécuté sur le simulateur : le qubit 0 d’Alice est préparé dans un état aléatoire, les qubits 1 et 2 forment une paire de Bell, Alice applique <code>cx 0 1; h 0</code> et mesure ses deux qubits. Ses deux résultats sont aléatoires, chacune des quatre paires avec la probabilité ¼, quel que soit son état.</p>
+<p>Votre qubit est alors dans l’état d’Alice à l’une de quatre erreurs connues près. Ce tableau est tout le jeu :</p>
+<table class="data">
+  <tr><th>Bit du qubit 0</th><th>Bit du qubit 1</th><th>Votre qubit est</th><th>Correction</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>rien</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, puis Z</td></tr>
+</table>
+<p>Regardez la flèche orange avant de corriger : X fait faire un demi-tour à la sphère de Bloch autour de l’axe x, Z un demi-tour autour de l’axe z. Après la bonne correction, les deux flèches coïncident.</p>
+
+<h2>Envoyer un mot</h2>
+<p>Une lettre fait 8 bits, donc 8 téléportations et 16 bits au téléphone. La téléportation n’est ni plus rapide ni moins chère que le téléphone pour des données classiques : c’est le moyen de déplacer des états <i>quantiques</i>, qu’on ne peut ni copier ni lire. Coupez la ligne téléphonique et regardez : les qubits de Bob ne portent aucune information sans les bits d’Alice, c’est pourquoi la téléportation n’envoie jamais rien plus vite que la lumière.</p>
+
+<h2>Verrou quantique</h2>
+<p>Le verrou de Bob est un état quantique. Pour vérifier votre clé, il doit estimer l’état du qubit que vous avez téléporté, et une copie ne suffit pas : une mesure donne un bit et détruit le reste. Il mesure de nombreuses copies dans trois bases et reconstruit le vecteur de Bloch (tomographie d’état quantique). Plus il y a de copies, plus la vérification est fine. C’est aussi ainsi que les laboratoires vérifient qu’une téléportation a fonctionné.</p>
+
+<div class="run">
+<h3>Jouer sur un Flipper Zero</h3>
+<p>L’application QNative a la téléportation dans son menu d’exemples : le circuit de cette page sur l’écran du Flipper, exécuté sur le Flipper lui-même ou, avec une carte WiFi, sur IBM Quantum. Entre deux Flipper, avec les bits envoyés par radio, la téléportation se joue sous la forme du <a href="game-die.html">dé quantique</a>. Les écrans, les étapes d’installation et la façon de jouer sont dans la documentation : <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Games on the Flipper Zero →</b></a> (en anglais)</p>
+</div>
+
+<div class="quiz" data-id="gt-1" data-answer="2">
+<p>Les bits d’Alice sont 1 et 0 (le qubit 0 a donné 1, le qubit 1 a donné 0). Quelle correction Bob applique-t-il ?</p>
+<ol><li>Rien</li><li>X</li><li>Z</li><li>X, puis Z</li></ol>
+<p class="quiz__why">Le bit du qubit 1 décide de X, le bit du qubit 0 décide de Z. Ici, seulement Z.</p>
+</div>
+<div class="quiz" data-id="gt-2" data-type="number" data-answer="16" data-tol="0">
+<p>Combien de bits classiques Alice doit-elle téléphoner pour téléporter la lettre « Q », un bit par qubit ?</p>
+<p class="quiz__why">8 qubits, 2 bits chacun : 16.</p>
+</div>
+<div class="quiz" data-id="gt-3" data-answer="1">
+<p>Pourquoi le verrou de Bob ne peut-il pas être ouvert par un seul qubit téléporté ?</p>
+<ol><li>La téléportation perd une partie de l’état</li><li>Une mesure d’une copie donne un bit et ne peut pas révéler l’état</li><li>La radio est trop lente</li></ol>
+<p class="quiz__why">La téléportation est parfaite sur le simulateur. La limite est la mesure : une seule copie d’un état inconnu ne peut pas être lue, donc la vérification demande de nombreuses copies.</p>
+</div>

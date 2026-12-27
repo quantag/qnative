@@ -1,0 +1,69 @@
+title: H₂, LiH et H₂O pas à pas
+lead: Trois molécules de leurs atomes à leur énergie, avec chaque résultat intermédiaire. Ce sont les trois premières classiques de la chimie quantique sur ordinateur quantique, et chacune enseigne quelque chose de différent.
+
+<p>Les trois suivent le même chemin : atomes, <a href="hartree-fock.html">Hartree-Fock</a>, un <a href="active-space.html">espace actif</a>, un <a href="fermion-mappings.html">hamiltonien sur qubits</a>, l’<a href="uccsd.html">ansatz UCCSD</a> et <a href="vqe.html">VQE</a>. La base est STO-3G partout, donc les nombres sont des exercices et non des prédictions. Les formules sont pour Excel avec le complément QNative. Les résultats cités viennent d’une simulation exacte.</p>
+
+<h2>L’hydrogène, H₂</h2>
+<p>Deux électrons, deux orbitales, une longueur de liaison de 0,735 Å.</p>
+<table class="data">
+  <tr><td>qubits (Jordan-Wigner)</td><td>4</td></tr>
+  <tr><td>termes de Pauli</td><td>14 et une constante</td></tr>
+  <tr><td>paramètres UCCSD</td><td>3</td></tr>
+  <tr><td>énergie de Hartree-Fock</td><td class="math">−1,116999 Ha</td></tr>
+  <tr><td>VQE avec UCCSD = exacte</td><td class="math">−1,137306 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735"), QUCCSD(2, 2))</code></pre>
+<p><b>Ce qu’elle enseigne.</b> Avec deux électrons, les simples et les doubles sont toutes les excitations possibles, donc UCCSD est exact. Toute la corrélation, 20 mHa, vient du mélange avec une seule autre configuration : les deux électrons dans l’orbitale supérieure. Avec le <a href="fermion-mappings.html">tapering</a>, le problème tient sur un seul qubit, assez petit pour tourner sur du vrai matériel.</p>
+<pre><code>=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735", "taper"), QMOLECULE("H 0 0 0; H 0 0 0.735", "taper uccsd"))</code></pre>
+
+<h2>L’hydrure de lithium, LiH</h2>
+<p>Quatre électrons, six orbitales, une longueur de liaison de 1,5949 Å.</p>
+<table class="data">
+  <tr><td>qubits (Jordan-Wigner)</td><td>12</td></tr>
+  <tr><td>paramètres UCCSD</td><td>92</td></tr>
+  <tr><td>avec tapering</td><td>8 qubits, 34 paramètres</td></tr>
+  <tr><td>cœur gelé : 2 électrons dans 5 orbitales</td><td>10 qubits</td></tr>
+  <tr><td>VQE avec UCCSD, cœur gelé</td><td class="math">−7,882176 Ha</td></tr>
+</table>
+<pre><code>=QVQE(QMOLECULE("Li 0 0 0; H 0 0 1.5949", "frozen-core"), QUCCSD(2, 5))</code></pre>
+<p><b>Ce qu’elle enseigne.</b> Comment réduire un problème. Les deux électrons de l’orbitale 1s du lithium ne participent pas à la liaison, et les geler retire deux qubits et la plupart des paramètres pour un coût presque nul en précision. LiH est aussi la molécule habituelle pour tracer une courbe d’énergie : répétez le calcul à dix distances et tracez Hartree-Fock contre VQE. Près du minimum, les deux courbes sont parallèles. Quand la liaison s’étire, Hartree-Fock s’éloigne vers le haut.</p>
+
+<h2>L’eau, H₂O</h2>
+<p>Dix électrons, sept orbitales. Les atomes, en ångströms, vont dans les cellules A1:D4 :</p>
+<table class="data">
+  <tr><th>Atome</th><th>X</th><th>Y</th><th>Z</th></tr>
+  <tr><td>O</td><td>0</td><td>0</td><td>0.1173</td></tr>
+  <tr><td>H</td><td>0</td><td>0.7572</td><td>−0.4692</td></tr>
+  <tr><td>H</td><td>0</td><td>−0.7572</td><td>−0.4692</td></tr>
+</table>
+<table class="data">
+  <tr><td>qubits, molécule entière</td><td>14, ou 10 avec tapering</td></tr>
+  <tr><td>espace actif de 4 électrons dans 4 orbitales</td><td>8 qubits, 105 termes de Pauli, 26 paramètres</td></tr>
+  <tr><td>VQE avec UCCSD dans cet espace actif</td><td class="math">−74,970454 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE(A1:D4, "info", , , 4, 4)
+=QVQE(QMOLECULE(A1:D4, , , , 4, 4), QUCCSD(4, 4))</code></pre>
+<p><b>Ce qu’elle enseigne.</b> La première molécule avec une forme. Elle a des doublets non liants, deux liaisons et un angle, et il faut choisir un espace actif, pas seulement geler. Elle a aussi une propriété qui vaut la peine d’être calculée en plus de l’énergie : le moment dipolaire, qui est la moyenne d’une autre observable dans le même état.</p>
+<pre><code>=QENERGY(QMOLECULE(A1:D4, "dipole-z", , , 4, 4), QUCCSD(4, 4), G2:AF2)</code></pre>
+<p>Ici, G2:AF2 contient les 26 paramètres que QVQE a renvoyés après l’énergie.</p>
+
+<h2>Pour aller plus loin</h2>
+<ul>
+  <li><b>Sur du matériel.</b> Ces circuits, exécutés exactement sur un simulateur, atteignent leurs énergies. Sur une machine, le circuit UCCSD de LiH ou de l’eau est aujourd’hui bien trop profond. H₂ sur un ou deux qubits est ce qui tourne, et chaque étape de l’optimiseur est une tâche.</li>
+  <li><b>Une base plus grande.</b> 6-31G double à peu près le nombre de qubits. D’autres bases arrivent sous forme d’intégrales calculées par un programme de chimie.</li>
+  <li><b>D’autres propriétés.</b> Le nombre d’électrons, le spin, le moment dipolaire : chacun est une observable mesurée dans l’état trouvé par VQE.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Le classeur <a href="https://docs.qnative.site/examples/excel/QNative-chemistry.xlsx">QNative-chemistry.xlsx</a> (en anglais) contient ces calculs tout prêts : tapez des atomes dans la feuille Molecule, et la feuille Curve étire l’hydrure de lithium. La page <a href="https://docs.qnative.site/chemistry.html">Chemistry</a> (en anglais) décrit tout le chemin et ses limites.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Pourquoi UCCSD est-il exact pour H₂ et pas pour l’eau ?
+    <details class="answer"><summary>Réponse</summary>Avec deux électrons, il n’y a pas d’excitations triples ou plus. L’eau en a, et UCCSD les laisse de côté.</details></li>
+  <li>L’énergie de Hartree-Fock de H₂ est −1,116999 Ha et VQE donne −1,137306 Ha. Quelle est l’énergie de corrélation en kcal/mol ?
+    <details class="answer"><summary>Réponse</summary>0,020307 × 627,5 ≈ 12,7 kcal/mol.</details></li>
+  <li>Pour LiH, que gagnez-vous avec <code>frozen-core</code>, et que perdez-vous ?
+    <details class="answer"><summary>Réponse</summary>Deux qubits de moins et bien moins de paramètres. Ce qu’on perd, c’est la corrélation des électrons 1s du lithium, qui change à peine avec la longueur de liaison.</details></li>
+</ol>

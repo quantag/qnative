@@ -1,0 +1,44 @@
+title: L’algorithme de Deutsch-Jozsa
+lead: Le premier algorithme où un ordinateur quantique a besoin, de façon prouvée, de moins de questions qu’un ordinateur classique. Le problème est artificiel. Les deux astuces qu’il contient, interroger toutes les entrées à la fois et le retour de phase (phase kickback), se retrouvent dans tous les algorithmes suivants.
+
+<h2>Le problème</h2>
+<p>On vous donne une fonction f qui prend n bits et renvoie un bit, sous forme de boîte noire, aussi appelée <b>oracle</b> : vous pouvez demander f(x) et rien d’autre. On vous promet que f est de l’un de deux types :</p>
+<ul>
+  <li><b>constante</b> : la même réponse pour toute entrée, ou</li>
+  <li><b>équilibrée</b> : 0 pour exactement la moitié des entrées et 1 pour l’autre moitié.</li>
+</ul>
+<p>De quel type est-elle ? En classique, pour être certain, il peut falloir interroger plus de la moitié des entrées : 2<sup>n−1</sup> + 1 questions dans le pire cas. L’algorithme quantique interroge <b>une fois</b>.</p>
+
+<h2>L’oracle de phase</h2>
+<p>Un oracle quantique doit être unitaire, il ne peut donc pas simplement sortir f(x). Une forme pratique met la réponse dans le signe de l’amplitude :</p>
+<div class="eq">|x⟩  →  (−1)<sup>f(x)</sup> |x⟩</div>
+<p>Sur un seul état de base, c’est une phase globale et rien de visible ne se passe. Sur une superposition de toutes les entrées, il marque chaque x de son propre signe, en une seule application.</p>
+
+<h2>L’algorithme</h2>
+<ol>
+  <li>Appliquer H aux n qubits : une superposition égale des 2<sup>n</sup> entrées.</li>
+  <li>Appliquer l’oracle une fois.</li>
+  <li>Appliquer de nouveau H à tous les qubits et mesurer.</li>
+</ol>
+<p>Si le résultat est tout à zéro, f est constante. Tout autre résultat signifie équilibrée.</p>
+<p><b>Pourquoi.</b> Les portes H finales amènent l’amplitude du résultat 00…0 à la moyenne de tous les signes :</p>
+<div class="eq">amplitude de |00…0⟩ = (1/2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup>f(x)</sup></div>
+<p>Pour une f constante, tous les signes sont identiques et la somme vaut ±1 : le résultat est certain. Pour une f équilibrée, les plus et les moins s’annulent exactement : le résultat 00…0 n’apparaît jamais. C’est l’interférence qui fait un calcul.</p>
+
+<h2>Exécutez-le</h2>
+<p>Une fonction équilibrée sur trois bits : f(x) = x₀ XOR x₂. Son oracle de phase est un Z sur le qubit 0 et un Z sur le qubit 2.</p>
+<div class="qsim" data-circuit="h 0-2; z 0; z 2; h 0-2" data-title="Exécuter ici : équilibrée, donc le résultat n’est pas 000"></div>
+<p>Une fonction constante a un oracle qui ne fait rien (f = 0) ou qui inverse tous les signes (f = 1), ce qui est une phase globale. Supprimez les deux portes Z et relancez : le résultat devient 000.</p>
+
+<h2>Ce qu’il vaut</h2>
+<p>Le gain va d’un nombre exponentiel de questions à une seule, mais seulement si l’on exige la certitude. Un ordinateur classique qui interroge quelques entrées au hasard obtient la bonne réponse avec une forte probabilité. Cet algorithme n’a donc pas d’usage pratique. Sa valeur est historique et pédagogique : ce fut la première preuve, en 1992, que le modèle quantique peut battre le modèle classique, et il a mené directement à l’algorithme de Simon puis à celui de Shor.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Pour n = 10, combien de questions classiques garantissent la réponse ?
+    <details class="answer"><summary>Réponse</summary>2⁹ + 1 = 513.</details></li>
+  <li>Quel est l’oracle de phase de f(x) = x₁ ?
+    <details class="answer"><summary>Réponse</summary>Une porte Z sur le qubit 1 : elle inverse le signe exactement là où ce bit vaut 1.</details></li>
+  <li>La fonction n’est ni constante ni équilibrée. Que peut renvoyer l’algorithme ?
+    <details class="answer"><summary>Réponse</summary>N’importe quoi : l’amplitude de 00…0 est entre 0 et 1. La promesse fait partie du problème.</details></li>
+</ol>

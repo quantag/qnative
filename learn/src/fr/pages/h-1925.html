@@ -1,0 +1,45 @@
+title: Matrices et ondes : 1925 et 1926
+lead: En dix-huit mois, l’assemblage de l’ancienne théorie des quanta fut remplacé par une théorie complète, trouvée deux fois, sous deux formes qui ne se ressemblaient en rien.
+
+<h2>Heisenberg à Helgoland</h2>
+<p>En juin 1925, Werner Heisenberg, 23 ans et souffrant du rhume des foins, se rendit sur l’île d’Helgoland, en mer du Nord. Il y décida de construire une théorie uniquement à partir de grandeurs observables : les fréquences et les intensités des raies spectrales, pas les orbites des électrons que personne ne peut voir. Chaque raie appartient à une paire d’états, il écrivit donc la position de l’électron comme un tableau de nombres à deux indices, x<sub>nm</sub>. Multiplier deux de ces tableaux exigeait une règle étrange, et avec elle l’ordre comptait : x·p n’était pas p·x.</p>
+<p>De retour à Göttingen, Max Born reconnut dans ces tableaux des <b>matrices</b>, alors peu familières à la plupart des physiciens. Avec Pascual Jordan, il trouva la règle centrale de la nouvelle théorie :</p>
+<div class="eq">x p − p x = iħ</div>
+<p>En novembre 1925, Born, Heisenberg et Jordan publièrent la <b>mécanique matricielle</b> complète (l’« article des trois hommes »). Wolfgang Pauli l’utilisa début 1926 pour déduire le spectre de l’hydrogène, un calcul difficile qui convainquit les sceptiques. À Cambridge, Paul Dirac lut l’article de Heisenberg et trouva indépendamment la même structure, en reliant le commutateur au crochet de Poisson de la mécanique classique.</p>
+
+<h2>Pauli et le spin</h2>
+<p>1925 apporta deux autres pièces. Wolfgang Pauli énonça le <b>principe d’exclusion</b> : deux électrons d’un atome ne peuvent pas être dans le même état. Il expliquait la structure en couches des atomes et le tableau périodique. Pour qu’il fonctionne, il lui fallait un quatrième nombre quantique à deux valeurs. À l’automne 1925, deux jeunes physiciens néerlandais, George Uhlenbeck et Samuel Goudsmit, proposèrent qu’il s’agisse d’un moment cinétique intrinsèque de l’électron, le <b>spin</b>, à deux valeurs, haut et bas. Le spin, le qubit le plus naturel de la nature, avait déjà été vu sans être compris dans l’expérience d’Otto Stern et Walther Gerlach en 1922 (module 2, <a href="experiments.html">Trois expériences</a>).</p>
+
+<h2>L’équation de Schrödinger</h2>
+<p>Erwin Schrödinger, à Zurich, n’aimait pas les matrices abstraites. Prenant au sérieux les ondes de matière de de Broglie, il se demanda à quelle équation obéit une telle onde. Pendant les vacances de Noël 1925, dans un hôtel d’Arosa, il la trouva, et la publia en quatre articles dans la première moitié de 1926 :</p>
+<div class="eq">iħ ∂ψ/∂t = H ψ</div>
+<p>Ici ψ est la fonction d’onde et H l’opérateur d’énergie, le <b>hamiltonien</b>. Pour l’atome d’hydrogène, les ondes stationnaires permises par l’équation ont exactement les énergies de Bohr, sans postulat supplémentaire. Les physiciens, qui savaient résoudre des équations d’onde, adoptèrent la <b>mécanique ondulatoire</b> avec soulagement.</p>
+<p>Les deux théories semblaient complètement différentes : l’une avec des matrices de nombres et aucune image, l’autre avec des ondes lisses. En 1926, Schrödinger, et indépendamment Carl Eckart, montrèrent qu’elles sont mathématiquement équivalentes. En langage moderne, les deux décrivent un état comme un vecteur et une observable comme un opérateur sur cet espace vectoriel. Les matrices sont ce qu’on obtient en choisissant une base, et c’est ainsi qu’on décrit un ordinateur quantique : l’état de n qubits est un vecteur de 2<sup>n</sup> nombres complexes, et chaque porte est une matrice.</p>
+
+<div class="qsim" data-circuit="h 0; s 0; h 0" data-title="Les portes sont des matrices, et leur ordre compte"></div>
+<p>Essayez : <code>h 0; s 0; h 0</code> donne 0 et 1 avec la même probabilité. Échangez maintenant deux portes pour obtenir <code>s 0; h 0; h 0</code> : le résultat est toujours 0. Les matrices ne commutent pas, comme Heisenberg l’avait trouvé pour x et p.</p>
+
+<h2>Les probabilités de Born</h2>
+<p>Qu’est-ce que ψ ? Schrödinger espéra d’abord qu’elle décrivait l’électron étalé en un nuage de charge. Cela échoua : un paquet d’ondes s’étale, mais les électrons arrivent entiers, en un point. En juin 1926, Max Born, qui étudiait les collisions, proposa dans une note de bas de page que le carré de la fonction d’onde donne la <b>probabilité</b> de trouver la particule :</p>
+<div class="eq">P(x) = |ψ(x)|²</div>
+<p>C’est la règle de Born. Pour un qubit dans l’état α|0⟩ + β|1⟩, elle dit : mesuré, il donne 0 avec la probabilité |α|² et 1 avec la probabilité |β|². Chaque histogramme que dessine un circuit de ce livre est la règle de Born à l’œuvre. Born ne reçut le prix Nobel pour cela qu’en 1954 ; Heisenberg reçut le prix pour 1932, Schrödinger et Dirac pour 1933.</p>
+
+<div class="quiz" data-id="h1925-1" data-answer="2">
+<p>Qu’est-ce que Born a reconnu dans les tableaux de nombres de Heisenberg ?</p>
+<ol><li>Des séries de Fourier</li><li>Des équations différentielles</li><li>Des matrices</li><li>Des probabilités</li></ol>
+<p class="quiz__why">La règle de multiplication des tableaux de Heisenberg est la multiplication matricielle, qui n’est pas commutative.</p>
+</div>
+<div class="quiz" data-id="h1925-2" data-type="number" data-answer="0.36" data-tol="0.01">
+<p>Un qubit est dans l’état 0,8|0⟩ + 0,6|1⟩. Avec quelle probabilité une mesure donne-t-elle 1 ?</p>
+<p class="quiz__why">Par la règle de Born, |0,6|² = 0,36. Les probabilités 0,64 et 0,36 font un total de 1.</p>
+</div>
+<div class="quiz" data-id="h1925-3" data-answer="0">
+<p>Qui a proposé que l’électron ait un spin ?</p>
+<ol><li>Uhlenbeck et Goudsmit</li><li>Stern et Gerlach</li><li>Pauli</li><li>Dirac</li></ol>
+<p class="quiz__why">Uhlenbeck et Goudsmit ont proposé le spin en 1925. Stern et Gerlach avaient vu son effet en 1922 ; Pauli s’est d’abord opposé à l’idée ; Dirac l’a déduit de la relativité en 1928.</p>
+</div>
+<div class="quiz" data-id="h1925-4" data-answer="1">
+<p>En quel sens la mécanique matricielle et la mécanique ondulatoire sont-elles la même théorie ?</p>
+<ol><li>Elles ne concordent que pour l’hydrogène</li><li>Les deux décrivent les états comme des vecteurs et les observables comme des opérateurs ; elles diffèrent par le choix de la description</li><li>La mécanique ondulatoire est la limite classique de la mécanique matricielle</li></ol>
+<p class="quiz__why">Schrödinger et Eckart ont montré l’équivalence en 1926 ; von Neumann a donné le cadre commun, l’espace de Hilbert, en 1932.</p>
+</div>

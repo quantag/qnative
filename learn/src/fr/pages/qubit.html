@@ -1,0 +1,36 @@
+title: Le qubit
+lead: Un bit vaut 0 ou 1. Un qubit est décrit par deux nombres, et ces deux nombres décident combien de fois vous lirez 0 et combien de fois 1.
+
+<h2><span class="level level--1">1 minute</span>Deux nombres, une réponse</h2>
+<p>Un bit classique est comme une pièce posée sur la table : pile ou face. Un qubit ressemble plutôt à une flèche qui peut pointer dans n’importe quelle direction.
+Quand vous le mesurez, vous n’obtenez toujours que 0 ou 1. La direction de la flèche décide des chances.</p>
+<p>Déplacez le premier curseur. En haut, le qubit donne toujours 0, en bas toujours 1, et entre les deux, c’est une affaire de hasard.</p>
+<div class="bloch-widget" data-gates="x h" data-measure="1" data-title="Un qubit à tourner et à mesurer"></div>
+<p>Deux choses se voient déjà. D’abord, le même état donne des réponses différentes selon les essais. Ensuite, après la mesure,
+la flèche saute sur la réponse obtenue : mesurer change le qubit.</p>
+
+<h2><span class="level level--2">Les maths</span>Les amplitudes</h2>
+<p>L’état d’un qubit est un vecteur de deux nombres complexes, appelés amplitudes :</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩ = (( α; β ))</div>
+<p>Ici <span class="math">|0⟩ = (1, 0)</span> et <span class="math">|1⟩ = (0, 1)</span> sont les deux états qui se lisent 0 et 1.
+Les probabilités sont les carrés des modules des amplitudes, et leur somme vaut un :</p>
+<div class="eq">P(0) = |α|²,   P(1) = |β|²,   |α|² + |β|² = 1</div>
+<p>Par exemple <span class="math">α = β = 1/√2 ≈ 0,707</span> donne 0 et 1 chacun la moitié du temps. Cet état s’écrit <span class="math">|+⟩</span>.</p>
+<p>Les amplitudes ne sont pas des probabilités. Elles peuvent être négatives ou complexes, et c’est tout l’intérêt : deux chemins vers la même réponse peuvent s’additionner
+ou s’annuler. <span class="math">|+⟩ = (|0⟩ + |1⟩)/√2</span> et <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span> donnent les mêmes comptages 50/50,
+et pourtant ce sont des états différents, que la porte H distingue : elle transforme le premier en un 0 certain et le second en un 1 certain.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Exécuter ici : deux fois H ramène à 0, car les chemins vers 1 s’annulent"></div>
+
+<h2><span class="level level--3">Pro</span>Ce qu’ajoute un qubit physique</h2>
+<ul>
+  <li><b>La phase globale n’existe pas physiquement.</b> Multiplier les deux amplitudes par le même <span class="math">e<sup>iγ</sup></span> ne change aucune mesure.
+  Il reste deux nombres réels pour un qubit, et c’est pourquoi il tient sur une sphère (<a href="bloch-sphere.html">leçon suivante</a>).</li>
+  <li><b>Un vrai qubit oublie.</b> La relaxation d’énergie (temps T1) le tire vers |0⟩, le déphasage (temps T2) brouille la phase entre α et β.
+  Sur les machines supraconductrices actuelles, ces temps sont de l’ordre d’une centaine de microsecondes, et un circuit doit se terminer bien avant.</li>
+  <li><b>Un qubit bruité n’est pas un vecteur.</b> Il est décrit par une matrice densité, et sa flèche est plus courte que 1. L’image vectorielle de cette leçon est le cas idéal.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Dans Excel, un qubit tourné par H et lu 1000 fois :</p>
+<pre><code>=QCOUNTS("h 0", 1000)</code></pre>
+<p>Vous obtenez deux lignes, les issues 0 et 1 avec environ 500 chacune. Voir <a href="https://docs.qnative.site/functions/qcounts.html">QCOUNTS</a> (en anglais) pour le même appel en SQL et en JavaScript.</p></div>

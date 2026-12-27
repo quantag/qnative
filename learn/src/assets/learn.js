@@ -10,9 +10,9 @@
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.langmenu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
-  /* Translated pages (under /uk/, /de/ ...) have <html lang="uk|de">; L(en, uk, de) picks the text */
+  /* Translated pages (under /uk/, /de/, /fr/, /es/, /ar/) have <html lang="uk|de|fr|es|ar">; L(en, uk, de, fr, es, ar) picks the text */
   var LANG = document.documentElement.lang || 'en', UK = LANG === 'uk', ROOT = LANG !== 'en' ? '../' : '';
-  function L(en, uk, de) { var v = {uk: uk, de: de}[LANG]; return v === undefined ? en : v; }
+  function L(en, uk, de, fr, es, ar) { var v = {uk: uk, de: de, fr: fr, es: es, ar: ar}[LANG]; return v === undefined ? en : v; }
 
   /* ---------- theme ---------- */
   var themeBtn = document.querySelector('.top__theme');
@@ -43,24 +43,24 @@
   function number(word, params) {
     var p = /^[a-z_]+\[?(\d+)\]?$/.exec(word);
     if (p && word.indexOf('pi') !== 0) {
-      if (!params || params[+p[1]] === undefined) throw new Error('"' + word + L('" is a parameter: this circuit takes numbers', '" — це параметр, а ця схема приймає числа', '" ist ein Parameter: Dieser Schaltkreis nimmt Zahlen'));
+      if (!params || params[+p[1]] === undefined) throw new Error('"' + word + L('" is a parameter: this circuit takes numbers', '" — це параметр, а ця схема приймає числа', '" ist ein Parameter: Dieser Schaltkreis nimmt Zahlen', '" est un paramètre : ce circuit prend des nombres', '" es un parámetro: este circuito recibe números', '" معامل: هذه الدارة تأخذ أعدادًا'));
       return params[+p[1]];
     }
     var m = /^([+-]?)(?:(\d*\.?\d+(?:e[+-]?\d+)?)\*?)?(pi)?(?:\/(\d*\.?\d+))?$/.exec(word);
-    if (!m || (!m[2] && !m[3])) throw new Error('"' + word + L('" is not a number', '" не є числом', '" ist keine Zahl'));
+    if (!m || (!m[2] && !m[3])) throw new Error('"' + word + L('" is not a number', '" не є числом', '" ist keine Zahl', '" n’est pas un nombre', '" no es un número', '" ليس عددًا'));
     var v = (m[2] ? parseFloat(m[2]) : 1) * (m[3] ? Math.PI : 1) / (m[4] ? parseFloat(m[4]) : 1);
     return m[1] === '-' ? -v : v;
   }
   function qubits(word) {             // "3", "q3" or a range "0-2"
     var m = /^[a-z]*(\d+)(?:-[a-z]*(\d+))?$/.exec(word);
-    if (!m) throw new Error('"' + word + L('" is not a qubit', '" не є кубітом', '" ist kein Qubit'));
+    if (!m) throw new Error('"' + word + L('" is not a qubit', '" не є кубітом', '" ist kein Qubit', '" n’est pas un qubit', '" no es un cúbit', '" ليس كيوبتًا'));
     var a = +m[1], b = m[2] === undefined ? a : +m[2], out = [];
     for (var q = Math.min(a, b); q <= Math.max(a, b); q++) out.push(q);
     return out;
   }
   function one(word) {
     var q = qubits(word);
-    if (q.length !== 1) throw new Error('"' + word + L('": one qubit is expected here', '": тут потрібен один кубіт', '": Hier wird ein Qubit erwartet'));
+    if (q.length !== 1) throw new Error('"' + word + L('": one qubit is expected here', '": тут потрібен один кубіт', '": Hier wird ein Qubit erwartet', '" : un qubit est attendu ici', '": aquí se espera un cúbit', '": يُنتظر هنا كيوبت واحد'));
     return q[0];
   }
   /* text -> {n, ops}; an op is {m, t, c: [controls]} or {swap: [a, b]} */
@@ -70,7 +70,7 @@
       var w = st.trim().split(/[\s,]+/).filter(Boolean);
       if (!w.length || /^(gate|op|operation)$/.test(w[0])) return;
       var g = w[0] === 'cnot' ? 'cx' : w[0] === 'toffoli' ? 'ccx' : w[0];
-      function need(k) { if (w.length !== k + 1) throw new Error('"' + st.trim() + '": ' + g + L(' takes ' + k + ' operand' + (k > 1 ? 's' : ''), ' приймає операндів: ' + k, ' nimmt ' + k + ' Operanden')); }
+      function need(k) { if (w.length !== k + 1) throw new Error('"' + st.trim() + '": ' + g + L(' takes ' + k + ' operand' + (k > 1 ? 's' : ''), ' приймає операндів: ' + k, ' nimmt ' + k + ' Operanden', ' prend ' + k + ' opérande' + (k > 1 ? 's' : ''), ' recibe ' + k + ' operando' + (k > 1 ? 's' : ''), ' يأخذ ' + k + ' من المعاملات')); }
       var touched = [];
       if (FIXED[g]) { need(1); qubits(w[1]).forEach(function (q) { ops.push({ m: FIXED[g], t: q, c: [], g: g }); touched.push(q); }); }
       else if (g === 'rx' || g === 'ry' || g === 'rz') {
@@ -90,11 +90,11 @@
         if (g === 'iqft') list = list.reverse().map(function (o) { return o.swap ? o : { m: [o.m[0], o.m[1], o.m[2], [o.m[3][0], -o.m[3][1]]], t: o.t, c: o.c, g: o.g }; });
         list.forEach(function (o) { ops.push(o); });
       }
-      else throw new Error('"' + w[0] + L('" is not a gate this page knows', '" — гейт, якого ця сторінка не знає', '" ist kein Gatter, das diese Seite kennt'));
-      touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + L('": the same qubit twice', '": той самий кубіт двічі', '": zweimal dasselbe Qubit')); n = Math.max(n, q + 1); });
+      else throw new Error('"' + w[0] + L('" is not a gate this page knows', '" — гейт, якого ця сторінка не знає', '" ist kein Gatter, das diese Seite kennt', '" n’est pas une porte connue de cette page', '" no es una puerta que esta página conozca', '" ليست بوابة تعرفها هذه الصفحة'));
+      touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + L('": the same qubit twice', '": той самий кубіт двічі', '": zweimal dasselbe Qubit', '" : deux fois le même qubit', '": el mismo cúbit dos veces', '": الكيوبت نفسه مرتين')); n = Math.max(n, q + 1); });
     });
-    if (!n) throw new Error(L('The circuit is empty', 'Схема порожня', 'Der Schaltkreis ist leer'));
-    if (n > 10) throw new Error(L('This page runs up to 10 qubits; the QNative playground runs 24', 'Ця сторінка запускає до 10 кубітів; пісочниця QNative — до 24', 'Diese Seite führt bis zu 10 Qubits aus; der QNative-Playground bis zu 24'));
+    if (!n) throw new Error(L('The circuit is empty', 'Схема порожня', 'Der Schaltkreis ist leer', 'Le circuit est vide', 'El circuito está vacío', 'الدارة فارغة'));
+    if (n > 10) throw new Error(L('This page runs up to 10 qubits; the QNative playground runs 24', 'Ця сторінка запускає до 10 кубітів; пісочниця QNative — до 24', 'Diese Seite führt bis zu 10 Qubits aus; der QNative-Playground bis zu 24', 'Cette page exécute jusqu’à 10 qubits ; le playground QNative jusqu’à 24', 'Esta página ejecuta hasta 10 cúbits; el playground de QNative, hasta 24', 'تشغّل هذه الصفحة حتى 10 كيوبتات، وملعب QNative حتى 24'));
     return { n: n, ops: ops };
   }
   function apply(re, im, op) {
@@ -138,7 +138,7 @@
   /* <psi| P |psi> for a Pauli string such as "XI": its last letter acts on qubit 0 */
   function expectation(st, pauli) {
     var re = Float64Array.from(st.re), im = Float64Array.from(st.im), n = st.n;
-    if (pauli.length !== n) throw new Error('"' + pauli + L('" needs ' + n + ' letters', '" потребує літер: ' + n, '" braucht ' + n + ' Buchstaben'));
+    if (pauli.length !== n) throw new Error('"' + pauli + L('" needs ' + n + ' letters', '" потребує літер: ' + n, '" braucht ' + n + ' Buchstaben', '" demande ' + n + ' lettres', '" necesita ' + n + ' letras', '" يحتاج ' + n + ' أحرف'));
     for (var k = 0; k < n; k++) {
       var p = pauli[n - 1 - k].toLowerCase();
       if (p !== 'i') apply(re, im, { m: FIXED[p], t: k, c: [] });
@@ -171,7 +171,7 @@
       placed.push({ op: op, col: col, lo: lo, hi: hi }); cols = Math.max(cols, col + 1);
     });
     var X0 = 44, DX = 38, Y0 = 22, DY = 36, W = X0 + cols * DX + 44, H = Y0 * 2 + (n - 1) * DY;
-    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'class': 'circ', role: 'img', 'aria-label': L('Circuit diagram', 'Діаграма схеми', 'Schaltkreisdiagramm') });
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'class': 'circ', role: 'img', 'aria-label': L('Circuit diagram', 'Діаграма схеми', 'Schaltkreisdiagramm', 'Schéma du circuit', 'Diagrama del circuito', 'مخطط الدارة') });
     function y(q) { return Y0 + q * DY; }
     for (var q = 0; q < n; q++) {
       svg.appendChild(sv('text', { x: 4, y: y(q) + 4, 'class': 'circ__q' }, 'q' + q));
@@ -202,10 +202,10 @@
   document.querySelectorAll('.qsim').forEach(function (box) {
     var shotsDefault = +(box.dataset.shots || 1000);
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Run it here', 'Запустіть тут', 'Hier ausführen')));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Run it here', 'Запустіть тут', 'Hier ausführen', 'Exécuter ici', 'Ejecútalo aquí', 'شغّلها هنا')));
     var ta = el('textarea'); ta.rows = Math.max(2, (box.dataset.circuit || '').split(/[;\n]/).length);
-    ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', L('Circuit', 'Схема', 'Schaltkreis'));
-    var row = el('div', 'row'), run = el('button', 'primary', L('Run', 'Запустити', 'Ausführen')), lab = el('label', '', L('Shots ', 'Пострілів ', 'Shots ')), shots = el('input');
+    ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', L('Circuit', 'Схема', 'Schaltkreis', 'Circuit', 'Circuito', 'الدارة'));
+    var row = el('div', 'row'), run = el('button', 'primary', L('Run', 'Запустити', 'Ausführen', 'Exécuter', 'Ejecutar', 'تشغيل')), lab = el('label', '', L('Shots ', 'Пострілів ', 'Shots ', 'Shots ', 'Shots ', 'اللقطات ')), shots = el('input');
     shots.type = 'number'; shots.min = 1; shots.max = 100000; shots.value = shotsDefault; lab.appendChild(shots);
     var note = el('span', 'note'), out = el('div', 'bars'), err = el('div', 'err'), pic = el('div', 'circ-wrap');
     row.appendChild(run); row.appendChild(lab); row.appendChild(note);
@@ -227,7 +227,7 @@
           bar.appendChild(el('span', '', counts[i] + '  (' + (100 * p).toFixed(1) + '%)'));
           out.appendChild(bar);
         });
-        note.innerHTML = '<span class="badge badge--sim">' + L('Simulator', 'Симулятор', 'Simulator') + '</span> '; note.appendChild(document.createTextNode(L('Bars: measured counts. Thin line and percent: the exact probability.', 'Стовпці: виміряні частоти. Тонка лінія і відсоток: точна ймовірність.', 'Balken: gemessene Häufigkeiten. Dünne Linie und Prozent: die exakte Wahrscheinlichkeit.') + (shown > 32 ? L(' The first 32 outcomes are shown.', ' Показано перші 32 результати.', ' Die ersten 32 Ergebnisse werden gezeigt.') : '')));
+        note.innerHTML = '<span class="badge badge--sim">' + L('Simulator', 'Симулятор', 'Simulator', 'Simulateur', 'Simulador', 'المحاكي') + '</span> '; note.appendChild(document.createTextNode(L('Bars: measured counts. Thin line and percent: the exact probability.', 'Стовпці: виміряні частоти. Тонка лінія і відсоток: точна ймовірність.', 'Balken: gemessene Häufigkeiten. Dünne Linie und Prozent: die exakte Wahrscheinlichkeit.', 'Barres : comptages mesurés. Trait fin et pourcentage : la probabilité exacte.', 'Barras: recuentos medidos. Línea fina y porcentaje: la probabilidad exacta.', 'الأعمدة: الأعداد المقيسة. الخط الرفيع والنسبة المئوية: الاحتمال الدقيق.') + (shown > 32 ? L(' The first 32 outcomes are shown.', ' Показано перші 32 результати.', ' Die ersten 32 Ergebnisse werden gezeigt.', ' Les 32 premiers résultats sont affichés.', ' Se muestran los primeros 32 resultados.', ' تُعرض أول 32 نتيجة.') : '')));
       } catch (e) { err.textContent = e.message; }
     }
     run.addEventListener('click', go);
@@ -237,9 +237,9 @@
   /* ---------- widget: the Bloch sphere ---------- */
   document.querySelectorAll('.bloch-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Try it', 'Спробуйте', 'Probiere es aus')));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Try it', 'Спробуйте', 'Probiere es aus', 'Essayez', 'Pruébalo', 'جرّبها')));
     var grid = el('div', 'bloch'), c = el('canvas'), side = el('div');
-    c.setAttribute('role', 'img'); c.setAttribute('aria-label', L('Bloch sphere with the state of the qubit', 'Сфера Блоха зі станом кубіта', 'Bloch-Kugel mit dem Zustand des Qubits'));
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', L('Bloch sphere with the state of the qubit', 'Сфера Блоха зі станом кубіта', 'Bloch-Kugel mit dem Zustand des Qubits', 'Sphère de Bloch avec l’état du qubit', 'Esfera de Bloch con el estado del cúbit', 'كرة بلوخ مع حالة الكيوبت'));
     grid.appendChild(c); grid.appendChild(side); box.appendChild(grid);
     var a = [1, 0], b = [0, 0];                         // the state a|0> + b|1>
     var az = -0.6, elv = 0.32, tally = [0, 0];
@@ -255,7 +255,7 @@
       });
       rowG.appendChild(bt);
     });
-    var reset = el('button', '', L('Reset to |0⟩', 'Скинути до |0⟩', 'Zurück auf |0⟩'));
+    var reset = el('button', '', L('Reset to |0⟩', 'Скинути до |0⟩', 'Zurück auf |0⟩', 'Revenir à |0⟩', 'Volver a |0⟩', 'العودة إلى |0⟩'));
     reset.addEventListener('click', function () { a = [1, 0]; b = [0, 0]; tally = [0, 0]; sync(); draw(); });
     rowG.appendChild(reset);
     side.appendChild(rowG);
@@ -273,11 +273,11 @@
     var read = el('div', 'readout'); side.appendChild(read);
     var mrow, mnote;
     if (box.dataset.measure) {
-      mrow = el('div', 'row'); var mb = el('button', 'primary', L('Measure', 'Виміряти', 'Messen')); mnote = el('span', 'note');
+      mrow = el('div', 'row'); var mb = el('button', 'primary', L('Measure', 'Виміряти', 'Messen', 'Mesurer', 'Medir', 'قِس')); mnote = el('span', 'note');
       mb.addEventListener('click', function () {
         var p0 = a[0] * a[0] + a[1] * a[1], r = Math.random() < p0 ? 0 : 1;
         tally[r]++; a = r ? [0, 0] : [1, 0]; b = r ? [1, 0] : [0, 0];
-        mnote.textContent = L('Result ' + r + '. The qubit is now |' + r + '⟩. So far: ' + tally[0] + ' zeros, ' + tally[1] + ' ones.', 'Результат ' + r + '. Тепер кубіт у стані |' + r + '⟩. Поки що: нулів ' + tally[0] + ', одиниць ' + tally[1] + '.', 'Ergebnis ' + r + '. Das Qubit ist jetzt |' + r + '⟩. Bisher: ' + tally[0] + '-mal 0, ' + tally[1] + '-mal 1.');
+        mnote.textContent = L('Result ' + r + '. The qubit is now |' + r + '⟩. So far: ' + tally[0] + ' zeros, ' + tally[1] + ' ones.', 'Результат ' + r + '. Тепер кубіт у стані |' + r + '⟩. Поки що: нулів ' + tally[0] + ', одиниць ' + tally[1] + '.', 'Ergebnis ' + r + '. Das Qubit ist jetzt |' + r + '⟩. Bisher: ' + tally[0] + '-mal 0, ' + tally[1] + '-mal 1.', 'Résultat ' + r + '. Le qubit est maintenant |' + r + '⟩. Jusqu’ici : ' + tally[0] + ' fois 0, ' + tally[1] + ' fois 1.', 'Resultado ' + r + '. El cúbit ahora es |' + r + '⟩. Hasta ahora: ' + tally[0] + ' ceros, ' + tally[1] + ' unos.', 'النتيجة ' + r + '. الكيوبت الآن |' + r + '⟩. حتى الآن: ' + tally[0] + ' أصفار، ' + tally[1] + ' آحاد.');
         sync(); draw();
       });
       mrow.appendChild(mb); mrow.appendChild(mnote); side.appendChild(mrow);
@@ -354,7 +354,7 @@
   /* ---------- widget: a VQE you steer by hand ---------- */
   document.querySelectorAll('.vqe-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', L('Find the lowest energy', 'Знайдіть найнижчу енергію', 'Finde die niedrigste Energie')));
+    box.appendChild(el('div', 'widget__title', L('Find the lowest energy', 'Знайдіть найнижчу енергію', 'Finde die niedrigste Energie', 'Trouvez l’énergie la plus basse', 'Encuentra la energía más baja', 'اعثر على أدنى طاقة')));
     var terms = box.dataset.hamiltonian.split(';').map(function (t) { var w = t.trim().split(/\s+/); return [w[0], parseFloat(w[1])]; });
     var ansatz = box.dataset.ansatz, p = [0.4, 0.4], trail = [], timer = null, steps = 0;
     function energy(q) {
@@ -363,7 +363,7 @@
       return e;
     }
     var grid = el('div', 'vqe'), c = el('canvas'), side = el('div'); grid.appendChild(c); grid.appendChild(side); box.appendChild(grid);
-    c.setAttribute('role', 'img'); c.setAttribute('aria-label', L('Map of the energy over the two parameters', 'Карта енергії за двома параметрами', 'Karte der Energie über den beiden Parametern'));
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', L('Map of the energy over the two parameters', 'Карта енергії за двома параметрами', 'Karte der Energie über den beiden Parametern', 'Carte de l’énergie selon les deux paramètres', 'Mapa de la energía sobre los dos parámetros', 'خريطة الطاقة على المعاملين'));
     var N = 52, W = 260, map = [], lo = Infinity, hi = -Infinity, i, j;
     function at(k) { return -Math.PI + (k + 0.5) * 2 * Math.PI / N; }
     for (j = 0; j < N; j++) for (i = 0; i < N; i++) { var e = energy([at(i), at(j)]); map.push(e); lo = Math.min(lo, e); hi = Math.max(hi, e); }
@@ -375,9 +375,9 @@
       s.addEventListener('input', function () { stop(); p[k] = +s.value / 100; trail = []; steps = 0; draw(); });
       sl.push({ s: s, v: v });
     });
-    var row = el('div', 'row'), opt = el('button', 'primary', L('Let the optimizer walk', 'Запустити оптимізатор', 'Optimierer laufen lassen')), rnd = el('button', '', L('Random start', 'Випадковий старт', 'Zufälliger Start'));
+    var row = el('div', 'row'), opt = el('button', 'primary', L('Let the optimizer walk', 'Запустити оптимізатор', 'Optimierer laufen lassen', 'Laisser marcher l’optimiseur', 'Dejar caminar al optimizador', 'دع المُحسِّن يمشي')), rnd = el('button', '', L('Random start', 'Випадковий старт', 'Zufälliger Start', 'Départ aléatoire', 'Inicio aleatorio', 'بداية عشوائية'));
     row.appendChild(opt); row.appendChild(rnd); side.appendChild(row);
-    side.appendChild(el('div', 'note', L('The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.', 'Карта показує енергію для кожної пари параметрів: що яскравіше, то нижча. Клацніть по карті, щоб почати з будь-якої точки.', 'Die Karte zeigt die Energie für jedes Parameterpaar: je heller, desto niedriger. Klicke auf die Karte, um irgendwo zu starten.')));
+    side.appendChild(el('div', 'note', L('The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.', 'Карта показує енергію для кожної пари параметрів: що яскравіше, то нижча. Клацніть по карті, щоб почати з будь-якої точки.', 'Die Karte zeigt die Energie für jedes Parameterpaar: je heller, desto niedriger. Klicke auf die Karte, um irgendwo zu starten.', 'La carte montre l’énergie pour chaque paire de paramètres : plus c’est clair, plus elle est basse. Cliquez sur la carte pour partir de n’importe où.', 'El mapa muestra la energía para cada par de parámetros: cuanto más claro, más baja. Haz clic en el mapa para empezar en cualquier punto.', 'تُظهر الخريطة الطاقة لكل زوج من المعاملات: كلما كان اللون أفتح كانت أدنى. انقر على الخريطة لتبدأ من أي مكان.')));
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function step() {
       // parameter shift: the exact gradient from two more energies for each parameter
@@ -410,7 +410,7 @@
       var m = xy(p); g.fillStyle = '#F5B84B'; g.strokeStyle = '#161D50'; g.lineWidth = 2; g.beginPath(); g.arc(m[0], m[1], 6, 0, 2 * Math.PI); g.fill(); g.stroke();
       var e = energy(p);
       big.textContent = 'E = ' + e.toFixed(6);
-      info.textContent = L('The lowest energy of this Hamiltonian is ', 'Найнижча енергія цього гамільтоніана: ', 'Die niedrigste Energie dieses Hamiltonoperators ist ') + box.dataset.ground + (steps ? L('. Optimizer steps: ', '. Кроків оптимізатора: ', '. Schritte des Optimierers: ') + steps : '') + '.';
+      info.textContent = L('The lowest energy of this Hamiltonian is ', 'Найнижча енергія цього гамільтоніана: ', 'Die niedrigste Energie dieses Hamiltonoperators ist ', 'L’énergie la plus basse de ce hamiltonien est ', 'La energía más baja de este hamiltoniano es ', 'أدنى طاقة لهذا الهاميلتوني هي ') + box.dataset.ground + (steps ? L('. Optimizer steps: ', '. Кроків оптимізатора: ', '. Schritte des Optimierers: ', '. Pas de l’optimiseur : ', '. Pasos del optimizador: ', '. خطوات المُحسِّن: ') + steps : '') + '.';
       sl.forEach(function (s, k) { s.s.value = Math.round(wrap(p[k]) * 100); s.v.textContent = wrap(p[k]).toFixed(2); });
     }
     draw();
@@ -419,10 +419,10 @@
   /* ---------- widget: black-body spectrum ---------- */
   document.querySelectorAll('.planck-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Black-body spectrum', 'Спектр абсолютно чорного тіла', 'Spektrum der Hohlraumstrahlung')));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Black-body spectrum', 'Спектр абсолютно чорного тіла', 'Spektrum der Hohlraumstrahlung', 'Spectre du corps noir', 'Espectro del cuerpo negro', 'طيف الجسم الأسود')));
     var c = el('canvas'), W = 640, H = 300; c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.aspectRatio = W + '/' + H;
     c.setAttribute('role', 'img');
-    var row = el('div', 'row'), lab = el('label', '', L('Temperature ', 'Температура ', 'Temperatur ')), s = el('input'), val = el('span', 'readout'), info = el('p', 'note');
+    var row = el('div', 'row'), lab = el('label', '', L('Temperature ', 'Температура ', 'Temperatur ', 'Température ', 'Temperatura ', 'درجة الحرارة ')), s = el('input'), val = el('span', 'readout'), info = el('p', 'note');
     s.type = 'range'; s.min = 1000; s.max = 8000; s.step = 100; s.value = box.dataset.t || 5800; lab.appendChild(s); row.appendChild(lab); row.appendChild(val);
     box.appendChild(c); box.appendChild(row); box.appendChild(info);
     var h = 6.62607015e-34, k = 1.380649e-23, cl = 2.99792458e8, NU = 1.5e15, g = Q2d(c, W, H);
@@ -439,8 +439,8 @@
       ['#ff0000', '#ff8800', '#ffff00', '#00ff00', '#0088ff', '#8800ff'].forEach(function (col, i) { grad.addColorStop(i / 5, col); });
       g.globalAlpha = 0.18; g.fillStyle = grad; g.fillRect(x0 + pw * 4e14 / NU, y0 - ph, pw * 3.9e14 / NU, ph); g.globalAlpha = 1;
       g.fillStyle = css('--fg-muted');
-      for (var t = 0; t <= 15; t += 3) { var x = x0 + pw * t * 1e14 / NU; g.fillText(t === 0 ? '0' : (t * 100) + L(' THz', ' ТГц', ' THz'), x - 14, y0 + 16); }
-      g.save(); g.translate(14, y0 - ph / 2); g.rotate(-Math.PI / 2); g.fillText(L('energy per frequency', 'енергія на частоту', 'Energie pro Frequenz'), -55, 0); g.restore();
+      for (var t = 0; t <= 15; t += 3) { var x = x0 + pw * t * 1e14 / NU; g.fillText(t === 0 ? '0' : (t * 100) + L(' THz', ' ТГц', ' THz', ' THz', ' THz', ' تيراهرتز'), x - 14, y0 + 16); }
+      g.save(); g.translate(14, y0 - ph / 2); g.rotate(-Math.PI / 2); g.fillText(L('energy per frequency', 'енергія на частоту', 'Energie pro Frequenz', 'énergie par fréquence', 'energía por frecuencia', 'الطاقة لكل تردد'), -55, 0); g.restore();
       function curve(f, color, dash) {
         g.strokeStyle = color; g.lineWidth = 2.5; g.setLineDash(dash || []); g.beginPath();
         for (var i = 1; i <= 400; i++) {
@@ -452,21 +452,21 @@
       }
       curve(rj, css('--warm'), [6, 5]); curve(planck, css('--accent'));
       var px = x0 + pw * peak / NU; g.fillStyle = css('--accent'); g.beginPath(); g.arc(px, y0 - ph * planck(peak, T) / ymax, 4, 0, 2 * Math.PI); g.fill();
-      g.fillStyle = css('--accent'); g.fillText(L('Planck', 'Планк', 'Planck'), x0 + pw - 140, y0 - ph + 14);
-      g.fillStyle = css('--warm'); g.fillText(L('classical (Rayleigh–Jeans)', 'класична (Релей — Джинс)', 'klassisch (Rayleigh-Jeans)'), x0 + pw - 140, y0 - ph + 30);
-      c.setAttribute('aria-label', L('Spectrum of a black body at ', 'Спектр абсолютно чорного тіла при ', 'Spektrum eines schwarzen Körpers bei ') + T + ' K');
+      g.fillStyle = css('--accent'); g.fillText(L('Planck', 'Планк', 'Planck', 'Planck', 'Planck', 'بلانك'), x0 + pw - 140, y0 - ph + 14);
+      g.fillStyle = css('--warm'); g.fillText(L('classical (Rayleigh–Jeans)', 'класична (Релей — Джинс)', 'klassisch (Rayleigh-Jeans)', 'classique (Rayleigh-Jeans)', 'clásica (Rayleigh-Jeans)', 'كلاسيكي (رايلي-جينز)'), x0 + pw - 140, y0 - ph + 30);
+      c.setAttribute('aria-label', L('Spectrum of a black body at ', 'Спектр абсолютно чорного тіла при ', 'Spektrum eines schwarzen Körpers bei ', 'Spectre d’un corps noir à ', 'Espectro de un cuerpo negro a ', 'طيف جسم أسود عند ') + T + ' K');
       val.textContent = T + ' K';
       info.textContent = L('Peak at ' + (peak / 1e12).toFixed(0) + ' THz (Wien: the peak frequency is proportional to the temperature). ' +
         'The Sun\'s surface is about 5800 K; a stove plate glowing red about 1000 K. The vertical scale follows the peak; the classical curve has no peak and no end.',
         'Пік на ' + (peak / 1e12).toFixed(0) + ' ТГц (Він: частота піку пропорційна температурі). ' +
-        'Поверхня Сонця має близько 5800 K, конфорка, що світиться червоним, близько 1000 K. Вертикальна шкала йде за піком; класична крива не має ні піку, ні кінця.', 'Maximum bei ' + (peak / 1e12).toFixed(0) + ' THz (Wien: Die Frequenz des Maximums ist proportional zur Temperatur). ' + 'Die Sonnenoberfläche hat etwa 5800 K, eine rot glühende Herdplatte etwa 1000 K. Die senkrechte Skala folgt dem Maximum; die klassische Kurve hat kein Maximum und kein Ende.');
+        'Поверхня Сонця має близько 5800 K, конфорка, що світиться червоним, близько 1000 K. Вертикальна шкала йде за піком; класична крива не має ні піку, ні кінця.', 'Maximum bei ' + (peak / 1e12).toFixed(0) + ' THz (Wien: Die Frequenz des Maximums ist proportional zur Temperatur). ' + 'Die Sonnenoberfläche hat etwa 5800 K, eine rot glühende Herdplatte etwa 1000 K. Die senkrechte Skala folgt dem Maximum; die klassische Kurve hat kein Maximum und kein Ende.', 'Maximum à ' + (peak / 1e12).toFixed(0) + ' THz (Wien : la fréquence du maximum est proportionnelle à la température). ' + 'La surface du Soleil est à environ 5800 K ; une plaque de cuisson rougeoyante à environ 1000 K. L’échelle verticale suit le maximum ; la courbe classique n’a ni maximum ni fin.', 'Máximo en ' + (peak / 1e12).toFixed(0) + ' THz (Wien: la frecuencia del máximo es proporcional a la temperatura). ' + 'La superficie del Sol está a unos 5800 K; una placa de cocina al rojo, a unos 1000 K. La escala vertical sigue al máximo; la curva clásica no tiene máximo ni fin.', 'القمة عند ' + (peak / 1e12).toFixed(0) + ' تيراهرتز (فين: تردد القمة يتناسب مع درجة الحرارة). ' + 'سطح الشمس نحو 5800 كلفن، وصفيحة موقد متوهجة بالأحمر نحو 1000 كلفن. المقياس العمودي يتبع القمة، أما المنحنى الكلاسيكي فلا قمة له ولا نهاية.');
     }
     s.addEventListener('input', draw); document.addEventListener('edu-theme', draw); draw();
   });
 
   /* ---------- the 3D and VR view (loaded only where a page has one) ---------- */
   if (document.querySelector('.q3d-widget')) {
-    var sc = document.createElement('script'); sc.type = 'module'; sc.src = ROOT + 'assets/q3d/q3d.js?v=2';
+    var sc = document.createElement('script'); sc.type = 'module'; sc.src = ROOT + 'assets/q3d/q3d.js?v=3';
     window.addEventListener('load', function () { document.body.appendChild(sc); });
   }
 
@@ -483,13 +483,13 @@
   }
   document.querySelectorAll('.quiz').forEach(function (box, k) {
     var id = box.dataset.id, why = box.querySelector('.quiz__why'), list = box.querySelector('ol, ul');
-    var head = el('div', 'quiz__head', L('Question ', 'Запитання ', 'Frage ') + (k + 1)), verdict = el('div', 'quiz__verdict'), again = el('button', 'quiz__again', L('Try again', 'Спробувати ще', 'Noch einmal'));
+    var head = el('div', 'quiz__head', L('Question ', 'Запитання ', 'Frage ', 'Question ', 'Pregunta ', 'السؤال ') + (k + 1)), verdict = el('div', 'quiz__verdict'), again = el('button', 'quiz__again', L('Try again', 'Спробувати ще', 'Noch einmal', 'Réessayer', 'Intentar de nuevo', 'حاول مجددًا'));
     box.insertBefore(head, box.firstChild);
     if (why) why.hidden = true;
     var choices = [], input, check;
     if (box.dataset.type === 'number') {
-      var row = el('div', 'row'); input = el('input'); input.type = 'text'; input.inputMode = 'decimal'; input.setAttribute('aria-label', L('Your answer', 'Ваша відповідь', 'Deine Antwort'));
-      check = el('button', 'primary', L('Check', 'Перевірити', 'Prüfen')); row.appendChild(input); row.appendChild(check);
+      var row = el('div', 'row'); input = el('input'); input.type = 'text'; input.inputMode = 'decimal'; input.setAttribute('aria-label', L('Your answer', 'Ваша відповідь', 'Deine Antwort', 'Votre réponse', 'Tu respuesta', 'إجابتك'));
+      check = el('button', 'primary', L('Check', 'Перевірити', 'Prüfen', 'Vérifier', 'Comprobar', 'تحقّق')); row.appendChild(input); row.appendChild(check);
       if (box.dataset.unit) row.appendChild(el('span', 'note', box.dataset.unit));
       box.insertBefore(row, why); input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check.click(); });
     } else if (list) {
@@ -508,7 +508,7 @@
     }
     if (check) check.addEventListener('click', function () {
       var v = value(input.value), want = parseFloat(box.dataset.answer), tol = parseFloat(box.dataset.tol || '0.01');
-      if (isNaN(v)) { verdict.className = 'quiz__verdict err'; verdict.textContent = L('Write a number, such as 0.25 or 6.6e-34.', 'Напишіть число, наприклад 0.25 або 6.6e-34.', 'Schreibe eine Zahl, etwa 0,25 oder 6.6e-34.'); return; }
+      if (isNaN(v)) { verdict.className = 'quiz__verdict err'; verdict.textContent = L('Write a number, such as 0.25 or 6.6e-34.', 'Напишіть число, наприклад 0.25 або 6.6e-34.', 'Schreibe eine Zahl, etwa 0,25 oder 6.6e-34.', 'Écrivez un nombre, par exemple 0,25 ou 6.6e-34.', 'Escribe un número, como 0,25 o 6.6e-34.', 'اكتب عددًا، مثل 0.25 أو 6.6e-34.'); return; }
       show(Math.abs(v - want) <= Math.abs(want) * tol + 1e-300, -1, true);
     });
     function show(ok, picked, save) {
@@ -520,7 +520,7 @@
       });
       if (input) { input.disabled = true; check.disabled = true; }
       verdict.className = 'quiz__verdict ' + (ok ? 'ok' : 'no');
-      verdict.textContent = ok ? L('Correct.', 'Правильно.', 'Richtig.') : (input ? L('Not quite. The answer is ', 'Не зовсім. Відповідь: ', 'Nicht ganz. Die Antwort ist ') + box.dataset.answer + (box.dataset.unit ? ' ' + box.dataset.unit : '') + '.' : L('Not quite.', 'Не зовсім.', 'Nicht ganz.'));
+      verdict.textContent = ok ? L('Correct.', 'Правильно.', 'Richtig.', 'Correct.', 'Correcto.', 'صحيح.') : (input ? L('Not quite. The answer is ', 'Не зовсім. Відповідь: ', 'Nicht ganz. Die Antwort ist ', 'Pas tout à fait. La réponse est ', 'No del todo. La respuesta es ', 'ليس تمامًا. الإجابة هي ') + box.dataset.answer + (box.dataset.unit ? ' ' + box.dataset.unit : '') + '.' : L('Not quite.', 'Не зовсім.', 'Nicht ganz.', 'Pas tout à fait.', 'No del todo.', 'ليس تمامًا.'));
       if (why) why.hidden = false;
       again.hidden = false;
       if (save) remember(id, ok);
@@ -545,7 +545,7 @@
   function paint() {
     document.querySelectorAll('.score[data-page]').forEach(function (box) {
       var t = tally(Q[box.dataset.page] || []);
-      box.textContent = L('Your score on this page: ', 'Ваш результат на цій сторінці: ', 'Deine Punktzahl auf dieser Seite: ') + t.right + L(' of ', ' з ', ' von ') + t.total + (t.done < t.total ? L(' (' + (t.total - t.done) + ' not answered yet)', ' (ще без відповіді: ' + (t.total - t.done) + ')', ' (' + (t.total - t.done) + ' noch nicht beantwortet)') : '');
+      box.textContent = L('Your score on this page: ', 'Ваш результат на цій сторінці: ', 'Deine Punktzahl auf dieser Seite: ', 'Votre score sur cette page : ', 'Tu puntuación en esta página: ', 'نتيجتك في هذه الصفحة: ') + t.right + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + t.total + (t.done < t.total ? L(' (' + (t.total - t.done) + ' not answered yet)', ' (ще без відповіді: ' + (t.total - t.done) + ')', ' (' + (t.total - t.done) + ' noch nicht beantwortet)', ' (' + (t.total - t.done) + ' sans réponse pour l’instant)', ' (' + (t.total - t.done) + ' aún sin responder)', ' (' + (t.total - t.done) + ' لم تُجب عنها بعد)') : '');
     });
     document.querySelectorAll('.side a[data-page]').forEach(function (a) {
       var ids = Q[a.dataset.page]; if (!ids) return;
@@ -555,7 +555,7 @@
       var m = M.filter(function (x) { return x[0] === +box.dataset.module; })[0], out = box.querySelector('[data-score]');
       if (!m || !out) return;
       var t = tally(moduleIds(m[2]));
-      out.textContent = t.total ? L('Score ', 'Результат ', 'Punkte ') + t.right + ' / ' + t.total : '';
+      out.textContent = t.total ? L('Score ', 'Результат ', 'Punkte ', 'Score ', 'Puntos ', 'النقاط ') + t.right + ' / ' + t.total : '';
     });
     var table = document.querySelector('#progress-table');
     if (table) {
@@ -572,20 +572,20 @@
       var rest = Object.keys(Q).filter(function (p) { return !inModules[p]; }), t = tally(moduleIds(rest));
       if (t.total) {
         all.right += t.right; all.total += t.total; all.done += t.done;
-        var tr = el('tr'); tr.appendChild(el('td', '', L('Games', 'Ігри', 'Spiele')));
+        var tr = el('tr'); tr.appendChild(el('td', '', L('Games', 'Ігри', 'Spiele', 'Jeux', 'Juegos', 'الألعاب')));
         var td = el('td'), track = el('div', 'bar__track'), fill = el('div', 'bar__fill');
         fill.style.width = (100 * t.right / t.total) + '%'; track.appendChild(fill); td.appendChild(track); tr.appendChild(td);
         tr.appendChild(el('td', '', t.right + ' / ' + t.total)); table.appendChild(tr);
       }
       var sum = document.querySelector('#progress-total');
-      if (sum) sum.textContent = all.total ? L(all.right + ' correct of ' + all.total + ' questions; ' + all.done + ' answered.', 'Правильно ' + all.right + ' з ' + all.total + ' запитань; відповідей: ' + all.done + '.', all.right + ' richtig von ' + all.total + ' Fragen; ' + all.done + ' beantwortet.') : L('No questions yet.', 'Запитань ще немає.', 'Noch keine Fragen.');
+      if (sum) sum.textContent = all.total ? L(all.right + ' correct of ' + all.total + ' questions; ' + all.done + ' answered.', 'Правильно ' + all.right + ' з ' + all.total + ' запитань; відповідей: ' + all.done + '.', all.right + ' richtig von ' + all.total + ' Fragen; ' + all.done + ' beantwortet.', all.right + ' justes sur ' + all.total + ' questions ; ' + all.done + ' avec réponse.', all.right + ' correctas de ' + all.total + ' preguntas; ' + all.done + ' respondidas.', all.right + ' صحيحة من ' + all.total + ' سؤالًا؛ ' + all.done + ' أُجيب عنها.') : L('No questions yet.', 'Запитань ще немає.', 'Noch keine Fragen.', 'Pas encore de questions.', 'Aún no hay preguntas.', 'لا أسئلة بعد.');
     }
   }
   document.addEventListener('learn-score', paint);
   paint();
   var reset = document.querySelector('#progress-reset');
   if (reset) reset.addEventListener('click', function () {
-    if (!confirm(L('Delete your answers to all questions on this device?', 'Видалити ваші відповіді на всі запитання на цьому пристрої?', 'Deine Antworten auf alle Fragen auf diesem Gerät löschen?'))) return;
+    if (!confirm(L('Delete your answers to all questions on this device?', 'Видалити ваші відповіді на всі запитання на цьому пристрої?', 'Deine Antworten auf alle Fragen auf diesem Gerät löschen?', 'Effacer vos réponses à toutes les questions sur cet appareil ?', '¿Borrar tus respuestas a todas las preguntas en este dispositivo?', 'هل تحذف إجاباتك عن كل الأسئلة على هذا الجهاز؟'))) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     location.reload();
   });

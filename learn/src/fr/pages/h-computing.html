@@ -1,0 +1,50 @@
+title: De Feynman aux ordinateurs quantiques
+lead: En 1981, Richard Feynman se demanda comment simuler la nature, qui est quantique, avec des ordinateurs, qui ne le sont pas. Sa réponse fut de construire des ordinateurs avec des systèmes quantiques. Quarante ans plus tard, vous pouvez en piloter un depuis une page web.
+
+<h2>L’idée</h2>
+<p>L’état de n qubits est décrit par 2<sup>n</sup> nombres complexes. Un ordinateur classique qui le suit a besoin d’une mémoire qui double à chaque qubit : 30 qubits prennent 16 Go, 50 qubits environ 16 pétaoctets. Lors d’une conférence sur la physique du calcul au MIT en mai 1981, Richard Feynman souligna que cela rend la nature très difficile à simuler, et proposa l’issue : « La nature n’est pas classique, bon sang, et si vous voulez simuler la nature, vous feriez mieux de la rendre quantique. » Son exposé fut publié en 1982 sous le titre « Simulating physics with computers ». Paul Benioff avait déjà montré en 1980 qu’un ordinateur pouvait en principe fonctionner selon la mécanique quantique, et Youri Manine avait fait une suggestion semblable en 1980.</p>
+<p>Le simulateur de ce livre dans le navigateur garde les 2<sup>n</sup> nombres et s’arrête à 10 qubits. Le simulateur QNative sur un portable va jusqu’à environ 30. Au-delà, seul un ordinateur quantique peut contenir l’état.</p>
+
+<h2>Les algorithmes</h2>
+<table class="data">
+  <tr><th>Année</th><th>Qui</th><th>Quoi</th></tr>
+  <tr><td>1985</td><td>David Deutsch</td><td>L’ordinateur quantique universel ; le premier problème qu’un ordinateur quantique résout avec moins de requêtes que tout ordinateur classique</td></tr>
+  <tr><td>1992</td><td>Deutsch et Jozsa</td><td>Une séparation exponentielle pour un problème artificiel (<a href="deutsch-jozsa.html">Deutsch–Jozsa</a>)</td></tr>
+  <tr><td>1993–94</td><td>Bernstein et Vazirani ; Simon</td><td>La théorie de la complexité quantique ; le problème de Simon, qui inspira Shor</td></tr>
+  <tr><td>1994</td><td>Peter Shor</td><td>Factorisation et logarithmes discrets en temps polynomial : un ordinateur quantique casserait RSA (<a href="shor.html">l’algorithme de Shor</a>)</td></tr>
+  <tr><td>1995–96</td><td>Shor ; Steane</td><td>Les codes quantiques correcteurs d’erreurs : l’information quantique peut être protégée</td></tr>
+  <tr><td>1996</td><td>Lov Grover</td><td>Chercher parmi N éléments en environ √N étapes (<a href="grover.html">la recherche de Grover</a>)</td></tr>
+  <tr><td>1997–99</td><td>Kitaev ; Aharonov et Ben-Or ; Knill, Laflamme et Zurek</td><td>Le théorème du seuil : sous un certain taux d’erreur, des calculs arbitrairement longs sont possibles</td></tr>
+  <tr><td>2014</td><td>Peruzzo, McClean et d’autres ; Farhi, Goldstone et Gutmann</td><td>Les algorithmes variationnels pour machines bruitées : <a href="vqe.html">VQE</a> pour la chimie et <a href="qaoa.html">QAOA</a> pour l’optimisation</td></tr>
+</table>
+<p>L’algorithme de Shor transforma une curiosité en domaine de recherche : les gouvernements et les entreprises commencèrent à financer la construction d’ordinateurs quantiques, et les cryptographes à concevoir la cryptographie post-quantique, que le NIST a normalisée en 2024.</p>
+
+<h2>Le matériel</h2>
+<p>En 1995, Ignacio Cirac et Peter Zoller proposèrent un ordinateur quantique fait d’ions tenus dans un piège électromagnétique et pilotés par des lasers ; la même année, David Wineland et Christopher Monroe, au NIST, réalisèrent la première porte logique quantique avec un ion. En 2001, un groupe d’IBM exécuta l’algorithme de Shor sur une machine RMN à 7 qubits et factorisa 15. En 1999, Yasunobu Nakamura et ses collègues de NEC montrèrent un qubit supraconducteur ; la conception transmon de 2007, issue du groupe de Robert Schoelkopf à Yale, devint le cheval de bataille d’IBM et de Google.</p>
+<p>En mai 2016, IBM mit en ligne un processeur à 5 qubits, gratuit pour tous : le premier ordinateur quantique dans le cloud. En 2019, Google annonça que son processeur Sycamore à 53 qubits échantillonnait des circuits aléatoires plus vite que les meilleurs supercalculateurs d’alors, une revendication de « suprématie quantique » que des algorithmes classiques ont ensuite contestée. En 2024, Google montra qu’un qubit logique en code de surface s’améliore quand il grandit (<a href="surface-code.html">Le code de surface</a>), une étape clé vers la correction d’erreurs. Aujourd’hui, plusieurs technologies sont en concurrence : circuits supraconducteurs (IBM, Google, Rigetti, IQM), ions piégés (Quantinuum, IonQ), atomes neutres (QuEra, Pasqal, Atom Computing), photons (PsiQuantum, Xanadu) et spins dans le silicium (module 3, <a href="quantum-computer.html">Ce qui fait un ordinateur quantique</a>).</p>
+
+<h2>Où en sommes-nous</h2>
+<p>Les machines actuelles ont de quelques dizaines à plus d’un millier de qubits physiques, avec des taux d’erreur par porte à deux qubits autour de 10<sup>−3</sup>. C’est assez pour des expériences, pour l’enseignement et pour tester des algorithmes ; ce n’est pas encore assez pour battre les ordinateurs classiques sur un problème utile, et personne ne l’a fait de façon convaincante. Un ordinateur quantique tolérant aux fautes a besoin de nombreux qubits physiques par qubit logique et de taux d’erreur sous le seuil ; les grandes entreprises prévoient de telles machines pour la fin de cette décennie. Méfiez-vous de quiconque promet aujourd’hui un avantage quantique.</p>
+<p>Ce que vous pouvez faire aujourd’hui, c’est ce à quoi sert ce livre : apprendre comment fonctionnent les ordinateurs quantiques en exécutant des circuits, d’abord sur un simulateur, puis sur une vraie machine IBM, et voir par vous-même jusqu’où le matériel est arrivé et où se trouve son bruit.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Trois qubits intriqués : un état GHZ"></div>
+<p>Pour exécuter ce circuit sur du matériel IBM, voir <a href="ibm.html">Exécuter sur IBM Quantum</a>.</p>
+
+<div class="quiz" data-id="hcomp-1" data-type="number" data-answer="1024" data-tol="0">
+<p>Combien de nombres complexes décrivent l’état de 10 qubits ?</p>
+<p class="quiz__why">2<sup>10</sup> = 1024. Chaque qubit ajouté double ce nombre.</p>
+</div>
+<div class="quiz" data-id="hcomp-2" data-answer="2">
+<p>Quel algorithme a poussé les gouvernements à prendre au sérieux l’informatique quantique, et pourquoi ?</p>
+<ol><li>Celui de Grover, parce qu’il accélère toutes les bases de données</li><li>Deutsch–Jozsa, parce qu’il est exponentiellement plus rapide</li><li>Celui de Shor, parce qu’il casserait une cryptographie à clé publique très répandue</li><li>VQE, parce qu’il résout la chimie</li></ol>
+<p class="quiz__why">Factoriser efficacement de grands nombres casse RSA, qui protège une grande partie d’Internet.</p>
+</div>
+<div class="quiz" data-id="hcomp-3" data-answer="0">
+<p>Quand un ordinateur quantique est-il devenu accessible à tous par Internet pour la première fois ?</p>
+<ol><li>2016, IBM</li><li>2019, Google</li><li>2001, IBM</li><li>1995, NIST</li></ol>
+<p class="quiz__why">La machine à 5 qubits d’IBM a été mise en ligne en mai 2016.</p>
+</div>
+<div class="quiz" data-id="hcomp-4" data-answer="1">
+<p>Que dit le théorème du seuil ?</p>
+<ol><li>Les ordinateurs quantiques ont besoin d’au moins 50 qubits pour être utiles</li><li>Si le taux d’erreur par opération est sous un seuil, la correction d’erreurs permet des calculs arbitrairement longs</li><li>Les erreurs croissent exponentiellement avec le nombre de qubits</li></ol>
+<p class="quiz__why">Sous le seuil, ajouter des qubits physiques par qubit logique fait baisser le taux d’erreur logique.</p>
+</div>

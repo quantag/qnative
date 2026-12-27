@@ -195,16 +195,60 @@ DE_TITLES = {
     "lattice-gauge": "Eichfelder auf dem Gitter", "schwinger": "Das Schwinger-Modell auf Qubits",
     "qft-outlook": "Wohin die Quantenfeldtheorie geht",
 }
-TRANSLATIONS = ("uk", "de")                           # a language is built once src/<lang>/pages exists
-MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES}
-SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS}
-TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES}
+# French titles, the same way
+FR_MODULES = {0: "Histoire de la mécanique quantique", 1: "Algèbre linéaire", 2: "Physique quantique", 3: "L’ordinateur quantique",
+              4: "Circuits et portes", 5: "Exemples de circuits", 6: "Algorithmes", 7: "Chimie quantique",
+              8: "Calcul par mesures et topologique", 9: "Information quantique",
+              10: "Des systèmes à plusieurs particules aux champs quantiques"}
+FR_SECTIONS = {"Start": "Début", "Games": "Jeux", "BASIQ: program in quantum BASIC": "BASIQ : programmer en BASIC quantique"}
+FR_TITLES = {
+    "index": "Bienvenue", "progress": "Ma progression", "ibm": "Exécuter sur IBM Quantum",
+    "games": "Tous les jeux", "game-teleport": "Téléportation", "game-die": "Dé quantique", "game-chsh": "Battre la limite classique",
+    "basiq-language": "Ce qu’est BASIQ", "bq-first": "1. Votre premier programme", "bq-variables": "2. Variables et questions",
+    "bq-decisions": "3. Décider avec IF", "bq-loops": "4. Boucles et hasard", "bq-qubit": "5. Le qubit",
+    "bq-superposition": "6. La superposition et RUN", "bq-angles": "7. Angles et phases", "bq-entanglement": "8. L’intrication",
+    "bq-algorithms": "9. Un jeu et une recherche", "bq-teleport": "10. La téléportation",
+    "bq-ibm": "11. Sur un vrai ordinateur quantique", "bq-reference": "Référence BASIQ",
+    "h-1900": "La physique en 1900", "h-planck": "Planck et le quantum d’action", "h-einstein": "Einstein et le quantum de lumière",
+    "h-bohr": "L’atome de Bohr", "h-de-broglie": "Les ondes de matière", "h-1925": "Matrices et ondes : 1925 et 1926",
+    "h-copenhagen": "L’incertitude, la règle de Born et Solvay 1927", "h-dirac": "Dirac : relativité, spin et antimatière",
+    "h-epr-bell": "EPR, Bell et les expériences", "h-computing": "De Feynman aux ordinateurs quantiques",
+    "complex-numbers": "Les nombres complexes", "vectors": "Vecteurs et kets", "inner-product": "Produits scalaires et bases",
+    "matrices": "Matrices et opérateurs", "eigenvalues": "Valeurs propres", "unitary-hermitian": "Matrices unitaires et hermitiennes",
+    "tensor-product": "Produits tensoriels",
+    "experiments": "Les expériences", "postulates": "Les postulats", "superposition": "La superposition", "measurement": "La mesure",
+    "uncertainty": "L’incertitude", "evolution": "L’évolution dans le temps", "spin": "Le spin", "no-cloning": "Le non-clonage",
+    "qubit": "Le qubit", "bloch-sphere": "La sphère de Bloch", "quantum-computer": "Les types d’ordinateurs quantiques",
+    "hardware": "Le matériel aujourd’hui", "noise": "Le bruit",
+    "gates": "Portes à un qubit", "entanglement": "L’intrication", "multi-qubit-gates": "Portes à plusieurs qubits",
+    "universality": "Ensembles de portes universels", "compiling": "Compiler pour un appareil",
+    "bell": "Les états de Bell", "ghz": "Les états GHZ", "teleportation": "La téléportation", "superdense-coding": "Le codage superdense",
+    "random-numbers": "Les nombres aléatoires", "chsh": "Le test CHSH",
+    "deutsch-jozsa": "Deutsch-Jozsa", "bernstein-vazirani": "Bernstein-Vazirani", "grover": "La recherche de Grover",
+    "fourier": "La transformée de Fourier quantique", "phase-estimation": "L’estimation de phase", "shor": "L’algorithme de Shor",
+    "vqe": "VQE", "qaoa": "QAOA",
+    "molecular-hamiltonian": "Le hamiltonien moléculaire", "hartree-fock": "Hartree-Fock",
+    "fermion-mappings": "Les fermions sur des qubits", "uccsd": "UCCSD", "active-space": "Les espaces actifs",
+    "molecules": "Les molécules pas à pas",
+    "stabilizers": "Les stabilisateurs", "mbqc": "Le calcul par mesures", "surface-code": "Le code de surface",
+    "topological-qubits": "Les qubits topologiques",
+    "density-matrix": "Les matrices densité", "channels": "Les canaux quantiques", "entropy": "Entropie et information",
+    "error-correction": "Les codes correcteurs d’erreurs", "fault-tolerance": "La tolérance aux fautes",
+    "oscillator": "L’oscillateur harmonique", "second-quantization": "La seconde quantification", "fock-space": "L’espace de Fock",
+    "lattice-models": "Modèles sur réseau : Ising, Heisenberg, Hubbard", "free-field": "Le champ scalaire libre",
+    "lattice-gauge": "Les champs de jauge sur réseau", "schwinger": "Le modèle de Schwinger sur des qubits",
+    "qft-outlook": "Où va la théorie quantique des champs",
+}
+TRANSLATIONS = tuple(t for t in ("uk", "de", "fr", "es", "ar") if (SRC / t / "pages").is_dir())   # built once src/<lang>/pages exists
+MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES, "fr": FR_MODULES}
+SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS, "fr": FR_SECTIONS}
+TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES, "fr": FR_TITLES}
 LANG = "en"                                          # set by build()
 
 
-def uk(en, ukr, de=None):
+def uk(en, ukr, de=None, fr=None, es=None, ar=None):
     """the text in the language being built"""
-    return {"uk": ukr, "de": de}.get(LANG) or en
+    return {"uk": ukr, "de": de, "fr": fr, "es": es, "ar": ar}.get(LANG) or en
 
 
 def module_title(n, en):
@@ -241,7 +285,7 @@ def baq(m):
     code = html.unescape(m.group(1)).strip("\n") + "\n"
     key = base64.urlsafe_b64encode(code.encode("utf-8")).decode().rstrip("=")
     height = 150 + 24 * min(code.count("\n"), 24)
-    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="{uk("BASIQ program", "Програма BASIQ", "BASIQ-Programm")}" loading="lazy" '
+    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="{uk("BASIQ program", "Програма BASIQ", "BASIQ-Programm", "Programme BASIQ", "Programa BASIQ", "برنامج BASIQ")}" loading="lazy" '
             f'style="height:{height}px"></iframe></div>')
 
 
@@ -295,7 +339,8 @@ def contents(pages, quizzes):
         out.append("</ol>")
         if book:
             out.append(f'<p class="module__book"><a href="{BOOKS}/{book}" download>'
-                       f'{uk("Excel textbook", "Підручник Excel (англійською)", "Excel-Lehrbuch (auf Englisch)")}</a></p>')
+                       f'{uk("Excel textbook", "Підручник Excel (англійською)", "Excel-Lehrbuch (auf Englisch)",
+                          "Manuel Excel (en anglais)", "Libro de texto en Excel (en inglés)", "كتاب Excel (بالإنجليزية)")}</a></p>')
         out.append('<p class="module__score" data-score></p></section>')
     out.append("</div>")
     return "\n".join(out)
@@ -313,7 +358,7 @@ def same_as_edu(name, lang="en"):
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
-LIVE_LANGS = ("en", "uk", "de")
+LIVE_LANGS = ("en", "uk", "de", "fr")
 
 
 def langswitch(path):
@@ -397,7 +442,16 @@ def build_lang(sections, order, english):
                        f'запускаються, щойно ви змінюєте гейти, і вправами, які перевіряються під час введення.</p></div>\n',
                        f'\n<div class="run"><h3>Auch in Excel</h3><p>Dieses Kapitel steht im Lehrbuch '
                        f'<a href="{BOOKS}/{book}" download>Modul {n} (Excel, auf Englisch)</a>, mit Schaltkreisen, die laufen, '
-                       f'sobald du ihre Gatter änderst, und Übungen, die beim Tippen geprüft werden.</p></div>\n')
+                       f'sobald du ihre Gatter änderst, und Übungen, die beim Tippen geprüft werden.</p></div>\n',
+                       f'\n<div class="run"><h3>Aussi dans Excel</h3><p>Ce chapitre se trouve dans le manuel '
+                       f'<a href="{BOOKS}/{book}" download>Module {n} (Excel, en anglais)</a>, avec des circuits qui s’exécutent '
+                       f'dès que vous changez leurs portes et des exercices vérifiés pendant la saisie.</p></div>\n',
+                       f'\n<div class="run"><h3>También en Excel</h3><p>Este capítulo está en el libro de texto '
+                       f'<a href="{BOOKS}/{book}" download>Módulo {n} (Excel, en inglés)</a>, con circuitos que se ejecutan '
+                       f'en cuanto cambias sus puertas y ejercicios que se comprueban mientras escribes.</p></div>\n',
+                       f'\n<div class="run"><h3>أيضًا في Excel</h3><p>هذا الفصل موجود في الكتاب '
+                       f'<a href="{BOOKS}/{book}" download>الوحدة {n} (Excel، بالإنجليزية)</a>، مع دارات تعمل '
+                       f'بمجرد تغيير بواباتها وتمارين تُصحَّح أثناء الكتابة.</p></div>\n')
         if ids:
             body += f'\n<div class="score" data-page="{name}" data-total="{len(ids)}"></div>\n'
         nav = []
@@ -409,7 +463,7 @@ def build_lang(sections, order, english):
             for p, t in items:
                 t = chapter_title(p, t)
                 if p not in loaded:
-                    nav.append(f'<li class="soon" title="{uk("Coming soon", "Незабаром", "Demnächst")}">{html.escape(t)}</li>')
+                    nav.append(f'<li class="soon" title="{uk("Coming soon", "Незабаром", "Demnächst", "Bientôt", "Próximamente", "قريبًا")}">{html.escape(t)}</li>')
                     continue
                 cur = ' class="current" aria-current="page"' if p == name else ""
                 nav.append(f'<li><a{cur} href="{p}.html" data-page="{p}">{html.escape(t)}</a></li>')

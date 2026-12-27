@@ -1,0 +1,60 @@
+title: Le qubit
+lead: Un bit vaut 0 ou 1. Un qubit, le bit d’un ordinateur quantique, peut être davantage, mais chaque fois que vous le regardez, il montre un 0 ou un 1. Ce chapitre donne à un programme ses premiers qubits.
+
+<h2 id="bits">Les bits</h2>
+<p>Tout, dans un ordinateur ordinaire, est fait de bits. Un bit est un interrupteur à deux positions, notées 0 et 1. Huit bits stockent une lettre, des millions stockent une photo. Un bit peut être lu aussi souvent qu’on veut, et le lire ne le change pas.</p>
+<h2 id="qubits">Les qubits</h2>
+<p>Un ordinateur quantique stocke l’information dans des qubits : de minuscules systèmes physiques qui obéissent à la mécanique quantique. Dans les ordinateurs quantiques d’IBM, un qubit est un circuit supraconducteur sur une puce refroidie à un centième de degré au-dessus du zéro absolu. Un qubit a deux états de base, eux aussi appelés 0 et 1. Ce qui le rend spécial, c’est ce qui se passe entre eux, le sujet des chapitres suivants. Ici, nous commençons par ce qu’un qubit a en commun avec un bit.</p>
+<h2 id="qubits-and-measure">QUBITS et MEASURE</h2>
+<pre class="baq">10 QUBITS 1
+20 MEASURE 0 INTO A
+30 PRINT "The qubit reads "; A</pre>
+<p><code>QUBITS 1</code> donne au programme un qubit. Les qubits sont numérotés à partir de 0, donc celui-ci est le qubit 0. Un nouveau qubit est dans l’état 0.</p>
+<p><code>MEASURE 0 INTO A</code> regarde le qubit 0 et met ce qu’il montre, 0 ou 1, dans la variable ordinaire <code>A</code>. À partir de là, A est un nombre comme un autre : on peut l’afficher, le comparer, calculer avec.</p>
+<h2 id="x-the-not-gate">X : la porte NON</h2>
+<p>Les opérations sur les qubits s’appellent des <strong>portes</strong>. La plus simple est <code>X</code> : elle change 0 en 1 et 1 en 0, comme le NON de la logique ordinaire.</p>
+<pre class="baq">10 QUBITS 1
+20 X 0
+30 MEASURE 0 INTO A
+40 PRINT "After X the qubit reads "; A</pre>
+<p>Essayez <code>X 0</code> deux fois, trois fois. Chaque X le retourne une fois de plus.</p>
+<h2 id="several-qubits">Plusieurs qubits</h2>
+<p><code>QUBITS 3</code> donne les qubits 0, 1 et 2. Chaque porte nomme le qubit sur lequel elle agit :</p>
+<pre class="baq">10 QUBITS 3
+20 X 0
+30 X 2
+40 MEASURE 0 INTO A : MEASURE 1 INTO B : MEASURE 2 INTO C
+50 PRINT A; B; C</pre>
+<p>Le programme affiche 101. Une boucle peut aussi appliquer des portes, car un numéro de qubit peut être n’importe quelle expression :</p>
+<pre class="baq">10 QUBITS 4
+20 FOR Q = 0 TO 3
+30 X Q
+40 NEXT
+50 FOR Q = 0 TO 3
+60 MEASURE Q INTO M
+70 PRINT M;
+80 NEXT</pre>
+<h2 id="looking-inside-show">Regarder à l’intérieur : SHOW</h2>
+<p>Un programme peut jeter un œil à ses qubits sans les mesurer. C’est impossible sur un vrai ordinateur quantique, et c’est justement pourquoi un simulateur est bon pour apprendre. <code>SHOW 0</code> dessine le qubit 0 comme une flèche dans une sphère, la <a href="bloch-sphere.html">sphère de Bloch</a>. En haut, au pôle nord, c’est 0. En bas, au pôle sud, c’est 1.</p>
+<pre class="baq">10 QUBITS 1
+20 SHOW 0
+30 X 0
+40 SHOW 0</pre>
+<p>Sous les sphères, le texte dit la même chose en nombres : P(1) est la probabilité qu’une mesure donne 1, et x, y, z indiquent où pointe la flèche. <code>SHOW</code> sans numéro montre sous forme de barres les probabilités de chaque combinaison de tous les qubits.</p>
+<h2 id="so-far-nothing-quantum">Jusqu’ici, rien de quantique</h2>
+<p>Tout ce chapitre pourrait se faire avec des bits ordinaires. Un qubit qui ne vaut jamais que 0 ou 1 n’est qu’un bit. Le chapitre suivant place la flèche quelque part entre les pôles, et c’est là que commence le calcul quantique.</p>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq5-1" data-answer="1" data-type="number" data-tol="0">
+<p>Un programme applique <code>X 0</code> trois fois à un nouveau qubit, puis le mesure. Que lit-il ?</p>
+<p class="quiz__why">0, puis 1, 0, 1 : un nombre impair de retournements donne 1.</p>
+</div>
+<div class="quiz" data-id="bq5-2" data-answer="2">
+<p>Un programme contient <code>QUBITS 2</code>. Quelle ligne est une erreur ?</p>
+<ol><li><code>X 0</code></li><li><code>X 1</code></li><li><code>X 2</code></li></ol>
+<p class="quiz__why">Deux qubits sont numérotés 0 et 1. BASIQ s’arrête avec « qubits are numbered 0 to 1 ».</p>
+</div>
+<div class="quiz" data-id="bq5-3" data-answer="1">
+<p>Où pointe la flèche de SHOW pour un qubit dans l’état 1 ?</p>
+<ol><li>En haut, vers le pôle nord</li><li>En bas, vers le pôle sud</li><li>Sur le côté, vers l’équateur</li></ol>
+<p class="quiz__why">0 est le pôle nord et 1 le pôle sud de la sphère de Bloch.</p>
+</div>

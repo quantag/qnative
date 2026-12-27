@@ -1,0 +1,47 @@
+title: QAOA
+lead: L’algorithme quantique d’optimisation approchée cherche de bonnes solutions à des problèmes à réponses oui ou non, comme partager un réseau en deux groupes. Comme VQE, c’est une boucle entre un court circuit quantique et un optimiseur classique.
+
+<h2>Le type de problème</h2>
+<p>Beaucoup de problèmes de planification reviennent à choisir n bits pour qu’un coût soit le plus petit possible. L’exemple standard est la <b>coupe maximale</b> (MaxCut) : colorier chaque nœud d’un graphe en noir ou en blanc pour qu’un maximum d’arêtes relient deux couleurs différentes.</p>
+<p>Prenez un carré : quatre nœuds 0, 1, 2, 3 et les arêtes 0-1, 1-2, 2-3, 3-0. Colorier les nœuds en alternance, 0101, coupe les quatre arêtes. Pour quatre nœuds, cela se voit. Pour des centaines de nœuds avec un graphe enchevêtré, on ne connaît aucune méthode exacte efficace.</p>
+
+<h2>Le coût comme hamiltonien</h2>
+<p>Donnez un qubit à chaque nœud. Une arête entre i et j est coupée quand les deux bits diffèrent, ce que l’opérateur Z<sub>i</sub>Z<sub>j</sub> détecte : il vaut −1 pour des bits différents et +1 pour des bits égaux. Donc le coût</p>
+<div class="eq">C = Σ<sub>arêtes</sub> Z<sub>i</sub>Z<sub>j</sub></div>
+<p>est minimal pour la meilleure coupe, et le problème est devenu « trouver l’état d’énergie la plus basse de C », comme dans <a href="vqe.html">VQE</a>. La réponse est une simple chaîne de bits, donc la mesure la donne directement.</p>
+
+<h2>Le circuit</h2>
+<ol>
+  <li>Partir de la superposition égale de toutes les chaînes de bits : H sur chaque qubit.</li>
+  <li><b>Couche de coût.</b> Appliquer <span class="math">e<sup>−iγC</sup></span> : chaque chaîne de bits reçoit une phase proportionnelle à son coût. Pour une arête, c’est <code>cx i j; rz j 2γ; cx i j</code>.</li>
+  <li><b>Couche de mélange.</b> Appliquer <code>rx</code> d’angle 2β à chaque qubit. Cela laisse l’amplitude circuler entre les chaînes de bits, et les phases de la couche de coût décident où elle va.</li>
+  <li>Répéter les deux couches p fois, chacune avec ses propres γ et β, puis mesurer.</li>
+</ol>
+<p>Un optimiseur classique règle les 2p angles pour que le coût mesuré soit le plus bas possible. Avec de bons angles, l’interférence augmente la probabilité des chaînes à faible coût.</p>
+
+<h3>Exécutez-le</h3>
+<p>Le carré avec une couche, à ses meilleurs angles γ = 7π/8 et β = π/8. Un choix au hasard coupe 2 arêtes en moyenne. Ce circuit en coupe 3 en moyenne, et les deux coloriages parfaits 0101 et 1010 sont les résultats les plus probables.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 1; rz 1 7*pi/4; cx 0 1; cx 1 2; rz 2 7*pi/4; cx 1 2; cx 2 3; rz 3 7*pi/4; cx 2 3; cx 3 0; rz 0 7*pi/4; cx 3 0; rx 0-3 pi/4" data-title="Exécuter ici : MaxCut sur un carré, une couche"></div>
+
+<h2>Quelle est sa qualité ?</h2>
+<ul>
+  <li><b>Plus de couches, de meilleures réponses.</b> Quand p grandit, le circuit peut approcher l’optimum exact : QAOA est une forme discrétisée d’une évolution lente, adiabatique. Mais chaque couche ajoute de la profondeur, et le bruit reprend ce que la profondeur donne.</li>
+  <li><b>C’est une heuristique.</b> Il n’existe aucune preuve d’un avantage sur les meilleurs algorithmes classiques pour un problème d’intérêt pratique, et les heuristiques classiques pour MaxCut sont très bonnes. Savoir si QAOA gagne à une certaine taille sur une certaine classe de problèmes est une question de recherche ouverte.</li>
+  <li><b>Le graphe du matériel compte.</b> Chaque arête du problème demande une interaction à deux qubits. Si le graphe du problème ne correspond pas aux connexions de la machine, le <a href="compiling.html">routage</a> multiplie la profondeur.</li>
+  <li><b>Les contraintes.</b> Les vrais problèmes ont des règles comme « choisir exactement k éléments ». Elles entrent comme termes de pénalité dans le coût, ce qui rend le paysage plus difficile.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La fonction <a href="https://docs.qnative.site/functions/qaoa.html">QAOA</a> (en anglais) prend le coût sous forme de lignes <code>i j w</code> pour un terme w·x<sub>i</sub>·x<sub>j</sub> et <code>i w</code> pour w·x<sub>i</sub>, entraîne les angles et renvoie les meilleurs bits, leur coût, leur part des tirs et le coût moyen. Le carré de cette leçon : une arête est coupée quand x<sub>i</sub> + x<sub>j</sub> − 2x<sub>i</sub>x<sub>j</sub> = 1, donc minimiser la coupe négative donne</p>
+<pre><code>=QAOA("0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 -2; 1 -2; 2 -2; 3 -2")</code></pre>
+<p>Le coût le plus bas est −4, pour les bits 0101 et 1010 : les quatre arêtes sont coupées.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Quelle est la plus grande coupe d’un triangle ?
+    <details class="answer"><summary>Réponse</summary>2. Avec deux couleurs, deux des trois nœuds en partagent toujours une, donc une arête n’est jamais coupée.</details></li>
+  <li>Combien d’angles a un QAOA à 3 couches, et combien de portes à deux qubits sur un graphe de 10 arêtes ?
+    <details class="answer"><summary>Réponse</summary>6 angles. Chaque arête coûte 2 CX par couche : 60 CX avant routage.</details></li>
+  <li>Pourquoi le résultat peut-il se lire sur une seule mesure, contrairement à l’énergie dans VQE pour une molécule ?
+    <details class="answer"><summary>Réponse</summary>Le coût ne contient que des opérateurs Z, donc chaque chaîne de bits mesurée est elle-même une solution candidate dont le coût se calcule en classique. On utilise quand même beaucoup de tirs, pour trouver la meilleure chaîne.</details></li>
+</ol>

@@ -8,7 +8,7 @@
   var el = Q.el, G = Q.gates;
   /* Ukrainian pages (under /uk/) have <html lang="uk">; L(en, uk) picks the text */
   var LANG = document.documentElement.lang || 'en';
-  function L(en, uk, de) { var v = {uk: uk, de: de}[LANG]; return v === undefined ? en : v; }
+  function L(en, uk, de, fr, es, ar) { var v = {uk: uk, de: de, fr: fr, es: es, ar: ar}[LANG]; return v === undefined ? en : v; }
 
   /* ---------- a few qubits with measurement in the middle ---------- */
   function Reg(n) { this.n = n; this.re = new Float64Array(1 << n); this.im = new Float64Array(1 << n); this.re[0] = 1; }
@@ -61,7 +61,7 @@
       canvas: c,
       draw: function (vectors, label) {
         var R = size * 0.38, cx = size / 2, cy = size / 2, fg = Q.css('--fg-muted');
-        c.setAttribute('aria-label', label || L('Bloch sphere', 'Сфера Блоха', 'Bloch-Kugel'));
+        c.setAttribute('aria-label', label || L('Bloch sphere', 'Сфера Блоха', 'Bloch-Kugel', 'Sphère de Bloch', 'Esfera de Bloch', 'كرة بلوخ'));
         g.clearRect(0, 0, size, size);
         g.strokeStyle = fg; g.lineWidth = 1;
         g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.stroke();
@@ -86,7 +86,7 @@
   document.querySelectorAll('.game-teleport').forEach(function (box) {
     box.classList.add('widget');
     var tabs = el('div', 'row'), panes = {};
-    [['bob', L('Be Bob', 'Будьте Бобом', 'Sei Bob')], ['word', L('Send a word', 'Надіслати слово', 'Ein Wort senden')], ['lock', L('Quantum lock', 'Квантовий замок', 'Quantenschloss')]].forEach(function (t, k) {
+    [['bob', L('Be Bob', 'Будьте Бобом', 'Sei Bob', 'Jouez Bob', 'Sé Bob', 'كن بوب')], ['word', L('Send a word', 'Надіслати слово', 'Ein Wort senden', 'Envoyer un mot', 'Enviar una palabra', 'أرسل كلمة')], ['lock', L('Quantum lock', 'Квантовий замок', 'Quantenschloss', 'Serrure quantique', 'Cerradura cuántica', 'القفل الكمومي')]].forEach(function (t, k) {
       var b = button(t[1], k ? '' : 'primary'); tabs.appendChild(b);
       var pane = el('div', 'game__pane'); pane.hidden = !!k; panes[t[0]] = pane;
       b.addEventListener('click', function () {
@@ -94,7 +94,7 @@
         Object.keys(panes).forEach(function (p) { panes[p].hidden = p !== t[0]; });
       });
     });
-    box.appendChild(el('div', 'widget__title', L('Teleport', 'Телепортація', 'Teleport')));
+    box.appendChild(el('div', 'widget__title', L('Teleport', 'Телепортація', 'Teleport', 'Téléporter', 'Teletransportar', 'انقل آنيًا')));
     box.appendChild(tabs);
     Object.keys(panes).forEach(function (p) { box.appendChild(panes[p]); });
     bob(panes.bob); word(panes.word); lock(panes.lock);
@@ -104,16 +104,16 @@
   function bob(pane) {
     var ROUNDS = 10, round = 0, score = 0, cur = null;
     var info = el('p'), grid = el('div', 'game__grid'), sp = sphere(220), side = el('div');
-    var bits = el('div', 'big'), choose = el('div', 'row'), verdict = el('p'), next = button(L('Next round', 'Наступний раунд', 'Nächste Runde'), 'primary'), tally = el('p', 'note');
+    var bits = el('div', 'big'), choose = el('div', 'row'), verdict = el('p'), next = button(L('Next round', 'Наступний раунд', 'Nächste Runde', 'Manche suivante', 'Siguiente ronda', 'الجولة التالية'), 'primary'), tally = el('p', 'note');
     info.innerHTML = L('Alice holds a qubit in a state she chose (the <b style="color:var(--accent)">blue arrow</b>). She teleports it to you and phones you her two bits. Pick the correction that turns your qubit into hers. ' +
       'Your qubit before the correction is the <b style="color:var(--warm)">orange arrow</b>.',
       'Аліса має кубіт у вибраному нею стані (<b style="color:var(--accent)">синя стрілка</b>). Вона телепортує його вам і повідомляє телефоном свої два біти. Виберіть корекцію, яка перетворить ваш кубіт на її. ' +
-      'Ваш кубіт до корекції — <b style="color:var(--warm)">помаранчева стрілка</b>.', 'Alice hält ein Qubit in einem Zustand, den sie gewählt hat (der <b style="color:var(--accent)">blaue Pfeil</b>). Sie teleportiert es zu dir und telefoniert dir ihre zwei Bits durch. Wähle die Korrektur, die dein Qubit in ihres verwandelt. ' + 'Dein Qubit vor der Korrektur ist der <b style="color:var(--warm)">orangefarbene Pfeil</b>.');
-    [[L('Nothing', 'Нічого', 'Nichts'), 0, 0], ['X', 1, 0], ['Z', 0, 1], [L('X then Z', 'X, потім Z', 'X, dann Z'), 1, 1]].forEach(function (c) {
+      'Ваш кубіт до корекції — <b style="color:var(--warm)">помаранчева стрілка</b>.', 'Alice hält ein Qubit in einem Zustand, den sie gewählt hat (der <b style="color:var(--accent)">blaue Pfeil</b>). Sie teleportiert es zu dir und telefoniert dir ihre zwei Bits durch. Wähle die Korrektur, die dein Qubit in ihres verwandelt. ' + 'Dein Qubit vor der Korrektur ist der <b style="color:var(--warm)">orangefarbene Pfeil</b>.', 'Alice tient un qubit dans un état qu’elle a choisi (la <b style="color:var(--accent)">flèche bleue</b>). Elle vous le téléporte et vous téléphone ses deux bits. Choisissez la correction qui transforme votre qubit en le sien. ' + 'Votre qubit avant la correction est la <b style="color:var(--warm)">flèche orange</b>.', 'Alice tiene un cúbit en un estado que ella eligió (la <b style="color:var(--accent)">flecha azul</b>). Te lo teletransporta y te dicta por teléfono sus dos bits. Elige la corrección que convierte tu cúbit en el suyo. ' + 'Tu cúbit antes de la corrección es la <b style="color:var(--warm)">flecha naranja</b>.', 'تحمل أليس كيوبتًا في حالة اختارتها (<b style="color:var(--accent)">السهم الأزرق</b>). تنقله إليك آنيًا وتخبرك ببتّيها عبر الهاتف. اختر التصحيح الذي يحوّل كيوبتك إلى كيوبتها. ' + 'كيوبتك قبل التصحيح هو <b style="color:var(--warm)">السهم البرتقالي</b>.');
+    [[L('Nothing', 'Нічого', 'Nichts', 'Rien', 'Nada', 'لا شيء'), 0, 0], ['X', 1, 0], ['Z', 0, 1], [L('X then Z', 'X, потім Z', 'X, dann Z', 'X puis Z', 'X y luego Z', 'X ثم Z'), 1, 1]].forEach(function (c) {
       var b = button(c[0]); choose.appendChild(b);
       b.addEventListener('click', function () { pick(c[1], c[2]); });
     });
-    side.appendChild(el('div', 'widget__title', L('Alice\'s bits (from qubit 0, from qubit 1)', 'Біти Аліси (з кубіта 0, з кубіта 1)', 'Alices Bits (von Qubit 0, von Qubit 1)')));
+    side.appendChild(el('div', 'widget__title', L('Alice\'s bits (from qubit 0, from qubit 1)', 'Біти Аліси (з кубіта 0, з кубіта 1)', 'Alices Bits (von Qubit 0, von Qubit 1)', 'Bits d’Alice (du qubit 0, du qubit 1)', 'Bits de Alice (del cúbit 0, del cúbit 1)', 'بتّا أليس (من الكيوبت 0، من الكيوبت 1)')));
     side.appendChild(bits); side.appendChild(choose); side.appendChild(verdict); side.appendChild(next); side.appendChild(tally);
     grid.appendChild(sp.canvas); grid.appendChild(side);
     pane.appendChild(info); pane.appendChild(grid);
@@ -124,20 +124,20 @@
       bits.textContent = cur.m0 + ' ' + cur.m1;
       verdict.textContent = ''; next.hidden = true;
       Array.prototype.forEach.call(choose.children, function (b) { b.disabled = false; });
-      sp.draw([{ r: cur.n, color: ACC() }, { r: cur.reg.bloch(2), color: WARM(), dash: true }], L('Alice\'s state and Bob\'s qubit before the correction', 'Стан Аліси і кубіт Боба до корекції', 'Alices Zustand und Bobs Qubit vor der Korrektur'));
-      tally.textContent = L('Round ', 'Раунд ', 'Runde ') + (round + 1) + L(' of ', ' з ', ' von ') + ROUNDS + L('. Score: ', '. Рахунок: ', '. Punkte: ') + score + '.';
+      sp.draw([{ r: cur.n, color: ACC() }, { r: cur.reg.bloch(2), color: WARM(), dash: true }], L('Alice\'s state and Bob\'s qubit before the correction', 'Стан Аліси і кубіт Боба до корекції', 'Alices Zustand und Bobs Qubit vor der Korrektur', 'État d’Alice et qubit de Bob avant la correction', 'Estado de Alice y cúbit de Bob antes de la corrección', 'حالة أليس وكيوبت بوب قبل التصحيح'));
+      tally.textContent = L('Round ', 'Раунд ', 'Runde ', 'Manche ', 'Ronda ', 'الجولة ') + (round + 1) + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + ROUNDS + L('. Score: ', '. Рахунок: ', '. Punkte: ', '. Score : ', '. Puntos: ', '. النقاط: ') + score + '.';
     }
     function pick(x, z) {
       if (cur.done) return; cur.done = true; round++;
       var r = correct(cur.reg, x, z), b = r.bloch(2), f = fidelity(b, cur.n), ok = f > 0.999;
       if (ok) score++;
       Array.prototype.forEach.call(choose.children, function (b) { b.disabled = true; });
-      sp.draw([{ r: cur.n, color: ACC() }, { r: b, color: WARM(), width: 4 }], L('Alice\'s state and Bob\'s qubit after the correction', 'Стан Аліси і кубіт Боба після корекції', 'Alices Zustand und Bobs Qubit nach der Korrektur'));
-      verdict.innerHTML = (ok ? '<b style="color:#3CC47C">' + L('Right.', 'Правильно.', 'Richtig.') + '</b> ' : '<b style="color:#EE443F">' + L('Wrong.', 'Неправильно.', 'Falsch.') + '</b> ') +
-        L('Fidelity with Alice\'s state: ', 'Точність відносно стану Аліси: ', 'Treue zu Alices Zustand: ') + f.toFixed(3) + L('. The right correction for bits ', '. Правильна корекція для бітів ', '. Die richtige Korrektur für die Bits ') + cur.m0 + ' ' + cur.m1 + L(' is ', ': ', ' ist ') +
-        ([L('Nothing', 'нічого', 'nichts'), 'X', 'Z', L('X then Z', 'X, потім Z', 'X, dann Z')][cur.m1 + 2 * cur.m0]) + L(': X if the bit of qubit 1 is 1, then Z if the bit of qubit 0 is 1.', '. X, якщо біт кубіта 1 дорівнює 1, потім Z, якщо біт кубіта 0 дорівнює 1.', ': X, wenn das Bit von Qubit 1 gleich 1 ist, dann Z, wenn das Bit von Qubit 0 gleich 1 ist.');
-      tally.textContent = round < ROUNDS ? L('Round ', 'Раунд ', 'Runde ') + round + L(' of ', ' з ', ' von ') + ROUNDS + L('. Score: ', '. Рахунок: ', '. Punkte: ') + score + '.' : L('Game over: ', 'Гру завершено: ', 'Spiel vorbei: ') + score + L(' of ', ' з ', ' von ') + ROUNDS + '.';
-      next.textContent = round < ROUNDS ? L('Next round', 'Наступний раунд', 'Nächste Runde') : L('Play again', 'Грати знову', 'Noch einmal spielen'); next.hidden = false;
+      sp.draw([{ r: cur.n, color: ACC() }, { r: b, color: WARM(), width: 4 }], L('Alice\'s state and Bob\'s qubit after the correction', 'Стан Аліси і кубіт Боба після корекції', 'Alices Zustand und Bobs Qubit nach der Korrektur', 'État d’Alice et qubit de Bob après la correction', 'Estado de Alice y cúbit de Bob después de la corrección', 'حالة أليس وكيوبت بوب بعد التصحيح'));
+      verdict.innerHTML = (ok ? '<b style="color:#3CC47C">' + L('Right.', 'Правильно.', 'Richtig.', 'Juste.', 'Correcto.', 'صحيح.') + '</b> ' : '<b style="color:#EE443F">' + L('Wrong.', 'Неправильно.', 'Falsch.', 'Faux.', 'Incorrecto.', 'خطأ.') + '</b> ') +
+        L('Fidelity with Alice\'s state: ', 'Точність відносно стану Аліси: ', 'Treue zu Alices Zustand: ', 'Fidélité à l’état d’Alice : ', 'Fidelidad con el estado de Alice: ', 'الدقة مقارنة بحالة أليس: ') + f.toFixed(3) + L('. The right correction for bits ', '. Правильна корекція для бітів ', '. Die richtige Korrektur für die Bits ', '. La bonne correction pour les bits ', '. La corrección correcta para los bits ', '. التصحيح الصحيح للبتّين ') + cur.m0 + ' ' + cur.m1 + L(' is ', ': ', ' ist ', ' est ', ' es ', ' هو ') +
+        ([L('Nothing', 'нічого', 'nichts', 'rien', 'nada', 'لا شيء'), 'X', 'Z', L('X then Z', 'X, потім Z', 'X, dann Z', 'X puis Z', 'X y luego Z', 'X ثم Z')][cur.m1 + 2 * cur.m0]) + L(': X if the bit of qubit 1 is 1, then Z if the bit of qubit 0 is 1.', '. X, якщо біт кубіта 1 дорівнює 1, потім Z, якщо біт кубіта 0 дорівнює 1.', ': X, wenn das Bit von Qubit 1 gleich 1 ist, dann Z, wenn das Bit von Qubit 0 gleich 1 ist.', ' : X si le bit du qubit 1 vaut 1, puis Z si le bit du qubit 0 vaut 1.', ': X si el bit del cúbit 1 es 1, luego Z si el bit del cúbit 0 es 1.', ': X إذا كان بت الكيوبت 1 يساوي 1، ثم Z إذا كان بت الكيوبت 0 يساوي 1.');
+      tally.textContent = round < ROUNDS ? L('Round ', 'Раунд ', 'Runde ', 'Manche ', 'Ronda ', 'الجولة ') + round + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + ROUNDS + L('. Score: ', '. Рахунок: ', '. Punkte: ', '. Score : ', '. Puntos: ', '. النقاط: ') + score + '.' : L('Game over: ', 'Гру завершено: ', 'Spiel vorbei: ', 'Partie terminée : ', 'Fin de la partida: ', 'انتهت اللعبة: ') + score + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + ROUNDS + '.';
+      next.textContent = round < ROUNDS ? L('Next round', 'Наступний раунд', 'Nächste Runde', 'Manche suivante', 'Siguiente ronda', 'الجولة التالية') : L('Play again', 'Грати знову', 'Noch einmal spielen', 'Rejouer', 'Jugar otra vez', 'العب مجددًا'); next.hidden = false;
     }
     next.addEventListener('click', start);
     document.addEventListener('edu-theme', function () { if (cur) start(); });
@@ -145,18 +145,18 @@
   }
 
   function word(pane) {
-    var p = el('p'); p.textContent = L('Alice teleports a word to Bob, one bit per qubit: 8 qubits a letter, each with its own Bell pair. Bob receives his qubits and Alice\'s two bits per qubit by phone. Without her bits he reads noise.', 'Аліса телепортує Бобові слово, по біту на кубіт: 8 кубітів на байт, кожен зі своєю парою Белла. Боб отримує свої кубіти і телефоном по два біти Аліси на кожен кубіт. Без її бітів він читає шум. Літери поза латиницею займають кілька байтів.', 'Alice teleportiert ein Wort zu Bob, ein Bit pro Qubit: 8 Qubits pro Buchstabe, jedes mit seinem eigenen Bell-Paar. Bob erhält seine Qubits und Alices zwei Bits pro Qubit per Telefon. Ohne ihre Bits liest er Rauschen.');
-    var row = el('div', 'row'), input = el('input'), go = button(L('Teleport', 'Телепортувати', 'Teleportieren'), 'primary'), lab = el('label', '');
-    input.type = 'text'; input.maxLength = 12; input.value = 'QUANTUM'; input.setAttribute('aria-label', L('Word', 'Слово', 'Wort'));
+    var p = el('p'); p.textContent = L('Alice teleports a word to Bob, one bit per qubit: 8 qubits a letter, each with its own Bell pair. Bob receives his qubits and Alice\'s two bits per qubit by phone. Without her bits he reads noise.', 'Аліса телепортує Бобові слово, по біту на кубіт: 8 кубітів на байт, кожен зі своєю парою Белла. Боб отримує свої кубіти і телефоном по два біти Аліси на кожен кубіт. Без її бітів він читає шум. Літери поза латиницею займають кілька байтів.', 'Alice teleportiert ein Wort zu Bob, ein Bit pro Qubit: 8 Qubits pro Buchstabe, jedes mit seinem eigenen Bell-Paar. Bob erhält seine Qubits und Alices zwei Bits pro Qubit per Telefon. Ohne ihre Bits liest er Rauschen.', 'Alice téléporte un mot à Bob, un bit par qubit : 8 qubits par lettre, chacun avec sa propre paire de Bell. Bob reçoit ses qubits et, par téléphone, les deux bits d’Alice pour chaque qubit. Sans ses bits, il lit du bruit.', 'Alice teletransporta una palabra a Bob, un bit por cúbit: 8 cúbits por letra, cada uno con su propio par de Bell. Bob recibe sus cúbits y, por teléfono, los dos bits de Alice por cúbit. Sin sus bits, lee ruido.', 'تنقل أليس كلمة إلى بوب آنيًا، بتًا لكل كيوبت: 8 كيوبتات للحرف، لكل منها زوج بِل خاص. يتلقى بوب كيوبتاته وبتّي أليس لكل كيوبت عبر الهاتف. من دون بتّاتها يقرأ ضجيجًا.');
+    var row = el('div', 'row'), input = el('input'), go = button(L('Teleport', 'Телепортувати', 'Teleportieren', 'Téléporter', 'Teletransportar', 'انقل آنيًا'), 'primary'), lab = el('label', '');
+    input.type = 'text'; input.maxLength = 12; input.value = 'QUANTUM'; input.setAttribute('aria-label', L('Word', 'Слово', 'Wort', 'Mot', 'Palabra', 'الكلمة'));
     input.style.cssText = 'background:var(--code-bg);color:var(--fg);border:1px solid var(--card-border);border-radius:6px;padding:6px 10px;font:inherit;width:180px';
-    var cut = el('input'); cut.type = 'checkbox'; lab.appendChild(cut); lab.appendChild(document.createTextNode(L(' The phone line is cut (Bob gets no bits)', ' Телефонну лінію перерізано (Боб не отримує бітів)', ' Die Telefonleitung ist gekappt (Bob bekommt keine Bits)')));
+    var cut = el('input'); cut.type = 'checkbox'; lab.appendChild(cut); lab.appendChild(document.createTextNode(L(' The phone line is cut (Bob gets no bits)', ' Телефонну лінію перерізано (Боб не отримує бітів)', ' Die Telefonleitung ist gekappt (Bob bekommt keine Bits)', ' La ligne téléphonique est coupée (Bob ne reçoit aucun bit)', ' La línea telefónica está cortada (Bob no recibe bits)', ' خط الهاتف مقطوع (لا يتلقى بوب أي بتات)')));
     row.appendChild(input); row.appendChild(go); row.appendChild(lab);
     var out = el('div'), stats = el('p', 'note');
     pane.appendChild(p); pane.appendChild(row); pane.appendChild(out); pane.appendChild(stats);
     function send() {
       var text = input.value || ' ', bytes = Array.from(new TextEncoder().encode(text)).slice(0, 12), got = [], radio = 0, wrong = 0;
       var table = el('table', 'data'), head = el('tr');
-      L(['Letter', 'Bits sent', 'Alice\'s phone bits', 'Bob reads', 'Letter'], ['Байт', 'Надіслані біти', 'Біти Аліси телефоном', 'Боб читає', 'Символ'], ['Zeichen', 'Gesendete Bits', 'Alices Telefonbits', 'Bob liest', 'Zeichen']).forEach(function (h) { head.appendChild(el('th', '', h)); });
+      L(['Letter', 'Bits sent', 'Alice\'s phone bits', 'Bob reads', 'Letter'], ['Байт', 'Надіслані біти', 'Біти Аліси телефоном', 'Боб читає', 'Символ'], ['Zeichen', 'Gesendete Bits', 'Alices Telefonbits', 'Bob liest', 'Zeichen'], ['Caractère', 'Bits envoyés', 'Bits d’Alice au téléphone', 'Bob lit', 'Caractère'], ['Carácter', 'Bits enviados', 'Bits de Alice por teléfono', 'Bob lee', 'Carácter'], ['الحرف', 'البتات المرسلة', 'بتات أليس عبر الهاتف', 'ما يقرؤه بوب', 'الحرف']).forEach(function (h) { head.appendChild(el('th', '', h)); });
       table.appendChild(head);
       bytes.forEach(function (byte) {
         var sent = '', phone = [], read = '', value = 0;
@@ -182,7 +182,7 @@
         ' бітів повідомлення. Телепортація не швидша за телефон: вона переносить квантові стани, і для кожного мають пройти два класичні біти.',
         (cut.checked ? 'Ohne Alices Bits ist etwa die Hälfte von Bobs Bits falsch: ' : 'Mit Alices Bits kommt jedes Bit an: ') +
         wrong + ' von ' + bytes.length * 8 + ' Bits falsch. Verbrauchte Telefonbits: ' + (cut.checked ? 0 : radio) + ' für ' + bytes.length * 8 +
-        ' Bits Nachricht. Teleportation schlägt das Telefon nicht: Sie bewegt Quantenzustände, und für jeden müssen zwei klassische Bits reisen.');
+        ' Bits Nachricht. Teleportation schlägt das Telefon nicht: Sie bewegt Quantenzustände, und für jeden müssen zwei klassische Bits reisen.', (cut.checked ? 'Sans les bits d’Alice, environ la moitié des bits de Bob sont faux : ' : 'Avec les bits d’Alice, chaque bit arrive : ') + wrong + ' bits faux sur ' + bytes.length * 8 + '. Bits téléphonés : ' + (cut.checked ? 0 : radio) + ' pour ' + bytes.length * 8 + ' bits de message. La téléportation ne bat pas le téléphone : elle déplace des états quantiques, et deux bits classiques doivent voyager pour chacun.', (cut.checked ? 'Sin los bits de Alice, alrededor de la mitad de los bits de Bob son erróneos: ' : 'Con los bits de Alice llega cada bit: ') + wrong + ' de ' + bytes.length * 8 + ' bits erróneos. Bits telefónicos usados: ' + (cut.checked ? 0 : radio) + ' para ' + bytes.length * 8 + ' bits de mensaje. La teletransportación no le gana al teléfono: mueve estados cuánticos, y por cada uno deben viajar dos bits clásicos.', (cut.checked ? 'من دون بتات أليس يكون نحو نصف بتات بوب خاطئًا: ' : 'مع بتات أليس يصل كل بت: ') + wrong + ' من ' + bytes.length * 8 + ' بتًا خاطئة. بتات الهاتف المستخدمة: ' + (cut.checked ? 0 : radio) + ' مقابل ' + bytes.length * 8 + ' بتًا من الرسالة. النقل الآني لا يتفوق على الهاتف: إنه ينقل حالات كمومية، ولكل منها يجب أن يسافر بتّان كلاسيكيان.');
     }
     go.addEventListener('click', send);
     send();
@@ -193,10 +193,10 @@
     p.innerHTML = L('Bob\'s lock opens for one quantum state only. He does not tell you the state; he tells you how close you came. ' +
       'Set the angles of your qubit and teleport it. Bob corrects it, measures 300 copies in each of the X, Y and Z bases, estimates its Bloch vector and opens the lock if the fidelity is above 0.97.',
       'Замок Боба відкривається лише для одного квантового стану. Він не каже вам цей стан, а каже, наскільки близько ви підійшли. ' +
-      'Задайте кути свого кубіта й телепортуйте його. Боб виправляє його, вимірює по 300 копій у базисах X, Y і Z, оцінює вектор Блоха і відкриває замок, якщо точність вища за 0.97.', 'Bobs Schloss öffnet sich nur für einen einzigen Quantenzustand. Er verrät dir den Zustand nicht; er sagt dir, wie nah du ihm gekommen bist. ' + 'Stelle die Winkel deines Qubits ein und teleportiere es. Bob korrigiert es, misst je 300 Kopien in der X-, Y- und Z-Basis, schätzt seinen Bloch-Vektor und öffnet das Schloss, wenn die Treue über 0,97 liegt.');
+      'Задайте кути свого кубіта й телепортуйте його. Боб виправляє його, вимірює по 300 копій у базисах X, Y і Z, оцінює вектор Блоха і відкриває замок, якщо точність вища за 0.97.', 'Bobs Schloss öffnet sich nur für einen einzigen Quantenzustand. Er verrät dir den Zustand nicht; er sagt dir, wie nah du ihm gekommen bist. ' + 'Stelle die Winkel deines Qubits ein und teleportiere es. Bob korrigiert es, misst je 300 Kopien in der X-, Y- und Z-Basis, schätzt seinen Bloch-Vektor und öffnet das Schloss, wenn die Treue über 0,97 liegt.', 'La serrure de Bob ne s’ouvre que pour un seul état quantique. Il ne vous dit pas lequel ; il vous dit à quel point vous en êtes proche. ' + 'Réglez les angles de votre qubit et téléportez-le. Bob le corrige, mesure 300 copies dans chacune des bases X, Y et Z, estime son vecteur de Bloch et ouvre la serrure si la fidélité dépasse 0,97.', 'La cerradura de Bob solo se abre para un estado cuántico. No te dice cuál; te dice cuánto te has acercado. ' + 'Ajusta los ángulos de tu cúbit y teletranspórtalo. Bob lo corrige, mide 300 copias en cada una de las bases X, Y y Z, estima su vector de Bloch y abre la cerradura si la fidelidad supera 0,97.', 'لا ينفتح قفل بوب إلا لحالة كمومية واحدة. لا يخبرك بها، بل يخبرك بمدى اقترابك منها. ' + 'اضبط زاويتي كيوبتك وانقله آنيًا. يصحّحه بوب، ويقيس 300 نسخة في كل من الأساسات X وY وZ، ويقدّر متجه بلوخ الخاص به، ويفتح القفل إذا تجاوزت الدقة 0.97.');
     var grid = el('div', 'game__grid'), sp = sphere(220), side = el('div'), secret;
-    var t = slider(L('θ (from |0⟩)', 'θ (від |0⟩)', 'θ (von |0⟩ aus)'), 0, 180, 90), f = slider(L('φ (around z)', 'φ (навколо z)', 'φ (um z)'), 0, 359, 0);
-    var go = button(L('Teleport to Bob', 'Телепортувати Бобові', 'Zu Bob teleportieren'), 'primary'), out = el('p'), tries = 0, reset = button(L('New lock', 'Новий замок', 'Neues Schloss'));
+    var t = slider(L('θ (from |0⟩)', 'θ (від |0⟩)', 'θ (von |0⟩ aus)', 'θ (depuis |0⟩)', 'θ (desde |0⟩)', 'θ (من |0⟩)'), 0, 180, 90), f = slider(L('φ (around z)', 'φ (навколо z)', 'φ (um z)', 'φ (autour de z)', 'φ (alrededor de z)', 'φ (حول z)'), 0, 359, 0);
+    var go = button(L('Teleport to Bob', 'Телепортувати Бобові', 'Zu Bob teleportieren', 'Téléporter vers Bob', 'Teletransportar a Bob', 'انقل إلى بوب'), 'primary'), out = el('p'), tries = 0, reset = button(L('New lock', 'Новий замок', 'Neues Schloss', 'Nouvelle serrure', 'Nueva cerradura', 'قفل جديد'));
     side.appendChild(t.row); side.appendChild(f.row);
     var r2 = el('div', 'row'); r2.appendChild(go); r2.appendChild(reset); side.appendChild(r2); side.appendChild(out);
     grid.appendChild(sp.canvas); grid.appendChild(side);
@@ -212,11 +212,11 @@
     function draw(est) {
       var v = [{ r: mine(), color: ACC() }];
       if (est) v.push({ r: est, color: WARM(), dash: true });
-      sp.draw(v, L('Your state', 'Ваш стан', 'Dein Zustand') + (est ? L(' and Bob\'s estimate', ' і оцінка Боба', ' und Bobs Schätzung') : ''));
+      sp.draw(v, L('Your state', 'Ваш стан', 'Dein Zustand', 'Votre état', 'Tu estado', 'حالتك') + (est ? L(' and Bob\'s estimate', ' і оцінка Боба', ' und Bobs Schätzung', ' et l’estimation de Bob', ' y la estimación de Bob', ' وتقدير بوب') : ''));
     }
     function newLock() {
       secret = target(Math.acos(2 * Math.random() - 1), 2 * Math.PI * Math.random()); tries = 0;
-      out.textContent = L('A new lock. Tries: 0.', 'Новий замок. Спроб: 0.', 'Ein neues Schloss. Versuche: 0.'); draw();
+      out.textContent = L('A new lock. Tries: 0.', 'Новий замок. Спроб: 0.', 'Ein neues Schloss. Versuche: 0.', 'Une nouvelle serrure. Essais : 0.', 'Una cerradura nueva. Intentos: 0.', 'قفل جديد. المحاولات: 0.'); draw();
     }
     go.addEventListener('click', function () {
       var est = [0, 0, 0], N = 300;
@@ -234,9 +234,9 @@
       var len = Math.hypot(est[0], est[1], est[2]) || 1, unit = est.map(function (x) { return x / len; });
       var F = fidelity(unit, secret), open = F > 0.97;
       draw(est);
-      out.innerHTML = (open ? '<b style="color:#3CC47C">' + L('The lock opens.', 'Замок відкрито.', 'Das Schloss öffnet sich.') + '</b> ' : '<b>' + L('Still locked.', 'Досі зачинено.', 'Noch verschlossen.') + '</b> ') +
-        L('Bob\'s estimate of your state: ', 'Оцінка Боба для вашого стану: ', 'Bobs Schätzung deines Zustands: ') + fmt(est) + L('. Fidelity with his key: ', '. Точність відносно його ключа: ', '. Treue zu seinem Schlüssel: ') + F.toFixed(3) + L('. Tries: ', '. Спроб: ', '. Versuche: ') + tries + '.' +
-        (open ? '' : L(' Each try costs 900 teleportations: a state cannot be read from one copy.', ' Кожна спроба коштує 900 телепортацій: стан не можна прочитати з однієї копії.', ' Jeder Versuch kostet 900 Teleportationen: Ein Zustand lässt sich nicht aus einer Kopie auslesen.'));
+      out.innerHTML = (open ? '<b style="color:#3CC47C">' + L('The lock opens.', 'Замок відкрито.', 'Das Schloss öffnet sich.', 'La serrure s’ouvre.', 'La cerradura se abre.', 'انفتح القفل.') + '</b> ' : '<b>' + L('Still locked.', 'Досі зачинено.', 'Noch verschlossen.', 'Toujours fermée.', 'Sigue cerrada.', 'لا يزال مقفلًا.') + '</b> ') +
+        L('Bob\'s estimate of your state: ', 'Оцінка Боба для вашого стану: ', 'Bobs Schätzung deines Zustands: ', 'Estimation de votre état par Bob : ', 'Estimación de Bob de tu estado: ', 'تقدير بوب لحالتك: ') + fmt(est) + L('. Fidelity with his key: ', '. Точність відносно його ключа: ', '. Treue zu seinem Schlüssel: ', '. Fidélité à sa clé : ', '. Fidelidad con su llave: ', '. الدقة مقارنة بمفتاحه: ') + F.toFixed(3) + L('. Tries: ', '. Спроб: ', '. Versuche: ', '. Essais : ', '. Intentos: ', '. المحاولات: ') + tries + '.' +
+        (open ? '' : L(' Each try costs 900 teleportations: a state cannot be read from one copy.', ' Кожна спроба коштує 900 телепортацій: стан не можна прочитати з однієї копії.', ' Jeder Versuch kostet 900 Teleportationen: Ein Zustand lässt sich nicht aus einer Kopie auslesen.', ' Chaque essai coûte 900 téléportations : un état ne peut pas se lire sur une seule copie.', ' Cada intento cuesta 900 teletransportaciones: un estado no se puede leer de una sola copia.', ' كل محاولة تكلّف 900 عملية نقل آني: لا يمكن قراءة حالة من نسخة واحدة.'));
     });
     reset.addEventListener('click', newLock);
     newLock();
@@ -245,13 +245,13 @@
   /* ---------- Quantum die ---------- */
   document.querySelectorAll('.game-die').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', L('Quantum die', 'Квантовий кубик', 'Quantenwürfel')));
+    box.appendChild(el('div', 'widget__title', L('Quantum die', 'Квантовий кубик', 'Quantenwürfel', 'Dé quantique', 'Dado cuántico', 'نرد كمومي')));
     var grid = el('div', 'game__grid'), face = el('canvas'), side = el('div'), g = Q.canvas2d(face, 180, 180);
     face.style.width = face.style.height = '180px'; face.setAttribute('role', 'img');
-    var roll = button(L('Roll', 'Кинути', 'Würfeln'), 'primary'), circ = el('div', 'circ-wrap'), out = el('p'), hist = el('div', 'bars'), counts = [0, 0, 0, 0, 0, 0], rolls = 0;
+    var roll = button(L('Roll', 'Кинути', 'Würfeln', 'Lancer', 'Tirar', 'ارمِ'), 'primary'), circ = el('div', 'circ-wrap'), out = el('p'), hist = el('div', 'bars'), counts = [0, 0, 0, 0, 0, 0], rolls = 0;
     side.appendChild(roll); side.appendChild(out); side.appendChild(hist);
     grid.appendChild(face); grid.appendChild(side);
-    box.appendChild(grid); box.appendChild(el('p', 'note', L('The circuit of one roll: three qubits in superposition, teleported to the other player, who measures them.', 'Схема одного кидка: три кубіти в суперпозиції, телепортовані іншому гравцеві, який їх вимірює.', 'Der Schaltkreis eines Wurfs: drei Qubits in Überlagerung, zum anderen Spieler teleportiert, der sie misst.'))); box.appendChild(circ);
+    box.appendChild(grid); box.appendChild(el('p', 'note', L('The circuit of one roll: three qubits in superposition, teleported to the other player, who measures them.', 'Схема одного кидка: три кубіти в суперпозиції, телепортовані іншому гравцеві, який їх вимірює.', 'Der Schaltkreis eines Wurfs: drei Qubits in Überlagerung, zum anderen Spieler teleportiert, der sie misst.', 'Le circuit d’un lancer : trois qubits en superposition, téléportés à l’autre joueur, qui les mesure.', 'El circuito de una tirada: tres cúbits en superposición, teletransportados al otro jugador, que los mide.', 'دارة رمية واحدة: ثلاثة كيوبتات في تراكب، تُنقل آنيًا إلى اللاعب الآخر الذي يقيسها.'))); box.appendChild(circ);
     circ.appendChild(Q.diagram(Q.parse('h 0-2; h 3; cx 3 6; h 4; cx 4 7; h 5; cx 5 8; cx 0 3; cx 1 4; cx 2 5; h 0-2; cx 3 6; cx 4 7; cx 5 8; cz 0 6; cz 1 7; cz 2 8')));
     var PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] };
     function drawFace(n, blur) {
@@ -262,7 +262,7 @@
       g.globalAlpha = blur ? 0.35 : 1; g.fillStyle = Q.css('--fg');
       PIPS[n].forEach(function (p) { g.beginPath(); g.arc(50 + p[0] * 40, 50 + p[1] * 40, 11, 0, 2 * Math.PI); g.fill(); });
       g.globalAlpha = 1;
-      face.setAttribute('aria-label', L('Die showing ', 'На кубику ', 'Würfel zeigt ') + n);
+      face.setAttribute('aria-label', L('Die showing ', 'На кубику ', 'Würfel zeigt ', 'Le dé montre ', 'El dado muestra ', 'النرد يُظهر ') + n);
     }
     function one() {
       /* three qubits in superposition; a result of 6 or 7 is rolled again, so each face has probability 1/6 */
@@ -286,7 +286,7 @@
       var spin = setInterval(function () {
         drawFace(1 + Math.floor(Math.random() * 6), true);
         if (++k > 10) { clearInterval(spin); drawFace(n); counts[n - 1]++; rolls++; bars(); roll.disabled = false;
-          out.textContent = L('You rolled ' + n + '. Rolls: ' + rolls + '. Each face should come up about 1 time in 6: the thin line.', 'Випало ' + n + '. Кидків: ' + rolls + '. Кожна грань має випадати приблизно 1 раз із 6: тонка лінія.', 'Du hast eine ' + n + ' gewürfelt. Würfe: ' + rolls + '. Jede Seite sollte etwa einmal in 6 Würfen kommen: die dünne Linie.'); }
+          out.textContent = L('You rolled ' + n + '. Rolls: ' + rolls + '. Each face should come up about 1 time in 6: the thin line.', 'Випало ' + n + '. Кидків: ' + rolls + '. Кожна грань має випадати приблизно 1 раз із 6: тонка лінія.', 'Du hast eine ' + n + ' gewürfelt. Würfe: ' + rolls + '. Jede Seite sollte etwa einmal in 6 Würfen kommen: die dünne Linie.', 'Vous avez fait ' + n + '. Lancers : ' + rolls + '. Chaque face devrait sortir environ 1 fois sur 6 : le trait fin.', 'Has sacado un ' + n + '. Tiradas: ' + rolls + '. Cada cara debería salir alrededor de 1 vez de cada 6: la línea fina.', 'رميت ' + n + '. الرميات: ' + rolls + '. ينبغي أن يظهر كل وجه نحو مرة من كل 6: الخط الرفيع.'); }
       }, 60);
     });
     drawFace(0); bars();
@@ -295,12 +295,12 @@
   /* ---------- CHSH game ---------- */
   document.querySelectorAll('.game-chsh').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', L('The CHSH game', 'Гра CHSH', 'Das CHSH-Spiel')));
+    box.appendChild(el('div', 'widget__title', L('The CHSH game', 'Гра CHSH', 'Das CHSH-Spiel', 'Le jeu CHSH', 'El juego CHSH', 'لعبة CHSH')));
     var p = el('p'); p.innerHTML = L('Each round the referee gives Alice a random bit x and Bob a random bit y. Without talking, Alice answers a and Bob answers b. ' +
       'They win if <b>a ⊕ b = x · y</b>: their answers must differ only when both questions were 1.',
       'У кожному раунді суддя дає Алісі випадковий біт x, а Бобові випадковий біт y. Не перемовляючись, Аліса відповідає a, а Боб відповідає b. ' +
-      'Вони виграють, якщо <b>a ⊕ b = x · y</b>: їхні відповіді мають різнитися лише тоді, коли обидва запитання дорівнювали 1.', 'In jeder Runde gibt der Schiedsrichter Alice ein zufälliges Bit x und Bob ein zufälliges Bit y. Ohne miteinander zu reden, antwortet Alice a und Bob b. ' + 'Sie gewinnen, wenn <b>a ⊕ b = x · y</b>: Ihre Antworten dürfen sich nur unterscheiden, wenn beide Fragen 1 waren.');
-    var row = el('div', 'row'), cl = button(L('Play 1000 rounds: best classical strategy', 'Зіграти 1000 раундів: найкраща класична стратегія', '1000 Runden spielen: beste klassische Strategie')), qu = button(L('Play 1000 rounds: shared Bell pair', 'Зіграти 1000 раундів: спільна пара Белла', '1000 Runden spielen: gemeinsames Bell-Paar'), 'primary');
+      'Вони виграють, якщо <b>a ⊕ b = x · y</b>: їхні відповіді мають різнитися лише тоді, коли обидва запитання дорівнювали 1.', 'In jeder Runde gibt der Schiedsrichter Alice ein zufälliges Bit x und Bob ein zufälliges Bit y. Ohne miteinander zu reden, antwortet Alice a und Bob b. ' + 'Sie gewinnen, wenn <b>a ⊕ b = x · y</b>: Ihre Antworten dürfen sich nur unterscheiden, wenn beide Fragen 1 waren.', 'À chaque manche, l’arbitre donne à Alice un bit aléatoire x et à Bob un bit aléatoire y. Sans se parler, Alice répond a et Bob répond b. ' + 'Ils gagnent si <b>a ⊕ b = x · y</b> : leurs réponses ne doivent différer que si les deux questions valaient 1.', 'En cada ronda, el árbitro da a Alice un bit aleatorio x y a Bob un bit aleatorio y. Sin hablar entre sí, Alice responde a y Bob responde b. ' + 'Ganan si <b>a ⊕ b = x · y</b>: sus respuestas solo deben diferir cuando ambas preguntas fueron 1.', 'في كل جولة يعطي الحَكَم أليس بتًا عشوائيًا x وبوب بتًا عشوائيًا y. دون أن يتحدثا، تجيب أليس بـ a ويجيب بوب بـ b. ' + 'يفوزان إذا كان <b>a ⊕ b = x · y</b>: يجب ألا تختلف إجابتاهما إلا عندما يكون السؤالان كلاهما 1.');
+    var row = el('div', 'row'), cl = button(L('Play 1000 rounds: best classical strategy', 'Зіграти 1000 раундів: найкраща класична стратегія', '1000 Runden spielen: beste klassische Strategie', 'Jouer 1000 manches : meilleure stratégie classique', 'Jugar 1000 rondas: mejor estrategia clásica', 'العب 1000 جولة: أفضل استراتيجية كلاسيكية')), qu = button(L('Play 1000 rounds: shared Bell pair', 'Зіграти 1000 раундів: спільна пара Белла', '1000 Runden spielen: gemeinsames Bell-Paar', 'Jouer 1000 manches : paire de Bell partagée', 'Jugar 1000 rondas: par de Bell compartido', 'العب 1000 جولة: زوج بِل مشترك'), 'primary');
     row.appendChild(cl); row.appendChild(qu);
     var out = el('div', 'bars'), note = el('p', 'note'), res = { c: null, q: null };
     box.appendChild(p); box.appendChild(row); box.appendChild(out); box.appendChild(note);
@@ -321,14 +321,14 @@
     }
     function show() {
       out.textContent = '';
-      [[L('Classical', 'Класична', 'Klassisch'), res.c, 0.75], [L('Quantum', 'Квантова', 'Quanten'), res.q, Math.cos(Math.PI / 8) * Math.cos(Math.PI / 8)]].forEach(function (s) {
+      [[L('Classical', 'Класична', 'Klassisch', 'Classique', 'Clásico', 'كلاسيكي'), res.c, 0.75], [L('Quantum', 'Квантова', 'Quanten', 'Quantique', 'Cuántico', 'كمومي'), res.q, Math.cos(Math.PI / 8) * Math.cos(Math.PI / 8)]].forEach(function (s) {
         var bar = el('div', 'bar'), track = el('div', 'bar__track'), fill = el('div', 'bar__fill'), ex = el('div', 'bar__exact');
         fill.style.width = s[1] === null ? '0' : (100 * s[1]) + '%'; ex.style.left = 'calc(' + (100 * s[2]) + '% - 1px)';
         track.appendChild(fill); track.appendChild(ex); bar.appendChild(el('span', '', s[0])); bar.appendChild(track);
-        bar.appendChild(el('span', '', s[1] === null ? L('not played', 'не зіграно', 'nicht gespielt') : (100 * s[1]).toFixed(1) + L('% won', '% виграно', ' % gewonnen')));
+        bar.appendChild(el('span', '', s[1] === null ? L('not played', 'не зіграно', 'nicht gespielt', 'pas joué', 'sin jugar', 'لم تُلعب') : (100 * s[1]).toFixed(1) + L('% won', '% виграно', ' % gewonnen', ' % gagnées', ' % ganadas', '% فوز')));
         out.appendChild(bar);
       });
-      note.textContent = L('Thin lines: 75%, the best any classical strategy can do on average, and cos²(π/8) ≈ 85.4%, the quantum limit (Tsirelson\'s bound). With 1000 rounds the result varies by about ±1.3%.', 'Тонкі лінії: 75% — найкраще, що в середньому дає будь-яка класична стратегія, і cos²(π/8) ≈ 85.4% — квантова межа (межа Цирельсона). На 1000 раундах результат коливається приблизно на ±1.3%.', 'Dünne Linien: 75 %, das Beste, was eine klassische Strategie im Mittel schafft, und cos²(π/8) ≈ 85,4 %, die Quantengrenze (Tsirelson-Schranke). Bei 1000 Runden schwankt das Ergebnis um etwa ±1,3 %.');
+      note.textContent = L('Thin lines: 75%, the best any classical strategy can do on average, and cos²(π/8) ≈ 85.4%, the quantum limit (Tsirelson\'s bound). With 1000 rounds the result varies by about ±1.3%.', 'Тонкі лінії: 75% — найкраще, що в середньому дає будь-яка класична стратегія, і cos²(π/8) ≈ 85.4% — квантова межа (межа Цирельсона). На 1000 раундах результат коливається приблизно на ±1.3%.', 'Dünne Linien: 75 %, das Beste, was eine klassische Strategie im Mittel schafft, und cos²(π/8) ≈ 85,4 %, die Quantengrenze (Tsirelson-Schranke). Bei 1000 Runden schwankt das Ergebnis um etwa ±1,3 %.', 'Traits fins : 75 %, le mieux qu’une stratégie classique puisse faire en moyenne, et cos²(π/8) ≈ 85,4 %, la limite quantique (borne de Tsirelson). Sur 1000 manches, le résultat varie d’environ ±1,3 %.', 'Líneas finas: 75 %, lo mejor que puede lograr de media cualquier estrategia clásica, y cos²(π/8) ≈ 85,4 %, el límite cuántico (cota de Tsirelson). Con 1000 rondas, el resultado varía en torno a ±1,3 %.', 'الخطوط الرفيعة: 75%، أفضل ما يمكن لأي استراتيجية كلاسيكية تحقيقه في المتوسط، وcos²(π/8) ≈ 85.4%، الحد الكمومي (حد تسيرلسون). مع 1000 جولة يتفاوت الناتج بنحو ±1.3%.');
     }
     cl.addEventListener('click', function () { play(false); });
     qu.addEventListener('click', function () { play(true); });

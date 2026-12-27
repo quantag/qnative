@@ -1,0 +1,43 @@
+title: Trois expériences
+lead: La mécanique quantique n’a pas été inventée sur le papier. Trois expériences simples montrent ce que toute théorie de la nature doit expliquer, et chacune d’elles est un qubit déguisé.
+
+<h2>1. Les deux fentes</h2>
+<p>Envoyez de la lumière, ou des électrons, sur un mur percé de deux fentes étroites et notez où ils arrivent sur un écran derrière. Avec une seule fente ouverte, on obtient une tache régulière. Avec les deux, on obtient des franges claires et sombres : une figure d’interférence, comme avec des vagues sur l’eau.</p>
+{{fig:two-slits|Les ondes issues des deux fentes se rencontrent sur l’écran. Là où elles arrivent en phase, beaucoup de particules arrivent. Là où elles arrivent en opposition, aucune.}}
+<p>Rendez maintenant la source si faible qu’une seule particule est en vol à la fois. Chaque particule arrive comme un point unique, à un endroit que personne ne peut prédire. Pourtant, après des milliers de points, les franges sont de nouveau là. Et il existe des endroits où les particules arrivent avec l’une ou l’autre fente ouverte seule, et n’arrivent <b>pas</b> avec les deux ouvertes.</p>
+<p>Ouvrir une deuxième porte a rendu certaines destinations impossibles. Des probabilités ne peuvent pas faire cela, elles ne font que s’additionner. Ce qui s’additionne à leur place peut être négatif : ce sont les <a href="complex-numbers.html">amplitudes</a> des deux chemins. Si l’on ajoute un détecteur qui indique par quelle fente chaque particule est passée, les franges disparaissent.</p>
+<div class="card"><b>Ce qu’elle enseigne.</b> Chaque chemin a une amplitude. Les amplitudes de chemins qu’on ne peut pas distinguer s’additionnent, et la probabilité est le carré du module de la somme.</div>
+
+<h2>2. Stern et Gerlach</h2>
+<p>En 1922, Otto Stern et Walther Gerlach ont envoyé un faisceau d’atomes d’argent à travers un aimant dont le champ était plus fort à l’un des pôles. Chaque atome est un minuscule aimant, et un tel champ le pousse vers le haut ou vers le bas selon son orientation. Des aimants orientés au hasard auraient dû s’étaler en une traînée. Le faisceau s’est séparé en exactement <b>deux</b> taches.</p>
+<p>La propriété mesurée, le spin de l’électron externe de l’atome selon l’axe vertical, n’a que deux valeurs possibles. Appelons-les haut et bas, ou 0 et 1.</p>
+<p>L’expérience devient plus étrange en série. Gardez seulement les atomes « haut » et envoyez-les dans un second aimant identique : tous vont vers le haut. Tournez plutôt le second aimant sur le côté : la moitié va à gauche et la moitié à droite. Prenez ceux de « gauche » et mesurez de nouveau verticalement : moitié haut, moitié bas. Le premier résultat a été oublié.</p>
+{{fig:stern-gerlach|Des atomes sortis « haut » sont mesurés de côté, puis de nouveau verticalement. Le dernier aimant donne haut et bas chacun la moitié du temps.}}
+<div class="card"><b>Ce qu’elle enseigne.</b> Une mesure a un ensemble discret de résultats. Mesurer selon un axe détruit ce qu’on savait selon un autre.</div>
+<p>Dans la langue de ce cours : l’aimant vertical mesure Z, celui sur le côté mesure X, et « haut » est |0⟩. Voici la séquence, où la porte H avant une mesure la transforme en mesure selon x :</p>
+<div class="qsim" data-circuit="h 0" data-title="Exécuter ici : un atome « haut » mesuré de côté"></div>
+
+<h2>3. Trois polariseurs</h2>
+<p>Celle-ci se fait à la maison avec trois paires de lunettes de soleil polarisantes, ou avec les films d’un vieil écran. Un polariseur laisse passer la lumière qui vibre selon son axe. Placez-en deux à la suite, axes croisés à 90° : aucune lumière ne passe.</p>
+<p>Glissez maintenant un troisième polariseur <b>entre</b> eux, à 45°. La lumière passe de nouveau. Ajouter un obstacle a rendu la paire plus transparente.</p>
+{{fig:polarizers|Lumière non polarisée à travers trois polariseurs idéaux. Chacun après le premier laisse passer la moitié de ce qui lui arrive.}}
+<p>Le filtre du milieu ne fait pas qu’enlever de la lumière. Un photon qui le traverse est maintenant polarisé à 45°, ce qui est une superposition égale d’horizontal et de vertical, et il a donc une chance sur deux au dernier filtre. Pour des filtres idéaux et une lumière non polarisée, les fractions sont ½ après le premier, ¼ après le deuxième, ⅛ après le troisième, contre zéro sans celui du milieu.</p>
+<div class="card"><b>Ce qu’elle enseigne.</b> Un état bien défini dans une base est une superposition dans une autre. Une mesure laisse le système dans l’état qu’elle a trouvé.</div>
+
+<h2>Les trois mêmes règles</h2>
+<p>Les trois expériences découlent des règles des leçons suivantes :</p>
+<ul>
+  <li>l’état d’un système est un vecteur d’amplitudes (<a href="superposition.html">états et superposition</a>) ;</li>
+  <li>une mesure donne l’un d’un ensemble discret de résultats, avec des probabilités données par les carrés des amplitudes, et change l’état (<a href="measurement.html">la mesure</a>) ;</li>
+  <li>entre les mesures, l’état change de façon continue et réversible (<a href="evolution.html">l’évolution</a>).</li>
+</ul>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Deux chemins mènent à un point de l’écran avec les amplitudes 1/2 et −1/2. Quelle est la probabilité d’y arriver avec un seul chemin ouvert, et avec les deux ?
+    <details class="answer"><summary>Réponse</summary>Un chemin : |1/2|² = 1/4. Les deux : |1/2 − 1/2|² = 0. C’est une frange sombre.</details></li>
+  <li>Un atome est sorti « haut » d’un aimant vertical, puis « gauche » d’un aimant sur le côté. Que montrera un troisième aimant, vertical ?
+    <details class="answer"><summary>Réponse</summary>Haut ou bas, avec une probabilité de 1/2 chacun.</details></li>
+  <li>Le polariseur du milieu est tourné à 0°, parallèle au premier. Quelle part de la lumière traverse les trois ?
+    <details class="answer"><summary>Réponse</summary>Aucune : celui du milieu ne change rien, et le dernier reste croisé avec la lumière qui lui parvient.</details></li>
+</ol>

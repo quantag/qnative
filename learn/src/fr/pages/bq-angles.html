@@ -1,0 +1,100 @@
+title: Angles et phases
+lead: H place un qubit à mi-chemin entre 0 et 1. Les rotations le placent n’importe où sur la sphère de Bloch : plus près de 0, plus près de 1, ou autour de l’équateur, où la différence ne se voit qu’à travers l’interférence.
+
+<h2 id="ry-turning-the-arrow">RY : tourner la flèche</h2>
+<p><code>RY 0, 60</code> tourne la flèche du qubit 0 de 60 degrés, du pôle nord vers le pôle sud. Plus elle tourne, plus il est probable qu’une mesure donne 1 :</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C
+60 RUN 1000 TIMES</pre>
+<p>Environ un quart des shots donnent 1. La règle : après une rotation d’un angle θ, la probabilité de 1 est sin²(θ/2). Pour 60 degrés, cela fait sin²(30°) = 0,25. Quelques valeurs à retenir :</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Angle</th>
+<th>0</th>
+<th>60</th>
+<th>90</th>
+<th>120</th>
+<th>180</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(1)</td>
+<td>0</td>
+<td>0,25</td>
+<td>0,5</td>
+<td>0,75</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>RY 0, 180 revient à X : la flèche est la tête en bas. En BASIQ, les angles sont toujours en degrés et peuvent être négatifs : <code>RY 0, -60</code> tourne en arrière.</p>
+<h2 id="a-loop-over-angles">Une boucle sur les angles</h2>
+<p>Une boucle peut essayer de nombreux angles. <code>SIN</code> calcule la valeur attendue, et le programme confronte ainsi la mécanique quantique à la formule :</p>
+<pre class="baq">10 QUBITS 1
+20 FOR T = 0 TO 180 STEP 30
+40 ONES = 0
+50 FOR I = 1 TO 200
+60 RESET 0 : RY 0, T
+70 MEASURE 0 INTO C
+80 ONES = ONES + C
+90 NEXT I
+100 PRINT T; " degrees: "; ONES / 200; ", expected "; SIN(T / 2) ^ 2
+110 NEXT T</pre>
+<p><code>RESET 0</code> remet le qubit 0 dans l’état 0, de sorte que chaque passage de la boucle intérieure prépare un qubit neuf. La fraction mesurée s’approche de la formule, jamais exactement, car 200 shots ne sont qu’un échantillon.</p>
+<h2 id="rx-another-axis">RX : un autre axe</h2>
+<p><code>RX</code> tourne la flèche autour d’un autre axe, l’axe x. Les probabilités sont les mêmes qu’avec RY, mais la flèche se retrouve d’un autre côté de la sphère :</p>
+<pre class="baq">10 QUBITS 2
+20 RY 0, 90
+30 RX 1, 90
+40 SHOW 0
+50 SHOW 1</pre>
+<p>Les deux qubits ont P(1) = 0,5, et pourtant leurs flèches pointent dans des directions différentes. Cette différence s’appelle la <strong>phase</strong>.</p>
+<h2 id="phase-gates-z-s-t-and-rz">Les portes de phase : Z, S, T et RZ</h2>
+<p><code>RZ q, angle</code> tourne la flèche autour de l’axe vertical, comme une toupie. Elle ne déplace pas la flèche vers le haut ou vers le bas, donc elle ne change jamais les probabilités de 0 et de 1. <code>Z</code> est RZ de 180 degrés, <code>S</code> de 90 et <code>T</code> de 45.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 S 0
+50 SHOW 0
+60 S 0
+70 SHOW 0</pre>
+<p>La flèche fait le tour de l’équateur par pas de 90 degrés. Une mesure donnerait à chaque fois 0 ou 1 avec une probabilité d’un demi.</p>
+<h2 id="making-the-phase-visible">Rendre la phase visible</h2>
+<p>Si une phase ne change jamais ce que montre une mesure, pourquoi s’en soucier ? Parce que H transforme la phase en probabilité. H, puis une porte de phase, puis de nouveau H :</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 Z 0
+40 H 0
+50 MEASURE 0 INTO C
+60 PRINT C
+70 RUN 1000 TIMES</pre>
+<p>Sans la ligne 30, chaque shot donne 0, comme vous l’avez vu au chapitre précédent. Avec <code>Z</code>, chaque shot donne 1. Remplacez Z par S : c’est maintenant moitié-moitié. La phase change la manière dont les deux chemins interfèrent. Les algorithmes quantiques fonctionnent en orientant les phases pour que les mauvaises réponses s’annulent et que les bonnes s’additionnent.</p>
+<h2 id="your-turn">À vous</h2>
+<p>Trouvez un angle pour RY tel qu’un qubit donne 1 dans environ 90 % des shots. Vérifiez ensuite votre estimation avec RUN 1000 TIMES.</p>
+<details class="answer"><summary>Une solution</summary>
+<p>sin²(θ/2) = 0,9 donne θ/2 ≈ 71,6 degrés, donc θ ≈ 143 degrés.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 143
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+</details>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq7-1" data-answer="0.75" data-type="number" data-tol="0.001">
+<p>Quelle est la probabilité de mesurer 1 après <code>RY 0, 120</code> sur un nouveau qubit ?</p>
+<p class="quiz__why">sin²(60°) = (√3/2)² = 0,75.</p>
+</div>
+<div class="quiz" data-id="bq7-2" data-answer="2">
+<p>Quelle porte ne change jamais les probabilités de 0 et de 1 quand le qubit est mesuré juste après ?</p>
+<ol><li>X</li><li>H</li><li>T</li></ol>
+<p class="quiz__why">T est une porte de phase : elle tourne la flèche autour de l’axe vertical et laisse sa hauteur, donc les probabilités, inchangée.</p>
+</div>
+<div class="quiz" data-id="bq7-3" data-answer="1000" data-type="number" data-tol="0">
+<p>Le programme « Rendre la phase visible », avec Z à la ligne 30, s’exécute 1000 fois. Combien de shots donnent 1 ?</p>
+<p class="quiz__why">H Z H revient à X : chaque shot donne 1.</p>
+</div>
