@@ -1,0 +1,76 @@
+title: Les types d’ordinateurs quantiques
+lead: Un qubit peut être un circuit supraconducteur, un atome isolé, une particule de lumière ou un électron dans le silicium. Chaque type fait un compromis différent entre vitesse, précision, taille et connectivité. Personne ne sait encore lequel l’emportera.
+
+<p>Les nombres de cette leçon sont des ordres de grandeur, pour comparer les types entre eux. Les records changent tous les quelques mois : pour ceux-là, regardez ce que publie chaque fabricant.</p>
+
+<h2>Circuits supraconducteurs</h2>
+<p>Un petit circuit de métal supraconducteur sur une puce se comporte comme un atome artificiel. Ses deux niveaux d’énergie les plus bas forment le qubit, et la conception la plus courante s’appelle le transmon. Les portes sont des impulsions micro-ondes.</p>
+<ul>
+  <li><b>Conditions :</b> environ 0,01 kelvin, dans un réfrigérateur à dilution.</li>
+  <li><b>Points forts :</b> des portes rapides, de quelques dizaines à quelques centaines de nanosecondes. Fabriqués avec les méthodes de l’industrie des puces. Les plus grands processeurs généralistes à ce jour.</li>
+  <li><b>Points faibles :</b> une cohérence d’environ un dixième de milliseconde à une milliseconde seulement. Chaque qubit ne parle qu’à ses voisins sur la puce. Deux qubits ne sont jamais exactement identiques. Le câblage et le refroidissement croissent avec la taille.</li>
+  <li><b>Qui les construit :</b> IBM, Google, Rigetti, IQM, Alice &amp; Bob et d’autres.</li>
+</ul>
+
+<h2>Ions piégés</h2>
+<p>Des atomes chargés isolés, par exemple d’ytterbium, de baryum ou de calcium, sont maintenus dans le vide par des champs électriques. Deux états internes de chaque atome forment le qubit. Les portes sont des impulsions laser ou micro-ondes, et les ions interagissent par leur mouvement commun.</p>
+<ul>
+  <li><b>Points forts :</b> tous les ions d’une espèce sont identiques. Une cohérence de quelques secondes à quelques minutes. Les portes et la lecture les plus précises de toutes les plateformes. N’importe quel ion peut interagir avec n’importe quel autre.</li>
+  <li><b>Points faibles :</b> la lenteur. Une porte à deux qubits prend de quelques dizaines de microsecondes à une milliseconde, mille fois plus que sur une puce supraconductrice. Dépasser quelques dizaines d’ions exige de déplacer les ions ou de relier des modules.</li>
+  <li><b>Qui les construit :</b> Quantinuum, IonQ, Alpine Quantum Technologies et d’autres.</li>
+</ul>
+
+<h2>Atomes neutres</h2>
+<p>Des atomes non chargés, souvent du rubidium, du strontium ou de l’ytterbium, sont tenus par des faisceaux laser focalisés appelés pinces optiques et disposés selon n’importe quel motif. Pour interagir, deux atomes sont excités vers de très grands états de Rydberg.</p>
+<ul>
+  <li><b>Points forts :</b> des centaines à des milliers de qubits identiques dans un même réseau. La disposition peut changer pendant le calcul en déplaçant les atomes. Une longue cohérence.</li>
+  <li><b>Points faibles :</b> lecture et cycles lents. Des atomes se perdent parfois et doivent être remplacés. Les portes à deux qubits sont moins précises que celles des ions.</li>
+  <li><b>Qui les construit :</b> QuEra, Pasqal, Atom Computing, Infleqtion, planqc et d’autres.</li>
+</ul>
+
+<h2>Photons</h2>
+<p>Le qubit est porté par des particules de lumière : par leur chemin, leur polarisation ou leur instant d’arrivée. Les portes sont des éléments optiques sur une puce.</p>
+<ul>
+  <li><b>Points forts :</b> la lumière n’interagit presque avec rien, donc les qubits ne décohèrent pas, et ils voyagent dans la fibre optique ordinaire. L’essentiel de la machine fonctionne à température ambiante.</li>
+  <li><b>Points faibles :</b> pour la même raison, deux photons n’interagissent presque pas entre eux, donc les portes à deux qubits ne réussissent qu’une partie du temps. La perte de photons est la principale erreur. Ces machines calculent par la mesure (<a href="mbqc.html">leçon 8.2</a>) et exigent un très grand nombre de composants.</li>
+  <li><b>Qui les construit :</b> PsiQuantum, Xanadu, Quandela et d’autres.</li>
+</ul>
+
+<h2>Spins dans les semi-conducteurs</h2>
+<p>Le spin d’un électron unique, piégé dans une minuscule structure de silicium appelée boîte quantique, est le qubit. C’est le descendant direct de l’expérience de Stern et Gerlach. Un type voisin utilise des défauts du diamant.</p>
+<ul>
+  <li><b>Points forts :</b> les qubits mesurent quelques dizaines de nanomètres, des millions tiendraient sur une puce, et on peut les fabriquer dans les usines de puces existantes. Certaines conceptions fonctionnent au-dessus de 1 kelvin.</li>
+  <li><b>Points faibles :</b> la plus jeune des grandes plateformes : les processeurs ont de quelques qubits à quelques dizaines, et les rendre tous identiques est difficile.</li>
+  <li><b>Qui les construit :</b> Intel, Quantum Motion, Diraq et d’autres. Diamant : Quantum Brilliance et d’autres.</li>
+</ul>
+
+<h2>Deux machines d’une autre nature</h2>
+<p><b>Les recuiseurs quantiques.</b> Des machines comme celles de D-Wave ont des milliers de qubits supraconducteurs mais pas de portes. Elles laissent les qubits se stabiliser vers un état de basse énergie d’un problème encodé dans leurs couplages. Elles sont conçues pour l’optimisation et ne peuvent pas exécuter les circuits de ce cours.</p>
+<p><b>Les qubits topologiques.</b> Une approche, poursuivie surtout par Microsoft, qui stockerait un qubit dans un état collectif de la matière que le bruit local ne peut pas perturber. Elle promet des qubits qui demandent beaucoup moins de correction d’erreurs. Un qubit de ce type qui fonctionne n’a pas encore été démontré de façon convaincante (<a href="topological-qubits.html">leçon 8.4</a>).</p>
+
+<h2>Côte à côte</h2>
+<table class="data">
+  <tr><th>type</th><th>durée d’une porte à deux qubits</th><th>l’état survit</th><th>connexions</th></tr>
+  <tr><td>supraconducteur</td><td>10 à 500 ns</td><td>0,1 à 1 ms</td><td>voisins sur la puce</td></tr>
+  <tr><td>ions piégés</td><td>10 µs à 1 ms</td><td>secondes à minutes</td><td>tous avec tous</td></tr>
+  <tr><td>atomes neutres</td><td>environ 1 µs</td><td>secondes</td><td>voisins, et les atomes peuvent être déplacés</td></tr>
+  <tr><td>photons</td><td>fixée par l’optique</td><td>jusqu’à la perte du photon</td><td>par le câblage de la lumière</td></tr>
+  <tr><td>spins dans le silicium</td><td>10 ns à 1 µs</td><td>millisecondes à secondes</td><td>voisins</td></tr>
+</table>
+<p>Ce qui compte n’est pas une colonne mais le rapport : combien de portes tiennent dans le temps de survie de l’état, et avec quelle précision. Rapide et éphémère peut valoir lent et durable.</p>
+
+<h2>Ce que cela signifie pour votre programme</h2>
+<p>Un circuit s’écrit sans penser à une machine. Un compilateur le réécrit ensuite pour un appareil : dans les portes propres à cet appareil, avec des échanges (swaps) supplémentaires là où deux qubits ne sont pas connectés (<a href="compiling.html">leçon 4.4</a>). Le même circuit peut être peu profond sur un piège à ions, où tout est connecté, et profond sur une puce, et pourtant se terminer plus tôt sur la puce.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Le backend <code>ibm</code> exécute un circuit sur les processeurs supraconducteurs d’IBM, et <code>qdmi</code> sur les appareils qui offrent l’interface QDMI. Le texte du circuit reste le même : voir <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en anglais).</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Plateforme A : portes de 100 ns, cohérence 0,2 ms. Plateforme B : portes de 100 µs, cohérence 10 s. Laquelle fait tenir le plus de portes dans son temps de cohérence ?
+    <details class="answer"><summary>Réponse</summary>A : 0,2 ms / 100 ns = 2 000. B : 10 s / 100 µs = 100 000. B en fait tenir davantage, et A termine ses 2 000 portes cinq cents fois plus tôt.</details></li>
+  <li>Pourquoi un recuiseur D-Wave ne peut-il pas exécuter l’algorithme de Grover ?
+    <details class="answer"><summary>Réponse</summary>Il n’a pas de portes. Il se contente de relaxer vers un état de basse énergie d’un problème programmé.</details></li>
+  <li>Votre circuit contient un <code>cx</code> entre deux qubits éloignés sur une puce supraconductrice. Que fera le compilateur ?
+    <details class="answer"><summary>Réponse</summary>Il insérera des portes swap pour rapprocher les deux états, ce qui rend le circuit plus profond et plus bruité.</details></li>
+</ol>

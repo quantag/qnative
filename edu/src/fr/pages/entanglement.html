@@ -1,0 +1,32 @@
+title: Deux qubits et l’intrication
+lead: Deux qubits sont plus que deux flèches. Ensemble, ils peuvent être dans un état où aucun n’a d’état propre, et leurs résultats concordent pourtant toujours.
+
+<h2><span class="level level--1">1 minute</span>Des pièces qui s’accordent</h2>
+<p>Prenez deux qubits. Transformez le premier en un mélange 50/50 avec H. Appliquez ensuite CX, qui inverse le second si le premier vaut 1. Mesurez maintenant les deux.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>Vous obtenez 00 ou 11, jamais 01 ni 10. Chaque qubit seul est une pièce équilibrée, et pourtant ils concordent toujours. Ils concorderaient tout autant à mille kilomètres de distance.
+Rien ne voyage entre eux : l’accord s’est fait quand la porte CX a agi. Il ne peut pas transmettre de message, car chaque côté seul ne voit que des bits aléatoires.</p>
+
+<h2><span class="level level--2">Les maths</span>Un état qui ne se factorise pas</h2>
+<p>Deux qubits ont quatre amplitudes, pour 00, 01, 10 et 11. Si les qubits sont indépendants, les quatre sont des produits des deux paires :</p>
+<div class="eq">(a|0⟩ + b|1⟩)(c|0⟩ + d|1⟩) = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩</div>
+<p>Le circuit ci-dessus fabrique l’état de Bell</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Essayez de l’écrire comme un produit : il faut ad = 0 et bc = 0, mais ac ≠ 0 et bd ≠ 0. C’est impossible. Un état qui n’est pas un produit est dit intriqué.</p>
+<p>Pas à pas, avec les résultats écrits qubit 0 en dernier :</p>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<h3>Pourquoi ce ne sont pas juste deux pièces assorties</h3>
+<p>Deux pièces préparées en secret comme « toutes deux 0 » ou « toutes deux 1 » concorderaient aussi. La différence apparaît quand on mesure dans une autre direction.
+Appliquez H aux deux qubits avant la mesure : la paire de Bell concorde toujours à chaque fois, et les pièces secrètes ne concorderaient que la moitié du temps.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 0; h 1" data-title="Exécuter ici : la paire de Bell mesurée selon x concorde toujours"></div>
+
+<h2><span class="level level--3">Pro</span>L’intrication comme ressource et comme coût</h2>
+<ul>
+  <li><b>Inégalité de Bell.</b> Aucune attribution de valeurs cachées aux deux qubits ne reproduit les corrélations aux angles intermédiaires. Le test CHSH le chiffre : des valeurs cachées donnent au plus 2, une paire de Bell donne 2√2.</li>
+  <li><b>Pourquoi les simulateurs s’essoufflent.</b> Un état de n qubits sans intrication demande 2n nombres. Avec intrication, il en demande jusqu’à 2<sup>n</sup> : 30 qubits prennent 16 Go en vecteur d’état complet, et chaque qubit de plus double ce chiffre.</li>
+  <li><b>GHZ comme banc d’essai.</b> Le même circuit prolongé par d’autres portes CX donne <span class="math">(|00…0⟩ + |11…1⟩)/√2</span>. Il est fragile : un seul qubit perdu le détruit.
+  Cela fait de la part des deux bons résultats une mesure rapide et honnête d’une machine, et elle baisse quand la chaîne s’allonge.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>Toute la leçon se poursuit dans <a href="bell.html">Une paire de Bell</a>, avec les étapes pour Excel, un Flipper Zero et une machine IBM.</p></div>

@@ -1,0 +1,37 @@
+title: Portes et matrices
+lead: Une porte est une petite matrice. Appliquer une porte, c’est multiplier l’état par cette matrice. C’est tout ce dont un circuit a besoin en mathématiques.
+
+<h2><span class="level level--1">1 minute</span>Les portes sont les instructions</h2>
+<p>Un programme quantique est une liste de portes, appliquées l’une après l’autre à des qubits qui partent tous de 0. Dans QNative, chaque porte est une courte instruction :</p>
+<pre><code>x 0        flip qubit 0
+h 0        put qubit 0 into an equal mix of 0 and 1
+ry 0 0.5   turn qubit 0 by 0.5 radians
+cx 0 1     flip qubit 1 if qubit 0 is 1</code></pre>
+<p>Contrairement aux portes d’un processeur ordinaire, toute porte quantique peut être défaite : aucune information n’est perdue avant la mesure.</p>
+<div class="qsim" data-circuit="x 0; h 1" data-title="Exécuter ici : changez les portes et relancez"></div>
+<p>Le résultat s’écrit avec le qubit 0 en dernier, donc <code>01</code> signifie que le qubit 0 a donné 1 et le qubit 1 a donné 0.</p>
+
+<h2><span class="level level--2">Les maths</span>Multiplier</h2>
+<p>L’état d’un qubit est une colonne de deux amplitudes, et une porte sur un qubit est une matrice 2 × 2 :</p>
+<div class="eq">X = [[0 1; 1 0]]  Z = [[1 0; 0 −1]]  H = 1/√2 [[1 1; 1 −1]]</div>
+<p>X échange les deux amplitudes. Z change le signe de la seconde. H sur |0⟩ :</p>
+<div class="eq">H|0⟩ = 1/√2 [[1 1; 1 −1]] (( 1; 0 )) = 1/√2 (( 1; 1 )) = |+⟩</div>
+<p>Appliquer H de nouveau multiplie encore par H. Dans la seconde ligne, 1 − 1 = 0 : les deux chemins vers |1⟩ s’annulent, et le qubit revient à |0⟩.
+Cette annulation est l’interférence, et tout algorithme quantique est une façon de l’organiser pour que les mauvaises réponses s’annulent.</p>
+<p>Les portes sont <b>unitaires</b> : la matrice multipliée par sa transposée conjuguée donne l’identité. Cela garde un total de probabilités égal à un, et c’est pourquoi une porte peut toujours être défaite.</p>
+<h3>Deux qubits</h3>
+<p>Deux qubits ont quatre amplitudes, pour 00, 01, 10 et 11, donc une porte sur deux qubits est une matrice 4 × 4. Avec les résultats dans cet ordre et le contrôle sur le qubit 0, CX vaut :</p>
+<div class="eq">CX = [[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]]</div>
+<p>Elle échange les amplitudes de 01 et 11 : les deux résultats où le qubit 0 vaut 1.</p>
+
+<h2><span class="level level--3">Pro</span>De vos portes aux portes de la machine</h2>
+<ul>
+  <li><b>Une machine a quelques portes natives.</b> Les processeurs Heron d’IBM, par exemple, exécutent CZ, √X, X et des rotations autour de z. Tout le reste est réécrit dans ces portes par un compilateur (transpileur).</li>
+  <li><b>Les portes à deux qubits sont les plus chères.</b> Elles sont environ dix fois moins précises que les portes à un qubit, et ne fonctionnent qu’entre qubits voisins.
+  Un <code>cx</code> entre qubits éloignés coûte des swaps supplémentaires. Le nombre et la profondeur des portes à deux qubits sont les chiffres à surveiller.</li>
+  <li><b>Un ensemble universel est petit.</b> H, T et CX peuvent approcher n’importe quel circuit. Les circuits faits seulement de H, S, CX et des portes de Pauli (circuits de Clifford) se simulent vite sur un portable, donc la puissance est dans le reste.</li>
+</ul>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La liste des portes et leur écriture tiennent sur une page : <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a> (en anglais).
+Pour voir comment un circuit est réécrit pour une machine, voir le <a href="https://docs.qnative.site/runtimes/transpiler.html">transpileur</a> (en anglais).</p></div>

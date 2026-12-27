@@ -1,0 +1,46 @@
+title: Le bruit et la correction d’erreurs
+lead: Les vrais qubits font des erreurs, des millions de fois plus souvent que les transistors. Cette leçon nomme ces erreurs, montre comment elles limitent un circuit et donne l’idée qui rend malgré tout possibles les grands ordinateurs quantiques.
+
+<h2>D’où viennent les erreurs</h2>
+<table class="data">
+  <tr><th>erreur</th><th>ce qui se passe</th><th>mesurée par</th></tr>
+  <tr><td>Relaxation</td><td>un qubit dans |1⟩ perd son énergie et retombe dans |0⟩</td><td>le temps T1</td></tr>
+  <tr><td>Déphasage</td><td>la phase relative d’une superposition dérive au hasard</td><td>le temps T2</td></tr>
+  <tr><td>Erreur de porte</td><td>une impulsion tourne l’état un peu trop loin, ou perturbe un voisin</td><td>erreur par porte</td></tr>
+  <tr><td>Erreur de lecture</td><td>un 1 est annoncé comme 0, ou l’inverse</td><td>erreur par mesure</td></tr>
+  <tr><td>Diaphonie, fuite, perte</td><td>les qubits se perturbent, quittent les deux niveaux ou disparaissent</td><td>dépend de la plateforme</td></tr>
+</table>
+<p>Les deux premières sont la <a href="superposition.html">décohérence</a> : l’environnement apprend quelque chose sur le qubit. Sur la <a href="bloch-sphere.html">sphère de Bloch</a>, la flèche rétrécit vers l’axe puis dérive vers le pôle Nord.</p>
+
+<h2>Comment les erreurs s’additionnent</h2>
+<p>Si chaque porte échoue avec la probabilité p, un circuit de N portes s’exécute sans aucun échec avec la probabilité</p>
+<div class="eq">(1 − p)<sup>N</sup> ≈ e<sup>−pN</sup></div>
+<p>Avec p = 0,001, mille portes réussissent 37 % du temps et dix mille presque jamais. Les algorithmes utiles demandent des millions à des milliards de portes. De meilleurs qubits ne combleront pas seuls cet écart.</p>
+<p>L’<b>atténuation d’erreurs</b> aide un peu : on exécute des variantes du circuit et on corrige les moyennes après coup. Elle coûte beaucoup plus de tirs et ne passe pas à l’échelle pour les longs circuits. La vraie réponse est la correction d’erreurs.</p>
+
+<h2>L’idée de la correction d’erreurs</h2>
+<p>En classique, on protège un bit en le répétant, 0 en 000 et 1 en 111, et en prenant la majorité. Trois obstacles semblent l’interdire pour les qubits : un état <a href="no-cloning.html">ne peut pas être copié</a>, le mesurer le détruit, et les erreurs sont continues au lieu d’être de simples inversions. Les trois peuvent être contournés.</p>
+<p>Le <b>code de répétition</b> (contre les inversions de bit) stocke un qubit dans trois. Deux portes CX transforment <span class="math">α|0⟩ + β|1⟩</span> en l’état intriqué</p>
+<div class="eq">α|000⟩ + β|111⟩</div>
+<p>Ce ne sont pas trois copies. Supposons maintenant qu’une erreur X frappe l’un des trois. On peut savoir lequel, sans rien apprendre de α ni de β, en demandant seulement si des qubits voisins sont d’accord. Ces questions à réponse oui ou non s’appellent le <b>syndrome</b>. La réponse désigne le qubit inversé, et on le remet en place.</p>
+<p>Dans le circuit ci-dessous, le qubit 0 contient un état avec 23 % de chances de donner 1. Les lignes 2 et 3 l’encodent, la ligne 4 est l’erreur, les lignes 5 et 6 décodent, et la dernière porte répare le qubit 0 quand les deux auxiliaires disent qu’il a été touché. Les 23 % survivent. Déplacez l’erreur sur un autre qubit, ou supprimez-la.</p>
+<div class="qsim" data-circuit="ry 0 1.0; cx 0 1; cx 0 2; x 0; cx 0 1; cx 0 2; ccx 1 2 0" data-title="Exécuter ici : le dernier bit de chaque résultat est le qubit 0"></div>
+<p>Un code contre les erreurs de phase est la même construction dans la base |+⟩, |−⟩. Combiner les deux protège contre toute erreur sur un qubit, car toute erreur est une combinaison d’une inversion de bit, d’une inversion de phase et des deux. C’est la mesure du syndrome qui transforme une petite erreur continue en l’une d’elles ou en aucune.</p>
+
+<h2>Le seuil</h2>
+<p>La correction d’erreurs ajoute des qubits et des portes, eux-mêmes imparfaits. Elle n’aide que si le taux d’erreur physique est sous un <b>seuil</b>, autour d’un pour cent pour le meilleur code connu, le code de surface. En dessous, agrandir le code rend le qubit logique de mieux en mieux, exponentiellement.</p>
+<p>Le prix est la taille. Selon les taux d’erreur et le code, un bon qubit logique demande d’environ cent à quelques milliers de qubits physiques, et un grand algorithme a besoin de centaines ou de milliers de qubits logiques.</p>
+<p>Les expériences ont franchi la ligne : des qubits logiques dont l’erreur baisse quand le code grandit ont été démontrés sur plusieurs plateformes. En faire des machines à nombreux qubits logiques est la principale tâche d’ingénierie du domaine. Le <a href="stabilizers.html">module 8</a> entre dans les codes.</p>
+
+<div class="run"><h3>Exécuter avec QNative</h3>
+<p>La fonction <a href="https://docs.qnative.site/functions/qec.html">QEC</a> (en anglais) exécute des codes correcteurs et donne les taux d’erreur logique, pour voir un seuil avec vos propres chiffres.</p></div>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Chaque porte échoue avec la probabilité 0,005. Quelle est la chance qu’un circuit de 200 portes n’ait aucun échec ?
+    <details class="answer"><summary>Réponse</summary>0,995²⁰⁰ ≈ e⁻¹ ≈ 37 %.</details></li>
+  <li>Pourquoi <span class="math">α|000⟩ + β|111⟩</span> ne viole-t-il pas le théorème de non-clonage ?
+    <details class="answer"><summary>Réponse</summary>Trois copies seraient le produit (α|0⟩ + β|1⟩)⊗3, qui a huit termes. L’état encodé est intriqué et en a deux.</details></li>
+  <li>Dans le code de répétition, des erreurs X frappent deux des trois qubits. Que se passe-t-il ?
+    <details class="answer"><summary>Réponse</summary>La majorité est maintenant fausse. La correction inverse aussi le troisième qubit et l’état logique est inversé : une erreur logique non détectée. Le code ne traite qu’une erreur à la fois.</details></li>
+</ol>
