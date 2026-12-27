@@ -1,0 +1,37 @@
+title: Puertas y matrices
+lead: Una puerta es una matriz pequeña. Aplicar una puerta es multiplicar el estado por esa matriz. Es toda la matemática que necesita un circuito.
+
+<h2><span class="level level--1">1 minuto</span>Las puertas son las instrucciones</h2>
+<p>Un programa cuántico es una lista de puertas, aplicadas una tras otra a cúbits que empiezan todos en 0. En QNative cada puerta es una instrucción corta (los comentarios del código están en inglés):</p>
+<pre><code>x 0        flip qubit 0
+h 0        put qubit 0 into an equal mix of 0 and 1
+ry 0 0.5   turn qubit 0 by 0.5 radians
+cx 0 1     flip qubit 1 if qubit 0 is 1</code></pre>
+<p>A diferencia de las puertas de un procesador corriente, toda puerta cuántica se puede deshacer: no se pierde información hasta que se mide.</p>
+<div class="qsim" data-circuit="x 0; h 1" data-title="Ejecutar aquí: cambie las puertas y vuelva a ejecutar"></div>
+<p>El resultado se escribe con el cúbit 0 al final, así que <code>01</code> significa que el cúbit 0 dio 1 y el cúbit 1 dio 0.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>Multiplicar</h2>
+<p>El estado de un cúbit es una columna de dos amplitudes, y una puerta de un cúbit es una matriz de 2 por 2:</p>
+<div class="eq">X = [[0 1; 1 0]]  Z = [[1 0; 0 −1]]  H = 1/√2 [[1 1; 1 −1]]</div>
+<p>X intercambia las dos amplitudes. Z cambia el signo de la segunda. H sobre |0⟩:</p>
+<div class="eq">H|0⟩ = 1/√2 [[1 1; 1 −1]] (( 1; 0 )) = 1/√2 (( 1; 1 )) = |+⟩</div>
+<p>Aplicar H otra vez multiplica por H una vez más. En la segunda fila 1 − 1 = 0: los dos caminos hacia |1⟩ se anulan, y el cúbit vuelve a |0⟩.
+Esta anulación es la interferencia, y todo algoritmo cuántico es una forma de organizarla para que las respuestas erróneas se anulen.</p>
+<p>Las puertas son <b>unitarias</b>: la matriz por su traspuesta conjugada es la identidad. Eso mantiene la suma de las probabilidades en uno, y es la razón de que una puerta siempre se pueda deshacer.</p>
+<h3>Dos cúbits</h3>
+<p>Dos cúbits tienen cuatro amplitudes, para 00, 01, 10 y 11, así que una puerta de dos cúbits es una matriz de 4 por 4. Con los resultados en ese orden y el control en el cúbit 0, CX es:</p>
+<div class="eq">CX = [[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]]</div>
+<p>Intercambia las amplitudes de 01 y 11: los dos resultados en los que el cúbit 0 vale 1.</p>
+
+<h2><span class="level level--3">Pro</span>De sus puertas a las del dispositivo</h2>
+<ul>
+  <li><b>Un dispositivo tiene pocas puertas nativas.</b> Los procesadores Heron de IBM, por ejemplo, ejecutan CZ, √X, X y rotaciones alrededor de z. Todo lo demás lo reescribe en ellas un compilador (transpilador).</li>
+  <li><b>Las puertas de dos cúbits son las caras.</b> Son unas diez veces menos precisas que las de un cúbit, y solo funcionan entre cúbits vecinos.
+  Un <code>cx</code> entre cúbits alejados cuesta intercambios adicionales. El número y la profundidad de las puertas de dos cúbits es la cifra que hay que vigilar.</li>
+  <li><b>Un conjunto universal es pequeño.</b> H, T y CX pueden aproximar cualquier circuito. Los circuitos hechos solo de H, S, CX y las puertas de Pauli (circuitos de Clifford) se pueden simular rápido en un portátil, así que la potencia está en el resto.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La lista de puertas y cómo escribirlas está en una página: <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a> (en inglés).
+Para ver cómo se reescribe un circuito para un dispositivo, vea el <a href="https://docs.qnative.site/runtimes/transpiler.html">transpilador</a> (en inglés).</p></div>

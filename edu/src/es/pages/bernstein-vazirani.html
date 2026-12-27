@@ -1,0 +1,43 @@
+title: El algoritmo de Bernstein-Vazirani
+lead: Una cadena oculta de n bits se encuentra con una pregunta en lugar de n. Es el circuito de Deutsch-Jozsa leído de otra manera, y el ejemplo más limpio del retroceso de fase.
+
+<h2>El problema</h2>
+<p>Una caja negra guarda una cadena secreta s de n bits. Dado x, devuelve la paridad de los bits de x en las posiciones donde s tiene un 1:</p>
+<div class="eq">f(x) = s·x = s₀x₀ XOR s₁x₁ XOR … XOR s<sub>n−1</sub>x<sub>n−1</sub></div>
+<p>Clásicamente, s se encuentra preguntando n veces: las entradas 100…0, 010…0, etc. revelan un bit cada una, y ninguna estrategia lo hace mejor. El algoritmo cuántico pregunta una vez.</p>
+
+<h2>El retroceso de fase</h2>
+<p>Los oráculos suelen construirse como «sumar f(x) a un cúbit auxiliar»: <span class="math">|x⟩|y⟩ → |x⟩|y XOR f(x)⟩</span>. Para esta f, eso es una CX desde cada cúbit donde s tiene un 1 hacia el auxiliar.</p>
+<p>Prepare el auxiliar en <span class="math">|−⟩ = (|0⟩ − |1⟩)/√2</span>. Invertirlo convierte |−⟩ en −|−⟩. Así que siempre que f(x) = 1 el estado adquiere un signo menos, y el propio auxiliar no cambia:</p>
+<div class="eq">|x⟩|−⟩  →  (−1)<sup>f(x)</sup> |x⟩|−⟩</div>
+<p>El signo ha «retrocedido» a la entrada. Una CX parece actuar sobre su objetivo, y aquí solo cambió su control. Así es como el oráculo de bit se convierte en el oráculo de fase de la <a href="deutsch-jozsa.html">lección anterior</a>.</p>
+
+<h2>El algoritmo</h2>
+<ol>
+  <li>Poner el auxiliar en |−⟩: X, luego H. Aplicar H a los n cúbits de entrada.</li>
+  <li>Aplicar el oráculo una vez.</li>
+  <li>Aplicar H a los cúbits de entrada y medirlos. El resultado es s.</li>
+</ol>
+<p><b>Por qué.</b> Tras el oráculo, cada cúbit de entrada i está en <span class="math">(|0⟩ + (−1)<sup>s<sub>i</sub></sup>|1⟩)/√2</span>: es |+⟩ donde s tiene un 0 y |−⟩ donde s tiene un 1. La H final convierte |+⟩ en 0 y |−⟩ en 1. Los cúbits nunca se entrelazan entre sí, y cada uno se limita a leer su propio bit de s.</p>
+
+<h2>Ejecútelo</h2>
+<p>El secreto es s = 101, con el cúbit 0 al final. Los cúbits 0 a 2 son la entrada y el cúbit 3 es el auxiliar. El oráculo son las dos puertas CX del medio.</p>
+<div class="qsim" data-circuit="x 3; h 0-3; cx 0 3; cx 2 3; h 0-3" data-title="Ejecutar aquí: los tres últimos bits del resultado son el secreto"></div>
+<p>El resultado es 1101: el auxiliar, de vuelta en 1, y luego 101. Cambie el oráculo, por ejemplo a <code>cx 1 3</code> solo, y el resultado lo sigue.</p>
+
+<h2>En dispositivos reales</h2>
+<p>Este circuito es una prueba de referencia popular. La respuesta correcta es una sola cadena conocida, así que la fracción de disparos que la dan es una puntuación directa, y el circuito se puede hacer tan ancho como el dispositivo. Todas sus puertas CX confluyen en un único cúbit auxiliar, así que en un chip el compilador tiene que <a href="compiling.html">enrutarlas</a>, y la puntuación baja con el número de unos de s.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<pre><code>=QCOUNTS("x 3; h 0-3; cx 0 3; cx 2 3; h 0-3", 1000)</code></pre>
+<p>En el simulador, cada disparo da 1101. En un dispositivo, la fracción de 1101 es la puntuación.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Escriba el oráculo para s = 011 con tres cúbits de entrada y el auxiliar en el cúbit 3.
+    <details class="answer"><summary>Respuesta</summary><code>cx 0 3; cx 1 3</code>: los unos de s están en las posiciones 0 y 1.</details></li>
+  <li>El auxiliar se deja en |0⟩ en lugar de |−⟩. ¿Qué mide el circuito en los cúbits de entrada?
+    <details class="answer"><summary>Respuesta</summary>Ningún signo retrocede de forma definida: el auxiliar queda en cambio entrelazado con la entrada. Los cúbits de entrada dan entonces s solo la mitad de las veces, y 00…0 el resto.</details></li>
+  <li>¿Cuántas puertas de dos cúbits necesita el circuito para un secreto de 20 bits con 7 unos?
+    <details class="answer"><summary>Respuesta</summary>Siete, antes del enrutamiento.</details></li>
+</ol>

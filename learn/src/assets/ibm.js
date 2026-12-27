@@ -26,7 +26,7 @@
   function blocked(where, e) {
     return new Error(U('The browser could not reach ', 'Браузер не зміг зв’язатися з ', 'Der Browser konnte nicht erreichen: ', 'Le navigateur n’a pas pu joindre ', 'El navegador no pudo llegar a ', 'تعذّر على المتصفح الوصول إلى ') + where + ' (' + (e && e.message || e) + U('). If your key is right, IBM does not accept requests ' +
       'from web pages here (CORS); this site then needs its relay, which is not set up yet.', '). Якщо ключ правильний, IBM не приймає тут запитів ' +
-      'з вебсторінок (CORS); тоді цьому сайту потрібен ретранслятор, який ще не налаштовано.', '). Wenn dein Schlüssel stimmt, nimmt IBM hier keine Anfragen von Webseiten an (CORS); diese Website braucht dann ihr Relais, das noch nicht eingerichtet ist.', '). Si votre clé est juste, IBM n’accepte pas ici les requêtes venant de pages web (CORS) ; ce site a alors besoin de son relais, qui n’est pas encore en place.', '). Si tu clave es correcta, IBM no acepta aquí peticiones desde páginas web (CORS); este sitio necesita entonces su relé, que aún no está configurado.', '). إذا كان مفتاحك صحيحًا فإن IBM لا تقبل هنا طلبات من صفحات الويب (CORS)، ويحتاج هذا الموقع حينها إلى وسيطه، وهو غير مُعدّ بعد.'));
+      'з вебсторінок (CORS); тоді цьому сайту потрібен ретранслятор, який ще не налаштовано.', '). Wenn dein Schlüssel stimmt, nimmt IBM hier keine Anfragen von Webseiten an (CORS); diese Website braucht dann ihr Relais, das noch nicht eingerichtet ist.', '). Si votre clé est juste, IBM n’accepte pas ici les requêtes venant de pages web (CORS) ; ce site a alors besoin de son relais, qui n’est pas encore en place.', '). Si su clave es correcta, IBM no acepta aquí peticiones desde páginas web (CORS); este sitio necesita entonces su relé, que aún no está configurado.', '). إذا كان مفتاحك صحيحًا فإن IBM لا تقبل هنا طلبات من صفحات الويب (CORS)، ويحتاج هذا الموقع حينها إلى وسيطه، وهو غير مُعدّ بعد.'));
   }
   function iam(cfg) {
     if (token && token.until > Date.now()) return Promise.resolve(token.value);
@@ -88,7 +88,7 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function runOnIBM(text, shots, say) {
     var cfg = load(), dev = cfg.device || 'ibm_fez', circ, L, id;
-    if (!cfg.apikey || !cfg.crn) return Promise.reject(new Error(U('Connect your IBM Quantum account first, on the page Run on IBM Quantum.', 'Спершу підключіть свій обліковий запис IBM Quantum на сторінці «Запуск на IBM Quantum».', 'Verbinde zuerst dein IBM-Quantum-Konto, auf der Seite „Auf IBM Quantum ausführen“.', 'Connectez d’abord votre compte IBM Quantum, sur la page Exécuter sur IBM Quantum.', 'Conecta primero tu cuenta de IBM Quantum, en la página Ejecutar en IBM Quantum.', 'اربط حسابك في IBM Quantum أولًا، في صفحة التشغيل على IBM Quantum.')));
+    if (!cfg.apikey || !cfg.crn) return Promise.reject(new Error(U('Connect your IBM Quantum account first, on the page Run on IBM Quantum.', 'Спершу підключіть свій обліковий запис IBM Quantum на сторінці «Запуск на IBM Quantum».', 'Verbinde zuerst dein IBM-Quantum-Konto, auf der Seite „Auf IBM Quantum ausführen“.', 'Connectez d’abord votre compte IBM Quantum, sur la page Exécuter sur IBM Quantum.', 'Conecte primero su cuenta de IBM Quantum, en la página Ejecutar en IBM Quantum.', 'اربط حسابك في IBM Quantum أولًا، في صفحة التشغيل على IBM Quantum.')));
     try { circ = gatesOf(text); } catch (e) { return Promise.reject(e); }
     say(U('Loading the compiler…', 'Завантаження компілятора…', 'Compiler wird geladen…', 'Chargement du compilateur…', 'Cargando el compilador…', 'جارٍ تحميل المترجم…'));
     return library().then(function (x) {
@@ -125,7 +125,7 @@
     var row = box.querySelector('.row'), ta = box.querySelector('textarea'), shotsIn = box.querySelector('input[type=number]');
     if (!row || !ta) return;
     var b = el('button', '', U('Run on IBM', 'Запустити на IBM', 'Auf IBM ausführen', 'Exécuter sur IBM', 'Ejecutar en IBM', 'شغّل على IBM')), out = el('div', 'ibm-out');
-    b.type = 'button'; b.title = U('Run this circuit on a real IBM quantum computer with your own account', 'Запустити цю схему на справжньому квантовому комп’ютері IBM через ваш обліковий запис', 'Diesen Schaltkreis mit deinem eigenen Konto auf einem echten Quantencomputer von IBM ausführen', 'Exécuter ce circuit sur un vrai ordinateur quantique d’IBM avec votre propre compte', 'Ejecutar este circuito en un ordenador cuántico real de IBM con tu propia cuenta', 'شغّل هذه الدارة على حاسوب كمومي حقيقي من IBM بحسابك الخاص');
+    b.type = 'button'; b.title = U('Run this circuit on a real IBM quantum computer with your own account', 'Запустити цю схему на справжньому квантовому комп’ютері IBM через ваш обліковий запис', 'Diesen Schaltkreis mit deinem eigenen Konto auf einem echten Quantencomputer von IBM ausführen', 'Exécuter ce circuit sur un vrai ordinateur quantique d’IBM avec votre propre compte', 'Ejecutar este circuito en un ordenador cuántico real de IBM con su propia cuenta', 'شغّل هذه الدارة على حاسوب كمومي حقيقي من IBM بحسابك الخاص');
     row.insertBefore(b, row.children[1] || null); box.appendChild(out);
     b.addEventListener('click', function () {
       var shots = Math.max(1, Math.min(4000, +(shotsIn && shotsIn.value) || 1000));
@@ -155,7 +155,7 @@
   });
   document.querySelectorAll('.ibm-connect').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', U('Your IBM Quantum account', 'Ваш обліковий запис IBM Quantum', 'Dein IBM-Quantum-Konto', 'Votre compte IBM Quantum', 'Tu cuenta de IBM Quantum', 'حسابك في IBM Quantum')));
+    box.appendChild(el('div', 'widget__title', U('Your IBM Quantum account', 'Ваш обліковий запис IBM Quantum', 'Dein IBM-Quantum-Konto', 'Votre compte IBM Quantum', 'Su cuenta de IBM Quantum', 'حسابك في IBM Quantum')));
     var cfg = load();
     function field(label, name, type, placeholder) {
       var row = el('div', 'row'), lab = el('label', '', label), input = el('input');
@@ -166,7 +166,7 @@
     }
     var key = field(U('API key', 'Ключ API', 'API-Schlüssel', 'Clé API', 'Clave API', 'مفتاح API'), 'apikey', 'password', U('IBM Cloud API key', 'Ключ API IBM Cloud', 'API-Schlüssel für IBM Cloud', 'Clé API IBM Cloud', 'Clave API de IBM Cloud', 'مفتاح API لـ IBM Cloud'));
     var crn = field(U('Instance CRN', 'CRN екземпляра', 'CRN der Instanz', 'CRN de l’instance', 'CRN de la instancia', 'CRN المثيل'), 'crn', 'text', 'crn:v1:bluemix:public:quantum-computing:...');
-    var device = field(U('Device for your runs: any IBM Heron device of your instance, such as ibm_fez or ibm_marrakesh', 'Пристрій для запусків: будь-який пристрій IBM Heron вашого екземпляра, наприклад ibm_fez або ibm_marrakesh', 'Gerät für deine Läufe: jedes IBM-Heron-Gerät deiner Instanz, etwa ibm_fez oder ibm_marrakesh', 'Appareil pour vos exécutions : tout appareil IBM Heron de votre instance, comme ibm_fez ou ibm_marrakesh', 'Dispositivo para tus ejecuciones: cualquier dispositivo IBM Heron de tu instancia, como ibm_fez o ibm_marrakesh', 'الجهاز لتشغيلاتك: أي جهاز IBM Heron في مثيلك، مثل ibm_fez أو ibm_marrakesh'), 'device', 'text', 'ibm_fez');
+    var device = field(U('Device for your runs: any IBM Heron device of your instance, such as ibm_fez or ibm_marrakesh', 'Пристрій для запусків: будь-який пристрій IBM Heron вашого екземпляра, наприклад ibm_fez або ibm_marrakesh', 'Gerät für deine Läufe: jedes IBM-Heron-Gerät deiner Instanz, etwa ibm_fez oder ibm_marrakesh', 'Appareil pour vos exécutions : tout appareil IBM Heron de votre instance, comme ibm_fez ou ibm_marrakesh', 'Dispositivo para sus ejecuciones: cualquier dispositivo IBM Heron de su instancia, como ibm_fez o ibm_marrakesh', 'الجهاز لتشغيلاتك: أي جهاز IBM Heron في مثيلك، مثل ibm_fez أو ibm_marrakesh'), 'device', 'text', 'ibm_fez');
     if (!device.value) device.value = 'ibm_fez';
     var rrow = el('div', 'row'), rlab = el('label', '', U('Region ', 'Регіон ', 'Region ', 'Région ', 'Región ', 'المنطقة ')), region = el('select');
     [['us-east', 'us-east (Washington DC)'], ['eu-de', 'eu-de (Frankfurt)']].forEach(function (o) {
@@ -183,12 +183,12 @@
     test.addEventListener('click', function () {
       var c = { apikey: key.value.trim(), crn: crn.value.trim(), region: region.value, device: device.value.trim() || 'ibm_fez' };
       out.textContent = ''; err.textContent = '';
-      if (!c.apikey || !c.crn) { err.textContent = U('Enter the API key and the CRN of your instance.', 'Введіть ключ API і CRN вашого екземпляра.', 'Gib den API-Schlüssel und die CRN deiner Instanz ein.', 'Saisissez la clé API et le CRN de votre instance.', 'Introduce la clave API y el CRN de tu instancia.', 'أدخل مفتاح API وCRN مثيلك.'); return; }
+      if (!c.apikey || !c.crn) { err.textContent = U('Enter the API key and the CRN of your instance.', 'Введіть ключ API і CRN вашого екземпляра.', 'Gib den API-Schlüssel und die CRN deiner Instanz ein.', 'Saisissez la clé API et le CRN de votre instance.', 'Introduzca la clave API y el CRN de su instancia.', 'أدخل مفتاح API وCRN مثيلك.'); return; }
       save(c, rem.checked); token = null; test.disabled = true;
       out.textContent = U('Asking IBM Cloud for an access token…', 'Запит токена доступу в IBM Cloud…', 'Frage IBM Cloud nach einem Zugriffstoken…', 'Demande d’un jeton d’accès à IBM Cloud…', 'Pidiendo a IBM Cloud un token de acceso…', 'جارٍ طلب رمز وصول من IBM Cloud…');
       api(c, 'GET', '/backends').then(function (j) {
         var list = (j && (j.devices || j.backends)) || [];
-        out.textContent = U('Connected. Devices of your instance:', 'Підключено. Пристрої вашого екземпляра:', 'Verbunden. Geräte deiner Instanz:', 'Connecté. Appareils de votre instance :', 'Conectado. Dispositivos de tu instancia:', 'تم الاتصال. أجهزة مثيلك:');
+        out.textContent = U('Connected. Devices of your instance:', 'Підключено. Пристрої вашого екземпляра:', 'Verbunden. Geräte deiner Instanz:', 'Connecté. Appareils de votre instance :', 'Conectado. Dispositivos de su instancia:', 'تم الاتصال. أجهزة مثيلك:');
         var ul = el('ul');
         list.forEach(function (d) {
           var name = typeof d === 'string' ? d : (d.name || d.backend_name), st = d.status && (d.status.name || d.status);

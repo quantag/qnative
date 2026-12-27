@@ -202,10 +202,10 @@
   document.querySelectorAll('.qsim').forEach(function (box) {
     var shotsDefault = +(box.dataset.shots || 1000);
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Run it here', 'Запустіть тут', 'Hier ausführen', 'Exécuter ici', 'Ejecútalo aquí', 'شغّلها هنا')));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Run it here', 'Запустіть тут', 'Hier ausführen', 'Exécuter ici', 'Ejecutar aquí', 'شغّلها هنا')));
     var ta = el('textarea'); ta.rows = Math.max(2, (box.dataset.circuit || '').split(/[;\n]/).length);
     ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', L('Circuit', 'Схема', 'Schaltkreis', 'Circuit', 'Circuito', 'الدارة'));
-    var row = el('div', 'row'), run = el('button', 'primary', L('Run', 'Запустити', 'Ausführen', 'Exécuter', 'Ejecutar', 'تشغيل')), lab = el('label', '', L('Shots ', 'Пострілів ', 'Shots ', 'Shots ', 'Shots ', 'اللقطات ')), shots = el('input');
+    var row = el('div', 'row'), run = el('button', 'primary', L('Run', 'Запустити', 'Ausführen', 'Exécuter', 'Ejecutar', 'تشغيل')), lab = el('label', '', L('Shots ', 'Пострілів ', 'Shots ', 'Shots ', 'Disparos ', 'اللقطات ')), shots = el('input');
     shots.type = 'number'; shots.min = 1; shots.max = 100000; shots.value = shotsDefault; lab.appendChild(shots);
     var note = el('span', 'note'), out = el('div', 'bars'), err = el('div', 'err'), pic = el('div', 'circ-wrap');
     row.appendChild(run); row.appendChild(lab); row.appendChild(note);
@@ -237,7 +237,7 @@
   /* ---------- widget: the Bloch sphere ---------- */
   document.querySelectorAll('.bloch-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Try it', 'Спробуйте', 'Probiere es aus', 'Essayez', 'Pruébalo', 'جرّبها')));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || L('Try it', 'Спробуйте', 'Probiere es aus', 'Essayez', 'Pruébelo', 'جرّبها')));
     var grid = el('div', 'bloch'), c = el('canvas'), side = el('div');
     c.setAttribute('role', 'img'); c.setAttribute('aria-label', L('Bloch sphere with the state of the qubit', 'Сфера Блоха зі станом кубіта', 'Bloch-Kugel mit dem Zustand des Qubits', 'Sphère de Bloch avec l’état du qubit', 'Esfera de Bloch con el estado del cúbit', 'كرة بلوخ مع حالة الكيوبت'));
     grid.appendChild(c); grid.appendChild(side); box.appendChild(grid);
@@ -354,7 +354,7 @@
   /* ---------- widget: a VQE you steer by hand ---------- */
   document.querySelectorAll('.vqe-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', L('Find the lowest energy', 'Знайдіть найнижчу енергію', 'Finde die niedrigste Energie', 'Trouvez l’énergie la plus basse', 'Encuentra la energía más baja', 'اعثر على أدنى طاقة')));
+    box.appendChild(el('div', 'widget__title', L('Find the lowest energy', 'Знайдіть найнижчу енергію', 'Finde die niedrigste Energie', 'Trouvez l’énergie la plus basse', 'Encuentre la energía más baja', 'اعثر على أدنى طاقة')));
     var terms = box.dataset.hamiltonian.split(';').map(function (t) { var w = t.trim().split(/\s+/); return [w[0], parseFloat(w[1])]; });
     var ansatz = box.dataset.ansatz, p = [0.4, 0.4], trail = [], timer = null, steps = 0;
     function energy(q) {
@@ -375,9 +375,9 @@
       s.addEventListener('input', function () { stop(); p[k] = +s.value / 100; trail = []; steps = 0; draw(); });
       sl.push({ s: s, v: v });
     });
-    var row = el('div', 'row'), opt = el('button', 'primary', L('Let the optimizer walk', 'Запустити оптимізатор', 'Optimierer laufen lassen', 'Laisser marcher l’optimiseur', 'Dejar caminar al optimizador', 'دع المُحسِّن يمشي')), rnd = el('button', '', L('Random start', 'Випадковий старт', 'Zufälliger Start', 'Départ aléatoire', 'Inicio aleatorio', 'بداية عشوائية'));
+    var row = el('div', 'row'), opt = el('button', 'primary', L('Let the optimizer walk', 'Запустити оптимізатор', 'Optimierer laufen lassen', 'Laisser marcher l’optimiseur', 'Dejar que el optimizador avance', 'دع المُحسِّن يمشي')), rnd = el('button', '', L('Random start', 'Випадковий старт', 'Zufälliger Start', 'Départ aléatoire', 'Inicio aleatorio', 'بداية عشوائية'));
     row.appendChild(opt); row.appendChild(rnd); side.appendChild(row);
-    side.appendChild(el('div', 'note', L('The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.', 'Карта показує енергію для кожної пари параметрів: що яскравіше, то нижча. Клацніть по карті, щоб почати з будь-якої точки.', 'Die Karte zeigt die Energie für jedes Parameterpaar: je heller, desto niedriger. Klicke auf die Karte, um irgendwo zu starten.', 'La carte montre l’énergie pour chaque paire de paramètres : plus c’est clair, plus elle est basse. Cliquez sur la carte pour partir de n’importe où.', 'El mapa muestra la energía para cada par de parámetros: cuanto más claro, más baja. Haz clic en el mapa para empezar en cualquier punto.', 'تُظهر الخريطة الطاقة لكل زوج من المعاملات: كلما كان اللون أفتح كانت أدنى. انقر على الخريطة لتبدأ من أي مكان.')));
+    side.appendChild(el('div', 'note', L('The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.', 'Карта показує енергію для кожної пари параметрів: що яскравіше, то нижча. Клацніть по карті, щоб почати з будь-якої точки.', 'Die Karte zeigt die Energie für jedes Parameterpaar: je heller, desto niedriger. Klicke auf die Karte, um irgendwo zu starten.', 'La carte montre l’énergie pour chaque paire de paramètres : plus c’est clair, plus elle est basse. Cliquez sur la carte pour partir de n’importe où.', 'El mapa muestra la energía para cada par de parámetros: cuanto más claro, más baja. Haga clic en el mapa para empezar en cualquier punto.', 'تُظهر الخريطة الطاقة لكل زوج من المعاملات: كلما كان اللون أفتح كانت أدنى. انقر على الخريطة لتبدأ من أي مكان.')));
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function step() {
       // parameter shift: the exact gradient from two more energies for each parameter
@@ -488,7 +488,7 @@
     if (why) why.hidden = true;
     var choices = [], input, check;
     if (box.dataset.type === 'number') {
-      var row = el('div', 'row'); input = el('input'); input.type = 'text'; input.inputMode = 'decimal'; input.setAttribute('aria-label', L('Your answer', 'Ваша відповідь', 'Deine Antwort', 'Votre réponse', 'Tu respuesta', 'إجابتك'));
+      var row = el('div', 'row'); input = el('input'); input.type = 'text'; input.inputMode = 'decimal'; input.setAttribute('aria-label', L('Your answer', 'Ваша відповідь', 'Deine Antwort', 'Votre réponse', 'Su respuesta', 'إجابتك'));
       check = el('button', 'primary', L('Check', 'Перевірити', 'Prüfen', 'Vérifier', 'Comprobar', 'تحقّق')); row.appendChild(input); row.appendChild(check);
       if (box.dataset.unit) row.appendChild(el('span', 'note', box.dataset.unit));
       box.insertBefore(row, why); input.addEventListener('keydown', function (e) { if (e.key === 'Enter') check.click(); });
@@ -508,7 +508,7 @@
     }
     if (check) check.addEventListener('click', function () {
       var v = value(input.value), want = parseFloat(box.dataset.answer), tol = parseFloat(box.dataset.tol || '0.01');
-      if (isNaN(v)) { verdict.className = 'quiz__verdict err'; verdict.textContent = L('Write a number, such as 0.25 or 6.6e-34.', 'Напишіть число, наприклад 0.25 або 6.6e-34.', 'Schreibe eine Zahl, etwa 0,25 oder 6.6e-34.', 'Écrivez un nombre, par exemple 0,25 ou 6.6e-34.', 'Escribe un número, como 0,25 o 6.6e-34.', 'اكتب عددًا، مثل 0.25 أو 6.6e-34.'); return; }
+      if (isNaN(v)) { verdict.className = 'quiz__verdict err'; verdict.textContent = L('Write a number, such as 0.25 or 6.6e-34.', 'Напишіть число, наприклад 0.25 або 6.6e-34.', 'Schreibe eine Zahl, etwa 0,25 oder 6.6e-34.', 'Écrivez un nombre, par exemple 0,25 ou 6.6e-34.', 'Escriba un número, como 0,25 o 6.6e-34.', 'اكتب عددًا، مثل 0.25 أو 6.6e-34.'); return; }
       show(Math.abs(v - want) <= Math.abs(want) * tol + 1e-300, -1, true);
     });
     function show(ok, picked, save) {
@@ -545,7 +545,7 @@
   function paint() {
     document.querySelectorAll('.score[data-page]').forEach(function (box) {
       var t = tally(Q[box.dataset.page] || []);
-      box.textContent = L('Your score on this page: ', 'Ваш результат на цій сторінці: ', 'Deine Punktzahl auf dieser Seite: ', 'Votre score sur cette page : ', 'Tu puntuación en esta página: ', 'نتيجتك في هذه الصفحة: ') + t.right + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + t.total + (t.done < t.total ? L(' (' + (t.total - t.done) + ' not answered yet)', ' (ще без відповіді: ' + (t.total - t.done) + ')', ' (' + (t.total - t.done) + ' noch nicht beantwortet)', ' (' + (t.total - t.done) + ' sans réponse pour l’instant)', ' (' + (t.total - t.done) + ' aún sin responder)', ' (' + (t.total - t.done) + ' لم تُجب عنها بعد)') : '');
+      box.textContent = L('Your score on this page: ', 'Ваш результат на цій сторінці: ', 'Deine Punktzahl auf dieser Seite: ', 'Votre score sur cette page : ', 'Su puntuación en esta página: ', 'نتيجتك في هذه الصفحة: ') + t.right + L(' of ', ' з ', ' von ', ' sur ', ' de ', ' من ') + t.total + (t.done < t.total ? L(' (' + (t.total - t.done) + ' not answered yet)', ' (ще без відповіді: ' + (t.total - t.done) + ')', ' (' + (t.total - t.done) + ' noch nicht beantwortet)', ' (' + (t.total - t.done) + ' sans réponse pour l’instant)', ' (' + (t.total - t.done) + ' aún sin responder)', ' (' + (t.total - t.done) + ' لم تُجب عنها بعد)') : '');
     });
     document.querySelectorAll('.side a[data-page]').forEach(function (a) {
       var ids = Q[a.dataset.page]; if (!ids) return;
@@ -585,7 +585,7 @@
   paint();
   var reset = document.querySelector('#progress-reset');
   if (reset) reset.addEventListener('click', function () {
-    if (!confirm(L('Delete your answers to all questions on this device?', 'Видалити ваші відповіді на всі запитання на цьому пристрої?', 'Deine Antworten auf alle Fragen auf diesem Gerät löschen?', 'Effacer vos réponses à toutes les questions sur cet appareil ?', '¿Borrar tus respuestas a todas las preguntas en este dispositivo?', 'هل تحذف إجاباتك عن كل الأسئلة على هذا الجهاز؟'))) return;
+    if (!confirm(L('Delete your answers to all questions on this device?', 'Видалити ваші відповіді на всі запитання на цьому пристрої?', 'Deine Antworten auf alle Fragen auf diesem Gerät löschen?', 'Effacer vos réponses à toutes les questions sur cet appareil ?', '¿Borrar sus respuestas a todas las preguntas en este dispositivo?', 'هل تحذف إجاباتك عن كل الأسئلة على هذا الجهاز؟'))) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     location.reload();
   });

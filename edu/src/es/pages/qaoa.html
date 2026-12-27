@@ -1,0 +1,47 @@
+title: QAOA
+lead: El algoritmo cuántico de optimización aproximada busca buenas soluciones de problemas de sí o no, como dividir una red en dos grupos. Como VQE, es un bucle entre un circuito cuántico corto y un optimizador clásico.
+
+<h2>El tipo de problema</h2>
+<p>Muchos problemas de planificación se reducen a elegir n bits de modo que un coste sea lo más pequeño posible. El ejemplo estándar es <b>MaxCut</b>: colorear cada nodo de un grafo de negro o blanco de modo que el mayor número posible de aristas una dos colores distintos.</p>
+<p>Tome un cuadrado: cuatro nodos 0, 1, 2, 3 y las aristas 0-1, 1-2, 2-3, 3-0. Colorear los nodos de forma alterna, 0101, corta las cuatro aristas. Para cuatro nodos se ve a simple vista. Para cientos de nodos con un grafo enmarañado no se conoce ningún método exacto eficiente.</p>
+
+<h2>El coste como hamiltoniano</h2>
+<p>Asigne un cúbit a cada nodo. Una arista entre i y j está cortada cuando los dos bits difieren, cosa que detecta el operador Z<sub>i</sub>Z<sub>j</sub>: vale −1 para bits distintos y +1 para bits iguales. Así que el coste</p>
+<div class="eq">C = Σ<sub>aristas</sub> Z<sub>i</sub>Z<sub>j</sub></div>
+<p>es mínimo para el mejor corte, y el problema se ha convertido en «hallar el estado de energía más baja de C», como en <a href="vqe.html">VQE</a>. La respuesta es una simple cadena de bits, así que medir la da directamente.</p>
+
+<h2>El circuito</h2>
+<ol>
+  <li>Empezar en la superposición a partes iguales de todas las cadenas de bits: H en cada cúbit.</li>
+  <li><b>Capa de coste.</b> Aplicar <span class="math">e<sup>−iγC</sup></span>: cada cadena de bits recibe una fase proporcional a su coste. Para una arista es <code>cx i j; rz j 2γ; cx i j</code>.</li>
+  <li><b>Capa mezcladora.</b> Aplicar <code>rx</code> de ángulo 2β a cada cúbit. Esto deja fluir amplitud entre las cadenas de bits, y las fases de la capa de coste deciden hacia dónde fluye.</li>
+  <li>Repetir las dos capas p veces, cada una con sus propios γ y β, y luego medir.</li>
+</ol>
+<p>Un optimizador clásico ajusta los 2p ángulos para que el coste medido sea lo más bajo posible. Con buenos ángulos, la interferencia aumenta la probabilidad de las cadenas de bajo coste.</p>
+
+<h3>Ejecútelo</h3>
+<p>El cuadrado con una capa, con sus mejores ángulos γ = 7π/8 y β = π/8. Una suposición al azar corta 2 aristas de media. Este circuito corta 3 de media, y las dos coloraciones perfectas 0101 y 1010 son los resultados más probables.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 1; rz 1 7*pi/4; cx 0 1; cx 1 2; rz 2 7*pi/4; cx 1 2; cx 2 3; rz 3 7*pi/4; cx 2 3; cx 3 0; rz 0 7*pi/4; cx 3 0; rx 0-3 pi/4" data-title="Ejecutar aquí: MaxCut en un cuadrado, una capa"></div>
+
+<h2>¿Qué tan bueno es?</h2>
+<ul>
+  <li><b>Más capas, mejores respuestas.</b> Al crecer p, el circuito puede acercarse al óptimo exacto: QAOA es una forma discretizada de la evolución lenta, adiabática. Pero cada capa añade profundidad, y el ruido se lleva lo que da la profundidad.</li>
+  <li><b>Es una heurística.</b> No hay prueba de una ventaja sobre los mejores algoritmos clásicos para un problema de interés práctico, y las heurísticas clásicas para MaxCut son muy buenas. Si QAOA gana a algún tamaño en alguna clase de problemas es una pregunta de investigación abierta.</li>
+  <li><b>El grafo del hardware importa.</b> Cada arista del problema necesita una interacción de dos cúbits. Si el grafo del problema no coincide con las conexiones del dispositivo, el <a href="compiling.html">enrutamiento</a> multiplica la profundidad.</li>
+  <li><b>Restricciones.</b> Los problemas reales tienen reglas como «elegir exactamente k elementos». Entran como términos de penalización en el coste, lo que hace el paisaje más difícil.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La función <a href="https://docs.qnative.site/functions/qaoa.html">QAOA</a> (en inglés) toma el coste como filas <code>i j w</code> para un término w·x<sub>i</sub>·x<sub>j</sub> e <code>i w</code> para w·x<sub>i</sub>, entrena los ángulos y devuelve los mejores bits, su coste, su fracción de los disparos y el coste medio. El cuadrado de esta lección: una arista está cortada cuando x<sub>i</sub> + x<sub>j</sub> − 2x<sub>i</sub>x<sub>j</sub> = 1, así que minimizar el corte negativo da</p>
+<pre><code>=QAOA("0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 -2; 1 -2; 2 -2; 3 -2")</code></pre>
+<p>El coste más bajo es −4, con los bits 0101 y 1010: las cuatro aristas cortadas.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuál es el mayor corte de un triángulo?
+    <details class="answer"><summary>Respuesta</summary>2. Con dos colores, dos de los tres nodos siempre comparten uno, así que una arista nunca se corta.</details></li>
+  <li>¿Cuántos ángulos tiene QAOA con 3 capas, y cuántas puertas de dos cúbits en un grafo de 10 aristas?
+    <details class="answer"><summary>Respuesta</summary>6 ángulos. Cada arista cuesta 2 CX en cada capa: 60 CX antes del enrutamiento.</details></li>
+  <li>¿Por qué el resultado se puede leer de una sola medición, a diferencia de la energía en VQE para una molécula?
+    <details class="answer"><summary>Respuesta</summary>El coste solo contiene operadores Z, así que cada cadena de bits medida es en sí misma una solución candidata cuyo coste se calcula clásicamente. Se siguen usando muchos disparos, para encontrar la mejor cadena.</details></li>
+</ol>

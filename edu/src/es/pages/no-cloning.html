@@ -1,0 +1,39 @@
+title: La no clonación y la incertidumbre
+lead: Dos cosas que la información clásica permite y los estados cuánticos no: hacer una copia, y conocer todas las propiedades a la vez. Ambas se deducen del álgebra lineal del módulo 1.
+
+<h2>La no clonación</h2>
+<p>Copiar un archivo es la operación más corriente en un ordenador. Para un estado cuántico desconocido es imposible: ningún dispositivo toma |ψ⟩ y un cúbit en blanco y devuelve dos copias de |ψ⟩, para todo |ψ⟩.</p>
+<h3>Por qué</h3>
+<p>Suponga que una unitaria U copia los dos estados de la base:</p>
+<div class="eq">U|0⟩|0⟩ = |0⟩|0⟩,    U|1⟩|0⟩ = |1⟩|1⟩</div>
+<p>Tal U existe: es la puerta CX. Dele ahora la superposición |+⟩. Una matriz es <a href="matrices.html">lineal</a>, así que el resultado ya está decidido:</p>
+<div class="eq">U (|0⟩ + |1⟩)/√2 |0⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Pero dos copias de |+⟩ serían</p>
+<div class="eq">|+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</div>
+<p>Son estados distintos. La máquina que copia 0 y 1 convierte una superposición en un par entrelazado. Compare los dos:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Ejecutar aquí: «copiar» una superposición con CX"></div>
+<div class="qsim" data-circuit="h 0; h 1" data-title="Ejecutar aquí: dos copias auténticas del mismo estado"></div>
+<h3>Lo que se deduce</h3>
+<ul>
+  <li><b>No se puede conocer un estado desconocido a partir de una copia.</b> Si se pudiera, se reconstruiría tantas veces como se quisiera. Un cúbit da un bit al medirlo.</li>
+  <li><b>No hay copia de seguridad.</b> Un ordenador cuántico no puede guardar su estado a mitad de camino. La corrección de errores tiene que funcionar sin copiar ni leer nunca los datos, y lo consigue (<a href="stabilizers.html">módulo 8</a>).</li>
+  <li><b>Seguridad.</b> Un espía no puede copiar cúbits en tránsito y tiene que perturbarlos para saber algo. La distribución cuántica de claves se basa en esto.</li>
+  <li><b>La teletransportación mueve, no copia.</b> El original se destruye en el proceso (<a href="teleportation.html">lección 5.3</a>).</li>
+</ul>
+
+<h2>La incertidumbre</h2>
+<p>Un estado tiene un valor definido de un observable solo si es uno de sus <a href="eigenvalues.html">vectores propios</a>. Para Z son |0⟩ y |1⟩. Para X son |+⟩ y |−⟩. Ningún vector es vector propio de ambas, porque las dos matrices no conmutan: ZX = −XZ.</p>
+<p>Así que un cúbit no puede tener a la vez un Z definido y un X definido. Cuanto mejor se conoce uno, más aleatorio es el otro. En |0⟩ el valor de Z es seguro y X da ±1 la mitad de las veces cada uno. Es lo que mostraron los átomos del <a href="experiments.html">experimento de Stern-Gerlach</a>.</p>
+<p>El enunciado general es la <b>relación de incertidumbre</b>. Para dos observables A y B, con ΔA la dispersión de los resultados de A:</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨AB − BA⟩|</div>
+<p>Para la posición y el momento, el lado derecho vale ħ/2, que es la forma original de Heisenberg. No es una afirmación sobre instrumentos torpes. Un estado con valores nítidos de ambas magnitudes no existe.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>CX con el control en |1⟩ y el objetivo en |0⟩ da |11⟩. ¿Por qué esto no es clonar?
+    <details class="answer"><summary>Respuesta</summary>Copia los dos estados de la base, que llevan bits clásicos. El teorema trata de un dispositivo que funcione para todo estado, superposiciones incluidas.</details></li>
+  <li>Si le dicen que un cúbit es |0⟩ o |1⟩, ¿puede copiarlo?
+    <details class="answer"><summary>Respuesta</summary>Sí: mídalo y prepare tantos como quiera, o use CX. Los estados conocidos u ortogonales se pueden copiar.</details></li>
+  <li>Un cúbit está en |+⟩. ¿Cuáles son las dispersiones de X y de Z?
+    <details class="answer"><summary>Respuesta</summary>ΔX = 0: el resultado es siempre +1. Z da ±1 con igual probabilidad, así que su promedio es 0 y ΔZ = 1, el mayor valor posible.</details></li>
+</ol>

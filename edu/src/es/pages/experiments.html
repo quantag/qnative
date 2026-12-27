@@ -1,0 +1,43 @@
+title: Tres experimentos
+lead: La mecánica cuántica no se inventó sobre el papel. Tres experimentos sencillos muestran lo que cualquier teoría de la naturaleza tiene que explicar, y cada uno de ellos es un cúbit disfrazado.
+
+<h2>1. Doble rendija</h2>
+<p>Envíe luz, o electrones, hacia una pared con dos rendijas estrechas y registre dónde llegan en una pantalla situada detrás. Con una rendija abierta se obtiene una mancha uniforme. Con las dos abiertas se obtienen franjas claras y oscuras: un patrón de interferencia, como con las olas del agua.</p>
+{{fig:two-slits|Las ondas de las dos rendijas se encuentran en la pantalla. Donde llegan en fase, llegan muchas partículas. Donde llegan en oposición de fase, no llega ninguna.}}
+<p>Ahora haga la fuente tan débil que haya una sola partícula en vuelo cada vez. Cada partícula llega como un único punto, en un lugar que nadie puede predecir. Y sin embargo, tras miles de puntos, las franjas vuelven a estar ahí. Y hay lugares adonde llegan partículas con cualquiera de las dos rendijas abierta por separado, y adonde <b>no</b> llegan con las dos abiertas.</p>
+<p>Abrir una segunda puerta hizo imposibles algunos destinos. Las probabilidades no pueden hacer eso, solo se suman. Lo que se suma es algo que puede ser negativo: las <a href="complex-numbers.html">amplitudes</a> de los dos caminos. Si se añade un detector que diga por qué rendija pasó cada partícula, las franjas desaparecen.</p>
+<div class="card"><b>Lo que enseña.</b> Cada camino tiene una amplitud. Las amplitudes de los caminos que no se pueden distinguir se suman, y la probabilidad es el cuadrado del módulo de la suma.</div>
+
+<h2>2. Stern y Gerlach</h2>
+<p>En 1922, Otto Stern y Walther Gerlach enviaron un haz de átomos de plata a través de un imán cuyo campo era más intenso en uno de los polos. Cada átomo es un imán diminuto, y un campo así lo empuja hacia arriba o hacia abajo según su orientación. Unos imanes orientados al azar deberían haberse esparcido en una mancha. El haz se dividió en exactamente <b>dos</b> puntos.</p>
+<p>La propiedad medida, el espín del electrón exterior del átomo según el eje vertical, solo tiene dos valores posibles. Llámelos arriba y abajo, o 0 y 1.</p>
+<p>El experimento se vuelve más extraño en serie. Tome solo los átomos «arriba» y envíelos a través de un segundo imán idéntico: todos van arriba. Ponga en cambio el segundo imán de lado: la mitad va a la izquierda y la mitad a la derecha. Tome los de la «izquierda» y vuelva a medir en vertical: mitad arriba, mitad abajo. El primer resultado se ha olvidado.</p>
+{{fig:stern-gerlach|Los átomos que salieron «arriba» se miden de lado y luego otra vez en vertical. El último imán da arriba y abajo la mitad de las veces cada uno.}}
+<div class="card"><b>Lo que enseña.</b> Una medición tiene un conjunto discreto de resultados. Medir según un eje destruye lo que se sabía según otro.</div>
+<p>En el lenguaje de este curso: el imán vertical mide Z, el que está de lado mide X, y «arriba» es |0⟩. Esta es la secuencia, donde la puerta H antes de una medición la convierte en una medición según x:</p>
+<div class="qsim" data-circuit="h 0" data-title="Ejecutar aquí: un átomo «arriba» medido de lado"></div>
+
+<h2>3. Tres polarizadores</h2>
+<p>Este se puede hacer en casa con tres gafas de sol polarizadas, o con las láminas de una pantalla vieja. Un polarizador deja pasar la luz que vibra según su eje. Ponga dos en fila con los ejes cruzados a 90°: no pasa luz.</p>
+<p>Ahora deslice un tercer polarizador <b>entre</b> ellos, a 45°. La luz vuelve a pasar. Añadir un obstáculo hizo el par más transparente.</p>
+{{fig:polarizers|Luz no polarizada a través de tres polarizadores ideales. Cada uno después del primero deja pasar la mitad de lo que le llega.}}
+<p>El filtro del medio no se limita a quitar luz. Un fotón que lo atraviesa queda polarizado a 45°, que es una superposición a partes iguales de horizontal y vertical, y por eso tiene una probabilidad de un medio en el último filtro. Para filtros ideales y luz no polarizada, las fracciones son ½ tras el primero, ¼ tras el segundo y ⅛ tras el tercero, frente a cero sin el del medio.</p>
+<div class="card"><b>Lo que enseña.</b> Un estado definido en una base es una superposición en otra. Una medición deja el sistema en el estado que encontró.</div>
+
+<h2>Las mismas tres reglas</h2>
+<p>Los tres experimentos se deducen de las reglas de las lecciones siguientes:</p>
+<ul>
+  <li>el estado de un sistema es un vector de amplitudes (<a href="superposition.html">estados y superposición</a>);</li>
+  <li>una medición da uno de un conjunto discreto de resultados, con probabilidades dadas por los cuadrados de las amplitudes, y cambia el estado (<a href="measurement.html">la medición</a>);</li>
+  <li>entre mediciones el estado cambia de forma continua y reversible (<a href="evolution.html">la evolución</a>).</li>
+</ul>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Dos caminos llevan a un punto de la pantalla con amplitudes 1/2 y −1/2. ¿Cuál es la probabilidad de llegar allí con un camino abierto, y con los dos?
+    <details class="answer"><summary>Respuesta</summary>Un camino: |1/2|² = 1/4. Los dos: |1/2 − 1/2|² = 0. Es una franja oscura.</details></li>
+  <li>Un átomo salió «arriba» de un imán vertical y luego «izquierda» de uno de lado. ¿Qué mostrará un tercer imán vertical?
+    <details class="answer"><summary>Respuesta</summary>Arriba o abajo con probabilidad 1/2 cada uno.</details></li>
+  <li>El polarizador del medio se gira a 0°, paralelo al primero. ¿Cuánta luz atraviesa los tres?
+    <details class="answer"><summary>Respuesta</summary>Ninguna: el del medio no cambia nada, y el último sigue cruzado con la luz que le llega.</details></li>
+</ol>

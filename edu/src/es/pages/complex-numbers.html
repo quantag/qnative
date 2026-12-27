@@ -1,0 +1,49 @@
+title: Números complejos
+lead: Las amplitudes cuánticas son números complejos. Necesita saber cuatro cosas sobre ellos: cómo sumarlos y multiplicarlos, el conjugado, el módulo y la forma con un ángulo.
+
+<h2>Por qué hacen falta</h2>
+<p>Una probabilidad es un número entre 0 y 1, y las probabilidades solo pueden sumarse. La mecánica cuántica trabaja con <b>amplitudes</b>, que además pueden anularse entre sí.
+Para eso una amplitud necesita una dirección además de un tamaño. Un número con tamaño y dirección en un plano es un número complejo.</p>
+
+<h2>El álgebra</h2>
+<p>Un número complejo es <span class="math">z = a + bi</span>, donde a y b son reales e <span class="math">i² = −1</span>. El número a es la parte real y b la parte imaginaria.</p>
+<div class="eq">(a + bi) + (c + di) = (a + c) + (b + d)i</div>
+<div class="eq">(a + bi)(c + di) = (ac − bd) + (ad + bc)i</div>
+<p>Ejemplo: <span class="math">(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 5 + 5i</span>.</p>
+<p>El <b>conjugado</b> cambia el signo de la parte imaginaria: <span class="math">z* = a − bi</span>.
+El <b>tamaño</b> (módulo) es <span class="math">|z| = √(a² + b²)</span>, y ambos están ligados:</p>
+<div class="eq">z z* = a² + b² = |z|²</div>
+<p>Esta es la fórmula que la mecánica cuántica usa todo el tiempo: la probabilidad de un resultado es <span class="math">|amplitud|²</span>, un número real que nunca es negativo.</p>
+
+<h2>El plano y el ángulo</h2>
+<p>Dibuje z como el punto (a, b) de un plano. Su distancia al origen es r = |z|, y su ángulo respecto al eje real es φ, la <b>fase</b>. La fórmula de Euler une las dos imágenes:</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sen φ,     z = r e<sup>iφ</sup></div>
+{{fig:complex-plane|Un número complejo es un punto del plano: a y b son sus coordenadas, r su distancia al origen, φ su ángulo.}}
+<p>En esta forma la multiplicación es sencilla: los módulos se multiplican y los ángulos se suman.</p>
+<div class="eq">(r₁ e<sup>iφ₁</sup>)(r₂ e<sup>iφ₂</sup>) = r₁r₂ e<sup>i(φ₁ + φ₂)</sup></div>
+<p>Así, multiplicar por <span class="math">e<sup>iφ</sup></span> es un giro de ángulo φ que conserva el tamaño. Valores útiles:</p>
+<table class="data">
+  <tr><th>φ</th><td>0</td><td>π/4</td><td>π/2</td><td>π</td><td>3π/2</td></tr>
+  <tr><th>e<sup>iφ</sup></th><td>1</td><td>(1 + i)/√2</td><td>i</td><td>−1</td><td>−i</td></tr>
+</table>
+{{fig:unit-circle|Los números de módulo 1 están en una circunferencia. Multiplicar por uno de ellos gira el plano según su ángulo.}}
+<p>El valor en π es la razón por la que las amplitudes pueden anularse: <span class="math">1 + e<sup>iπ</sup> = 0</span>.</p>
+
+<h2>Dónde lo encontrará</h2>
+<ul>
+  <li>Las puertas <code>s</code> y <code>t</code> multiplican la amplitud de |1⟩ por <span class="math">i = e<sup>iπ/2</sup></span> y por <span class="math">e<sup>iπ/4</sup></span>.</li>
+  <li>La puerta <code>z</code> la multiplica por −1. Eso no cambia ninguna probabilidad, pero sí cambia lo que hace la puerta siguiente (<a href="qubit.html">el cúbit</a>).</li>
+  <li>La <a href="fourier.html">transformada de Fourier</a> del módulo 6 está construida enteramente con los números <span class="math">e<sup>2πik/N</sup></span>.</li>
+</ul>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Calcule <span class="math">(2 + i)(2 − i)</span>.
+    <details class="answer"><summary>Respuesta</summary>4 − 2i + 2i − i² = 5. Un número por su conjugado da |z|², aquí 2² + 1² = 5.</details></li>
+  <li>¿Cuáles son el módulo y la fase de <span class="math">1 + i</span>?
+    <details class="answer"><summary>Respuesta</summary>Módulo √2, fase π/4 (45°). Así, 1 + i = √2 e<sup>iπ/4</sup>.</details></li>
+  <li>Una amplitud vale <span class="math">(1 + i)/2</span>. ¿Cuál es la probabilidad de ese resultado?
+    <details class="answer"><summary>Respuesta</summary>|z|² = (1² + 1²)/4 = 1/2.</details></li>
+  <li>Calcule <span class="math">i⁴</span> y <span class="math">(e<sup>iπ/4</sup>)²</span>.
+    <details class="answer"><summary>Respuesta</summary>i⁴ = 1: cuatro cuartos de vuelta. (e<sup>iπ/4</sup>)² = e<sup>iπ/2</sup> = i: por eso dos puertas T forman una puerta S.</details></li>
+</ol>

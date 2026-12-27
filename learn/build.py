@@ -448,7 +448,7 @@ def build_lang(sections, order, english):
                        f'dès que vous changez leurs portes et des exercices vérifiés pendant la saisie.</p></div>\n',
                        f'\n<div class="run"><h3>También en Excel</h3><p>Este capítulo está en el libro de texto '
                        f'<a href="{BOOKS}/{book}" download>Módulo {n} (Excel, en inglés)</a>, con circuitos que se ejecutan '
-                       f'en cuanto cambias sus puertas y ejercicios que se comprueban mientras escribes.</p></div>\n',
+                       f'en cuanto cambia sus puertas y ejercicios que se comprueban mientras escribe.</p></div>\n',
                        f'\n<div class="run"><h3>أيضًا في Excel</h3><p>هذا الفصل موجود في الكتاب '
                        f'<a href="{BOOKS}/{book}" download>الوحدة {n} (Excel، بالإنجليزية)</a>، مع دارات تعمل '
                        f'بمجرد تغيير بواباتها وتمارين تُصحَّح أثناء الكتابة.</p></div>\n')

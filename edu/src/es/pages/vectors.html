@@ -1,0 +1,44 @@
+title: Vectores y notación de Dirac
+lead: Un estado cuántico es una columna de números complejos. La notación bra-ket de Dirac es una forma compacta de escribir esas columnas y los productos entre ellas.
+
+<h2>Kets: vectores columna</h2>
+<p>Un vector con dos componentes complejas se escribe como un <b>ket</b>:</p>
+<div class="eq">|ψ⟩ = (( α; β ))</div>
+<p>Los vectores se suman componente a componente y se multiplican por números componente a componente. Dos vectores reciben nombre propio, y juntos se llaman la base computacional:</p>
+<div class="eq">|0⟩ = (( 1; 0 ))   |1⟩ = (( 0; 1 ))</div>
+<p>Todo vector de dos componentes es una combinación de ellos. Esa combinación se llama <b>superposición</b>:</p>
+<div class="eq">(( α; β )) = α|0⟩ + β|1⟩</div>
+
+<h2>Bras y el producto escalar</h2>
+<p>El <b>bra</b> ⟨ψ| es el mismo vector puesto en fila, con cada componente conjugada:</p>
+<div class="eq">⟨ψ| = ( α*  β* )</div>
+<p>Un bra por un ket es un solo número, el <b>producto escalar</b>. Para <span class="math">|φ⟩ = γ|0⟩ + δ|1⟩</span>:</p>
+<div class="eq">⟨ψ|φ⟩ = α*γ + β*δ</div>
+<p>Tres hechos sostienen la mayor parte del curso:</p>
+<ul>
+  <li><b>Longitud.</b> <span class="math">⟨ψ|ψ⟩ = |α|² + |β|²</span> es el cuadrado de la longitud del vector. Un estado cuántico siempre tiene longitud 1: está <b>normalizado</b>.</li>
+  <li><b>Ortogonalidad.</b> Si <span class="math">⟨ψ|φ⟩ = 0</span>, los vectores son ortogonales. Los estados que una medición puede distinguir con certeza son ortogonales: <span class="math">⟨0|1⟩ = 0</span>.</li>
+  <li><b>Solapamiento.</b> <span class="math">|⟨φ|ψ⟩|²</span> es la probabilidad de que un sistema en el estado |ψ⟩ se encuentre en el estado |φ⟩ cuando se comprueba. En particular <span class="math">α = ⟨0|ψ⟩</span>, y |α|² es la probabilidad de leer 0.</li>
+</ul>
+
+<h2>Bases</h2>
+<p>Una <b>base</b> es un conjunto de vectores ortogonales de longitud 1 con los que se puede construir cualquier vector. |0⟩ y |1⟩ forman una base. Otra que se usa constantemente:</p>
+<div class="eq">|+⟩ = 1/√2 (( 1; 1 ))   |−⟩ = 1/√2 (( 1; −1 ))</div>
+<p>Comprobación: <span class="math">⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0</span>, y ambos tienen longitud 1. El mismo estado tiene coordenadas distintas en bases distintas:
+<span class="math">|0⟩ = (|+⟩ + |−⟩)/√2</span>. Elegir la base en la que medir es buena parte del diseño de un algoritmo cuántico.</p>
+
+{{fig:basis|Un estado con amplitudes reales dibujado como una flecha de longitud 1. Sus componentes según |0⟩ y |1⟩ son α y β. El par |+⟩, |−⟩ es el mismo par de ejes girado 45°. Con amplitudes complejas el dibujo necesita más dimensiones, y el álgebra sigue siendo la misma.}}
+<h2>Más componentes</h2>
+<p>Nada cambia para vectores más largos. Dos cúbits son un vector de 4 componentes, tres cúbits uno de 8, n cúbits uno de 2<sup>n</sup>. El producto escalar sigue siendo la suma de componentes conjugadas por componentes.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Está normalizado <span class="math">(3/5)|0⟩ + (4i/5)|1⟩</span>?
+    <details class="answer"><summary>Respuesta</summary>Sí: (3/5)² + |4i/5|² = 9/25 + 16/25 = 1.</details></li>
+  <li>Normalice el vector <span class="math">|0⟩ + 2|1⟩</span>.
+    <details class="answer"><summary>Respuesta</summary>El cuadrado de su longitud es 1 + 4 = 5, así que se divide por √5: (|0⟩ + 2|1⟩)/√5.</details></li>
+  <li>Calcule <span class="math">⟨+|0⟩</span>. ¿Cuál es la probabilidad de que un cúbit en |0⟩ se encuentre en |+⟩?
+    <details class="answer"><summary>Respuesta</summary>⟨+|0⟩ = 1/√2, así que la probabilidad es 1/2.</details></li>
+  <li>Calcule ⟨ψ|φ⟩ para <span class="math">|ψ⟩ = (|0⟩ + i|1⟩)/√2</span> y <span class="math">|φ⟩ = (|0⟩ − i|1⟩)/√2</span>.
+    <details class="answer"><summary>Respuesta</summary>(1·1 + (i)*·(−i))/2 = (1 + (−i)(−i))/2 = (1 − 1)/2 = 0. Son ortogonales: no olvide conjugar el bra.</details></li>
+</ol>
