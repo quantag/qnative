@@ -21,7 +21,8 @@ import re
 import shutil
 from pathlib import Path
 
-from langmenu import langmenu  # noqa: E402
+from langmenu import langmenu
+from bidi import ltr_formulas  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "src", HERE / "site"
@@ -94,7 +95,10 @@ def load(name):
     body = body.replace("{{workbooks}}", workbook_list())
     if LANG != "en":      # one folder down
         body = re.sub(r'(href|src)="(downloads/|assets/)', r'\1="../\2', body)
-    return title[6:].strip(), lead[5:].strip(), body
+    lead = lead[5:].strip()
+    if LANG == "ar":      # right to left: formulas in the running text stay left to right
+        body, lead = ltr_formulas(body), ltr_formulas(lead)
+    return title[6:].strip(), lead, body
 
 
 def module_title(file):
@@ -170,7 +174,7 @@ def workbook_list():
     return f'<ul class="downloads">\n{items}</ul>'
 
 
-LIVE_LANGS = ("en", "uk", "de", "fr", "es")
+LIVE_LANGS = ("en", "uk", "de", "fr", "es", "ar")
 
 
 def langswitch(path):

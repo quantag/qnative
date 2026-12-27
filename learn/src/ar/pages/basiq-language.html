@@ -1,0 +1,53 @@
+title: البرمجة بلغة BASIQ
+lead: BASIQ لغة BASIC كمومية: أوامر PRINT وIF وGOTO من أوائل الحواسيب المنزلية، مضافًا إليها الكيوبتات. برنامج من بضعة أسطر يعمل هنا في متصفحك، أو على حاسوب IBM كمومي حقيقي.
+
+<h3 id="three-ways-in">ثلاثة مداخل</h3>
+<p><a href="bq-first.html"><strong>الدرس التعليمي ←</strong></a> أحد عشر فصلًا، من أول PRINT لك إلى النقل الآني على حاسوب كمومي حقيقي. لا حاجة إلى معرفة بالبرمجة أو الفيزياء.</p>
+<p><a href="bq-reference.html"><strong>المرجع ←</strong></a> كل تعليمة مع صيغتها وأمثلتها.</p>
+<p><a href="basiq/"><strong>المحرر ←</strong></a> أمثلة، وتشغيل، وترجمة إلى QISA، وفتح ملفات <code>.baq</code> وحفظها، والتشغيل على IBM Quantum. (المحرر بالإنجليزية.)</p>
+<p>BASIQ مفتوحة المصدر (Apache-2.0): <a href="https://github.com/quantag/basiq">github.com/quantag/basiq</a>. تبقى البرامج في هذا الكتاب بالإنجليزية، كما تُكتب.</p>
+<h2 id="a-quantum-coin">قطعة نقود كمومية</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> يعطي البرنامج كيوبتًا واحدًا، في الحالة |0⟩. و<a href="gates.html">بوابة هادامار</a> <code>H 0</code> تضعه في تراكب متساوٍ. و<code>MEASURE 0 INTO C</code> يقيسه ويخزّن النتيجة، 0 أو 1، في المتغير العادي <code>C</code>. ومن هناك فصاعدًا هي BASIC الكلاسيكية. و<code>RUN 100 TIMES</code> يشغّل البرنامج كله 100 مرة ويطبع عدد مرات ظهور كل سطر، مثلًا 52 مرة Tails (كتابة) و48 مرة Heads (صورة).</p>
+<h2 id="the-statements">التعليمات</h2>
+<p>الكمومية: <code>QUBITS n</code>، والبوابات <code>H X Y Z S T</code>، والدورانات <code>RX RY RZ</code> (الزوايا بالدرجات)، و<code>CNOT</code> (أو <code>CX</code>)، و<code>CZ</code>، و<code>SWAP</code>، و<code>MEASURE q INTO v</code>، و<code>RESET</code>، و<code>SHOW</code> (الكيوبتات متجهاتِ بلوخ) و<code>RUN</code>. والكلاسيكية: <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. ويمكن حذف أرقام الأسطر، إلا في الأسطر التي يقفز إليها <code>GOTO</code>. والقائمة الكاملة في <a href="https://docs.qnative.site/runtimes/basiq.html">التوثيق</a>.</p>
+<h2 id="teleportation-in-twelve-lines">النقل الآني في اثني عشر سطرًا</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>هذه دارة فصل <a href="teleportation.html">النقل الآني</a>. السطران 70 و80 يطبّقان بوابة بحسب قياس أُجري سابقًا في التشغيل نفسه. وعلى IBM Quantum يصير هذا دارة ديناميكية: الشريحة تقيس، ويُطبَّق التصحيح والكيوبتات ما تزال حية. وعلى المحاكي تطبع التشغيلات الألف كلها "arrived" (وصل). وعلى عتاد حقيقي تطبع بضعة تشغيلات "lost" (ضاع)، بسبب الضجيج.</p>
+<h2 id="on-ibm-quantum">على IBM Quantum</h2>
+<p>السطر الأول من البرنامج يقول أين يعمل:</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>المفتاح والمثيل (CRN) يأتيان من حسابك المجاني في IBM Quantum، انظر <a href="ibm.html">التشغيل على IBM Quantum</a>. والمحرر لا يرسلهما إلا إلى IBM. والنتيجة موسومة باسم الجهاز ورقم المهمة، فيمكن دائمًا تمييزها عن المحاكاة. والحاسوب الكمومي لا يستطيع التوقف في منتصف التشغيل لينتظر برنامجك، فعلى جهاز يمكن لبوابة أن تتوقف على قياس فقط بصيغة <code>IF A = 1 THEN</code>. ولا يمكن لزاوية أو حلقة أن تتوقف على قياس. ويسمّي المحرر السطر حين يخالف البرنامج هذه القاعدة.</p>
+<h2 id="on-your-computer">على حاسوبك</h2>
+<p>إصدار QNative يحمل اللغة نفسها في البرنامج <code>basiq</code>: <code>basiq coin.baq</code> يشغّل برنامجًا، و<code>basiq -c coin.baq</code> يترجمه إلى C مع جزئه الكمومي جدولًا من تعليمات QISA. انظر <a href="https://docs.qnative.site/runtimes/basiq.html">توثيق BASIQ</a>.</p>
+<h2 id="questions">أسئلة</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>يعمل برنامج قطعة النقود بـ <code>RUN 1000 TIMES</code> على المحاكي. ماذا يطبع؟</p>
+<ol><li>1000 x Heads</li><li>نحو 500 x Heads و500 x Tails</li><li>Heads وTails بالتناوب</li></ol>
+<p class="quiz__why">H تعطي |0⟩ و|1⟩ باحتمال ½ لكل منهما، وكل تشغيل يقيس من جديد. العددان قريبان من 500 لكل منهما لكنهما نادرًا ما يكونان 500 بالضبط.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>أي سطر يمكن أن يعمل على IBM Quantum بعد <code>MEASURE 0 INTO A</code>؟</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">على جهاز، لا يستطيع القياس إلا تشغيل بوابة أو إطفاءها. والزاوية أو عدد التكرارات المحسوب منه سيتطلب أن يتوقف البرنامج في منتصف التشغيل.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-answer="1000" data-type="number" data-tol="0">
+<p>يعمل برنامج النقل الآني على المحاكي بـ <code>RUN 1000 TIMES</code>. في كم تشغيلًا يطبع "arrived"؟</p>
+<p class="quiz__why">مع التصحيحين، كيوبت بوب هو بالضبط حالة أليس في كل تشغيل، فالتراجع عنها بـ RY −60° يعطي دائمًا 0. والضجيج على العتاد الحقيقي وحده يجعل تشغيلات تفشل.</p>
+</div>

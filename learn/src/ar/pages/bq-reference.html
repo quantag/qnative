@@ -1,0 +1,613 @@
+title: مرجع BASIQ
+lead: كل تعليمة وعامل ودالة في BASIQ، مع صيغتها وما تفعله ومثال يمكنك تشغيله. وللمقدمة الأولى، ابدأ بالدرس التعليمي <a href="bq-first.html">برنامجك الأول</a>.
+
+<p>المحتويات: <a href="#a-program">البرنامج</a> · <a href="#numbers-texts-and-variables">الأعداد والنصوص والمتغيرات</a> · <a href="#expressions">التعابير</a> · <a href="#functions">الدوال</a> · <a href="#classic-statements">التعليمات الكلاسيكية</a> · <a href="#quantum-statements">التعليمات الكمومية</a> · <a href="#run">RUN</a> · <a href="#config">CONFIG</a> · <a href="#rules-of-a-device">قواعد الجهاز</a> · <a href="#compiling-to-qisa">الترجمة إلى QISA</a> · <a href="#errors">الأخطاء</a> · <a href="#limits">الحدود</a></p>
+<p>في أسطر الصيغة، الكلمات بالحروف الكبيرة تُكتب كما هي، والكلمات <em>المائلة</em> تمثّل ما تختاره أنت، والأجزاء بين [معقوفين] يمكن حذفها.</p>
+<h2 id="a-program">البرنامج</h2>
+<p>برنامج BASIQ نص، يُحفظ ملفًا واحدًا بالامتداد <code>.baq</code>. وكل سطر يحمل تعليمة واحدة أو أكثر.</p>
+<ul>
+<li><strong>أرقام الأسطر</strong> اختيارية. يمكن أن يبدأ السطر بعدد صحيح، يسمّيه لـ <code>GOTO</code> وفي رسائل الأخطاء. ويجب أن تكبر الأسطر المرقّمة من الأعلى إلى الأسفل، ولا يُستخدم الرقم إلا مرة واحدة. وتعمل الأسطر بالترتيب الذي كُتبت به.</li>
+<li><strong>عدة تعليمات في سطر واحد</strong> تُفصل بنقطتين <code>:</code>.</li>
+<li><strong>الملاحظات:</strong> <code>REM</code> تعليمةً، أو الفاصلة العليا <code>'</code>، تبدأ ملاحظة تمتد إلى آخر السطر.</li>
+<li><strong>حالة الحروف:</strong> الكلمات المفتاحية وأسماء المتغيرات يمكن كتابتها بأي حالة. <code>print</code> و<code>Print</code> و<code>PRINT</code> سواء.</li>
+<li>ينتهي البرنامج بعد سطره الأخير، أو عند <code>END</code>، أو بعد <code>RUN</code> والأسطر التي تليها.</li>
+</ul>
+<pre class="baq">10 REM Lines, colons and remarks
+PRINT "no number needed"
+20 PRINT "one" : PRINT "two"      ' two statements on one line
+30 print "any case"</pre>
+<h2 id="numbers-texts-and-variables">الأعداد والنصوص والمتغيرات</h2>
+<p><strong>الأعداد</strong> تُكتب <code>42</code> أو <code>-3.5</code> أو <code>.25</code> أو <code>1.5E3</code> (1500). تحسب BASIQ بالفاصلة العائمة مزدوجة الدقة وتطبع حتى 6 أرقام معنوية: <code>2/3</code> تُطبع 0.666667، والأعداد الكبيرة جدًا أو الصغيرة جدًا بصيغة E، مثل 1.234E-06.</p>
+<p><strong>النصوص</strong> تُكتب بين علامتي اقتباس مزدوجتين، <code>"Hello"</code>، ولا تظهر إلا في <code>PRINT</code> وفي سؤال <code>INPUT</code>. ولا يمكن أن يحتوي النص على علامة اقتباس مزدوجة، ويجب أن ينتهي في السطر نفسه.</p>
+<p><strong>المتغيرات</strong> تحمل أعدادًا. يبدأ الاسم بحرف، ويتكوّن من حروف وأرقام، وطوله 15 محرفًا على الأكثر: <code>A</code>، <code>M1</code>، <code>SCORE</code>. والمتغير الذي لم يُضبط قط يساوي 0. وأسماء البوابات مسموحة متغيراتٍ أيضًا: <code>X = 1</code> تضبط متغيرًا، و<code>X 0</code> هي البوابة. أما الكلمات المفتاحية مثل <code>PRINT</code> أو <code>RND</code> فلا يمكن أن تكون أسماء.</p>
+<h2 id="expressions">التعابير</h2>
+<p>التعبير يحسب عددًا. من الأقوى ارتباطًا إلى الأضعف:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>العوامل</th>
+<th>المعنى</th>
+<th>مثال</th>
+<th>القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>( )</code></td>
+<td>أقواس</td>
+<td><code>(1 + 2) * 3</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>القوة، من اليمين إلى اليسار</td>
+<td><code>2 ^ 3 ^ 2</code></td>
+<td>512</td>
+</tr>
+<tr>
+<td><code>-</code> (في المقدمة)</td>
+<td>سالب</td>
+<td><code>-2 ^ 2</code></td>
+<td>-4</td>
+</tr>
+<tr>
+<td><code>* / MOD</code></td>
+<td>الضرب، والقسمة، والباقي (من اليسار إلى اليمين)</td>
+<td><code>17 MOD 5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>+ -</code></td>
+<td>الجمع، والطرح</td>
+<td><code>5 - -2</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td>
+<td>المقارنة: 1 إذا كانت صحيحة، 0 إذا كانت خاطئة</td>
+<td><code>3 &gt; 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>NOT</code></td>
+<td>1 لـ 0، و0 لأي شيء آخر</td>
+<td><code>NOT 1 = 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td>1 إذا لم يكن أي منهما 0</td>
+<td><code>1 &lt; 2 AND 3 &lt; 4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>1 إذا لم يكن أحدهما 0</td>
+<td><code>0 OR 7</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>للعملية <code>a MOD b</code> إشارة b: <code>-3 MOD 2</code> تساوي 1، و<code>3 MOD -2</code> تساوي -1. والقسمة على 0 توقف البرنامج بخطأ.</p>
+<pre class="baq">10 PRINT 1 + 2 * 3; " "; (1 + 2) * 3; " "; 2 ^ 10; " "; 17 MOD 5
+20 PRINT 3 &gt; 2; " "; 3 = 2; " "; NOT 0; " "; 1 = 1 AND 2 = 3</pre>
+<h2 id="functions">الدوال</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>الدالة</th>
+<th>القيمة</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RND</code></td>
+<td>عدد عشوائي من 0 إلى 1 (أقل من 1)</td>
+<td><code>RND</code> → 0.342275</td>
+</tr>
+<tr>
+<td><code>RND(n)</code></td>
+<td>لـ n تساوي 2 أو أكثر، عدد صحيح من 1 إلى n</td>
+<td><code>RND(6)</code> → 4</td>
+</tr>
+<tr>
+<td><code>INT(x)</code></td>
+<td>أكبر عدد صحيح لا يتجاوز x</td>
+<td><code>INT(3.7)</code> → 3، <code>INT(-3.7)</code> → -4</td>
+</tr>
+<tr>
+<td><code>ABS(x)</code></td>
+<td>x بلا إشارته</td>
+<td><code>ABS(-2)</code> → 2</td>
+</tr>
+<tr>
+<td><code>SQR(x)</code></td>
+<td>الجذر التربيعي؛ يجب ألّا تكون x سالبة</td>
+<td><code>SQR(16)</code> → 4</td>
+</tr>
+<tr>
+<td><code>SIN(a)</code>، <code>COS(a)</code></td>
+<td>جيب زاوية وجيب تمامها بالدرجات</td>
+<td><code>SIN(30)</code> → 0.5</td>
+</tr>
+<tr>
+<td><code>GCD(a, b)</code></td>
+<td>القاسم المشترك الأكبر لعددين صحيحين</td>
+<td><code>GCD(48, 18)</code> → 6</td>
+</tr>
+<tr>
+<td><code>PI</code></td>
+<td>3.14159...</td>
+<td><code>PI</code></td>
+</tr>
+</tbody>
+</table>
+<p>تُحسب <code>a ^ b MOD m</code> بأعداد صحيحة بدقة، مهما كبرت a ^ b: <code>7 ^ 100 MOD 15</code> → 1. وهذه القوة المعيارية التي تحتاج إليها خوارزمية شور.</p>
+<p>تستخدم RND الأعداد العشوائية للمحاكي، التي يكررها بالضبط برنامج يُشغَّل بـ <code>basiq --seed n</code>.</p>
+<h2 id="classic-statements">التعليمات الكلاسيكية</h2>
+<h3 id="let">LET</h3>
+<p><code>[LET] variable = expression</code></p>
+<p>تحسب التعبير وتخزّن النتيجة في المتغير. ويمكن حذف كلمة LET.</p>
+<pre class="baq">10 LET A = 5
+20 B = A * 2
+30 B = B + 1
+40 PRINT A; " "; B</pre>
+<h3 id="print">PRINT</h3>
+<p><code>PRINT [item [; | , item] ... [; | ,]]</code></p>
+<p>تطبع النصوص وقيم التعابير. بين العناصر، <code>;</code> تضمها مباشرة و<code>,</code> تنتقل إلى العمود التالي (عرض الأعمدة 10 محارف). و<code>;</code> أو <code>,</code> في النهاية تُبقي PRINT التالية في السطر نفسه. وPRINT وحدها تُنهي السطر.</p>
+<pre class="baq">10 PRINT "Sum: "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT "same ";
+40 PRINT "line"
+50 PRINT
+60 PRINT "after an empty line"</pre>
+<h3 id="input">INPUT</h3>
+<p><code>INPUT ["question";] variable</code></p>
+<p>تعرض السؤال مع علامة استفهام، وتنتظر عددًا وتخزّنه في المتغير. وفي المتصفح يظهر حقل تحت المخرجات. وداخل برنامج فيه <code>RUN</code>، تسأل INPUT في اللقطة الأولى فقط وتستخدم كل لقطة أخرى الإجابة نفسها. والبرنامج الذي فيه INPUT لا يمكن ترجمته (<code>basiq -c</code>)، لأن الدارة المترجمة تحتاج إلى كل قيمة مسبقًا.</p>
+<pre class="baq">10 INPUT "How many qubits"; N
+20 PRINT "A register of "; N; " qubits has "; 2 ^ N; " basis states"</pre>
+<h3 id="if--then--else">IF ... THEN ... ELSE</h3>
+<p><code>IF condition THEN statements [ELSE statements]</code><br><code>IF condition THEN line</code></p>
+<p>حين لا يكون الشرط 0، تشغّل التعليمات التي بعد THEN؛ وإلا فالتي بعد ELSE، إن وُجدت. والتعليمات تُفصل بـ <code>:</code> وكلها تنتمي إلى IF. ويُكتب كل شيء في سطر واحد. و<code>THEN 100</code> اختصار لـ <code>THEN GOTO 100</code>.</p>
+<pre class="baq">10 N = 7
+20 IF N MOD 2 = 0 THEN PRINT "even" ELSE PRINT "odd" : PRINT "(really odd)"
+30 IF N &gt; 5 AND N &lt; 10 THEN PRINT "between 5 and 10"
+40 IF N = 7 THEN 60
+50 PRINT "skipped"
+60 PRINT "done"</pre>
+<h3 id="for--next">FOR ... NEXT</h3>
+<p><code>FOR variable = start TO end [STEP step]</code> ... <code>NEXT [variable]</code></p>
+<p>تشغّل الأسطر بين FOR وNEXT لكل قيمة من قيم المتغير من start إلى end، بزيادة step (1 إذا حُذفت؛ ويمكن أن تكون سالبة). وإذا كانت start قد تجاوزت end أصلًا، فلا تعمل الأسطر إطلاقًا. ويمكن تداخل الحلقات حتى عمق 16.</p>
+<pre class="baq">10 FOR I = 1 TO 3
+20 FOR J = 10 TO 30 STEP 10
+30 PRINT I * J;
+40 PRINT " ";
+50 NEXT J
+60 PRINT
+70 NEXT I</pre>
+<h3 id="goto">GOTO</h3>
+<p><code>GOTO line</code></p>
+<p>تتابع البرنامج عند السطر الذي يحمل ذلك الرقم. وGOTO إلى سطر مفقود توقف البرنامج بخطأ حين تُبلغ.</p>
+<pre class="baq">10 N = 1
+20 PRINT N;
+30 N = N * 3
+40 IF N &lt; 1000 THEN GOTO 20</pre>
+<h3 id="end">END</h3>
+<p><code>END</code></p>
+<p>توقف البرنامج. والأسطر التي بعدها لا تعمل إلا إذا قفزت إليها GOTO.</p>
+<h3 id="rem-and-">REM و'</h3>
+<p><code>REM any text</code> · <code>statement ' any text</code></p>
+<p>ملاحظة للناس؛ يتجاهلها البرنامج.</p>
+<h2 id="quantum-statements">التعليمات الكمومية</h2>
+<p>الكيوبتات مرقّمة من 0. وحيثما يُتوقع رقم كيوبت أو زاوية، يمكن أن يقف أي تعبير، مثل <code>Q + 1</code> أو <code>T / 2</code>. والزوايا بالدرجات.</p>
+<p>التعليمات أحادية الكيوبت (<code>H</code>، <code>X</code>، <code>Y</code>، <code>Z</code>، <code>S</code>، <code>T</code>، <code>RX</code>، <code>RY</code>، <code>RZ</code>، <code>MEASURE</code>، <code>RESET</code>، <code>PHASE</code>، <code>SEARCH</code>، <code>PERIOD</code>، <code>BV</code>، <code>MIN</code>، <code>COUNT</code>، <code>AMPEST</code>، <code>COLLISION</code>، <code>SIMON</code>) تقبل أيضًا مدى من الكيوبتات، <code>first TO last</code>: <code>H 0 TO 2</code> هي <code>H 0 : H 1 : H 2</code>.</p>
+<h3 id="qubits">QUBITS</h3>
+<p><code>QUBITS n</code></p>
+<p>تصنع سجلًا جديدًا من n كيوبت، مرقّمة من 0 إلى n-1، كلها في الحالة 0. ويجب أن تأتي قبل أول بوابة. يأخذ المحاكي من 1 إلى 12 كيوبتًا، والجهاز حتى 64. وQUBITS مرة أخرى تبدأ سجلًا جديدًا.</p>
+<h3 id="h">H</h3>
+<p><code>H q</code></p>
+<p>بوابة هادامار: 0 يصير تراكبًا متساويًا من 0 و1، وكذلك 1 (بالطور المعاكس). وH مرتين لا شيء على الإطلاق.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0</pre>
+<h3 id="x-y-z">X وY وZ</h3>
+<p><code>X q</code> · <code>Y q</code> · <code>Z q</code></p>
+<p>أنصاف دورات لكرة بلوخ حول المحاور x وy وz. X تقلب 0 و1 (بوابة NOT). وZ تقلب طور 1 وتترك الاحتمالات. وY تقلب 0 و1 وتغيّر الطور أيضًا.</p>
+<pre class="baq">10 QUBITS 3
+20 X 0 : Y 1 : H 2 : Z 2
+30 SHOW 0 : SHOW 1 : SHOW 2</pre>
+<h3 id="s-t">S وT</h3>
+<p><code>S q</code> · <code>T q</code></p>
+<p>بوابتا طور: ربع دورة (90 درجة) وثمن دورة (45 درجة) حول المحور z. S مرتين هي Z؛ وT مرتين هي S.</p>
+<h3 id="rx-ry-rz">RX وRY وRZ</h3>
+<p><code>RX q, angle</code> · <code>RY q, angle</code> · <code>RZ q, angle</code></p>
+<p>تدير الكيوبت q حول المحور x أو y أو z بالزاوية بالدرجات. ومن 0، تعطي RX وRY بزاوية θ النتيجة 1 باحتمال sin²(θ/2). وRZ لا تغيّر إلا الطور.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+<h3 id="cnot-cx">CNOT وCX</h3>
+<p><code>CNOT control, target</code> · <code>CX control, target</code></p>
+<p>NOT المتحكَّم بها: تقلب الهدف حيث يكون المتحكِّم 1. ومع المتحكِّم في تراكب تشابك الكيوبتين. ويجب أن يكون الكيوبتان مختلفين.</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 SHOW</pre>
+<h3 id="cz">CZ</h3>
+<p><code>CZ a, b</code></p>
+<p>Z المتحكَّم بها: تقلب الطور حيث يكون الكيوبتان كلاهما 1. وهي متناظرة في a وb. و<code>H b : CZ a, b : H b</code> هي نفسها <code>CNOT a, b</code>.</p>
+<h3 id="swap">SWAP</h3>
+<p><code>SWAP a, b</code></p>
+<p>تبادل حالتي كيوبتين مختلفين.</p>
+<h3 id="measure">MEASURE</h3>
+<p><code>MEASURE q INTO variable</code> · <code>MEASURE first TO last INTO variable</code></p>
+<p>تقيس الكيوبت q: يصير المتغير 0 أو 1، باحتمالات حالة الكيوبت، ويُترك الكيوبت في الحالة التي قِيست. وقياسه مجددًا من دون بوابة بينهما يعطي القيمة نفسها.</p>
+<p>مع مدى، يُقاس كل كيوبت ويأخذ المتغير العدد الذي تكوّنه: الكيوبت <code>first</code> هو البت الأدنى. وبعد <code>X 0 : X 2</code>، تعطي <code>MEASURE 0 TO 2 INTO N</code> القيمة N = 5 (بالثنائي 101).</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 MEASURE 0 INTO B
+50 IF A = B THEN PRINT "same" ELSE PRINT "different"
+60 RUN 1000 TIMES</pre>
+<h3 id="reset">RESET</h3>
+<p><code>RESET q</code> · <code>RESET first TO last</code></p>
+<p>تعيد الكيوبت q إلى 0، مهما كانت حالته. وإذا كان q متشابكًا، تُترك الكيوبتات الأخرى كما لو أن q قد قِيس.</p>
+<h3 id="show">SHOW</h3>
+<p><code>SHOW q</code> · <code>SHOW</code></p>
+<p><code>SHOW q</code> تعرض الكيوبت q على كرة بلوخ: في المتصفح رسمًا، وفي كل مكان سطرًا من النص فيه P(1)، أي احتمال قياس 1، وإحداثيات السهم x وy وz. والسهم الأقصر من 1 يعني أن الكيوبت متشابك مع غيره. و<code>SHOW</code> وحدها تعرض احتمال كل حالة أساس في السجل أعمدةً؛ وفي تسمية مثل <code>01</code> الرقم الأيمن هو الكيوبت 0. ولا تزعج SHOW الكيوبتات. والحواسيب الكمومية الحقيقية لا تستطيع ذلك؛ وعلى جهاز تُحذف SHOW. وداخل برنامج فيه RUN، ترسم SHOW في اللقطة الأولى فقط.</p>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 SHOW
+40 SHOW 0</pre>
+<h3 id="what-a-variable-gets-measurements-answers-and-estimates">ما يأخذه المتغير: القياسات والإجابات والتقديرات</h3>
+<p>تفصل QISA بين خمسة أنواع من النتائج (<a href="https://github.com/quantag/qnative/blob/main/docs/qarm_isa.md">المواصفة</a>، القسم 3.1)، وتبقيها BASIQ منفصلة:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>التعليمة</th>
+<th>ما يأخذه المتغير</th>
+<th>النوع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MEASURE ... INTO A</code></td>
+<td>ما أظهرته الكيوبتات في هذه اللقطة</td>
+<td><strong>قياس</strong>: لا يُتحقق من شيء</td>
+</tr>
+<tr>
+<td><code>SEARCH</code>، <code>PERIOD</code>، <code>BV</code>، <code>COLLISION</code>، <code>SIMON</code> <code>... INTO A</code></td>
+<td>عدد اجتاز تحقق التعليمة على الشرط أو الدالة</td>
+<td>إجابة <strong>متحقَّق منها</strong></td>
+</tr>
+<tr>
+<td>الشيء نفسه، حين لم تجد هذه اللقطة أو هذه المحاولات شيئًا</td>
+<td>-1</td>
+<td><strong>لم يوجد</strong>: ليس برهانًا على عدم الوجود</td>
+</tr>
+<tr>
+<td><code>MIN ... INTO V</code></td>
+<td>قيمة X وجدتها خوارزمية دور-هوير</td>
+<td>متحقَّق منها بوصفها X؛ والأصغر باحتمال عالٍ</td>
+</tr>
+<tr>
+<td><code>COUNT</code>، <code>AMPEST ... INTO C, E</code></td>
+<td>التقدير، وفي E حد خطئه</td>
+<td><strong>تقدير</strong>: ضمن E باحتمال 8/π² على الأقل</td>
+</tr>
+<tr>
+<td>خطأ قبل التشغيل: "no X makes the condition true"</td>
+<td>لا شيء يعمل</td>
+<td><strong>كلاسيكي</strong>: تحققت BASIQ من كل X على المعالج</td>
+</tr>
+</tbody>
+</table>
+<p>اللقطة تشغيل واحد للدارة، فاحتمال النجاح لكل لقطة: جدول RUN يعرض كم لقطة وجدت الإجابة وكم طبعت -1. وعلى جهاز تعمل التحققات على البتات المقيسة لكل لقطة بعد التشغيل (الإعادة)، والمتغير المتحقَّق منه لا يستطيع توجيه بوابة في اللقطة نفسها. و<code>basiq -c</code> تترجم الدارة إلى QISA وتطبع البتات المقيسة: قياسات، لا إجابات متحقَّق منها.</p>
+<h3 id="phase">PHASE</h3>
+<p><code>PHASE q WHERE condition</code> · <code>PHASE first TO last WHERE condition</code></p>
+<p>الكيوبتات من first إلى last تحمل عددًا X (الكيوبت <code>first</code> هو البت الأدنى). تقلب PHASE طور كل حالة يجعل X فيها الشرط صحيحًا، وتترك الأخرى: عرّاف خوارزمية كمومية. وفي الشرط تمثّل X ذلك العدد؛ ويمكن أن يقف هناك أي تعبير، مثل <code>X = 5</code> أو <code>X MOD 3 = 1</code> أو <code>X * X MOD 15 = 4</code>. ومثل Z، لا تغيّر PHASE وحدها أي احتمال؛ وبوابات H حولها تجعل الفرق مرئيًا.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 PHASE 0 TO 2 WHERE X = 6
+40 SHOW</pre>
+<p><code>PHASE 0 TO 2 WHERE X = 0</code> بين بوابات H هي انتشار غروفر. و<code>PHASE q WHERE X = 1</code> على كيوبت واحد هي Z. هذه بوابة PHASE في QISA؛ وتحسب BASIQ الشرط لكل X قبل أن تعمل البوابات. وعلى جهاز تصير PHASE بوابات عادية (انظر <a href="#compiling-to-qisa">الترجمة إلى QISA</a>). وتأخذ حتى 12 كيوبتًا، ويجب ألّا يستخدم الشرط متغيرًا مقيسًا على جهاز.</p>
+<h3 id="search">SEARCH</h3>
+<p><code>SEARCH first TO last WHERE condition</code> · <code>SEARCH first TO last WHERE condition INTO variable</code></p>
+<p>بحث غروفر، QSEARCH في QISA: يجد عددًا X يجعل الشرط صحيحًا. الكيوبتات من first إلى last تحمل X (الكيوبت <code>first</code> هو البت الأدنى). تضعها SEARCH في تراكب متساوٍ وتشغّل جولات بحث غروفر، العرّاف <code>PHASE ... WHERE condition</code> والانتشار، بالعدد الذي يعطي أفضل فرصة: تعدّ الأعداد التي تجعل الشرط صحيحًا وتختار الجولات من ذلك. ثم تقيس <code>INTO variable</code> الكيوبتات وتتحقق من العدد المقيس مقابل الشرط، كما تتحقق QSEARCH في QISA من إجابتها: يأخذ المتغير العدد حين يجعل الشرط صحيحًا، و<strong>-1 حين لا يجعله</strong> (أخطأت هذه اللقطة). ولا يأخذ أبدًا عددًا غير متحقَّق منه. ومن دون INTO، تبقى الكيوبتات للتعليمات التالية، وتعطي <code>MEASURE</code> لاحقًا ما تُظهره، دون تحقق.</p>
+<pre class="baq">10 QUBITS 3
+20 SEARCH 0 TO 2 WHERE X = 5 INTO N
+30 IF N &lt; 0 THEN PRINT "missed" ELSE PRINT "Found: "; N
+40 RUN 1000 TIMES</pre>
+<p>نحو 945 لقطة من 1000 تجد 5، والـ 55 الأخرى تقريبًا تطبع "missed": مع جولتين من بحث غروفر على ثمانية أعداد، تجد اللقطة الواحدة العدد المعلَّم باحتمال sin²(5θ) = 0.945، sin²θ = 1/8. وحين تجعل عدة أعداد الشرط صحيحًا، يأتي كل منها بتكرار متساوٍ تقريبًا. وحين لا يجعله أي عدد، توقف SEARCH البرنامج بخطأ قبل أن يعمل أي شيء (تتحقق BASIQ من كل X أولًا، كلاسيكيًا). وعلى جهاز تصير SEARCH بوابات عادية، كما تصير PHASE. وتأخذ حتى 12 كيوبتًا، ويجب ألّا يستخدم الشرط متغيرًا مقيسًا على جهاز. و<a href="#block-and-call">BLOCK وCALL</a> تعرضان البحث نفسه مكتوبًا خطوة خطوة.</p>
+<h3 id="period">PERIOD</h3>
+<p><code>PERIOD first TO last OF expression INTO variable</code></p>
+<p>إيجاد الدورة لشور، QPERIOD في QISA: يجد دورة r لدالة في X، أي أصغر r يحقق f(X + r) = f(X). الكيوبتات من first إلى last تحمل X (اثنان منها على الأقل، N = 2^n عددًا). تضعها PERIOD في تراكب متساوٍ، وتكتب f(X) في طور كل حالة (العرّاف)، وتشغّل تحويل فورييه الكمومي، الذي يحوّل الدورة إلى قمم عند مضاعفات N / r. وتقيس <code>INTO variable</code> الكيوبتات وتحسب r من العدد المقيس بالكسور المستمرة، متحقَّقًا منها على الدالة؛ وحين تخطئ اللقطة (قاست 0، أو عددًا لا يعطي دورة تجتاز التحقق)، يأخذ المتغير -1.</p>
+<pre class="baq">10 QUBITS 8
+20 PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R
+30 IF R &gt; 0 THEN H = 7 ^ (R / 2) MOD 15
+40 IF R &lt; 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
+50 RUN 1000 TIMES</pre>
+<p>نحو 890 لقطة من 1000 تجد الدورة 4، ومعها عوامل 15: 7² MOD 15 = 4، وGCD(3, 15) = 3 وGCD(5, 15) = 5. هذه خوارزمية شور. وحين لا تكون للدالة دورة دون N، تقول PERIOD ذلك. وعلى جهاز تصير PERIOD بوابات عادية: H، والعرّاف كما تكتبه PHASE (CX وRZ) وتحويل فورييه (RZ وCX)؛ ويُحسب المتغير من البتات المقيسة بعد التشغيل. وتأخذ حتى 12 كيوبتًا، ويجب ألّا تستخدم الدالة متغيرًا مقيسًا على جهاز.</p>
+<h3 id="bv">BV</h3>
+<p><code>BV first TO last WHERE condition INTO variable</code></p>
+<p>برنشتاين-فازيراني، QBV في QISA: الشرط هو زوجية بعض بتات X (مع ثابت ربما)، وتجد BV أي البتات، أي السلسلة الخفية s، باستعلام واحد. إنها H على الكيوبتات، والعرّاف <code>PHASE ... WHERE condition</code>، وH مجددًا، والقياس إلى المتغير، متحقَّقًا منه: كل لقطة على المحاكي تعطي s. وعلى جهاز اللقطة التي سلسلتها المقيسة ليست s (ضجيج) تعطي -1.</p>
+<pre class="baq">10 QUBITS 4
+20 BV 0 TO 3 WHERE ((X MOD 2) + INT(X / 4) MOD 2) MOD 2 = 1 INTO S
+30 PRINT "s = "; S
+40 RUN 100 TIMES</pre>
+<p>الشرط هو البت 0 من X زائد البت 2 من X، باقي القسمة على 2، فتطبع اللقطات المئة كلها s = 5 (بالثنائي 0101). والبرنامج الكلاسيكي يحتاج إلى أربعة أسئلة، سؤال لكل بت. والشرط الذي ليس زوجية كهذه يُرفض. وعلى جهاز تصير BV بوابات عادية، كما تصير PHASE؛ حتى 12 كيوبتًا.</p>
+<h3 id="min-count-ampest-collision-simon">MIN وCOUNT وAMPEST وCOLLISION وSIMON</h3>
+<p><code>MIN first TO last OF f INTO V</code> · <code>COUNT first TO last WHERE condition INTO C [, E]</code> · <code>AMPEST first TO last OF g INTO M [, E]</code> · <code>COLLISION first TO last OF f INTO X, Y</code> · <code>SIMON first TO last OF f INTO S</code></p>
+<p>بقية أوامر الخوارزميات في QISA، تعليمة واحدة لكل منها. تعمل <strong>على المحاكي فقط</strong>: كل منها يحتاج إلى عدة تشغيلات بخطوات كلاسيكية بينها، أو إلى سجل من كيوبتات الدقة، وهذا ما لا تستطيع دارة واحدة لكل RUN على جهاز أن تحمله.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>التعليمة</th>
+<th>QISA</th>
+<th>ما يأخذه المتغير</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIN 0 TO 4 OF (X - 11) ^ 2 INTO V</code></td>
+<td>QMIN</td>
+<td>قيمة X لا يستطيع أي بحث آخر أن يتفوق على f(X) لها، وهي هنا 11: خوارزمية دور-هوير، بحث غروفر عن قيمة أصغر مرة بعد مرة؛ الأصغر باحتمال عالٍ، دون تحقق</td>
+</tr>
+<tr>
+<td><code>COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C [, E]</code></td>
+<td>QCOUNT</td>
+<td>تقدير لعدد قيم X التي تجعل الشرط صحيحًا، وهو هنا نحو 22: العدّ الكمومي؛ وتأخذ E حد خطئه، الذي يصح باحتمال 8/π² على الأقل</td>
+</tr>
+<tr>
+<td><code>AMPEST 0 TO 5 OF X MOD 10 INTO M [, E]</code></td>
+<td>QAMPEST</td>
+<td>تقدير لمتوسط g(X)، وهو هنا نحو 4.3125: تقدير السعة؛ وg صحيحة وغير سالبة؛ وE كما في COUNT</td>
+</tr>
+<tr>
+<td><code>COLLISION 0 TO 4 OF X * X MOD 17 INTO P, Q</code></td>
+<td>QCOLLISION</td>
+<td>P &lt; Q مع f(P) = f(Q)، متحقَّقًا منهما: براسار-هوير-تاب؛ و-1 و-1 حين لم تجد 20 محاولة شيئًا</td>
+</tr>
+<tr>
+<td><code>SIMON 0 TO 3 OF X MOD 8 INTO S</code></td>
+<td>QSIMON</td>
+<td>قيمة S التي تحقق f(X) = f(X XOR S) لكل X، وهي هنا 8، متحقَّقًا منها: خوارزمية سايمون؛ و-1 حين تركت الاستعلامات أكثر من مرشح واحد</td>
+</tr>
+</tbody>
+</table>
+<pre class="baq">10 QUBITS 6
+20 MIN 0 TO 4 OF (X - 11) ^ 2 + 4 INTO V
+30 COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C
+40 SIMON 0 TO 3 OF X MOD 8 INTO S
+50 PRINT V; " "; C; " "; S</pre>
+<p>MIN وCOLLISION وSIMON تشغّل بحث غروفر أو استعلامات سايمون على كيوبتات البرنامج، وتقيسها، وتعيدها إلى 0. وCOUNT وAMPEST تحاكيان تقدير الطور لسجل الدقة الخاص بهما (n + 3 كيوبتات) بمعزل، وتتركان الكيوبتات كما كانت. وحين لا يكون لدى COLLISION أو SIMON ما تجده، تقول ذلك.</p>
+<h3 id="block-and-call">BLOCK وCALL</h3>
+<p><code>BLOCK NAME</code> ... <code>END BLOCK</code> · <code>CALL NAME</code> · <code>CALL NAME n TIMES</code></p>
+<p>الكتلة تعطي اسمًا لمجموعة من الأسطر. والأسطر بين BLOCK وEND BLOCK لا تعمل حيث تقف؛ <code>CALL NAME</code> تشغّلها وتتابع بعد CALL، و<code>CALL NAME n TIMES</code> تشغّلها n مرة (من 0 إلى 10000). وBLOCK NAME وEND BLOCK تقفان وحدهما في سطريهما، ولا يمكن لكتلة أن تقف داخل أخرى. ويمكن لكتلة أن تستدعي بـ CALL كتلًا أخرى. ويمكن أن تحمل الكتل أي تعليمات، لكنها مخصّصة للبوابات: خطوة من خوارزمية تتكرر.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5                         ' the oracle marks 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' the diffusion
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N
+90 PRINT "Found: "; N
+100 RUN 1000 TIMES</pre>
+<p>على جهاز، تكتب CALL بوابات الكتلة في الدارة بعدد مرات تشغيلها. ولا يمكن لـ CALL أن تقف داخل IF على قياس.</p>
+<h2 id="run">RUN</h2>
+<p><code>RUN [n [TIMES]] [ON IBM | ON SIM | ON "device"]</code></p>
+<p>تشغّل كل الأسطر التي قبل RUN n مرة، في كل مرة (كل <strong>لقطة</strong>) من البداية بسجل جديد وكل متغير 0. ثم تطبع جدولًا: كم مرة جاءت كل مخرجات مختلفة للقطة، الأكثر تكرارًا أولًا. واللقطة التي طبعت عدة أسطر تظهر مدخلًا واحدًا والأسطر مضمومة بـ " / "؛ واللقطة التي لم تطبع شيئًا تظهر "(nothing printed)". وبعد الجدول، تعمل الأسطر التي بعد RUN مرة واحدة، بالمتغيرات كما تركتها اللقطة الأخيرة.</p>
+<ul>
+<li>تقف RUN وحدها في سطرها ويمكن أن تأتي مرة واحدة في البرنامج.</li>
+<li>من دون n، تصنع RUN ألف لقطة، أو العدد الذي تقوله <code>CONFIG SHOTS=n</code>.</li>
+<li><code>ON IBM</code> ترسل هذه RUN إلى IBM Quantum، و<code>ON "ibm_marrakesh"</code> إلى ذلك الجهاز؛ و<code>ON SIM</code> تبقيها على المحاكي.</li>
+<li>تسأل INPUT في اللقطة الأولى فقط؛ وترسم SHOW في اللقطة الأولى فقط.</li>
+</ul>
+<p>من دون RUN يعمل البرنامج مرة واحدة، كأي برنامج BASIC.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 PRINT "C = "; C
+50 IF C = 1 THEN PRINT "one"
+60 RUN 100 TIMES
+70 PRINT "finished"</pre>
+<h2 id="config">CONFIG</h2>
+<p><code>CONFIG [(]name=value, ...[)]</code></p>
+<p>إعدادات RUN، عادة في السطر الأول. والقيم أسماء أو أعداد أو نصوص بين علامتي اقتباس.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>الإعداد</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QPU</code></td>
+<td><code>IBM</code> لـ IBM Quantum، و<code>SIM</code> أو <code>SIMULATOR</code> للمحاكي (الافتراضي)</td>
+</tr>
+<tr>
+<td><code>KEY</code></td>
+<td>مفتاح API الخاص بك في IBM Cloud</td>
+</tr>
+<tr>
+<td><code>CRN</code></td>
+<td>الـ CRN لمثيلك في IBM Quantum؛ ويسمّي المنطقة أيضًا</td>
+</tr>
+<tr>
+<td><code>DEVICE</code></td>
+<td>الجهاز، مثل <code>"ibm_marrakesh"</code>؛ و<code>"ibm_fez"</code> إذا حُذف</td>
+</tr>
+<tr>
+<td><code>SHOTS</code></td>
+<td>اللقطات لـ RUN بلا رقم</td>
+</tr>
+</tbody>
+</table>
+<pre><code>10 CONFIG (QPU=IBM, KEY="...", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::", SHOTS=4000)</code></pre>
+<p>المفتاح لا يذهب إلا إلى IBM. انظر <a href="bq-ibm.html">على حاسوب كمومي حقيقي</a>.</p>
+<h2 id="rules-of-a-device">قواعد الجهاز</h2>
+<p>على IBM Quantum تصير الأسطر التي قبل RUN دارة ديناميكية واحدة: البوابات، والقياسات في المنتصف، والبوابات التي تختارها IF على قياس تعمل على الشريحة، وما يطبعه البرنامج يُحسب بعد ذلك لكل لقطة من البتات المقيسة. ولكي يكون هذا ممكنًا، تتحقق BASIQ من ثلاث قواعد قبل إرسال أي شيء، وتسمّي السطر الذي يخالف إحداها:</p>
+<ol>
+<li><strong>البوابة لا تتوقف على القياسات إلا عبر IF:</strong> <code>IF A = 1 THEN X 2</code>، أو <code>IF A &lt;&gt; 0 THEN Z 1</code>، أو <code>IF A = 1 AND B = 0 THEN ...</code> على متغيرات قِيست واحدًا تلو الآخر. وعندئذ لا يحمل جزء THEN إلا بوابات؛ وELSE مع بوابات مسموحة لشرط على متغير واحد.</li>
+<li><strong>IF على قياسات تختار بوابات أو تطبع، لا الاثنين معًا، ولا تقفز.</strong> أما PRINT والحسابات بالقيم المقيسة فحرّة.</li>
+<li><strong>أرقام الكيوبتات والزوايا وFOR وGOTO وCALL وشرط PHASE وSEARCH ودالة PERIOD لا تتوقف على القياسات،</strong> وMEASURE لا تقف داخل IF على قياس.</li>
+</ol>
+<p>يجب أن يُقاس شيء قبل RUN. وكل ما عدا ذلك من BASIC يعمل على جهاز كما على المحاكي، بما في ذلك INPUT وحلقات FOR للبوابات. والبرامج التي تخالف قاعدة ما تزال تعمل على المحاكي.</p>
+<h2 id="compiling-to-qisa">الترجمة إلى QISA</h2>
+<p>زر <strong>Compile to QISA</strong> في <a href="basiq/">المحرر</a>، و<code>basiq -c prog.baq -o prog.c</code> على حاسوب، يترجمان الأسطر التي قبل RUN إلى دارة ديناميكية واحدة في QISA (QDCIRC)، مجموعة تعليمات QNative. وكل تعليمة تصير تعليمات:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>BASIQ</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X Y Z H S T</code></td>
+<td>QARM_G_X، QARM_G_Y، QARM_G_Z، QARM_G_H، QARM_G_S، QARM_G_T (الأنواع من 1 إلى 7)</td>
+</tr>
+<tr>
+<td><code>RX RY RZ</code></td>
+<td>QARM_G_RX، QARM_G_RY، QARM_G_RZ، والزاوية بالراديان</td>
+</tr>
+<tr>
+<td><code>CNOT</code>/<code>CX</code>، <code>CZ</code>، <code>SWAP</code></td>
+<td>QARM_G_CX، QARM_G_CZ، QARM_G_SWAP</td>
+</tr>
+<tr>
+<td><code>MEASURE q INTO A</code></td>
+<td>QARM_G_MEASURE إلى البت الكلاسيكي التالي، المسمّى A</td>
+</tr>
+<tr>
+<td><code>MEASURE 0 TO 2 INTO N</code></td>
+<td>ثلاث QARM_G_MEASURE إلى بتات مسمّاة N.0 وN.1 وN.2</td>
+</tr>
+<tr>
+<td><code>H 0 TO 2</code></td>
+<td>بوابة واحدة لكل كيوبت</td>
+</tr>
+<tr>
+<td><code>SEARCH 0 TO 2 WHERE X = 5</code></td>
+<td>H على الكيوبتات، ثم لكل جولة العرّاف والانتشار كما تكتبهما PHASE</td>
+</tr>
+<tr>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+<td>H على الكيوبتات، والطور e^(2πi f(X) g) بصورة CX وRZ (g النسبة الذهبية)، وتحويل فورييه مع كل طور متحكَّم به بصورة RZ، CX، RZ، CX، RZ، وQARM_G_MEASURE إلى البتات من R.0 إلى R.7</td>
+</tr>
+<tr>
+<td><code>BV 0 TO 3 WHERE ... INTO S</code></td>
+<td>H على الكيوبتات، والعرّاف كما تكتبه PHASE، وH، وQARM_G_MEASURE إلى البتات من S.0 إلى S.3</td>
+</tr>
+<tr>
+<td><code>PHASE 0 TO 2 WHERE X = 5</code></td>
+<td>الطور بصورة QARM_G_CX وQARM_G_RZ: بوابة RZ واحدة على زوجية كل مجموعة من الكيوبتات، مع CX قبلها وبعدها (تفكيك والش الدقيق للطور، باستثناء طور كلي)</td>
+</tr>
+<tr>
+<td><code>CALL NAME n TIMES</code></td>
+<td>بوابات الكتلة، n مرة</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>QARM_G_RESET</td>
+</tr>
+<tr>
+<td><code>IF A = 1 THEN X 2</code></td>
+<td>QARM_G_X مع الشرط QARM_IF(bit of A, 1, 1)</td>
+</tr>
+</tbody>
+</table>
+<p>تُفرد الحلقات والكتل وتُحسب التعابير، فلا تحمل الدارة إلا أعدادًا. وبرنامج C المترجم يشغّل الدارة ويعدّ ما تقرؤه المتغيرات المقيسة. والبرامج التي فيها INPUT لا يمكن ترجمتها.</p>
+<h2 id="errors">الأخطاء</h2>
+<p>الخطأ يوقف البرنامج ويسمّي سطره: رقم السطر إن كان له رقم، وإلا فموضعه في الملف. الرسائل بالإنجليزية؛ وأكثرها شيوعًا:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>الرسالة</th>
+<th>السبب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknown statement: PRNT</td>
+<td>تعليمة مكتوبة خطأً</td>
+</tr>
+<tr>
+<td>a text in quotes has no closing "</td>
+<td>علامة اقتباس مفقودة</td>
+</tr>
+<tr>
+<td>PRINT: put ; or , between the parts</td>
+<td>عنصران في PRINT بلا فاصل</td>
+</tr>
+<tr>
+<td>there is no line 99</td>
+<td>GOTO إلى سطر مفقود</td>
+</tr>
+<tr>
+<td>this line number is used twice</td>
+<td>سطران برقم واحد</td>
+</tr>
+<tr>
+<td>line numbers must grow from top to bottom</td>
+<td>رقم أصغر تحت رقم أكبر</td>
+</tr>
+<tr>
+<td>NEXT without FOR</td>
+<td>NEXT بلا FOR مفتوحة</td>
+</tr>
+<tr>
+<td>division by zero</td>
+<td>القسمة على 0</td>
+</tr>
+<tr>
+<td>SQR of a negative number</td>
+<td>SQR(x) مع x أقل من 0</td>
+</tr>
+<tr>
+<td>a name is longer than 15 letters</td>
+<td>اسم متغير طويل</td>
+</tr>
+<tr>
+<td>QUBITS n is needed before the first gate</td>
+<td>بوابة قبل QUBITS</td>
+</tr>
+<tr>
+<td>qubits are numbered 0 to 1</td>
+<td>رقم كيوبت خارج السجل</td>
+</tr>
+<tr>
+<td>the simulator takes 1 to 12 qubits</td>
+<td>QUBITS بكيوبتات أكثر من اللازم</td>
+</tr>
+<tr>
+<td>CNOT needs two different qubits</td>
+<td>الكيوبت نفسه مرتين في بوابة ثنائية الكيوبت</td>
+</tr>
+<tr>
+<td>only one RUN in a program</td>
+<td>RUN ثانية</td>
+</tr>
+<tr>
+<td>CONFIG: QPU is IBM or SIM</td>
+<td>QPU مجهولة</td>
+</tr>
+<tr>
+<td>on a device, ...</td>
+<td>مخالفة قاعدة من قواعد الجهاز، انظر <a href="#rules-of-a-device">أعلاه</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">الحدود</h2>
+<ul>
+<li>حتى 1000 سطر و32 KB من النص.</li>
+<li>حتى 128 متغيرًا، و16 حلقة FOR متداخلة و32 تعليمة INPUT في برنامج فيه RUN.</li>
+<li>حتى 16 كتلة، و16 CALL بعضها داخل بعض؛ وPHASE وSEARCH وPERIOD وBV وMIN وCOUNT وAMPEST وCOLLISION وSIMON على حتى 12 كيوبتًا.</li>
+<li>يأخذ المحاكي حتى 12 كيوبتًا؛ والجهاز حتى 64 كيوبتًا، و64 قياسًا و2048 بوابة.</li>
+<li>تعدّ RUN حتى 64 مخرجات مختلفة.</li>
+<li>المتغيرات أعداد؛ لا توجد متغيرات نصية ولا مصفوفات (DIM) ولا GOSUB؛ وBLOCK وCALL تحلّان محل الإجراءات الفرعية.</li>
+</ul>

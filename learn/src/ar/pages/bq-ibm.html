@@ -1,0 +1,62 @@
+title: على حاسوب كمومي حقيقي
+lead: كل برامج هذا الكتاب حتى الآن عملت على محاكٍ، حساب دقيق في متصفحك. وسطر واحد في الأعلى يرسل البرنامج نفسه إلى حاسوب كمومي من IBM Quantum.
+
+<h2 id="what-you-need">ما تحتاج إليه</h2>
+<ol>
+<li>حساب IBM Cloud مجاني مع مثيل من IBM Quantum Platform، بخطة "Open". يعطي قدرًا محدودًا من وقت الحاسوب الكمومي كل شهر، يكفي لبرامج هذا الكتاب الصغيرة.</li>
+<li><strong>مفتاح API</strong> الخاص بك و<strong>CRN</strong> مثيلك، كلاهما في لوحة <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. وصفحة <a href="ibm.html">التشغيل على IBM Quantum</a> تشرح أين تجدهما.</li>
+</ol>
+<h2 id="the-config-line">سطر CONFIG</h2>
+<pre><code>10 CONFIG QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::"</code></pre>
+<p><code>CONFIG</code> تقول أين تعمل <code>RUN</code>. <code>QPU=IBM</code> تعني IBM Quantum، و<code>QPU=SIM</code> (الافتراضي) المحاكي. وKEY وCRN حسابك، و<code>DEVICE="ibm_marrakesh"</code> تختار جهازًا غير الافتراضي. والبرنامج كله، مع الإعدادات، يبقى ملف <code>.baq</code> واحدًا.</p>
+<p>ضع قيمك الخاصة في البرنامج أدناه واضغط Run. قد تنتظر المهمة في طابور IBM بضع دقائق؛ ويعرض المحرر تقدّمها.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="your API key", CRN="your CRN"
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT A; B
+80 RUN 1000 TIMES</pre>
+<p>المفتاح لا يذهب إلا إلى IBM: من متصفحك إلى iam.cloud.ibm.com للحصول على رمز وإلى quantum.cloud.ibm.com للمهمة. لا تشارك ملف برنامج ما يزال فيه مفتاحك. وإذا لم يستطع متصفحك الوصول إلى IBM، فإن البرنامج <code>basiq</code> في إصدار QNative يشغّل الملف نفسه على حاسوبك.</p>
+<h2 id="reading-the-result">قراءة النتيجة</h2>
+<p>النتيجة من IBM تسمّي الجهاز والمهمة، فيمكن دائمًا تمييزها عن المحاكاة والبحث عنها في حسابك في IBM:</p>
+<pre class="out">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
+   489 x  00
+   478 x  11
+    19 x  01
+    14 x  10</pre>
+<p>(الأرقام هنا للتوضيح.) النتائج التي يقول المحاكي إنها لا تحدث أبدًا، مثل 01 و10 للتوأمين، هي <strong>ضجيج</strong> الجهاز: الكيوبتات الحقيقية تزعجها محيطاتها، والبوابات والقياسات ترتكب أخطاء صغيرة. وبضعة في المئة أمر عادي للبرامج الصغيرة؛ والبرامج الأطول تجمع ضجيجًا أكثر. وهذه المشكلة الرئيسية التي تعمل عليها الحوسبة الكمومية اليوم.</p>
+<h2 id="what-a-device-can-do">ما يستطيع الجهاز فعله</h2>
+<p>يعمل البرنامج على الشريحة دارةً ديناميكية واحدة: البوابات، والقياسات في المنتصف، والبوابات التي تختارها <code>IF</code> على قياس. وكل ما يطبعه البرنامج يُحسب بعد ذلك، لكل لقطة، من البتات التي قاسها الجهاز. ولأن الشريحة لا تستطيع التوقف وانتظار بقية BASIC في منتصف اللقطة، تسري ثلاث قواعد على الأسطر التي قبل RUN، ويسمّي المحرر السطر حين تُخالف إحداها:</p>
+<ol>
+<li><strong>البوابة لا تتوقف على القياسات إلا عبر IF</strong>: <code>IF A = 1 THEN X 2</code>، أو <code>IF A &lt;&gt; 0 THEN Z 1</code>، أو <code>IF A = 1 AND B = 0 THEN ...</code> على متغيرات قِيست واحدًا تلو الآخر.</li>
+<li><strong>IF على قياس تختار بوابات أو تطبع، لا الاثنين معًا، ولا تقفز بـ GOTO.</strong> أما PRINT والحسابات بالقيم المقيسة فحرّة.</li>
+<li><strong>أرقام الكيوبتات والزوايا وFOR وGOTO لا تتوقف على القياسات</strong>، وMEASURE لا تقف داخل IF على قياس.</li>
+</ol>
+<p>كل ما في فصول هذا الكتاب يتبع هذه القواعد، بما في ذلك النقل الآني. والبرنامج الذي يخالف إحداها ما يزال يعمل على المحاكي.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="k", CRN="c"
+20 QUBITS 2
+30 MEASURE 0 INTO A
+40 RY 1, A * 90
+50 MEASURE 1 INTO B
+60 RUN 10 TIMES</pre>
+<p>هذا البرنامج يُرفض قبل أن يُرسل أي شيء: "line 40: on a device, an angle cannot come from a measurement" (على جهاز، لا يمكن لزاوية أن تأتي من قياس).</p>
+<h2 id="what-happens-on-the-way">ما يحدث في الطريق</h2>
+<p>شرائح IBM لا تشغّل إلا بواباتها القليلة الخاصة، على كيوبتات موصولة بعضها ببعض. وقبل إرسال المهمة، يترجم QNative البرنامج للجهاز: يختار كيوبتات جيدة المعايرة ومتصلة، ويعيد كتابة H وCNOT والدورانات ببوابات الجهاز الأصلية. و<a href="compiling.html">فصل الترجمة</a> يُظهر هذا لمثال. وزر "Compile to QISA" في <a href="basiq/">المحرر</a> يعرض البرنامج تعليماتِ QNative قبل تلك الخطوة.</p>
+<h2 id="questions">أسئلة</h2>
+<div class="quiz" data-id="bq11-1" data-answer="1">
+<p>برنامج التوأمين على IBM Quantum يعطي 01 تسع عشرة مرة. ما السبب الأرجح؟</p>
+<ol><li>الكيوبتان لم يكونا متشابكين</li><li>ضجيج الجهاز</li><li>خطأ في BASIQ</li></ol>
+<p class="quiz__why">المحاكي لا يعطي 01 للتوأمين أبدًا. وبضعة في المئة من نتائج كهذه على عتاد حقيقي تأتي من الضجيج.</p>
+</div>
+<div class="quiz" data-id="bq11-2" data-answer="2">
+<p>أي سطر يمكن أن يعمل على IBM Quantum بعد <code>MEASURE 0 INTO A</code>؟</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">على جهاز، لا يستطيع القياس إلا تشغيل بوابة أو إطفاءها.</p>
+</div>
+<div class="quiz" data-id="bq11-3" data-answer="0">
+<p>كيف تميّز نتيجة من IBM Quantum عن المحاكاة؟</p>
+<ol><li>تسمّي الجهاز والمهمة</li><li>فيها دائمًا لقطات أكثر</li><li>هي دائمًا 50:50</li></ol>
+<p class="quiz__why">كل جدول يسمّي أين عمل: "on the simulator"، أو IBM Quantum مع الجهاز ورقم المهمة.</p>
+</div>

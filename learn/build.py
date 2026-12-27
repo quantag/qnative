@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "edu"))
 from langmenu import langmenu  # noqa: E402
+from bidi import ltr_formulas  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "src", HERE / "site"
@@ -282,10 +283,53 @@ ES_TITLES = {
     "lattice-gauge": "Los campos gauge en red", "schwinger": "El modelo de Schwinger en cúbits",
     "qft-outlook": "Hacia dónde va la teoría cuántica de campos",
 }
+AR_MODULES = {0: "تاريخ ميكانيكا الكم", 1: "الجبر الخطي", 2: "الفيزياء الكمومية", 3: "الحاسوب الكمومي",
+              4: "الدارات والبوابات", 5: "أمثلة على الدارات", 6: "الخوارزميات", 7: "الكيمياء الكمومية",
+              8: "الحوسبة القائمة على القياس والطوبولوجية", 9: "المعلومات الكمومية",
+              10: "من أنظمة الجسيمات الكثيرة إلى المجالات الكمومية"}
+AR_SECTIONS = {"Start": "البداية", "Games": "الألعاب", "BASIQ: program in quantum BASIC": "BASIQ: البرمجة بلغة BASIC كمومية"}
+AR_TITLES = {
+    "index": "مرحبًا", "progress": "تقدّمي", "ibm": "التشغيل على IBM Quantum",
+    "games": "كل الألعاب", "game-teleport": "النقل الآني", "game-die": "النرد الكمومي", "game-chsh": "تغلّب على الحد الكلاسيكي",
+    "basiq-language": "ما BASIQ", "bq-first": "1. برنامجك الأول", "bq-variables": "2. المتغيرات والأسئلة",
+    "bq-decisions": "3. القرارات بـ IF", "bq-loops": "4. الحلقات والصدفة", "bq-qubit": "5. الكيوبت",
+    "bq-superposition": "6. التراكب وRUN", "bq-angles": "7. الزوايا والأطوار", "bq-entanglement": "8. التشابك",
+    "bq-algorithms": "9. لعبة وبحث", "bq-teleport": "10. النقل الآني",
+    "bq-ibm": "11. على حاسوب كمومي حقيقي", "bq-reference": "مرجع BASIQ",
+    "h-1900": "الفيزياء عام 1900", "h-planck": "بلانك وكمّ الفعل", "h-einstein": "أينشتاين وكمّ الضوء",
+    "h-bohr": "ذرة بور", "h-de-broglie": "أمواج المادة", "h-1925": "المصفوفات والأمواج: 1925 و1926",
+    "h-copenhagen": "عدم اليقين وقاعدة بورن وسولفاي 1927", "h-dirac": "ديراك: النسبية والسبين والمادة المضادة",
+    "h-epr-bell": "EPR وبِل والتجارب", "h-computing": "من فاينمان إلى الحواسيب الكمومية",
+    "complex-numbers": "الأعداد المركّبة", "vectors": "المتجهات والكِتّات", "inner-product": "الضرب الداخلي والأسس",
+    "matrices": "المصفوفات والمؤثرات", "eigenvalues": "القيم الذاتية", "unitary-hermitian": "المصفوفات الأحادية والهرميتية",
+    "tensor-product": "الجداء الموتّري",
+    "experiments": "التجارب", "postulates": "المسلّمات", "superposition": "التراكب", "measurement": "القياس",
+    "uncertainty": "عدم اليقين", "evolution": "التطور الزمني", "spin": "السبين", "no-cloning": "عدم الاستنساخ",
+    "qubit": "الكيوبت", "bloch-sphere": "كرة بلوخ", "quantum-computer": "أنواع الحواسيب الكمومية",
+    "hardware": "العتاد اليوم", "noise": "الضجيج",
+    "gates": "بوابات الكيوبت الواحد", "entanglement": "التشابك", "multi-qubit-gates": "بوابات الكيوبتات المتعددة",
+    "universality": "المجموعات الشاملة من البوابات", "compiling": "الترجمة لجهاز",
+    "bell": "حالات بِل", "ghz": "حالات GHZ", "teleportation": "النقل الآني", "superdense-coding": "الترميز فائق الكثافة",
+    "random-numbers": "الأعداد العشوائية", "chsh": "اختبار CHSH",
+    "deutsch-jozsa": "دويتش-جوزا", "bernstein-vazirani": "برنشتاين-فازيراني", "grover": "بحث غروفر",
+    "fourier": "تحويل فورييه الكمومي", "phase-estimation": "تقدير الطور", "shor": "خوارزمية شور",
+    "vqe": "VQE", "qaoa": "QAOA",
+    "molecular-hamiltonian": "الهاملتوني الجزيئي", "hartree-fock": "هارتري-فوك",
+    "fermion-mappings": "الفرميونات على الكيوبتات", "uccsd": "UCCSD", "active-space": "الفضاءات النشطة",
+    "molecules": "الجزيئات خطوة خطوة",
+    "stabilizers": "المثبِّتات", "mbqc": "الحوسبة القائمة على القياس", "surface-code": "الرمز السطحي",
+    "topological-qubits": "الكيوبتات الطوبولوجية",
+    "density-matrix": "مصفوفات الكثافة", "channels": "القنوات الكمومية", "entropy": "الإنتروبيا والمعلومات",
+    "error-correction": "رموز تصحيح الأخطاء", "fault-tolerance": "تحمّل الأخطاء",
+    "oscillator": "المذبذب التوافقي", "second-quantization": "التكمية الثانية", "fock-space": "فضاء فوك",
+    "lattice-models": "النماذج الشبكية: إيزينغ وهايزنبرغ وهوبارد", "free-field": "المجال العددي الحر",
+    "lattice-gauge": "مجالات المعايرة الشبكية", "schwinger": "نموذج شفينغر على الكيوبتات",
+    "qft-outlook": "إلى أين تتجه نظرية المجال الكمومي",
+}
 TRANSLATIONS = tuple(t for t in ("uk", "de", "fr", "es", "ar") if (SRC / t / "pages").is_dir())   # built once src/<lang>/pages exists
-MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES, "fr": FR_MODULES, "es": ES_MODULES}
-SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS, "fr": FR_SECTIONS, "es": ES_SECTIONS}
-TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES, "fr": FR_TITLES, "es": ES_TITLES}
+MODULE_TR = {"uk": UK_MODULES, "de": DE_MODULES, "fr": FR_MODULES, "es": ES_MODULES, "ar": AR_MODULES}
+SECTION_TR = {"uk": UK_SECTIONS, "de": DE_SECTIONS, "fr": FR_SECTIONS, "es": ES_SECTIONS, "ar": AR_SECTIONS}
+TITLE_TR = {"uk": UK_TITLES, "de": DE_TITLES, "fr": FR_TITLES, "es": ES_TITLES, "ar": AR_TITLES}
 LANG = "en"                                          # set by build()
 
 
@@ -353,7 +397,10 @@ def load(name):
     ids = re.findall(r'<div class="quiz" data-id="([a-z0-9-]+)"', body)
     assert len(ids) == len(set(ids)), f"{name}: two questions with the same data-id"
     assert body.count('class="quiz"') == len(ids), f"{name}: a question without data-id"
-    return title[6:].strip(), lead[5:].strip(), body, ids
+    lead = lead[5:].strip()
+    if LANG == "ar":      # right to left: formulas in the running text stay left to right
+        body, lead = ltr_formulas(body), ltr_formulas(lead)
+    return title[6:].strip(), lead, body, ids
 
 
 def links(name, body, known, planned):
@@ -401,7 +448,7 @@ def same_as_edu(name, lang="en"):
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
-LIVE_LANGS = ("en", "uk", "de", "fr", "es")
+LIVE_LANGS = ("en", "uk", "de", "fr", "es", "ar")
 
 
 def langswitch(path):
