@@ -251,6 +251,26 @@ def same_as_edu(name, lang="en"):
     return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
 
 
+FLAGS = (("en", "us", "English"), ("uk", "ua", "Українська"), ("de", "de", "Deutsch"))
+LIVE_LANGS = ("en", "uk")                      # add "de" once every German page exists
+
+
+def langswitch(path):
+    """the flags in the header: one per language the site has, the current one marked"""
+    rel = "" if LANG == "en" else "../"
+    links = []
+    for code, flag, title in FLAGS:
+        if code not in LIVE_LANGS:
+            continue
+        page = path or "index.html"
+        href = page if code == LANG else rel + ("" if code == "en" else f"{code}/") + page
+        on = ' aria-current="true"' if code == LANG else ""
+        links.append(f'<a class="top__flag{" on" if on else ""}" href="{href}" hreflang="{code}" lang="{code}" title="{title}"{on}>'
+                     f'<img src="{rel}assets/flags/{flag}.svg" alt="{title}" width="22" height="15"></a>')
+    return '<span class="top__langs">' + "".join(links) + '</span>'
+
+
+
 def alternates(name):
     """hreflang links and the language switch"""
     path = "" if name == "index" else f"{name}.html"
@@ -260,11 +280,7 @@ def alternates(name):
         links = (f'\n  <link rel="alternate" hreflang="en" href="{SITE_URL}/{path}">'
                  f'\n  <link rel="alternate" hreflang="uk" href="{SITE_URL}/uk/{path}">'
                  f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
-    if LANG == "uk":
-        switch = f'<a class="top__lang" href="../{path or "index.html"}" hreflang="en" lang="en" title="English">EN</a>'
-    else:
-        switch = f'<a class="top__lang" href="uk/{path or "index.html"}" hreflang="uk" lang="uk" title="Українська">УКР</a>'
-    return links, switch
+    return links, langswitch(path)
 
 
 def build():
