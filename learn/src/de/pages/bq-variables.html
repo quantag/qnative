@@ -1,0 +1,58 @@
+title: Variablen und Fragen
+lead: Eine Variable ist ein Kästchen mit einem Namen, das eine Zahl enthält. Mit Variablen merkt sich ein Programm Dinge, und mit INPUT fragt es dich danach.
+
+<h2 id="a-box-with-a-name">Ein Kästchen mit Namen</h2>
+<pre class="baq">10 LET APPLES = 5
+20 LET PRICE = 2
+30 PRINT "You pay "; APPLES * PRICE; " euros"</pre>
+<p><code>LET APPLES = 5</code> legt die Zahl 5 in ein Kästchen namens <code>APPLES</code> (Äpfel). Wo immer das Programm später <code>APPLES</code> schreibt, verwendet der Computer die Zahl darin. Das Wort <code>LET</code> darf wegfallen: <code>APPLES = 5</code> tut dasselbe.</p>
+<p>Namen bestehen aus Buchstaben und Ziffern und beginnen mit einem Buchstaben: <code>A</code>, <code>SCORE</code>, <code>M1</code>. Groß- und Kleinschreibung sind gleich, also sind <code>score</code> und <code>SCORE</code> ein Kästchen. Eine Variable, die nie einen Wert bekommen hat, enthält 0. Umlaute wie Ä oder Ü sind in Namen nicht erlaubt.</p>
+<h2 id="changing-a-variable">Eine Variable ändern</h2>
+<p>Das <code>=</code> von LET ist nicht das <code>=</code> der Mathematik. Es bedeutet „berechne die rechte Seite und lege das Ergebnis in das Kästchen links“. Deshalb ergibt diese Zeile Sinn, obwohl sie es in der Mathematik nicht täte:</p>
+<pre class="baq">10 SCORE = 10
+20 SCORE = SCORE + 1
+30 PRINT SCORE</pre>
+<p>Zeile 20 nimmt die 10 aus dem Kästchen, addiert 1 und legt 11 zurück. So zu zählen ist eines der häufigsten Dinge in Programmen.</p>
+<h2 id="asking-with-input">Fragen mit INPUT</h2>
+<p><code>INPUT</code> hält das Programm an, zeigt eine Frage und wartet, bis du eine Zahl eintippst. Die Zahl kommt in eine Variable.</p>
+<pre class="baq">10 INPUT "How old are you"; AGE
+20 PRINT "In ten years you will be "; AGE + 10</pre>
+<p>Führe es aus: Unter der Ausgabe erscheint ein Feld. Tippe eine Zahl und drücke Enter. Der Text in Anführungszeichen ist die Frage; BASIQ hängt ein Fragezeichen an. In BASIQ enthalten Variablen nur Zahlen, also fragt INPUT nach einer Zahl.</p>
+<h2 id="a-small-calculator">Ein kleiner Rechner</h2>
+<pre class="baq">10 INPUT "First number"; A
+20 INPUT "Second number"; B
+30 PRINT A; " + "; B; " = "; A + B
+40 PRINT A; " * "; B; " = "; A * B
+50 PRINT A; " / "; B; " = "; A / B</pre>
+<p>Probiere es mit 7 und 2. Was passiert, wenn die zweite Zahl 0 ist?</p>
+<h2 id="more-arithmetic">Mehr Rechnen</h2>
+<p>Einige nützliche Funktionen:</p>
+<ul>
+<li><code>INT(x)</code>: der ganzzahlige Teil, <code>INT(3.7)</code> ist 3.</li>
+<li><code>ABS(x)</code>: ohne Vorzeichen, <code>ABS(-2)</code> ist 2.</li>
+<li><code>SQR(x)</code>: die Quadratwurzel, <code>SQR(16)</code> ist 4.</li>
+<li><code>a MOD b</code>: der Rest einer Division, <code>17 MOD 5</code> ist 2.</li>
+<li><code>SIN(x)</code> und <code>COS(x)</code> eines Winkels in Grad, und <code>PI</code>. Du begegnest ihnen bei den Qubits wieder.</li>
+</ul>
+<pre class="baq">10 INPUT "Minutes"; M
+20 PRINT M; " minutes are "; INT(M / 60); " hours and "; M MOD 60; " minutes"</pre>
+<h2 id="your-turn">Du bist dran</h2>
+<p>Schreibe ein Programm, das nach der Seitenlänge eines Quadrats fragt und seine Fläche und seinen Umfang ausgibt.</p>
+<details class="answer"><summary>Eine Lösung</summary>
+<pre class="baq">10 INPUT "Side of the square"; S
+20 PRINT "Area: "; S * S
+30 PRINT "Perimeter: "; 4 * S</pre>
+</details>
+<h2 id="questions">Fragen</h2>
+<div class="quiz" data-id="bq2-1" data-answer="8" data-type="number" data-tol="0">
+<p>Was gibt dieses Programm aus? <code>10 N = 3</code>, <code>20 N = N + 5</code>, <code>30 PRINT N</code></p>
+<p class="quiz__why">Zeile 20 nimmt die 3 aus N, addiert 5 und legt 8 zurück.</p>
+</div>
+<div class="quiz" data-id="bq2-2" data-answer="0" data-type="number" data-tol="0">
+<p>Die einzige Zeile eines Programms ist <code>10 PRINT TOTAL</code>. Was gibt es aus?</p>
+<p class="quiz__why">Eine Variable, die nie einen Wert bekommen hat, enthält 0.</p>
+</div>
+<div class="quiz" data-id="bq2-3" data-answer="3" data-type="number" data-tol="0">
+<p>Was ist <code>23 MOD 4</code>?</p>
+<p class="quiz__why">23 = 5 * 4 + 3: Der Rest ist 3.</p>
+</div>
