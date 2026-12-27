@@ -1,0 +1,44 @@
+title: Stabilisatoren
+lead: Eine kompakte Art, verschränkte Zustände und fehlerkorrigierende Codes zu beschreiben: Statt Amplituden aufzuzählen, zählt man die Pauli-Operatoren auf, die den Zustand unverändert lassen. Alles in diesem Modul ist in dieser Sprache geschrieben.
+
+<h2>Einen Zustand durch das beschreiben, was ihn nicht ändert</h2>
+<p>Ein Operator S <b>stabilisiert</b> einen Zustand, wenn der Zustand sein Eigenvektor zum Eigenwert +1 ist: <span class="math">S|ψ⟩ = |ψ⟩</span>.</p>
+<ul>
+  <li>|0⟩ wird von Z stabilisiert und |+⟩ von X.</li>
+  <li>Der <a href="bell.html">Bell-Zustand</a> <span class="math">(|00⟩ + |11⟩)/√2</span> wird von ZZ stabilisiert, weil seine beiden Teile gleiche Bits haben, und von XX, weil das Umklappen beider Qubits die beiden Teile vertauscht.</li>
+</ul>
+<p>Die beiden Operatoren ZZ und XX legen den Bell-Zustand vollständig fest: Er ist der einzige Zustand, den beide unverändert lassen. Allgemein legen n unabhängige, miteinander vertauschende Pauli-Strings einen Zustand aus n Qubits fest. Also beschreiben n Strings aus n Buchstaben einen Zustand, der 2<sup>n</sup> Amplituden bräuchte: Für den <a href="ghz.html">GHZ-Zustand</a> aus drei Qubits sind es XXX, ZZI und IZZ.</p>
+<p>Zustände dieser Art heißen <b>Stabilisatorzustände</b>. Es sind genau die Zustände, die Clifford-Schaltkreise (H, S, CX) aus |00…0⟩ erzeugen können, und diese kurze Beschreibung ist der Grund, warum sich solche Schaltkreise <a href="multi-qubit-gates.html">effizient simulieren</a> lassen.</p>
+
+<h2>Einen Stabilisator messen</h2>
+<p>Ein Pauli-String hat die Eigenwerte +1 und −1, er lässt sich also messen, und das Ergebnis ist ein Bit. Der Schaltkreis verwendet ein Hilfsqubit: CX-Gatter von den Datenqubits auf das Hilfsqubit messen ein Produkt von Z-Operatoren, die <b>Parität</b> dieser Qubits.</p>
+<div class="qsim" data-circuit="x 0; cx 0 2; cx 1 2" data-title="Hier ausführen: Qubit 2 liest die Parität der Qubits 0 und 1"></div>
+<p>Das erste Bit des Ergebnisses ist das Hilfsqubit. Es ist 1, weil sich die beiden Datenqubits unterscheiden. Die Messung verrät nur, ob sie übereinstimmen, nicht, was sie sind. Für ein Produkt von X-Operatoren wird das Hilfsqubit in |+⟩ gebracht und steuert die CX-Gatter:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 2; cx 2 0; cx 2 1; h 2" data-title="Hier ausführen: XX auf einem Bell-Paar gemessen ergibt immer 0, den Eigenwert +1"></div>
+
+<h2>Stabilisatorcodes</h2>
+<p>Verwende nun weniger Stabilisatoren als Qubits. Mit n Qubits und n − k Stabilisatoren bleibt ein Raum mit 2<sup>k</sup> Dimensionen von allen unverändert: Platz für k <b>logische Qubits</b>. Dieser Raum ist der Code.</p>
+<p>Der Bitflip-Code aus <a href="noise.html">Lektion 3.5</a> ist das einfachste Beispiel: drei Qubits, die zwei Stabilisatoren Z₁Z₀ und Z₂Z₁ und ein logisches Qubit, aufgespannt von |000⟩ und |111⟩.</p>
+<p><b>Fehler erkennen.</b> Ein Fehler, der mit einem Stabilisator antivertauscht, kippt dessen Messwert von +1 auf −1. Die Liste der Messwerte ist das <b>Syndrom</b>:</p>
+<table class="data">
+  <tr><th>Fehler</th><th>Z₁Z₀</th><th>Z₂Z₁</th></tr>
+  <tr><td>keiner</td><td>+1</td><td>+1</td></tr>
+  <tr><td>X auf Qubit 0</td><td>−1</td><td>+1</td></tr>
+  <tr><td>X auf Qubit 1</td><td>−1</td><td>−1</td></tr>
+  <tr><td>X auf Qubit 2</td><td>+1</td><td>−1</td></tr>
+</table>
+<p>Jeder Einzelfehler hat sein eigenes Syndrom und lässt sich deshalb rückgängig machen. Die Messung der Stabilisatoren verrät nichts über den logischen Zustand, denn sowohl |000⟩ als auch |111⟩ liefern bei jeder Prüfung +1.</p>
+<p><b>Logische Operatoren</b> sind die Pauli-Strings, die mit jedem Stabilisator vertauschen, aber selbst keine Stabilisatoren sind. Sie wirken auf das kodierte Qubit: Hier vertauscht XXX die Zustände |000⟩ und |111⟩. Der <b>Abstand</b> d eines Codes ist die kleinste Anzahl von Qubits, die ein logischer Operator berührt. Ein Code mit Abstand d korrigiert beliebige (d − 1)/2 Fehler.</p>
+
+<h2>Warum diese Sprache</h2>
+<p>Stabilisatoren machen aus Fehlerkorrektur eine Buchführung mit Vorzeichen. Ein Fehler ist ein Pauli-String, eine Prüfung ist ein Pauli-String, und ob die Prüfung anschlägt, hängt nur davon ab, ob die beiden vertauschen. Amplituden braucht man nicht. Die in der Praxis wichtigen Codes, darunter der <a href="surface-code.html">Oberflächencode</a>, werden durch Aufzählen ihrer Stabilisatoren definiert, und <a href="mbqc.html">Clusterzustände</a> sind Stabilisatorzustände.</p>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Welcher Zustand aus zwei Qubits wird von XX und −ZZ stabilisiert?
+    <details class="answer"><summary>Antwort</summary>−ZZ = +1 bedeutet, dass sich die Bits unterscheiden: (|01⟩ + |10⟩)/√2, mit Pluszeichen, weil XX +1 ergibt.</details></li>
+  <li>Ändert ein Z-Fehler auf Qubit 1 das Syndrom des Bitflip-Codes?
+    <details class="answer"><summary>Antwort</summary>Nein. Z vertauscht mit beiden Prüfungen. Der Code sieht keine Phasenfehler, und ein Z auf irgendeinem Qubit wirkt als logisches Z.</details></li>
+  <li>Ein Code hat insgesamt 17 Qubits, davon 9 Datenqubits, und 8 Stabilisatoren. Wie viele logische Qubits?
+    <details class="answer"><summary>Antwort</summary>9 − 8 = 1. Die anderen 8 Qubits sind Helfer zum Messen der Prüfungen.</details></li>
+</ol>

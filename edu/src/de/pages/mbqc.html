@@ -1,0 +1,45 @@
+title: Clusterzustände und messbasiertes Rechnen
+lead: Eine Quantenrechnung lässt sich nach dem Start ganz ohne Gatter durchführen. Bereite einen großen verschränkten Zustand vor und miss dann seine Qubits eines nach dem anderen. Die Wahl der Messungen ist das Programm. Das ist messbasiertes Quantenrechnen, MBQC, auch Einweg-Quantencomputer genannt.
+
+<h2>Clusterzustände</h2>
+<p>Nimm Qubits auf den Punkten eines Gitters. Bringe jedes in |+⟩ und wende ein CZ zwischen jedem Paar von Nachbarn an. Das Ergebnis ist ein <b>Clusterzustand</b>. Für einen beliebigen Graphen statt des Gitters heißt er Graphzustand.</p>
+{{fig:cluster-state|Ein Clusterzustand. Jede Linie ist ein CZ-Gatter. Die Rechnung schreitet voran, indem die Qubits Spalte für Spalte gemessen werden.}}
+<p>Alle CZ-Gatter vertauschen, also lassen sie sich gleichzeitig anwenden: Der Zustand entsteht in einem Schaltkreis konstanter Tiefe, egal wie groß er ist. Er ist ein <a href="stabilizers.html">Stabilisatorzustand</a> mit einem Stabilisator pro Qubit, einem X auf diesem Qubit und einem Z auf jedem seiner Nachbarn.</p>
+<p>Der Clusterzustand selbst weiß nichts über den Algorithmus. Er ist eine universelle Ressource, dieselbe für jede Rechnung einer gegebenen Größe.</p>
+
+<h2>Ein Gatter durch Messung</h2>
+<p>Der Baustein hat zwei Qubits. Qubit 0 hält einen Zustand |ψ⟩, Qubit 1 ist in |+⟩, und ein CZ verbindet sie. Miss nun Qubit 0 entlang einer Richtung im Äquator der <a href="bloch-sphere.html">Bloch-Kugel</a> unter dem Winkel θ. Qubit 0 wird zerstört, und Qubit 1 bleibt in</p>
+<div class="eq">X<sup>m</sup> · H · rz(−θ) |ψ⟩</div>
+<p>zurück, wobei m das gemessene Bit ist. Der Zustand ist einen Schritt entlang der Kette gewandert, und unterwegs wurde eine Drehung um einen selbst gewählten Winkel auf ihn angewendet. Der Faktor X<sup>m</sup> ist ein bekanntes Nebenprodukt des zufälligen Ergebnisses, wie bei der <a href="teleportation.html">Teleportation</a>.</p>
+<p>Der Kasten führt das mit θ = 0 aus, das Gatter ist also H. Das Nebenprodukt wird durch ein CX rückgängig gemacht, wie in der Lektion über Teleportation. Qubit 1 endet mit 7,9 % Wahrscheinlichkeit für 1, genau dem, was H auf dem Anfangszustand ergibt:</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1" data-title="Hier ausführen: das erste Bit ist Qubit 1, der Zustand nach dem Gatter"></div>
+<p>Vergleiche mit demselben Gatter, direkt ausgeführt: <code>ry 0 1.0; h 0</code>.</p>
+
+<h2>Eine ganze Rechnung</h2>
+<ul>
+  <li>Eine <b>Zeile</b> des Clusters ist ein logisches Qubit, das von links nach rechts wandert. Drei Messungen in einer Zeile mit gewählten Winkeln ergeben jede Ein-Qubit-Drehung.</li>
+  <li>Die <b>Verbindungen zwischen Zeilen</b> ergeben Zwei-Qubit-Gatter. Ein zweidimensionales Gitter reicht für universelles Rechnen.</li>
+  <li><b>Vorwärtskopplung.</b> Die Nebenprodukte werden nicht einzeln korrigiert. Man verfolgt sie klassisch, und sie ändern das Vorzeichen des Winkels späterer Messungen. Die Messungen haben also eine Reihenfolge, und ein klassischer Computer steuert sie.</li>
+  <li><b>Clifford-Gatter kosten keine Zeit.</b> Bei den Messungen, die H, S und CX umsetzen, müssen die Winkel nicht angepasst werden, also lassen sie sich alle ganz am Anfang auf einmal ausführen.</li>
+</ul>
+<p>Das Modell wurde 2001 von Robert Raussendorf und Hans Briegel vorgeschlagen. Es berechnet genau das, was das Schaltkreismodell berechnet: Jedes kann das andere mit geringem Mehraufwand simulieren. Was sich ändert, ist, worin die Hardware gut sein muss.</p>
+
+<h2>Wer es braucht</h2>
+<p><b>Photonen.</b> Zwei Photonen wechselwirken nicht, deshalb gelingt ein Gatter zwischen ihnen nur manchmal (<a href="hardware.html">Lektion 3.4</a>). Verschränkte Zustände von Photonen lassen sich aber im Voraus erzeugen, wobei Fehlversuche verworfen werden, und ein Photon zu messen ist leicht. Photonische Quantencomputer werden deshalb als messbasierte Maschinen entworfen, meist in einer Variante, bei der kleine verschränkte Zustände während der Rechnung miteinander verschmolzen werden.</p>
+<p><b>Fehlerkorrektur.</b> Clusterzustände in drei Dimensionen tragen eine Version des <a href="surface-code.html">Oberflächencodes</a>, bei der eine Dimension die Rolle der Zeit spielt. Lattice Surgery, der übliche Weg, mit Oberflächencodes zu rechnen, ist ebenfalls Rechnen durch Messung. In fehlertoleranten Maschinen jeder Art ist das meiste, was geschieht, Messung.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Ein Clusterzustand aus fünf Qubits in einer Linie und das Gatter durch Messung aus dieser Lektion:</p>
+<pre><code>=QCOUNTS("h 0-4; cz 0 1; cz 1 2; cz 2 3; cz 3 4", 1000)
+=QCOUNTS("ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1", 1000)</code></pre>
+<p>Für Messungen mitten im Schaltkreis mit Gattern, die von den Ergebnissen abhängen, siehe <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (auf Englisch).</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Wie viele CZ-Gatter braucht ein Clusterzustand auf einem Gitter aus 3 Zeilen und 5 Spalten?
+    <details class="answer"><summary>Antwort</summary>4 in jeder der 3 Zeilen und 2 in jeder der 5 Spalten: 12 + 10 = 22.</details></li>
+  <li>Schreibe den Stabilisator des mittleren Qubits einer Linie aus drei.
+    <details class="answer"><summary>Antwort</summary>ZXZ: ein X darauf und ein Z auf jedem Nachbarn.</details></li>
+  <li>Warum heißt MBQC „Einweg“?
+    <details class="answer"><summary>Antwort</summary>Die Messungen zerstören den Clusterzustand, während die Rechnung voranschreitet. Er lässt sich weder rückwärts ausführen noch wiederverwenden.</details></li>
+</ol>
