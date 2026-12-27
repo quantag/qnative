@@ -644,3 +644,8 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   html { scroll-behavior: auto; }
   .slider__item { transition: opacity .2s ease; }
 }
+
+/* language switch (EN | УКР) */
+.lang-switch { display: inline-block; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 1px 8px; font-weight: 600; font-size: 13px; letter-spacing: .5px; }
+.lang-switch:hover { border-color: rgba(255, 255, 255, 0.8); }
+[data-theme="light"] .lang-switch { border-color: rgba(0, 0, 0, 0.3); }
