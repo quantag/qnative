@@ -5,8 +5,9 @@
   var KEY = "qn-analytics", ID = "GTM-MBPW6ZCG";
   var me = document.currentScript && document.currentScript.src || "";
   var root = me.replace(/assets\/analytics\.js.*$/, "");
-  var UK = document.documentElement.lang === "uk";   // Ukrainian pages live under /uk/
-  if (UK) root += "uk/";
+  var LANG = document.documentElement.lang;         // translated pages live under /uk/, /de/ ...
+  if (LANG !== "en" && LANG) root += LANG + "/";
+  function t(en, uk, de, fr, es, ar) { var v = {uk: uk, de: de, fr: fr, es: es, ar: ar}[LANG]; return v || en; }
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -55,12 +56,12 @@
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookies");
     box.style.background = bg; box.style.color = fg;
     var p = document.createElement("p");
-    p.appendChild(document.createTextNode(UK ? "Чи можемо ми врахувати ваш візит у Google Analytics? Він встановлює cookies. " : "May we count your visit with Google Analytics? It sets cookies. "));
+    p.appendChild(document.createTextNode(t("May we count your visit with Google Analytics? It sets cookies. ", "Чи можемо ми врахувати ваш візит у Google Analytics? Він встановлює cookies. ", "Dürfen wir deinen Besuch mit Google Analytics zählen? Es setzt Cookies. ", "Pouvons-nous compter votre visite avec Google Analytics ? Il dépose des cookies. ", "¿Podemos contar su visita con Google Analytics? Usa cookies. ", "هل يمكننا احتساب زيارتك باستخدام Google Analytics؟ يضع ملفات تعريف الارتباط. ")));
     var a = document.createElement("a");
-    a.href = root + "privacy.html"; a.textContent = UK ? "Конфіденційність" : "Privacy";
+    a.href = root + "privacy.html"; a.textContent = t("Privacy", "Конфіденційність", "Datenschutz", "Confidentialité", "Privacidad", "الخصوصية");
     p.appendChild(a);
     var yes = document.createElement("button"), no = document.createElement("button");
-    yes.type = no.type = "button"; yes.textContent = UK ? "Прийняти" : "Accept"; no.textContent = UK ? "Відхилити" : "Decline";
+    yes.type = no.type = "button"; yes.textContent = t("Accept", "Прийняти", "Akzeptieren", "Accepter", "Aceptar", "قبول"); no.textContent = t("Decline", "Відхилити", "Ablehnen", "Refuser", "Rechazar", "رفض");
     yes.style.background = fg; yes.style.color = bg; yes.style.borderColor = fg;
     yes.onclick = function () { save("granted"); box.hidden = true; load(); };
     no.onclick = function () {
