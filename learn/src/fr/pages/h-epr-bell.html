@@ -1,0 +1,48 @@
+title: EPR, Bell et les expériences
+lead: En 1935, Einstein utilisa l’intrication pour soutenir que la mécanique quantique est incomplète. En 1964, John Bell transforma l’argument en test. Les expériences, achevées en 2015, ont démenti l’espoir d’Einstein.
+
+<h2>EPR, 1935</h2>
+<p>En mai 1935, Albert Einstein, Boris Podolsky et Nathan Rosen publièrent « La description quantique de la réalité physique peut-elle être considérée comme complète ? ». Ils considéraient deux particules qui ont interagi puis se sont éloignées, dans un état où leurs positions sont parfaitement corrélées, et leurs quantités de mouvement aussi. Mesurez la position de la particule A, et vous connaissez la position de B sans la toucher. Mesurez plutôt la quantité de mouvement de A, et vous connaissez celle de B. Si rien de ce qu’on fait à A ne peut perturber B au loin (localité), alors B devait avoir depuis le début à la fois une position et une quantité de mouvement définies, des « éléments de réalité ». La mécanique quantique ne les contient pas, donc, concluaient-ils, elle est incomplète.</p>
+<p>Bohr répondit dans la même revue que l’argument supposait une notion de réalité qui ne s’applique pas aux systèmes quantiques. La plupart des physiciens se rangèrent du côté de Bohr et retournèrent au travail, puisque les prédictions étaient les mêmes dans les deux cas. Schrödinger, dans sa correspondance avec Einstein, donna son nom au phénomène : l’<b>intrication</b> (Verschränkung), « le trait caractéristique de la mécanique quantique ».</p>
+
+<h2>La forme moderne</h2>
+<p>David Bohm reformula l’argument en 1951 avec deux spins au lieu de positions et de quantités de mouvement. Dans le langage des qubits : une paire de Bell (|00⟩ + |11⟩)/√2. Mesurez les deux qubits dans la même base, et les résultats concordent toujours, bien que chacun seul soit une pièce équilibrée.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1" data-title="Une paire de Bell : les deux résultats concordent toujours"></div>
+<p>Une explication par variables cachées semble facile : chaque paire est créée avec des valeurs assorties inscrites à l’avance, comme deux enveloppes scellées contenant la même carte. Einstein aurait été satisfait.</p>
+
+<h2>Le théorème de Bell, 1964</h2>
+<p>John Bell, physicien au CERN qui travaillait sur les fondements quantiques à ses heures perdues, montra en 1964 que l’image des enveloppes ne peut pas marcher si les qubits sont mesurés selon des axes <i>différents</i>. Toute théorie à variables cachées locales, avec des valeurs fixées à l’avance et aucune influence plus rapide que la lumière, doit obéir à une inégalité sur les corrélations ; la mécanique quantique la viole. En 1969, John Clauser, Michael Horne, Abner Shimony et Richard Holt la mirent sous la forme qu’utilisent les expériences, l’<b>inégalité CHSH</b> : une certaine combinaison de quatre corrélations vaut au plus 2 pour toute théorie locale, alors que la mécanique quantique atteint 2√2 ≈ 2,83.</p>
+<p>Le même fait sous forme de jeu : avec le meilleur plan classique, deux joueurs qui ne peuvent pas communiquer gagnent le jeu CHSH 75 % du temps ; avec une paire de Bell partagée, 85 %. Vous pouvez y jouer dans <a href="game-chsh.html">Battre la limite classique</a>.</p>
+
+<h2>Les expériences</h2>
+<table class="data">
+  <tr><th>Année</th><th>Qui</th><th>Quoi</th></tr>
+  <tr><td>1972</td><td>Freedman et Clauser, Berkeley</td><td>Premier test avec des photons intriqués issus d’atomes de calcium : l’inégalité est violée</td></tr>
+  <tr><td>1982</td><td>Aspect, Dalibard et Roger, Orsay</td><td>Réglages des analyseurs changés pendant le vol des photons, ce qui ferme la brèche des signaux lents entre les stations</td></tr>
+  <tr><td>1998</td><td>Weihs, Zeilinger et d’autres, Innsbruck</td><td>Réglages choisis par des générateurs aléatoires rapides, stations à 400 m l’une de l’autre</td></tr>
+  <tr><td>2015</td><td>Hensen, Hanson et d’autres, Delft ; des groupes à Vienne et au NIST</td><td>Tests « sans échappatoire » : réglages, distances et efficacité de détection assez bons pour fermer à la fois les principales échappatoires</td></tr>
+</table>
+<p>Chaque test concorde avec la mécanique quantique. La nature n’est pas décrite par des variables cachées locales. Les enveloppes scellées d’Einstein sont exclues, mais aucun signal ne va non plus plus vite que la lumière : chaque côté seul voit toujours des résultats aléatoires. En 2022, Alain Aspect, John Clauser et Anton Zeilinger reçurent le prix Nobel « pour des expériences avec des photons intriqués, établissant la violation des inégalités de Bell et ouvrant la voie à la science de l’information quantique ».</p>
+
+<h2>Du paradoxe à la ressource</h2>
+<p>Ce qu’Einstein trouvait inacceptable est devenu un outil. En 1993, Charles Bennett et ses collègues montrèrent comment utiliser une paire intriquée et deux bits classiques pour <a href="teleportation.html">téléporter</a> un état quantique ; le groupe de Zeilinger à Innsbruck le fit avec des photons en 1997. Artur Ekert proposa en 1991 une distribution de clés cryptographiques dont la sécurité repose sur un test de Bell. L’intrication est aujourd’hui mesurée, produite à la demande et comptée comme une ressource, comme l’énergie. Vous pouvez téléporter vous-même un qubit dans le jeu <a href="game-teleport.html">Téléportation</a>.</p>
+
+<div class="quiz" data-id="epr-1" data-answer="1">
+<p>Qu’ont conclu EPR en 1935 ?</p>
+<ol><li>La mécanique quantique est fausse</li><li>La mécanique quantique est incomplète</li><li>Des signaux peuvent aller plus vite que la lumière</li><li>L’intrication peut servir à communiquer</li></ol>
+<p class="quiz__why">Ils acceptaient les prédictions mais soutenaient que la théorie laisse de côté des éléments de réalité.</p>
+</div>
+<div class="quiz" data-id="epr-2" data-type="number" data-answer="2.83" data-tol="0.01">
+<p>La combinaison CHSH de corrélations vaut au plus 2 pour des variables cachées locales. Quelle est la plus grande valeur que permet la mécanique quantique ? Donnez deux décimales.</p>
+<p class="quiz__why">2√2 ≈ 2,83, la borne de Tsirelson.</p>
+</div>
+<div class="quiz" data-id="epr-3" data-answer="3">
+<p>Alice peut-elle utiliser sa moitié d’une paire de Bell pour envoyer à Bob un message plus vite que la lumière ?</p>
+<ol><li>Oui, en choisissant quand mesurer</li><li>Oui, en choisissant la base de mesure</li><li>Seulement sur de courtes distances</li><li>Non : les résultats de Bob seuls sont aléatoires, quoi que fasse Alice</li></ol>
+<p class="quiz__why">Les corrélations n’apparaissent qu’en comparant les deux listes de résultats, ce qui demande un canal ordinaire.</p>
+</div>
+<div class="quiz" data-id="epr-4" data-answer="0">
+<p>En quelle année ont eu lieu les premiers tests de Bell sans échappatoire ?</p>
+<ol><li>2015</li><li>1982</li><li>1972</li><li>2022</li></ol>
+<p class="quiz__why">Delft, Vienne et le NIST en 2015. 1982 est l’expérience d’Aspect ; 2022 le prix Nobel.</p>
+</div>
