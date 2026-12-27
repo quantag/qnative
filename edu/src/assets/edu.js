@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  /* Ukrainian pages (under /uk/) have <html lang="uk">; tr(en, uk) picks the text */
+  var UK = document.documentElement.lang === 'uk';
+  function tr(en, uk) { return UK ? uk : en; }
+
   /* ---------- theme ---------- */
   var themeBtn = document.querySelector('.top__theme');
   if (themeBtn) themeBtn.addEventListener('click', function () {
@@ -36,24 +40,24 @@
   function number(word, params) {
     var p = /^[a-z_]+\[?(\d+)\]?$/.exec(word);
     if (p && word.indexOf('pi') !== 0) {
-      if (!params || params[+p[1]] === undefined) throw new Error('"' + word + '" is a parameter: this circuit takes numbers');
+      if (!params || params[+p[1]] === undefined) throw new Error('"' + word + tr('" is a parameter: this circuit takes numbers', '" — це параметр, а ця схема приймає числа'));
       return params[+p[1]];
     }
     var m = /^([+-]?)(?:(\d*\.?\d+(?:e[+-]?\d+)?)\*?)?(pi)?(?:\/(\d*\.?\d+))?$/.exec(word);
-    if (!m || (!m[2] && !m[3])) throw new Error('"' + word + '" is not a number');
+    if (!m || (!m[2] && !m[3])) throw new Error('"' + word + tr('" is not a number', '" не є числом'));
     var v = (m[2] ? parseFloat(m[2]) : 1) * (m[3] ? Math.PI : 1) / (m[4] ? parseFloat(m[4]) : 1);
     return m[1] === '-' ? -v : v;
   }
   function qubits(word) {             // "3", "q3" or a range "0-2"
     var m = /^[a-z]*(\d+)(?:-[a-z]*(\d+))?$/.exec(word);
-    if (!m) throw new Error('"' + word + '" is not a qubit');
+    if (!m) throw new Error('"' + word + tr('" is not a qubit', '" не є кубітом'));
     var a = +m[1], b = m[2] === undefined ? a : +m[2], out = [];
     for (var q = Math.min(a, b); q <= Math.max(a, b); q++) out.push(q);
     return out;
   }
   function one(word) {
     var q = qubits(word);
-    if (q.length !== 1) throw new Error('"' + word + '": one qubit is expected here');
+    if (q.length !== 1) throw new Error('"' + word + tr('": one qubit is expected here', '": тут потрібен один кубіт'));
     return q[0];
   }
   /* text -> {n, ops}; an op is {m, t, c: [controls]} or {swap: [a, b]} */
@@ -83,11 +87,11 @@
         if (g === 'iqft') list = list.reverse().map(function (o) { return o.swap ? o : { m: [o.m[0], o.m[1], o.m[2], [o.m[3][0], -o.m[3][1]]], t: o.t, c: o.c, g: o.g }; });
         list.forEach(function (o) { ops.push(o); });
       }
-      else throw new Error('"' + w[0] + '" is not a gate this page knows');
-      touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + '": the same qubit twice'); n = Math.max(n, q + 1); });
+      else throw new Error('"' + w[0] + tr('" is not a gate this page knows', '" — гейт, якого ця сторінка не знає'));
+      touched.forEach(function (q, i) { if (touched.indexOf(q) !== i) throw new Error('"' + st.trim() + tr('": the same qubit twice', '": той самий кубіт двічі')); n = Math.max(n, q + 1); });
     });
-    if (!n) throw new Error('The circuit is empty');
-    if (n > 10) throw new Error('This page runs up to 10 qubits; the QNative playground runs 24');
+    if (!n) throw new Error(tr('The circuit is empty', 'Схема порожня'));
+    if (n > 10) throw new Error(tr('This page runs up to 10 qubits; the QNative playground runs 24', 'Ця сторінка запускає до 10 кубітів; пісочниця QNative — до 24'));
     return { n: n, ops: ops };
   }
   function apply(re, im, op) {
@@ -164,7 +168,7 @@
       placed.push({ op: op, col: col, lo: lo, hi: hi }); cols = Math.max(cols, col + 1);
     });
     var X0 = 44, DX = 38, Y0 = 22, DY = 36, W = X0 + cols * DX + 44, H = Y0 * 2 + (n - 1) * DY;
-    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'class': 'circ', role: 'img', 'aria-label': 'Circuit diagram' });
+    var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'class': 'circ', role: 'img', 'aria-label': tr('Circuit diagram', 'Діаграма схеми') });
     function y(q) { return Y0 + q * DY; }
     for (var q = 0; q < n; q++) {
       svg.appendChild(sv('text', { x: 4, y: y(q) + 4, 'class': 'circ__q' }, 'q' + q));
@@ -195,10 +199,10 @@
   document.querySelectorAll('.qsim').forEach(function (box) {
     var shotsDefault = +(box.dataset.shots || 1000);
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || 'Run it here'));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || tr('Run it here', 'Запустіть тут')));
     var ta = el('textarea'); ta.rows = Math.max(2, (box.dataset.circuit || '').split(/[;\n]/).length);
-    ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', 'Circuit');
-    var row = el('div', 'row'), run = el('button', 'primary', 'Run'), lab = el('label', '', 'Shots '), shots = el('input');
+    ta.spellcheck = false; ta.value = (box.dataset.circuit || '').split(/;\s*/).join('\n'); ta.setAttribute('aria-label', tr('Circuit', 'Схема'));
+    var row = el('div', 'row'), run = el('button', 'primary', tr('Run', 'Запустити')), lab = el('label', '', tr('Shots ', 'Пострілів ')), shots = el('input');
     shots.type = 'number'; shots.min = 1; shots.max = 100000; shots.value = shotsDefault; lab.appendChild(shots);
     var note = el('span', 'note'), out = el('div', 'bars'), err = el('div', 'err'), pic = el('div', 'circ-wrap');
     row.appendChild(run); row.appendChild(lab); row.appendChild(note);
@@ -220,7 +224,7 @@
           bar.appendChild(el('span', '', counts[i] + '  (' + (100 * p).toFixed(1) + '%)'));
           out.appendChild(bar);
         });
-        note.textContent = 'Bars: measured counts. Thin line and percent: the exact probability.' + (shown > 32 ? ' The first 32 outcomes are shown.' : '');
+        note.textContent = tr('Bars: measured counts. Thin line and percent: the exact probability.', 'Стовпці: виміряні частоти. Тонка лінія і відсоток: точна ймовірність.') + (shown > 32 ? tr(' The first 32 outcomes are shown.', ' Показано перші 32 результати.') : '');
       } catch (e) { err.textContent = e.message; }
     }
     run.addEventListener('click', go);
@@ -230,9 +234,9 @@
   /* ---------- widget: the Bloch sphere ---------- */
   document.querySelectorAll('.bloch-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', box.dataset.title || 'Try it'));
+    box.appendChild(el('div', 'widget__title', box.dataset.title || tr('Try it', 'Спробуйте')));
     var grid = el('div', 'bloch'), c = el('canvas'), side = el('div');
-    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Bloch sphere with the state of the qubit');
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', tr('Bloch sphere with the state of the qubit', 'Сфера Блоха зі станом кубіта'));
     grid.appendChild(c); grid.appendChild(side); box.appendChild(grid);
     var a = [1, 0], b = [0, 0];                         // the state a|0> + b|1>
     var az = -0.6, elv = 0.32, tally = [0, 0];
@@ -248,7 +252,7 @@
       });
       rowG.appendChild(bt);
     });
-    var reset = el('button', '', 'Reset to |0⟩');
+    var reset = el('button', '', tr('Reset to |0⟩', 'Скинути до |0⟩'));
     reset.addEventListener('click', function () { a = [1, 0]; b = [0, 0]; tally = [0, 0]; sync(); draw(); });
     rowG.appendChild(reset);
     side.appendChild(rowG);
@@ -266,11 +270,11 @@
     var read = el('div', 'readout'); side.appendChild(read);
     var mrow, mnote;
     if (box.dataset.measure) {
-      mrow = el('div', 'row'); var mb = el('button', 'primary', 'Measure'); mnote = el('span', 'note');
+      mrow = el('div', 'row'); var mb = el('button', 'primary', tr('Measure', 'Виміряти')); mnote = el('span', 'note');
       mb.addEventListener('click', function () {
         var p0 = a[0] * a[0] + a[1] * a[1], r = Math.random() < p0 ? 0 : 1;
         tally[r]++; a = r ? [0, 0] : [1, 0]; b = r ? [1, 0] : [0, 0];
-        mnote.textContent = 'Result ' + r + '. The qubit is now |' + r + '⟩. So far: ' + tally[0] + ' zeros, ' + tally[1] + ' ones.';
+        mnote.textContent = (UK ? 'Результат ' + r + '. Тепер кубіт у стані |' + r + '⟩. Поки що: нулів ' + tally[0] + ', одиниць ' + tally[1] + '.' : 'Result ' + r + '. The qubit is now |' + r + '⟩. So far: ' + tally[0] + ' zeros, ' + tally[1] + ' ones.');
         sync(); draw();
       });
       mrow.appendChild(mb); mrow.appendChild(mnote); side.appendChild(mrow);
@@ -347,7 +351,7 @@
   /* ---------- widget: a VQE you steer by hand ---------- */
   document.querySelectorAll('.vqe-widget').forEach(function (box) {
     box.classList.add('widget');
-    box.appendChild(el('div', 'widget__title', 'Find the lowest energy'));
+    box.appendChild(el('div', 'widget__title', tr('Find the lowest energy', 'Знайдіть найнижчу енергію')));
     var terms = box.dataset.hamiltonian.split(';').map(function (t) { var w = t.trim().split(/\s+/); return [w[0], parseFloat(w[1])]; });
     var ansatz = box.dataset.ansatz, p = [0.4, 0.4], trail = [], timer = null, steps = 0;
     function energy(q) {
@@ -356,7 +360,7 @@
       return e;
     }
     var grid = el('div', 'vqe'), c = el('canvas'), side = el('div'); grid.appendChild(c); grid.appendChild(side); box.appendChild(grid);
-    c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Map of the energy over the two parameters');
+    c.setAttribute('role', 'img'); c.setAttribute('aria-label', tr('Map of the energy over the two parameters', 'Карта енергії за двома параметрами'));
     var N = 52, W = 260, map = [], lo = Infinity, hi = -Infinity, i, j;
     function at(k) { return -Math.PI + (k + 0.5) * 2 * Math.PI / N; }
     for (j = 0; j < N; j++) for (i = 0; i < N; i++) { var e = energy([at(i), at(j)]); map.push(e); lo = Math.min(lo, e); hi = Math.max(hi, e); }
@@ -368,9 +372,9 @@
       s.addEventListener('input', function () { stop(); p[k] = +s.value / 100; trail = []; steps = 0; draw(); });
       sl.push({ s: s, v: v });
     });
-    var row = el('div', 'row'), opt = el('button', 'primary', 'Let the optimizer walk'), rnd = el('button', '', 'Random start');
+    var row = el('div', 'row'), opt = el('button', 'primary', tr('Let the optimizer walk', 'Запустити оптимізатор')), rnd = el('button', '', tr('Random start', 'Випадковий старт'));
     row.appendChild(opt); row.appendChild(rnd); side.appendChild(row);
-    side.appendChild(el('div', 'note', 'The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.'));
+    side.appendChild(el('div', 'note', tr('The map shows the energy for every pair of parameters: the brighter, the lower. Click the map to start anywhere.', 'Карта показує енергію для кожної пари параметрів: що яскравіше, то нижча. Клацніть по карті, щоб почати з будь-якої точки.')));
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function step() {
       // parameter shift: the exact gradient from two more energies for each parameter
@@ -403,7 +407,7 @@
       var m = xy(p); g.fillStyle = '#F5B84B'; g.strokeStyle = '#161D50'; g.lineWidth = 2; g.beginPath(); g.arc(m[0], m[1], 6, 0, 2 * Math.PI); g.fill(); g.stroke();
       var e = energy(p);
       big.textContent = 'E = ' + e.toFixed(6);
-      info.textContent = 'The lowest energy of this Hamiltonian is ' + box.dataset.ground + (steps ? '. Optimizer steps: ' + steps : '') + '.';
+      info.textContent = tr('The lowest energy of this Hamiltonian is ', 'Найнижча енергія цього гамільтоніана: ') + box.dataset.ground + (steps ? tr('. Optimizer steps: ', '. Кроків оптимізатора: ') + steps : '') + '.';
       sl.forEach(function (s, k) { s.s.value = Math.round(wrap(p[k]) * 100); s.v.textContent = wrap(p[k]).toFixed(2); });
     }
     draw();

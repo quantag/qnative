@@ -1,0 +1,75 @@
+title: Цикли й випадковість
+lead: Комп’ютери вміють багато разів робити те саме. FOR повторює блок рядків, GOTO стрибає, а RND вносить у програму випадковість.
+
+<h2 id="for--next">FOR ... NEXT</h2>
+<pre class="baq">10 FOR I = 1 TO 5
+20 PRINT I; " squared is "; I * I
+30 NEXT I</pre>
+<p><code>FOR I = 1 TO 5</code> надає I значення 1 і виконує рядки до <code>NEXT</code>. На NEXT I зростає на 1, і рядки виконуються знову, доки I не побуде 5. Змінну після NEXT можна не писати.</p>
+<p><code>STEP</code> змінює, наскільки зростає I, зокрема й у зворотний бік:</p>
+<pre class="baq">10 FOR K = 10 TO 0 STEP -2
+20 PRINT K;
+30 PRINT " ";
+40 NEXT
+50 PRINT
+60 PRINT "Lift-off!"</pre>
+<p><code>PRINT</code> без нічого після нього завершує рядок.</p>
+<h2 id="adding-up">Додавання</h2>
+<p>Цикл і змінна разом складають числа. Ця програма додає числа від 1 до 100 — суму, яку, кажуть, юний Карл Фрідріх Гаусс знайшов подумки:</p>
+<pre class="baq">10 SUM = 0
+20 FOR I = 1 TO 100
+30 SUM = SUM + I
+40 NEXT
+50 PRINT "1 + 2 + ... + 100 = "; SUM</pre>
+<h2 id="goto-and-end">GOTO і END</h2>
+<p><code>GOTO 20</code> стрибає на рядок 20 і продовжує звідти. Для цього й існують номери рядків. З IF GOTO створює цикл, що працює, доки щось не станеться:</p>
+<pre class="baq">10 N = 1
+20 PRINT N
+30 N = N * 2
+40 IF N &lt; 100 THEN GOTO 20
+50 PRINT "over 100"
+60 END
+70 PRINT "never printed"</pre>
+<p><code>END</code> зупиняє програму. <code>IF N &lt; 100 THEN 20</code> — скорочена форма <code>IF N &lt; 100 THEN GOTO 20</code>.</p>
+<p>GOTO назад без виходу працює вічно: <code>10 GOTO 10</code>. У редакторі таку програму зупиняє <strong>Stop</strong>.</p>
+<h2 id="chance-rnd">Випадковість: RND</h2>
+<p><code>RND(6)</code> — ціле число від 1 до 6, як кубик. <code>RND</code> без аргументу — число між 0 і 1.</p>
+<pre class="baq">10 FOR I = 1 TO 10
+20 PRINT RND(6);
+30 PRINT " ";
+40 NEXT</pre>
+<p>Запустіть кілька разів: числа змінюються. Насправді вони не випадкові. Комп’ютер обчислює їх за формулою з початкового значення, тож той самий початок дав би ті самі числа знову. У розділі 6 ви зустрінете випадковість іншого роду.</p>
+<h2 id="a-game-guess-the-number">Гра: вгадай число</h2>
+<pre class="baq">10 SECRET = RND(100)
+20 TRIES = 0
+30 INPUT "Guess my number (1 to 100)"; G
+40 TRIES = TRIES + 1
+50 IF G = SECRET THEN PRINT "Right, in "; TRIES; " tries!" : END
+60 IF G &lt; SECRET THEN PRINT "Higher." ELSE PRINT "Lower."
+70 GOTO 30</pre>
+<p>Тут є все з перших чотирьох розділів: змінні, INPUT, IF, GOTO і RND. З розумною стратегією — щоразу ділити навпіл те, що лишилося, — вам ніколи не знадобиться більше 7 спроб.</p>
+<h2 id="your-turn">Ваша черга</h2>
+<p>Напишіть програму, що 10 разів кидає два кубики й друкує кожну пару та її суму. Потім змусьте її рахувати, скільки разів сума була 7.</p>
+<details class="answer"><summary>Один із розв’язків</summary>
+<pre class="baq">10 SEVENS = 0
+20 FOR I = 1 TO 10
+30 A = RND(6) : B = RND(6)
+40 PRINT A; " + "; B; " = "; A + B
+50 IF A + B = 7 THEN SEVENS = SEVENS + 1
+60 NEXT
+70 PRINT "Sevens: "; SEVENS</pre>
+</details>
+<h2 id="questions">Запитання</h2>
+<div class="quiz" data-id="bq4-1" data-answer="4" data-type="number" data-tol="0">
+<p>Скільки чисел проходить <code>FOR K = 1 TO 10 STEP 3</code>?</p>
+<p class="quiz__why">K дорівнює 1, 4, 7 і 10: чотири числа. Наступне, 13, уже більше за 10.</p>
+</div>
+<div class="quiz" data-id="bq4-2" data-answer="5050" data-type="number" data-tol="0">
+<p>Яку суму надрукує програма «Додавання»?</p>
+<p class="quiz__why">1 + 100, 2 + 99, ... дають 50 пар по 101: 50 * 101 = 5050.</p>
+</div>
+<div class="quiz" data-id="bq4-3" data-answer="0">
+<p>Чому RND насправді не випадкова?</p>
+<ol><li>Її обчислюють за формулою з початкового значення</li><li>Вона дає лише цілі числа</li><li>Вона однакова в кожній програмі</li></ol>
+<p class="quiz__why">Випадкові числа комп’ютера походять із формули: з того самого початку — та сама послідовність. Вони виглядають випадковими, і для ігор цього досить.</p>
+</div>

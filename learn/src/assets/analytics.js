@@ -5,6 +5,8 @@
   var KEY = "qn-analytics", ID = "GTM-MBPW6ZCG";
   var me = document.currentScript && document.currentScript.src || "";
   var root = me.replace(/assets\/analytics\.js.*$/, "");
+  var UK = document.documentElement.lang === "uk";   // Ukrainian pages live under /uk/
+  if (UK) root += "uk/";
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -53,12 +55,12 @@
     box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookies");
     box.style.background = bg; box.style.color = fg;
     var p = document.createElement("p");
-    p.appendChild(document.createTextNode("May we count your visit with Google Analytics? It sets cookies. "));
+    p.appendChild(document.createTextNode(UK ? "Чи можемо ми врахувати ваш візит у Google Analytics? Він встановлює cookies. " : "May we count your visit with Google Analytics? It sets cookies. "));
     var a = document.createElement("a");
-    a.href = root + "privacy.html"; a.textContent = "Privacy";
+    a.href = root + "privacy.html"; a.textContent = UK ? "Конфіденційність" : "Privacy";
     p.appendChild(a);
     var yes = document.createElement("button"), no = document.createElement("button");
-    yes.type = no.type = "button"; yes.textContent = "Accept"; no.textContent = "Decline";
+    yes.type = no.type = "button"; yes.textContent = UK ? "Прийняти" : "Accept"; no.textContent = UK ? "Відхилити" : "Decline";
     yes.style.background = fg; yes.style.color = bg; yes.style.borderColor = fg;
     yes.onclick = function () { save("granted"); box.hidden = true; load(); };
     no.onclick = function () {

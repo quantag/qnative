@@ -1,0 +1,54 @@
+title: Програмуйте на BASIQ
+lead: BASIQ — це квантовий BASIC: PRINT, IF і GOTO перших домашніх комп’ютерів плюс кубіти. Програма на кілька рядків працює тут, у вашому браузері, або на справжньому квантовому комп’ютері IBM.
+
+<h3 id="three-ways-in">Три входи</h3>
+<p><a href="bq-first.html"><strong>Підручник →</strong></a> Одинадцять розділів, від першого PRINT до телепортації на справжньому квантовому комп’ютері. Знання програмування чи фізики не потрібні.</p>
+<p><a href="bq-reference.html"><strong>Довідник →</strong></a> Кожна інструкція з її синтаксисом і прикладами.</p>
+<p><a href="basiq/"><strong>Редактор →</strong></a> Приклади, Run, Compile to QISA, відкриття і збереження файлів <code>.baq</code>, Run on IBM Quantum. Інтерфейс редактора англійською.</p>
+<p>BASIQ — відкритий код (Apache-2.0): <a href="https://github.com/quantag/basiq">github.com/quantag/basiq</a>.</p>
+<p class="note">Програми на цих сторінках залишено англійською: слова мови BASIQ англійські, а тексти в PRINT — частина прикладів.</p>
+<h2 id="a-quantum-coin">Квантова монетка</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> дає програмі один кубіт у стані |0⟩. <a href="gates.html">Гейт Адамара</a> <code>H 0</code> переводить його в рівну суперпозицію. <code>MEASURE 0 INTO C</code> вимірює його і зберігає результат, 0 або 1, у звичайній змінній <code>C</code>. Далі — класичний BASIC. <code>RUN 100 TIMES</code> запускає всю програму 100 разів і друкує, як часто виходив кожен рядок, наприклад 52 рази Tails («решка») і 48 разів Heads («орел»).</p>
+<h2 id="the-statements">Інструкції</h2>
+<p>Квантові: <code>QUBITS n</code>, гейти <code>H X Y Z S T</code>, обертання <code>RX RY RZ</code> (кути в градусах), <code>CNOT</code> (або <code>CX</code>), <code>CZ</code>, <code>SWAP</code>, <code>MEASURE q INTO v</code>, <code>RESET</code>, <code>SHOW</code> (кубіти як вектори Блоха) і <code>RUN</code>. Класичні: <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. Номери рядків можна не писати, крім рядків, на які стрибає <code>GOTO</code>. Повний список — у <a href="https://docs.qnative.site/runtimes/basiq.html">документації</a>.</p>
+<h2 id="teleportation-in-twelve-lines">Телепортація у дванадцяти рядках</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>Це схема з розділу про <a href="teleportation.html">телепортацію</a>. Рядки 70 і 80 застосовують гейт залежно від вимірювання, зробленого раніше в тому самому запуску. На IBM Quantum це стає динамічною схемою: чип вимірює, а виправлення застосовується, поки кубіти ще живі. На симуляторі всі 1000 запусків друкують «arrived» («прибув»). На справжньому обладнанні кілька запусків друкують «lost» («втрачено») через шум.</p>
+<h2 id="on-ibm-quantum">На IBM Quantum</h2>
+<p>Перший рядок програми каже, де вона виконується:</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>Ключ і екземпляр (CRN) беруться з вашого безкоштовного облікового запису IBM Quantum, див. <a href="ibm.html">Запуск на IBM Quantum</a>. Редактор надсилає їх лише до IBM. Результат позначено пристроєм та ідентифікатором завдання, тож його завжди можна відрізнити від моделювання. Квантовий комп’ютер не може зупинитися посеред запуску, щоб чекати на вашу програму, тож на пристрої гейт може залежати від вимірювання лише у формі <code>IF A = 1 THEN</code>. Кут чи цикл від нього залежати не можуть. Якщо програма порушує це правило, редактор називає рядок.</p>
+<h2 id="on-your-computer">На вашому комп’ютері</h2>
+<p>Реліз QNative має ту саму мову в програмі <code>basiq</code>: <code>basiq coin.baq</code> запускає програму, <code>basiq -c coin.baq</code> компілює її в C з квантовою частиною у вигляді таблиці інструкцій QISA. Див. <a href="https://docs.qnative.site/runtimes/basiq.html">документацію BASIQ</a>.</p>
+<h2 id="questions">Запитання</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>Програма з монеткою запускається з <code>RUN 1000 TIMES</code> на симуляторі. Що вона друкує?</p>
+<ol><li>1000 x Heads</li><li>Близько 500 x Heads і 500 x Tails</li><li>Heads і Tails по черзі</li></ol>
+<p class="quiz__why">H дає |0⟩ і |1⟩ з імовірністю ½ кожне, і кожен запуск вимірює заново. Кількості близькі до 500 кожна, але рідко рівно 500.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>Який рядок може виконатися на IBM Quantum після <code>MEASURE 0 INTO A</code>?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">На пристрої вимірювання може лише вмикати чи вимикати гейт. Кут чи кількість повторень, обчислені з нього, вимагали б зупинки програми посеред запуску.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-answer="1000" data-type="number" data-tol="0">
+<p>Програма телепортації запускається на симуляторі з <code>RUN 1000 TIMES</code>. У скількох запусках вона надрукує «arrived»?</p>
+<p class="quiz__why">З обома виправленнями кубіт Боба в кожному запуску — рівно стан Аліси, тож його скасування через RY −60° завжди дає 0. Запуски не вдаються лише через шум на справжньому обладнанні.</p>
+</div>

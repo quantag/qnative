@@ -1,0 +1,613 @@
+title: Довідник BASIQ
+lead: Кожна інструкція, оператор і функція BASIQ, з синтаксисом, поясненням і прикладом, який можна запустити. Для першого знайомства почніть із підручника: <a href="bq-first.html">Ваша перша програма</a>.
+
+<p>Зміст: <a href="#a-program">Програма</a> · <a href="#numbers-texts-and-variables">Числа, тексти і змінні</a> · <a href="#expressions">Вирази</a> · <a href="#functions">Функції</a> · <a href="#classic-statements">Класичні інструкції</a> · <a href="#quantum-statements">Квантові інструкції</a> · <a href="#run">RUN</a> · <a href="#config">CONFIG</a> · <a href="#rules-of-a-device">Правила пристрою</a> · <a href="#compiling-to-qisa">Компіляція в QISA</a> · <a href="#errors">Помилки</a> · <a href="#limits">Обмеження</a></p>
+<p>У рядках синтаксису слова великими літерами пишуть як показано, слова <em>курсивом</em> означають те, що ви обираєте, а частини в [дужках] можна пропустити. Повідомлення про помилки BASIQ виводить англійською.</p>
+<h2 id="a-program">Програма</h2>
+<p>Програма BASIQ — це текст, що зберігається як один файл із розширенням <code>.baq</code>. Кожен рядок містить одну або кілька інструкцій.</p>
+<ul>
+<li><strong>Номери рядків</strong> необов’язкові. Рядок може починатися з цілого числа, яке дає йому ім’я для <code>GOTO</code> і в повідомленнях про помилки. Пронумеровані рядки мусять зростати згори донизу, і кожен номер можна використати один раз. Рядки виконуються в тому порядку, в якому записані.</li>
+<li><strong>Кілька інструкцій в одному рядку</strong> розділяють двокрапкою <code>:</code>.</li>
+<li><strong>Коментарі:</strong> <code>REM</code> як інструкція або апостроф <code>'</code> починають коментар до кінця рядка.</li>
+<li><strong>Регістр:</strong> ключові слова й імена змінних можна писати в будь-якому регістрі. <code>print</code>, <code>Print</code> і <code>PRINT</code> — те саме.</li>
+<li>Програма закінчується після останнього рядка, на <code>END</code> або після <code>RUN</code> і рядків, що йдуть за ним.</li>
+</ul>
+<pre class="baq">10 REM Lines, colons and remarks
+PRINT "no number needed"
+20 PRINT "one" : PRINT "two"      ' two statements on one line
+30 print "any case"</pre>
+<h2 id="numbers-texts-and-variables">Числа, тексти і змінні</h2>
+<p><strong>Числа</strong> записують як <code>42</code>, <code>-3.5</code>, <code>.25</code> або <code>1.5E3</code> (1500). BASIQ обчислює з подвійною точністю з рухомою комою і друкує до 6 значущих цифр: <code>2/3</code> друкується як 0.666667, а дуже великі чи малі числа — у формі з E, як-от 1.234E-06.</p>
+<p><strong>Тексти</strong> записують у подвійних лапках, <code>"Hello"</code>, і вони з’являються лише в <code>PRINT</code> і в запитанні <code>INPUT</code>. Текст не може містити подвійну лапку і мусить закінчуватися в тому самому рядку.</p>
+<p><strong>Змінні</strong> містять числа. Ім’я починається з літери, складається з латинських літер і цифр і має щонайбільше 15 символів: <code>A</code>, <code>M1</code>, <code>SCORE</code>. Змінна, якій ніколи не надавали значення, дорівнює 0. Назви гейтів теж можна використовувати як змінні: <code>X = 1</code> задає змінну, <code>X 0</code> — гейт. Ключові слова, як-от <code>PRINT</code> чи <code>RND</code>, не можуть бути іменами.</p>
+<h2 id="expressions">Вирази</h2>
+<p>Вираз обчислює число. Від найсильнішого зв’язування до найслабшого:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Оператори</th>
+<th>Значення</th>
+<th>Приклад</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>( )</code></td>
+<td>дужки</td>
+<td><code>(1 + 2) * 3</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>степінь, справа наліво</td>
+<td><code>2 ^ 3 ^ 2</code></td>
+<td>512</td>
+</tr>
+<tr>
+<td><code>-</code> (попереду)</td>
+<td>від’ємне</td>
+<td><code>-2 ^ 2</code></td>
+<td>-4</td>
+</tr>
+<tr>
+<td><code>* / MOD</code></td>
+<td>множення, ділення, остача (зліва направо)</td>
+<td><code>17 MOD 5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>+ -</code></td>
+<td>додавання, віднімання</td>
+<td><code>5 - -2</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td>
+<td>порівняння: 1, якщо істинне, 0, якщо хибне</td>
+<td><code>3 &gt; 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>NOT</code></td>
+<td>1 для 0, 0 для будь-чого іншого</td>
+<td><code>NOT 1 = 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td>1, якщо обидва не 0</td>
+<td><code>1 &lt; 2 AND 3 &lt; 4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>1, якщо хоча б один не 0</td>
+<td><code>0 OR 7</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><code>a MOD b</code> має знак b: <code>-3 MOD 2</code> дорівнює 1, <code>3 MOD -2</code> дорівнює -1. Ділення на 0 зупиняє програму з помилкою.</p>
+<pre class="baq">10 PRINT 1 + 2 * 3; " "; (1 + 2) * 3; " "; 2 ^ 10; " "; 17 MOD 5
+20 PRINT 3 &gt; 2; " "; 3 = 2; " "; NOT 0; " "; 1 = 1 AND 2 = 3</pre>
+<h2 id="functions">Функції</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Функція</th>
+<th>Значення</th>
+<th>Приклад</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RND</code></td>
+<td>випадкове число від 0 до 1 (менше за 1)</td>
+<td><code>RND</code> → 0.342275</td>
+</tr>
+<tr>
+<td><code>RND(n)</code></td>
+<td>для n від 2, ціле число від 1 до n</td>
+<td><code>RND(6)</code> → 4</td>
+</tr>
+<tr>
+<td><code>INT(x)</code></td>
+<td>найбільше ціле число, не більше за x</td>
+<td><code>INT(3.7)</code> → 3, <code>INT(-3.7)</code> → -4</td>
+</tr>
+<tr>
+<td><code>ABS(x)</code></td>
+<td>x без знака</td>
+<td><code>ABS(-2)</code> → 2</td>
+</tr>
+<tr>
+<td><code>SQR(x)</code></td>
+<td>квадратний корінь; x не може бути від’ємним</td>
+<td><code>SQR(16)</code> → 4</td>
+</tr>
+<tr>
+<td><code>SIN(a)</code>, <code>COS(a)</code></td>
+<td>синус і косинус кута в градусах</td>
+<td><code>SIN(30)</code> → 0.5</td>
+</tr>
+<tr>
+<td><code>GCD(a, b)</code></td>
+<td>найбільший спільний дільник двох цілих чисел</td>
+<td><code>GCD(48, 18)</code> → 6</td>
+</tr>
+<tr>
+<td><code>PI</code></td>
+<td>3.14159...</td>
+<td><code>PI</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>a ^ b MOD m</code> з цілими числами обчислюється точно, хоч яким великим було б a ^ b: <code>7 ^ 100 MOD 15</code> → 1. Це модульний степінь, потрібний алгоритмові Шора.</p>
+<p>RND використовує випадкові числа симулятора, які програма, запущена з <code>basiq --seed n</code>, точно повторює.</p>
+<h2 id="classic-statements">Класичні інструкції</h2>
+<h3 id="let">LET</h3>
+<p><code>[LET] variable = expression</code></p>
+<p>Обчислює вираз і зберігає результат у змінній. Слово LET можна не писати.</p>
+<pre class="baq">10 LET A = 5
+20 B = A * 2
+30 B = B + 1
+40 PRINT A; " "; B</pre>
+<h3 id="print">PRINT</h3>
+<p><code>PRINT [item [; | , item] ... [; | ,]]</code></p>
+<p>Друкує тексти і значення виразів. Між елементами <code>;</code> з’єднує їх безпосередньо, а <code>,</code> переходить до наступного стовпця (стовпці завширшки 10 символів). <code>;</code> чи <code>,</code> у кінці лишає наступний PRINT у тому самому рядку. PRINT без нічого завершує рядок.</p>
+<pre class="baq">10 PRINT "Sum: "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT "same ";
+40 PRINT "line"
+50 PRINT
+60 PRINT "after an empty line"</pre>
+<h3 id="input">INPUT</h3>
+<p><code>INPUT ["question";] variable</code></p>
+<p>Показує запитання зі знаком питання, чекає на число і зберігає його в змінній. У браузері під результатом з’являється поле. У програмі з <code>RUN</code> INPUT запитує лише в першому пострілі, а всі інші постріли використовують ту саму відповідь. Програму з INPUT не можна скомпілювати (<code>basiq -c</code>), бо скомпільованій схемі потрібні всі значення заздалегідь.</p>
+<pre class="baq">10 INPUT "How many qubits"; N
+20 PRINT "A register of "; N; " qubits has "; 2 ^ N; " basis states"</pre>
+<h3 id="if--then--else">IF ... THEN ... ELSE</h3>
+<p><code>IF condition THEN statements [ELSE statements]</code><br><code>IF condition THEN line</code></p>
+<p>Коли умова не 0, виконує інструкції після THEN; інакше — після ELSE, якщо він є. Інструкції розділяють <code>:</code>, і всі вони належать до IF. Усе записують в одному рядку. <code>THEN 100</code> — скорочення для <code>THEN GOTO 100</code>.</p>
+<pre class="baq">10 N = 7
+20 IF N MOD 2 = 0 THEN PRINT "even" ELSE PRINT "odd" : PRINT "(really odd)"
+30 IF N &gt; 5 AND N &lt; 10 THEN PRINT "between 5 and 10"
+40 IF N = 7 THEN 60
+50 PRINT "skipped"
+60 PRINT "done"</pre>
+<h3 id="for--next">FOR ... NEXT</h3>
+<p><code>FOR variable = start TO end [STEP step]</code> ... <code>NEXT [variable]</code></p>
+<p>Виконує рядки між FOR і NEXT для кожного значення змінної від start до end, зі зростанням на step (1, якщо не вказано; може бути від’ємним). Якщо start уже за end, рядки не виконуються взагалі. Цикли можна вкладати до 16 рівнів.</p>
+<pre class="baq">10 FOR I = 1 TO 3
+20 FOR J = 10 TO 30 STEP 10
+30 PRINT I * J;
+40 PRINT " ";
+50 NEXT J
+60 PRINT
+70 NEXT I</pre>
+<h3 id="goto">GOTO</h3>
+<p><code>GOTO line</code></p>
+<p>Продовжує програму з рядка з цим номером. GOTO на відсутній рядок зупиняє програму з помилкою, коли до нього доходить.</p>
+<pre class="baq">10 N = 1
+20 PRINT N;
+30 N = N * 3
+40 IF N &lt; 1000 THEN GOTO 20</pre>
+<h3 id="end">END</h3>
+<p><code>END</code></p>
+<p>Зупиняє програму. Рядки після нього виконуються, лише якщо туди стрибає GOTO.</p>
+<h3 id="rem-and-">REM і '</h3>
+<p><code>REM any text</code> · <code>statement ' any text</code></p>
+<p>Коментар для людей; програма його ігнорує.</p>
+<h2 id="quantum-statements">Квантові інструкції</h2>
+<p>Кубіти нумеруються з 0. Скрізь, де очікується номер кубіта чи кут, може стояти будь-який вираз, як-от <code>Q + 1</code> чи <code>T / 2</code>. Кути — у градусах.</p>
+<p>Однокубітні інструкції (<code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>MEASURE</code>, <code>RESET</code>, <code>PHASE</code>, <code>SEARCH</code>, <code>PERIOD</code>, <code>BV</code>, <code>MIN</code>, <code>COUNT</code>, <code>AMPEST</code>, <code>COLLISION</code>, <code>SIMON</code>) також приймають діапазон кубітів, <code>first TO last</code>: <code>H 0 TO 2</code> — це <code>H 0 : H 1 : H 2</code>.</p>
+<h3 id="qubits">QUBITS</h3>
+<p><code>QUBITS n</code></p>
+<p>Створює новий регістр із n кубітів, пронумерованих від 0 до n-1, усі в стані 0. Має стояти перед першим гейтом. Симулятор бере від 1 до 12 кубітів, пристрій — до 64. Повторний QUBITS починає новий регістр.</p>
+<h3 id="h">H</h3>
+<p><code>H q</code></p>
+<p>Гейт Адамара: 0 стає рівною суперпозицією 0 і 1, як і 1 (з протилежною фазою). H двічі — це взагалі нічого.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0</pre>
+<h3 id="x-y-z">X, Y, Z</h3>
+<p><code>X q</code> · <code>Y q</code> · <code>Z q</code></p>
+<p>Півоберти сфери Блоха навколо осей x, y і z. X міняє 0 і 1 (гейт NOT). Z перевертає фазу 1 і не чіпає ймовірностей. Y міняє 0 і 1 і ще змінює фазу.</p>
+<pre class="baq">10 QUBITS 3
+20 X 0 : Y 1 : H 2 : Z 2
+30 SHOW 0 : SHOW 1 : SHOW 2</pre>
+<h3 id="s-t">S, T</h3>
+<p><code>S q</code> · <code>T q</code></p>
+<p>Фазові гейти: чверть оберту (90 градусів) і восьма частина оберту (45 градусів) навколо осі z. S двічі — це Z; T двічі — це S.</p>
+<h3 id="rx-ry-rz">RX, RY, RZ</h3>
+<p><code>RX q, angle</code> · <code>RY q, angle</code> · <code>RZ q, angle</code></p>
+<p>Повертають кубіт q навколо осі x, y чи z на кут у градусах. Із 0 RX і RY на кут θ дають 1 з імовірністю sin²(θ/2). RZ змінює лише фазу.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+<h3 id="cnot-cx">CNOT, CX</h3>
+<p><code>CNOT control, target</code> · <code>CX control, target</code></p>
+<p>Керований NOT: перевертає цільовий кубіт там, де керуючий дорівнює 1. Із керуючим у суперпозиції він заплутує два кубіти. Кубіти мають бути різними.</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 SHOW</pre>
+<h3 id="cz">CZ</h3>
+<p><code>CZ a, b</code></p>
+<p>Керований Z: перевертає фазу там, де обидва кубіти дорівнюють 1. Він симетричний щодо a і b. <code>H b : CZ a, b : H b</code> — те саме, що <code>CNOT a, b</code>.</p>
+<h3 id="swap">SWAP</h3>
+<p><code>SWAP a, b</code></p>
+<p>Міняє місцями стани двох різних кубітів.</p>
+<h3 id="measure">MEASURE</h3>
+<p><code>MEASURE q INTO variable</code> · <code>MEASURE first TO last INTO variable</code></p>
+<p>Вимірює кубіт q: змінна стає 0 або 1 з імовірностями стану кубіта, а кубіт лишається в стані, який виміряли. Повторне вимірювання без гейта посередині дає те саме значення.</p>
+<p>З діапазоном вимірюється кожен кубіт, і змінна отримує число, яке вони складають: кубіт <code>first</code> — наймолодший біт. Після <code>X 0 : X 2</code> <code>MEASURE 0 TO 2 INTO N</code> дає N = 5 (двійкове 101).</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 MEASURE 0 INTO B
+50 IF A = B THEN PRINT "same" ELSE PRINT "different"
+60 RUN 1000 TIMES</pre>
+<h3 id="reset">RESET</h3>
+<p><code>RESET q</code> · <code>RESET first TO last</code></p>
+<p>Повертає кубіт q у 0, хоч яким був його стан. Якщо q був заплутаний, інші кубіти лишаються такими, ніби q виміряли.</p>
+<h3 id="show">SHOW</h3>
+<p><code>SHOW q</code> · <code>SHOW</code></p>
+<p><code>SHOW q</code> показує кубіт q на сфері Блоха: у браузері як малюнок, а скрізь — як рядок тексту з P(1), імовірністю виміряти 1, і координатами стрілки x, y, z. Стрілка, коротша за 1, означає, що кубіт заплутаний з іншими. <code>SHOW</code> без номера показує стовпчиками ймовірність кожного базисного стану регістру; у мітці на кшталт <code>01</code> крайня права цифра — кубіт 0. SHOW не збурює кубітів. Справжні квантові комп’ютери так не вміють; на пристрої SHOW пропускається. У програмі з RUN SHOW малює лише в першому пострілі.</p>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 SHOW
+40 SHOW 0</pre>
+<h3 id="what-a-variable-gets-measurements-answers-and-estimates">Що отримує змінна: вимірювання, відповіді й оцінки</h3>
+<p>QISA розрізняє п’ять видів результату (<a href="https://github.com/quantag/qnative/blob/main/docs/qarm_isa.md">специфікація</a>, розділ 3.1), і BASIQ тримає їх окремо:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>інструкція</th>
+<th>що отримує змінна</th>
+<th>вид</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MEASURE ... INTO A</code></td>
+<td>те, що показали кубіти в цьому пострілі</td>
+<td><strong>вимірювання</strong>: нічого не перевіряється</td>
+</tr>
+<tr>
+<td><code>SEARCH</code>, <code>PERIOD</code>, <code>BV</code>, <code>COLLISION</code>, <code>SIMON</code> <code>... INTO A</code></td>
+<td>число, що пройшло перевірку інструкції за умовою чи функцією</td>
+<td><strong>перевірена</strong> відповідь</td>
+</tr>
+<tr>
+<td>те саме, коли цей постріл чи ці спроби нічого не знайшли</td>
+<td>-1</td>
+<td><strong>не знайдено</strong>: це не доведення, що відповіді немає</td>
+</tr>
+<tr>
+<td><code>MIN ... INTO V</code></td>
+<td>X, знайдений методом Дюрра — Хеєра</td>
+<td>перевірено як X; найменший — з високою ймовірністю</td>
+</tr>
+<tr>
+<td><code>COUNT</code>, <code>AMPEST ... INTO C, E</code></td>
+<td>оцінка, а в E — межа її похибки</td>
+<td><strong>оцінка</strong>: у межах E з імовірністю щонайменше 8/π²</td>
+</tr>
+<tr>
+<td>помилка до запуску: «no X makes the condition true»</td>
+<td>нічого не виконується</td>
+<td><strong>класичний</strong>: BASIQ перевірив кожен X на процесорі</td>
+</tr>
+</tbody>
+</table>
+<p>Постріл — один запуск схеми, тож імовірність успіху — на постріл: таблиця RUN показує, скільки пострілів знайшли відповідь, а скільки надрукували -1. На пристрої перевірки виконуються над виміряними бітами кожного пострілу після запуску (відтворення), і перевірена змінна не може керувати гейтом у тому самому пострілі. <code>basiq -c</code> компілює схему в QISA і друкує виміряні біти: вимірювання, а не перевірені відповіді.</p>
+<h3 id="phase">PHASE</h3>
+<p><code>PHASE q WHERE condition</code> · <code>PHASE first TO last WHERE condition</code></p>
+<p>Кубіти від first до last містять число X (кубіт <code>first</code> — наймолодший біт). PHASE перевертає фазу кожного стану, чий X робить умову істинною, і не чіпає інших: оракул квантового алгоритму. В умові X означає це число; там може стояти будь-який вираз, як-от <code>X = 5</code>, <code>X MOD 3 = 1</code> чи <code>X * X MOD 15 = 4</code>. Як і Z, PHASE сам не змінює жодної ймовірності; гейти H навколо роблять різницю видимою.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 PHASE 0 TO 2 WHERE X = 6
+40 SHOW</pre>
+<p><code>PHASE 0 TO 2 WHERE X = 0</code> між гейтами H — це дифузія Гровера. <code>PHASE q WHERE X = 1</code> на одному кубіті — це Z. Це гейт PHASE з QISA; BASIQ обчислює умову для кожного X до виконання гейтів. На пристрої PHASE стає звичайними гейтами (див. <a href="#compiling-to-qisa">Компіляція в QISA</a>). Він бере до 12 кубітів, а умова на пристрої не може використовувати виміряну змінну.</p>
+<h3 id="search">SEARCH</h3>
+<p><code>SEARCH first TO last WHERE condition</code> · <code>SEARCH first TO last WHERE condition INTO variable</code></p>
+<p>Пошук Гровера, QSEARCH з QISA: знаходить число X, що робить умову істинною. Кубіти від first до last містять X (кубіт <code>first</code> — наймолодший біт). SEARCH переводить їх у рівну суперпозицію і виконує раунди пошуку Гровера — оракул <code>PHASE ... WHERE condition</code> і дифузію — стільки, скільки дає найкращий шанс: він рахує числа, що роблять умову істинною, і з цього обирає кількість раундів. <code>INTO variable</code> потім вимірює кубіти й перевіряє виміряне число за умовою, як QSEARCH із QISA перевіряє свою відповідь: змінна отримує число, коли воно робить умову істинною, і <strong>-1, коли ні</strong> (цей постріл схибив). Неперевіреного числа вона ніколи не отримує. Без INTO кубіти лишаються для наступних інструкцій, а пізніший <code>MEASURE</code> дає те, що вони показують, без перевірки.</p>
+<pre class="baq">10 QUBITS 3
+20 SEARCH 0 TO 2 WHERE X = 5 INTO N
+30 IF N &lt; 0 THEN PRINT "missed" ELSE PRINT "Found: "; N
+40 RUN 1000 TIMES</pre>
+<p>Близько 945 пострілів із 1000 знаходять 5, а решта, близько 55, друкують «missed»: із двома раундами пошуку Гровера серед восьми чисел один постріл знаходить позначене з імовірністю sin²(5θ) = 0.945, sin²θ = 1/8. Коли умову задовольняють кілька чисел, кожне випадає приблизно однаково часто. Коли жодне, SEARCH зупиняє програму з помилкою до будь-якого запуску (BASIQ спершу класично перевіряє кожен X). На пристрої SEARCH стає звичайними гейтами, як і PHASE. Він бере до 12 кубітів, а умова на пристрої не може використовувати виміряну змінну. <a href="#block-and-call">BLOCK і CALL</a> показують той самий пошук, розписаний крок за кроком.</p>
+<h3 id="period">PERIOD</h3>
+<p><code>PERIOD first TO last OF expression INTO variable</code></p>
+<p>Пошук періоду Шора, QPERIOD з QISA: знаходить період r функції від X, найменше r з f(X + r) = f(X). Кубіти від first до last містять X (щонайменше 2 кубіти, N = 2^n чисел). PERIOD переводить їх у рівну суперпозицію, записує f(X) у фазу кожного стану (оракул) і виконує квантове перетворення Фур’є, яке перетворює період на піки на кратних N / r. <code>INTO variable</code> вимірює кубіти й обчислює r із виміряного числа ланцюговими дробами, з перевіркою на функції; коли постріл схибив (виміряв 0 або число, що не дає періоду, який проходить перевірку), змінна отримує -1.</p>
+<pre class="baq">10 QUBITS 8
+20 PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R
+30 IF R &gt; 0 THEN H = 7 ^ (R / 2) MOD 15
+40 IF R &lt; 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
+50 RUN 1000 TIMES</pre>
+<p>Близько 890 пострілів із 1000 знаходять період 4, а з ним і множники 15: 7² MOD 15 = 4, GCD(3, 15) = 3 і GCD(5, 15) = 5. Це алгоритм Шора. Коли функція не має періоду, меншого за N, PERIOD про це повідомляє. На пристрої PERIOD стає звичайними гейтами: H, оракул, як його записує PHASE (CX і RZ), і перетворення Фур’є (RZ і CX); змінну обчислюють із виміряних бітів після запуску. Він бере до 12 кубітів, а функція на пристрої не може використовувати виміряну змінну.</p>
+<h3 id="bv">BV</h3>
+<p><code>BV first TO last WHERE condition INTO variable</code></p>
+<p>Бернштейна — Вазірані, QBV з QISA: умова — парність деяких бітів X (можливо, плюс стала), і BV знаходить, яких саме бітів, — прихований рядок s — одним запитом. Це H на кубітах, оракул <code>PHASE ... WHERE condition</code>, знову H і вимірювання в змінну, з перевіркою: кожен постріл симулятора дає s. На пристрої постріл, виміряний рядок якого не s (шум), дає -1.</p>
+<pre class="baq">10 QUBITS 4
+20 BV 0 TO 3 WHERE ((X MOD 2) + INT(X / 4) MOD 2) MOD 2 = 1 INTO S
+30 PRINT "s = "; S
+40 RUN 100 TIMES</pre>
+<p>Умова — біт 0 числа X плюс біт 2 числа X за модулем 2, тож усі 100 пострілів друкують s = 5 (двійкове 0101). Класичній програмі потрібні чотири запитання, по одному на біт. Умову, що не є такою парністю, відхиляють. На пристрої BV стає звичайними гейтами, як і PHASE; до 12 кубітів.</p>
+<h3 id="min-count-ampest-collision-simon">MIN, COUNT, AMPEST, COLLISION, SIMON</h3>
+<p><code>MIN first TO last OF f INTO V</code> · <code>COUNT first TO last WHERE condition INTO C [, E]</code> · <code>AMPEST first TO last OF g INTO M [, E]</code> · <code>COLLISION first TO last OF f INTO X, Y</code> · <code>SIMON first TO last OF f INTO S</code></p>
+<p>Решта алгоритмічних команд QISA, по одній інструкції. Вони працюють <strong>лише на симуляторі</strong>: кожна потребує кількох запусків із класичними кроками між ними або регістру кубітів точності, чого одна схема на RUN на пристрої не вміщує.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>інструкція</th>
+<th>QISA</th>
+<th>що отримує змінна</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIN 0 TO 4 OF (X - 11) ^ 2 INTO V</code></td>
+<td>QMIN</td>
+<td>X, чиє f(X) жоден подальший пошук не зміг перевершити, тут 11: Дюрра — Хеєра, пошук Гровера меншого значення знову і знову; найменше — з високою ймовірністю, без перевірки</td>
+</tr>
+<tr>
+<td><code>COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C [, E]</code></td>
+<td>QCOUNT</td>
+<td>оцінка того, скільки X роблять умову істинною, тут близько 22: квантовий підрахунок; E отримує межу похибки, що справджується з імовірністю щонайменше 8/π²</td>
+</tr>
+<tr>
+<td><code>AMPEST 0 TO 5 OF X MOD 10 INTO M [, E]</code></td>
+<td>QAMPEST</td>
+<td>оцінка середнього g(X), тут близько 4.3125: оцінювання амплітуди; g ціле й невід’ємне; E — як для COUNT</td>
+</tr>
+<tr>
+<td><code>COLLISION 0 TO 4 OF X * X MOD 17 INTO P, Q</code></td>
+<td>QCOLLISION</td>
+<td>P &lt; Q з f(P) = f(Q), з перевіркою: Брассара — Хеєра — Таппа; -1 і -1, коли 20 спроб нічого не знайшли</td>
+</tr>
+<tr>
+<td><code>SIMON 0 TO 3 OF X MOD 8 INTO S</code></td>
+<td>QSIMON</td>
+<td>S з f(X) = f(X XOR S) для кожного X, тут 8, з перевіркою: алгоритм Саймона; -1, коли після запитів лишилося більше одного кандидата</td>
+</tr>
+</tbody>
+</table>
+<pre class="baq">10 QUBITS 6
+20 MIN 0 TO 4 OF (X - 11) ^ 2 + 4 INTO V
+30 COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C
+40 SIMON 0 TO 3 OF X MOD 8 INTO S
+50 PRINT V; " "; C; " "; S</pre>
+<p>MIN, COLLISION і SIMON виконують пошук Гровера чи запити Саймона на кубітах програми, вимірюють їх і повертають у 0. COUNT і AMPEST окремо моделюють оцінювання фази на своєму регістрі точності (n + 3 кубіти) і лишають кубіти як були. Коли COLLISION чи SIMON нічого шукати, вони про це повідомляють.</p>
+<h3 id="block-and-call">BLOCK і CALL</h3>
+<p><code>BLOCK NAME</code> ... <code>END BLOCK</code> · <code>CALL NAME</code> · <code>CALL NAME n TIMES</code></p>
+<p>Блок дає ім’я групі рядків. Рядки між BLOCK і END BLOCK не виконуються там, де стоять; <code>CALL NAME</code> виконує їх і продовжує після CALL, а <code>CALL NAME n TIMES</code> виконує їх n разів (від 0 до 10000). BLOCK NAME і END BLOCK стоять самі у своїх рядках, і блок не може стояти всередині іншого. Блок може викликати через CALL інші блоки. Блоки можуть містити будь-які інструкції, але призначені для гейтів: кроку алгоритму, що повторюється.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5                         ' the oracle marks 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' the diffusion
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N
+90 PRINT "Found: "; N
+100 RUN 1000 TIMES</pre>
+<p>На пристрої CALL записує гейти блоку в схему стільки разів, скільки він виконується. CALL не може стояти всередині IF за вимірюванням.</p>
+<h2 id="run">RUN</h2>
+<p><code>RUN [n [TIMES]] [ON IBM | ON SIM | ON "device"]</code></p>
+<p>Виконує всі рядки перед RUN n разів, щоразу (кожен <strong>постріл</strong>) з початку, з новим регістром і всіма змінними 0. Потім друкує таблицю: як часто випадав кожен різний результат пострілу, найчастіший першим. Постріл, що надрукував кілька рядків, з’являється як один запис із рядками, з’єднаними через « / »; постріл, що нічого не надрукував, — як «(nothing printed)». Після таблиці рядки після RUN виконуються один раз, зі змінними такими, якими їх лишив останній постріл.</p>
+<ul>
+<li>RUN стоїть сам у своєму рядку і може бути в програмі один раз.</li>
+<li>Без n RUN робить 1000 пострілів або стільки, скільки каже <code>CONFIG SHOTS=n</code>.</li>
+<li><code>ON IBM</code> надсилає цей RUN на IBM Quantum, <code>ON "ibm_marrakesh"</code> — на цей пристрій; <code>ON SIM</code> лишає його на симуляторі.</li>
+<li>INPUT запитує лише в першому пострілі; SHOW малює лише в першому пострілі.</li>
+</ul>
+<p>Без RUN програма виконується один раз, як будь-яка програма на BASIC.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 PRINT "C = "; C
+50 IF C = 1 THEN PRINT "one"
+60 RUN 100 TIMES
+70 PRINT "finished"</pre>
+<h2 id="config">CONFIG</h2>
+<p><code>CONFIG [(]name=value, ...[)]</code></p>
+<p>Налаштування для RUN, зазвичай у першому рядку. Значення — імена, числа або тексти в лапках.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Налаштування</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QPU</code></td>
+<td><code>IBM</code> для IBM Quantum, <code>SIM</code> або <code>SIMULATOR</code> для симулятора (типово)</td>
+</tr>
+<tr>
+<td><code>KEY</code></td>
+<td>ваш API-ключ IBM Cloud</td>
+</tr>
+<tr>
+<td><code>CRN</code></td>
+<td>CRN вашого екземпляра IBM Quantum; він також називає регіон</td>
+</tr>
+<tr>
+<td><code>DEVICE</code></td>
+<td>пристрій, як-от <code>"ibm_marrakesh"</code>; <code>"ibm_fez"</code>, якщо не вказано</td>
+</tr>
+<tr>
+<td><code>SHOTS</code></td>
+<td>постріли для RUN без числа</td>
+</tr>
+</tbody>
+</table>
+<pre><code>10 CONFIG (QPU=IBM, KEY="...", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::", SHOTS=4000)</code></pre>
+<p>Ключ іде лише до IBM. Див. <a href="bq-ibm.html">На справжньому квантовому комп’ютері</a>.</p>
+<h2 id="rules-of-a-device">Правила пристрою</h2>
+<p>На IBM Quantum рядки перед RUN стають однією динамічною схемою: гейти, вимірювання посередині й гейти, обрані через IF за вимірюванням, виконуються на чипі, а те, що друкує програма, обчислюють потім для кожного пострілу з виміряних бітів. Щоб це було можливо, BASIQ перевіряє три правила до надсилання і називає рядок, що порушує одне з них:</p>
+<ol>
+<li><strong>Гейт залежить від вимірювань лише через IF:</strong> <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code> або <code>IF A = 1 AND B = 0 THEN ...</code> для змінних, виміряних одна за одною. Частина THEN тоді містить лише гейти; ELSE з гейтами дозволено для умови на одній змінній.</li>
+<li><strong>IF за вимірюваннями обирає або гейти, або друк, але не те й інше, і не стрибає.</strong> PRINT і обчислення з виміряними значеннями — вільно.</li>
+<li><strong>Номери кубітів, кути, FOR, GOTO, CALL, умова PHASE і SEARCH та функція PERIOD не залежать від вимірювань,</strong> а MEASURE не стоїть усередині IF за вимірюванням.</li>
+</ol>
+<p>Перед RUN щось мусить бути виміряне. Усе інше з BASIC працює на пристрої так само, як на симуляторі, зокрема INPUT і цикли FOR із гейтами. Програми, що порушують правило, усе одно працюють на симуляторі.</p>
+<h2 id="compiling-to-qisa">Компіляція в QISA</h2>
+<p>Кнопка <strong>Compile to QISA</strong> у <a href="basiq/">редакторі</a> і <code>basiq -c prog.baq -o prog.c</code> на комп’ютері перекладають рядки перед RUN в одну динамічну схему QISA (QDCIRC), набір інструкцій QNative. Кожна інструкція стає інструкціями QISA:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>BASIQ</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X Y Z H S T</code></td>
+<td>QARM_G_X, QARM_G_Y, QARM_G_Z, QARM_G_H, QARM_G_S, QARM_G_T (види від 1 до 7)</td>
+</tr>
+<tr>
+<td><code>RX RY RZ</code></td>
+<td>QARM_G_RX, QARM_G_RY, QARM_G_RZ, кут у радіанах</td>
+</tr>
+<tr>
+<td><code>CNOT</code>/<code>CX</code>, <code>CZ</code>, <code>SWAP</code></td>
+<td>QARM_G_CX, QARM_G_CZ, QARM_G_SWAP</td>
+</tr>
+<tr>
+<td><code>MEASURE q INTO A</code></td>
+<td>QARM_G_MEASURE у наступний класичний біт з іменем A</td>
+</tr>
+<tr>
+<td><code>MEASURE 0 TO 2 INTO N</code></td>
+<td>три QARM_G_MEASURE у біти з іменами N.0, N.1, N.2</td>
+</tr>
+<tr>
+<td><code>H 0 TO 2</code></td>
+<td>по одному гейту на кубіт</td>
+</tr>
+<tr>
+<td><code>SEARCH 0 TO 2 WHERE X = 5</code></td>
+<td>H на кубітах, потім для кожного раунду оракул і дифузія, як їх записує PHASE</td>
+</tr>
+<tr>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+<td>H на кубітах, фаза e^(2πi f(X) g) як CX і RZ (g — золотий переріз), перетворення Фур’є з кожною керованою фазою як RZ, CX, RZ, CX, RZ і QARM_G_MEASURE у біти від R.0 до R.7</td>
+</tr>
+<tr>
+<td><code>BV 0 TO 3 WHERE ... INTO S</code></td>
+<td>H на кубітах, оракул, як його записує PHASE, H і QARM_G_MEASURE у біти від S.0 до S.3</td>
+</tr>
+<tr>
+<td><code>PHASE 0 TO 2 WHERE X = 5</code></td>
+<td>фаза як QARM_G_CX і QARM_G_RZ: один RZ на парності кожної групи кубітів, з CX до і після (точний розклад фази Волша, з точністю до глобальної фази)</td>
+</tr>
+<tr>
+<td><code>CALL NAME n TIMES</code></td>
+<td>гейти блоку, n разів</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>QARM_G_RESET</td>
+</tr>
+<tr>
+<td><code>IF A = 1 THEN X 2</code></td>
+<td>QARM_G_X з умовою QARM_IF(біт A, 1, 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Цикли й блоки розгортаються, а вирази обчислюються, тож схема містить лише числа. Скомпільована програма на C виконує схему й рахує, що прочитали виміряні змінні. Програми з INPUT скомпілювати не можна.</p>
+<h2 id="errors">Помилки</h2>
+<p>Помилка зупиняє програму й називає її рядок: номер рядка, якщо він є, інакше його позицію у файлі. Повідомлення виводяться англійською. Найпоширеніші:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Повідомлення</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknown statement: PRNT</td>
+<td>неправильно написана інструкція</td>
+</tr>
+<tr>
+<td>a text in quotes has no closing "</td>
+<td>пропущена лапка</td>
+</tr>
+<tr>
+<td>PRINT: put ; or , between the parts</td>
+<td>два елементи в PRINT без роздільника</td>
+</tr>
+<tr>
+<td>there is no line 99</td>
+<td>GOTO на відсутній рядок</td>
+</tr>
+<tr>
+<td>this line number is used twice</td>
+<td>два рядки з одним номером</td>
+</tr>
+<tr>
+<td>line numbers must grow from top to bottom</td>
+<td>менший номер нижче більшого</td>
+</tr>
+<tr>
+<td>NEXT without FOR</td>
+<td>NEXT без відкритого FOR</td>
+</tr>
+<tr>
+<td>division by zero</td>
+<td>ділення на 0</td>
+</tr>
+<tr>
+<td>SQR of a negative number</td>
+<td>SQR(x) з x менше 0</td>
+</tr>
+<tr>
+<td>a name is longer than 15 letters</td>
+<td>довге ім’я змінної</td>
+</tr>
+<tr>
+<td>QUBITS n is needed before the first gate</td>
+<td>гейт перед QUBITS</td>
+</tr>
+<tr>
+<td>qubits are numbered 0 to 1</td>
+<td>номер кубіта поза регістром</td>
+</tr>
+<tr>
+<td>the simulator takes 1 to 12 qubits</td>
+<td>QUBITS із забагато кубітами</td>
+</tr>
+<tr>
+<td>CNOT needs two different qubits</td>
+<td>той самий кубіт двічі у двокубітному гейті</td>
+</tr>
+<tr>
+<td>only one RUN in a program</td>
+<td>другий RUN</td>
+</tr>
+<tr>
+<td>CONFIG: QPU is IBM or SIM</td>
+<td>невідомий QPU</td>
+</tr>
+<tr>
+<td>on a device, ...</td>
+<td>порушено правило пристрою, див. <a href="#rules-of-a-device">вище</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Обмеження</h2>
+<ul>
+<li>До 1000 рядків і 32 КБ тексту.</li>
+<li>До 128 змінних, 16 вкладених циклів FOR і 32 INPUT у програмі з RUN.</li>
+<li>До 16 блоків, 16 вкладених CALL; PHASE, SEARCH, PERIOD, BV, MIN, COUNT, AMPEST, COLLISION і SIMON — до 12 кубітів.</li>
+<li>Симулятор бере до 12 кубітів; пристрій — до 64 кубітів, 64 вимірювань і 2048 гейтів.</li>
+<li>RUN рахує до 64 різних результатів.</li>
+<li>Змінні — числа; немає текстових змінних, масивів (DIM) і GOSUB; BLOCK і CALL замінюють підпрограми.</li>
+</ul>

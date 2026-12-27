@@ -13,6 +13,11 @@ A page is learn/src/pages/<name>.html: a first line `title: ...`, a second line 
 In the HTML, [[1 0; 0 1]] is a matrix, (( a; b )) a column vector, {{fig:name|caption}} the picture
 learn/src/figures/name.svg, and a <div class="quiz"> block a question (see README.md).
 A chapter listed in MODULES whose file does not exist yet is shown in the menu as coming, without a link.
+
+Ukrainian: learn/src/uk/pages/<name>.html has the same format and is built into learn/site/uk with
+learn/src/uk/template.html. Every page of the English book needs its Ukrainian file, with the same question ids
+(the score is shared between the languages). A chapter that is word for word the edu lesson is copied from
+edu/src/uk/pages. Menu titles in Ukrainian are UK_TITLES below; the Excel textbooks stay in English.
 """
 import base64
 import html
@@ -97,6 +102,56 @@ BASIQ = [("basiq-language", "What BASIQ is"), ("bq-first", "1. Your first progra
          ("bq-reference", "BASIQ reference")]
 EXTRA = ["privacy"]                                  # outside menu and pager
 
+# Ukrainian titles of the modules and of every entry of the menu, planned chapters included
+UK_MODULES = {0: "Історія квантової механіки", 1: "Лінійна алгебра", 2: "Квантова фізика", 3: "Квантовий комп’ютер",
+              4: "Схеми та гейти", 5: "Приклади схем", 6: "Алгоритми", 7: "Квантова хімія",
+              8: "Обчислення на основі вимірювань і топологічні", 9: "Квантова інформація",
+              10: "Від багатьох частинок до квантових полів"}
+UK_SECTIONS = {"Start": "Початок", "Games": "Ігри", "BASIQ: program in quantum BASIC": "BASIQ: програмування квантовим BASIC"}
+UK_TITLES = {
+    "index": "Ласкаво просимо", "progress": "Мій прогрес", "ibm": "Запуск на IBM Quantum",
+    "games": "Усі ігри", "game-teleport": "Телепорт", "game-die": "Квантовий кубик", "game-chsh": "Побий класичну межу",
+    "basiq-language": "Що таке BASIQ", "bq-first": "1. Ваша перша програма", "bq-variables": "2. Змінні та запитання",
+    "bq-decisions": "3. Рішення з IF", "bq-loops": "4. Цикли й випадковість", "bq-qubit": "5. Кубіт",
+    "bq-superposition": "6. Суперпозиція і RUN", "bq-angles": "7. Кути й фази", "bq-entanglement": "8. Заплутаність",
+    "bq-algorithms": "9. Гра і пошук", "bq-teleport": "10. Телепортація",
+    "bq-ibm": "11. На справжньому квантовому комп’ютері", "bq-reference": "Довідник BASIQ",
+    "h-1900": "Фізика 1900 року", "h-planck": "Планк і квант дії", "h-einstein": "Ейнштейн і квант світла",
+    "h-bohr": "Атом Бора", "h-de-broglie": "Хвилі матерії", "h-1925": "Матриці й хвилі: 1925 і 1926",
+    "h-copenhagen": "Невизначеність, правило Борна і Сольвей 1927", "h-dirac": "Дірак: відносність, спін і антиматерія",
+    "h-epr-bell": "ЕПР, Белл і експерименти", "h-computing": "Від Фейнмана до квантових комп’ютерів",
+    "complex-numbers": "Комплексні числа", "vectors": "Вектори та кети", "inner-product": "Скалярні добутки й базиси",
+    "matrices": "Матриці та оператори", "eigenvalues": "Власні значення", "unitary-hermitian": "Унітарні та ермітові матриці",
+    "tensor-product": "Тензорні добутки",
+    "experiments": "Експерименти", "postulates": "Постулати", "superposition": "Суперпозиція", "measurement": "Вимірювання",
+    "uncertainty": "Невизначеність", "evolution": "Еволюція в часі", "spin": "Спін", "no-cloning": "Заборона клонування",
+    "qubit": "Кубіт", "bloch-sphere": "Сфера Блоха", "quantum-computer": "Типи квантових комп’ютерів",
+    "hardware": "Обладнання сьогодні", "noise": "Шум",
+    "gates": "Однокубітні гейти", "entanglement": "Заплутаність", "multi-qubit-gates": "Багатокубітні гейти",
+    "universality": "Універсальні набори гейтів", "compiling": "Компіляція для пристрою",
+    "bell": "Стани Белла", "ghz": "Стани GHZ", "teleportation": "Телепортація", "superdense-coding": "Надщільне кодування",
+    "random-numbers": "Випадкові числа", "chsh": "Тест CHSH",
+    "deutsch-jozsa": "Дойча — Йожі", "bernstein-vazirani": "Бернштейна — Вазірані", "grover": "Пошук Гровера",
+    "fourier": "Квантове перетворення Фур’є", "phase-estimation": "Оцінювання фази", "shor": "Алгоритм Шора",
+    "vqe": "VQE", "qaoa": "QAOA",
+    "molecular-hamiltonian": "Молекулярний гамільтоніан", "hartree-fock": "Гартрі — Фок",
+    "fermion-mappings": "Ферміони на кубітах", "uccsd": "UCCSD", "active-space": "Активні простори",
+    "molecules": "Молекули крок за кроком",
+    "stabilizers": "Стабілізатори", "mbqc": "Обчислення на основі вимірювань", "surface-code": "Поверхневий код",
+    "topological-qubits": "Топологічні кубіти",
+    "density-matrix": "Матриці густини", "channels": "Квантові канали", "entropy": "Ентропія та інформація",
+    "error-correction": "Коди виправлення помилок", "fault-tolerance": "Відмовостійкість",
+    "oscillator": "Гармонічний осцилятор", "second-quantization": "Вторинне квантування", "fock-space": "Простір Фока",
+    "lattice-models": "Ґраткові моделі: Ізінг, Гайзенберг, Габбард", "free-field": "Вільне скалярне поле",
+    "lattice-gauge": "Калібрувальні поля на ґратці", "schwinger": "Модель Швінгера на кубітах",
+    "qft-outlook": "Куди рухається квантова теорія поля",
+}
+LANG = "en"                                          # set by build()
+
+
+def uk(en, ukr):
+    return ukr if LANG == "uk" else en
+
 
 def cells(text, sep):
     return [c.strip() for c in text.split(sep)]
@@ -114,7 +169,8 @@ def vector(m):
 
 
 def figure(m):
-    svg = (SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
+    own = SRC / "uk" / "figures" / f"{m.group(1)}.svg"
+    svg = (own if LANG == "uk" and own.exists() else SRC / "figures" / f"{m.group(1)}.svg").read_text(encoding="utf-8")
     return f'<figure class="fig">{svg}<figcaption>{m.group(2).strip()}</figcaption></figure>'
 
 
@@ -123,22 +179,28 @@ def baq(m):
     code = html.unescape(m.group(1)).strip("\n") + "\n"
     key = base64.urlsafe_b64encode(code.encode("utf-8")).decode().rstrip("=")
     height = 150 + 24 * min(code.count("\n"), 24)
-    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="BASIQ program" loading="lazy" '
+    return (f'<div class="baq-live"><iframe src="basiq/?embed#p={key}" title="{uk("BASIQ program", "Програма BASIQ")}" loading="lazy" '
             f'style="height:{height}px"></iframe></div>')
 
 
+def pages_dir():
+    return SRC / "uk" / "pages" if LANG == "uk" else SRC / "pages"
+
+
 def exists(name):
-    return (SRC / "pages" / f"{name}.html").exists()
+    return (SRC / "pages" / f"{name}.html").exists()     # the English book decides what is written
 
 
 def load(name):
-    text = (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
+    text = (pages_dir() / f"{name}.html").read_text(encoding="utf-8")
     title, lead, body = text.split("\n", 2)
     assert title.startswith("title:") and lead.startswith("lead:"), name
     body = re.sub(r"\{\{fig:([a-z0-9-]+)\|(.+?)\}\}", figure, body, flags=re.S)
     body = re.sub(r"\[\[(.+?)\]\]", matrix, body, flags=re.S)
     body = re.sub(r"\(\((.+?)\)\)", vector, body, flags=re.S)
     body = re.sub(r'<pre class="baq">(.*?)</pre>', baq, body, flags=re.S)
+    if LANG == "uk":                                  # one folder down
+        body = re.sub(r'((?:href|src)=")(assets/|basiq/)', r"\1../\2", body)
     ids = re.findall(r'<div class="quiz" data-id="([a-z0-9-]+)"', body)
     assert len(ids) == len(set(ids)), f"{name}: two questions with the same data-id"
     assert body.count('class="quiz"') == len(ids), f"{name}: a question without data-id"
@@ -163,13 +225,15 @@ def contents(pages, quizzes):
     for n, mtitle, book, chapters in MODULES:
         total = sum(len(quizzes.get(p, [])) for p, _ in chapters)
         out.append(f'<section class="module" data-module="{n}" data-total="{total}">'
-                   f'<h3><span class="module__n">{n}</span> {html.escape(mtitle)}</h3><ol>')
+                   f'<h3><span class="module__n">{n}</span> {html.escape(uk(mtitle, UK_MODULES[n]))}</h3><ol>')
         for p, ctitle in chapters:
+            ctitle = uk(ctitle, UK_TITLES[p])
             out.append(f'<li><a href="{p}.html">{html.escape(ctitle)}</a></li>' if p in pages
                        else f'<li class="soon">{html.escape(ctitle)}</li>')
         out.append("</ol>")
         if book:
-            out.append(f'<p class="module__book"><a href="{BOOKS}/{book}" download>Excel textbook</a></p>')
+            out.append(f'<p class="module__book"><a href="{BOOKS}/{book}" download>'
+                       f'{uk("Excel textbook", "Підручник Excel (англійською)")}</a></p>')
         out.append('<p class="module__score" data-score></p></section>')
     out.append("</div>")
     return "\n".join(out)
@@ -179,11 +243,28 @@ EDU_PAGES = HERE.parent / "edu" / "src" / "pages"   # the lessons of edu.qnative
 EDU_URL = "https://edu.qnative.site"
 
 
-def same_as_edu(name):
+def same_as_edu(name, lang="en"):
     """A chapter still copied word for word from the edu lesson of the same name. Search engines index one of two
     equal pages, so the copy names the lesson as the original until the chapter is rewritten for the book."""
-    lesson = EDU_PAGES / f"{name}.html"
-    return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
+    edu, own = (EDU_PAGES.parent / "uk" / "pages", SRC / "uk" / "pages") if lang == "uk" else (EDU_PAGES, SRC / "pages")
+    lesson = edu / f"{name}.html"
+    return name != "index" and lesson.exists() and lesson.read_text(encoding="utf-8") == (own / f"{name}.html").read_text(encoding="utf-8")
+
+
+def alternates(name):
+    """hreflang links and the language switch"""
+    path = "" if name == "index" else f"{name}.html"
+    if same_as_edu(name):                             # the original is the edu lesson, which has its own links
+        links = ""
+    else:
+        links = (f'\n  <link rel="alternate" hreflang="en" href="{SITE_URL}/{path}">'
+                 f'\n  <link rel="alternate" hreflang="uk" href="{SITE_URL}/uk/{path}">'
+                 f'\n  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{path}">')
+    if LANG == "uk":
+        switch = f'<a class="top__lang" href="../{path or "index.html"}" hreflang="en" lang="en" title="English">EN</a>'
+    else:
+        switch = f'<a class="top__lang" href="uk/{path or "index.html"}" hreflang="uk" lang="uk" title="Українська">УКР</a>'
+    return links, switch
 
 
 def build():
@@ -202,30 +283,60 @@ def build():
         assert 'rel="canonical"' in text, "basiq/index.html: no <title> line to put the canonical link after"
         editor.write_text(text, encoding="utf-8")
 
+    global LANG
     sections = [("Start", [("index", "Welcome")] + TOOLS), ("Games", GAMES), ("BASIQ: program in quantum BASIC", BASIQ)]
     sections += [(f"{n}. {t}", ch) for n, t, _, ch in MODULES]
-    module_of = {p: (n, book) for n, _, book, ch in MODULES for p, _ in ch}
     order = [p for _, items in sections for p, _ in items if exists(p)]
+    english = {}
+    for LANG in ("en", "uk"):
+        english = build_lang(sections, order, english)
+    LANG = "en"
+    urls = ["" if p == "index" else f"{p}.html" for p in order if not same_as_edu(p)]
+    urls += ["uk/" + u for u in urls] + ["basiq/"]
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "CNAME").write_text("learn.qnative.site\n", encoding="utf-8")
+
+
+def build_lang(sections, order, english):
+    """writes the pages of one language; returns {page: question ids}"""
+    out = OUT / "uk" if LANG == "uk" else OUT
+    out.mkdir(exist_ok=True)
+    base = SITE_URL + ("/uk" if LANG == "uk" else "")
+    module_of = {p: (n, book) for n, _, book, ch in MODULES for p, _ in ch}
+    for p in order + EXTRA:
+        assert (pages_dir() / f"{p}.html").exists(), f"{p}: no Ukrainian page in learn/src/uk/pages"
     loaded = {p: load(p) for p in order + EXTRA}
     quizzes = {p: loaded[p][3] for p in loaded}
-    template = (SRC / "template.html").read_text(encoding="utf-8")
+    for p, ids in english.items():
+        assert quizzes[p] == ids, f"{p}: the Ukrainian page must have the same questions as the English one"
+    template = ((SRC / "uk" if LANG == "uk" else SRC) / "template.html").read_text(encoding="utf-8")
     for i, name in enumerate(order + EXTRA):
         title, lead, body, ids = loaded[name]
         body = body.replace("{{contents}}", contents(loaded, quizzes))
         body = links(name, body, set(loaded), {p for _, items in sections for p, _ in items})
         if name in module_of and module_of[name][1]:
             n, book = module_of[name]
-            body += (f'\n<div class="run"><h3>Also in Excel</h3><p>This chapter is in the textbook '
-                     f'<a href="{BOOKS}/{book}" download>Module {n} (Excel)</a>, with circuits that run as you change '
-                     f'their gates and the exercises checked as you type.</p></div>\n')
+            body += uk(f'\n<div class="run"><h3>Also in Excel</h3><p>This chapter is in the textbook '
+                       f'<a href="{BOOKS}/{book}" download>Module {n} (Excel)</a>, with circuits that run as you change '
+                       f'their gates and the exercises checked as you type.</p></div>\n',
+                       f'\n<div class="run"><h3>Також в Excel</h3><p>Цей розділ є в підручнику '
+                       f'<a href="{BOOKS}/{book}" download>Модуль {n} (Excel, англійською)</a>, зі схемами, що '
+                       f'запускаються, щойно ви змінюєте гейти, і вправами, які перевіряються під час введення.</p></div>\n')
         if ids:
             body += f'\n<div class="score" data-page="{name}" data-total="{len(ids)}"></div>\n'
         nav = []
         for section, items in sections:
+            if LANG == "uk":
+                n = section.split(".")[0]
+                section = UK_SECTIONS[section] if section in UK_SECTIONS else f"{n}. {UK_MODULES[int(n)]}"
             nav.append(f'<p class="side__title">{html.escape(section)}</p><ul>')
             for p, t in items:
+                t = uk(t, UK_TITLES[p])
                 if p not in loaded:
-                    nav.append(f'<li class="soon" title="Coming soon">{html.escape(t)}</li>')
+                    nav.append(f'<li class="soon" title="{uk("Coming soon", "Незабаром")}">{html.escape(t)}</li>')
                     continue
                 cur = ' class="current" aria-current="page"' if p == name else ""
                 nav.append(f'<li><a{cur} href="{p}.html" data-page="{p}">{html.escape(t)}</a></li>')
@@ -239,7 +350,7 @@ def build():
         jsonld = ""
         if name == "index":
             course = {"@context": "https://schema.org", "@type": "Course", "name": "QNative Learn",
-                      "description": html.unescape(description), "url": SITE_URL + "/", "inLanguage": "en",
+                      "description": html.unescape(description), "url": base + "/", "inLanguage": LANG,
                       "isAccessibleForFree": True,
                       "provider": {"@type": "Organization", "name": "Quantag IT Solutions GmbH",
                                    "url": "https://qnative.site/"}}
@@ -247,24 +358,22 @@ def build():
                       + json.dumps(course, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         page = (template.replace("{{title}}", title).replace("{{lead}}", lead)
                 .replace("{{description}}", html.escape(description, quote=True))
-                .replace("{{url}}", f"{EDU_URL}/{name}.html" if same_as_edu(name)
-                         else SITE_URL + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{url}}", f"{EDU_URL}{'/uk' if LANG == 'uk' else ''}/{name}.html" if same_as_edu(name, LANG)
+                         else base + "/" + ("" if name == "index" else f"{name}.html"))
+                .replace("{{alternates}}", alternates(name)[0] if name in order else "")
+                .replace("{{langswitch}}", alternates(name)[1])
                 .replace("{{jsonld}}", jsonld)
                 .replace("{{nav}}", "\n".join(nav)).replace("{{pager}}", "\n".join(pager))
                 .replace("{{name}}", name).replace("{{body}}", body))
-        (OUT / f"{name}.html").write_text(page, encoding="utf-8")
+        (out / f"{name}.html").write_text(page, encoding="utf-8")
     # every question of the book, for the progress page: {page: [ids]}
-    (OUT / "assets" / "quizzes.js").write_text(
+    (OUT / "assets" / uk("quizzes.js", "quizzes-uk.js")).write_text(
         "window.LEARN_QUIZZES = " + json.dumps({p: q for p, q in quizzes.items() if q}) + ";\n"
-        + "window.LEARN_MODULES = " + json.dumps([[n, t, [p for p, _ in ch]] for n, t, _, ch in MODULES]) + ";\n",
+        + "window.LEARN_MODULES = " + json.dumps([[n, uk(t, UK_MODULES[n]), [p for p, _ in ch]] for n, t, _, ch in MODULES],
+                                                 ensure_ascii=False) + ";\n",
         encoding="utf-8")
-    urls = ["" if p == "index" else f"{p}.html" for p in order if not same_as_edu(p)] + ["basiq/"]
-    (OUT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{SITE_URL}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-    (OUT / "CNAME").write_text("learn.qnative.site\n", encoding="utf-8")
-    print(f"{len(order)} pages, {sum(len(q) for q in quizzes.values())} questions in {OUT}")
+    print(f"{len(order)} pages, {sum(len(q) for q in quizzes.values())} questions in {out}")
+    return quizzes
 
 
 if __name__ == "__main__":
