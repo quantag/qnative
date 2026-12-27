@@ -15,6 +15,11 @@
   var UK = document.documentElement.lang === 'uk', DE = document.documentElement.lang === 'de';
   function t(en, uk, de) { return UK ? uk : DE && de ? de : en; }
 
+  /* the language menu closes on a click elsewhere */
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.langmenu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
+
   document.querySelectorAll('[data-docs]').forEach(function (a) {
     a.href = DOCS_URL + a.getAttribute('data-docs');
   });
