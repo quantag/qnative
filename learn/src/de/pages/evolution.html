@@ -1,0 +1,38 @@
+title: Zeitentwicklung und der Hamiltonoperator
+lead: Zwischen Messungen ändert sich ein Quantenzustand stetig, und die Änderung wird von der Energie des Systems bestimmt. Das ist die Schrödingergleichung, und jedes Gatter ist ein kurzes Stück von ihr.
+
+<h2>Die Regel</h2>
+<p>Die Energie eines Systems ist eine Observable, eine <a href="eigenvalues.html">hermitesche Matrix</a> namens Hamiltonoperator H. Sie bestimmt, wie sich der Zustand in der Zeit bewegt:</p>
+<div class="eq">iħ d/dt |ψ(t)⟩ = H |ψ(t)⟩</div>
+<p>Dabei ist ħ das Plancksche Wirkungsquantum geteilt durch 2π. Ändert sich H nicht mit der Zeit, ist die Lösung eine einzige Matrix, angewandt auf den Anfangszustand:</p>
+<div class="eq">|ψ(t)⟩ = U(t) |ψ(0)⟩,   U(t) = e<sup>−iHt/ħ</sup></div>
+<p>Weil H hermitesch ist, ist U <b>unitär</b>. Die Entwicklung erhält also die Länge des Zustands, sie lässt sich rückwärts ausführen, und sie zerstört nie Information. Der einzige Schritt der Quantenmechanik, der zufällig ist und sich nicht rückgängig machen lässt, ist die Messung.</p>
+
+<h2>Was ein Energieeigenzustand tut</h2>
+<p>Ist |E⟩ ein Eigenvektor von H mit der Energie E, multipliziert die Exponentialfunktion ihn nur mit einer Zahl:</p>
+<div class="eq">U(t)|E⟩ = e<sup>−iEt/ħ</sup> |E⟩</div>
+<p>Eine Phase vor dem ganzen Zustand ändert nichts, also bewegt sich ein Zustand bestimmter Energie nicht. Er ist ein <b>stationärer Zustand</b>. Alles, was in der Quantenwelt geschieht, geschieht in Superpositionen verschiedener Energien, in denen sich die Phasen verschieden schnell drehen.</p>
+
+<h2>Beispiel: ein Spin im Magnetfeld</h2>
+<p>Ein Spin in einem Feld entlang z hat den Hamiltonoperator <span class="math">H = (ħω/2) Z</span>: Die Energien von |0⟩ und |1⟩ unterscheiden sich um ħω. Dann gilt</p>
+<div class="eq">U(t) = e<sup>−iωtZ/2</sup> = [[e^−iωt/2 0; 0 e^iωt/2]]</div>
+<p>Das ist genau das Gatter <code>rz</code> mit dem Winkel θ = ωt. Auf der <a href="bloch-sphere.html">Bloch-Kugel</a> dreht sich der Pfeil mit der Frequenz ω um die z-Achse. Physiker nennen das Präzession.</p>
+<p>Starten Sie in |+⟩, lassen Sie ihn um den Winkel θ drehen und fragen Sie „+ oder −?“, indem Sie vor der Messung H anwenden. Die Wahrscheinlichkeit für „−“, gelesen als 1, ist sin²(θ/2). Ändern Sie den Winkel und führen Sie es aus:</p>
+<div class="qsim" data-circuit="h 0; rz 0 1.0; h 0" data-title="Hier ausführen: ein Spin, der um den Winkel 1,0 präzediert"></div>
+<p>Bei θ = 1,0 ist der exakte Wert sin²(0,5) = 23,0 %. Bei θ = π hat sich der Zustand nach |−⟩ gedreht, und die Antwort ist immer 1.</p>
+
+<h2>Gatter sind gesteuerte Zeitentwicklung</h2>
+<p>Ein Quantencomputer hat keine Gatter in dem Sinn, wie ein Chip Transistoren hat. Er hat Qubits mit einem Hamiltonoperator, den die Steuerelektronik schalten kann: ein Mikrowellenpuls, ein Laserpuls, eine Änderung eines magnetischen Flusses. Einen Term für die richtige Zeit einzuschalten erzeugt die gewünschte unitäre Matrix. Ein Puls, der den Pfeil um π um x dreht, ist das Gatter X. Ein Zwei-Qubit-Gatter ist eine Kopplung zwischen zwei Qubits, die für eine feste Zeit eingeschaltet ist.</p>
+
+<h2>Die Natur simulieren</h2>
+<p>Die ursprüngliche Idee eines Quantencomputers, von Richard Feynman 1981, dreht das um. Um ein Molekül oder einen Magneten vorherzusagen, braucht man <span class="math">e<sup>−iHt</sup></span> für seinen Hamiltonoperator, und auf einem klassischen Rechner hat diese Matrix 2<sup>n</sup> Zeilen. Ein Quantencomputer kann sie direkt anwenden, als Folge von Gattern. In QNative ist das die Funktion <a href="https://docs.qnative.site/functions/qevolve.html">QEVOLVE</a>.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Ein Qubit mit <span class="math">H = (ħω/2) Z</span> startet in |0⟩. Wie groß ist die Wahrscheinlichkeit, nach der Zeit t eine 1 zu lesen?
+    <details class="answer"><summary>Lösung</summary>Zu jeder Zeit null. |0⟩ ist ein Eigenzustand von H und bekommt nur eine Phase.</details></li>
+  <li>Dasselbe Qubit startet in |+⟩. Nach welcher Zeit ist es zum ersten Mal in |−⟩?
+    <details class="answer"><summary>Lösung</summary>Wenn die relative Phase π ist: ωt = π, also t = π/ω.</details></li>
+  <li>Warum muss U(t) unitär sein?
+    <details class="answer"><summary>Lösung</summary>Die Wahrscheinlichkeiten aller Ergebnisse müssen sich zu jedem Zeitpunkt zu eins summieren, also muss die Länge des Zustands 1 bleiben. Die Matrizen, die Längen erhalten, sind die unitären.</details></li>
+</ol>

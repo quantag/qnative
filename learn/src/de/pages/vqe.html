@@ -1,0 +1,44 @@
+title: VQE: die niedrigste Energie
+lead: Du hast QVQE ausgeführt und eine Zahl und einige Parameter erhalten. Die Zahl ist eine Energie, die niedrigste, die das Verfahren finden konnte. So hat es sie gefunden, und so weit kann man ihr trauen.
+
+<h2><span class="level level--1">1 Minute</span>Eine Schleife zwischen zwei Computern</h2>
+<p>Moleküle und Materialien nehmen ihren Zustand niedrigster Energie ein, und diese Energie entscheidet, was sie tun: ob sich eine Bindung bildet, wie schnell eine Reaktion abläuft.
+Sie exakt zu berechnen, gerät für gewöhnliche Computer schnell außer Reichweite, wenn das Molekül wächst.</p>
+<p>VQE, der variationelle Quanten-Eigenwertlöser, teilt die Arbeit auf. Ein Quantenschaltkreis mit einigen einstellbaren Winkeln bereitet einen Versuchszustand vor, und das Gerät misst seine Energie.
+Ein gewöhnlicher Optimierer schaut sich die Zahl an, ändert die Winkel und fragt erneut. Die Schleife endet, wenn die Energie nicht weiter sinkt.</p>
+<p>Unten ist diese Schleife für ein kleines Modell mit zwei Winkeln. Bewege die Schieberegler und versuche, die Energie so tief wie möglich zu bringen. Dann lass den Optimierer arbeiten.</p>
+<div class="vqe-widget" data-hamiltonian="ZZ 1; XI 0.5; IX 0.5" data-ansatz="ry 0 p0; ry 1 p1; cx 0 1" data-ground="−1.414214"></div>
+
+<h2><span class="level level--2">Die Mathematik</span>Hamiltonoperator, Ansatz, Variationsprinzip</h2>
+<p><b>Der Hamiltonoperator</b> H ist die Matrix, deren kleinster Eigenwert die gesuchte Energie ist. Er wird als Summe von Pauli-Strings mit Koeffizienten geschrieben. Das Modell oben ist</p>
+<div class="eq">H = Z⊗Z + 0,5 X⊗I + 0,5 I⊗X</div>
+<p>was QNative als <code>ZZ 1; XI 0.5; IX 0.5</code> schreibt: zwei Spins, die lieber entgegengesetzt stehen, in einem Feld, das jeden seitwärts zieht.</p>
+<p><b>Der Ansatz</b> ist der Schaltkreis mit freien Parametern, hier <code>ry 0 p0; ry 1 p1; cx 0 1</code>. Er bereitet den Zustand |ψ(p)⟩ vor.</p>
+<p><b>Die Energie</b> dieses Zustands ist der Mittelwert von H:</p>
+<div class="eq">E(p) = ⟨ψ(p)| H |ψ(p)⟩ = ⟨ZZ⟩ + 0,5 ⟨XI⟩ + 0,5 ⟨IX⟩</div>
+<p>Jeder Mittelwert wird aus Zählungen gemessen. Für ZZ misst man beide Qubits und mittelt +1 für 00 und 11, −1 für 01 und 10. Für einen Term mit X wendet man zuerst H auf dieses Qubit an (<a href="measurement.html">Messung</a>).</p>
+<p><b>Das Variationsprinzip</b> macht die Schleife sicher: Kein Zustand hat eine Energie unter der wahren niedrigsten, also</p>
+<div class="eq">E(p) ≥ E<sub>0</sub>   für jedes p</div>
+<p>Niedriger ist immer besser, und das Ergebnis ist eine obere Schranke. Für dieses Modell wird die Schranke erreicht: E<sub>0</sub> = −√2 ≈ −1,414214.</p>
+<p><b>Der Gradient</b> kommt ebenfalls vom Gerät. Für ein Drehgatter ist die Ableitung genau die halbe Differenz zweier Energien, bei denen dieser Winkel um ±π/2 verschoben ist (die Parameter-Shift-Regel). Der Optimierer im Kasten oben verwendet sie.</p>
+
+<h2><span class="level level--3">Profi</span>Was entscheidet, ob ein VQE funktioniert</h2>
+<ul>
+  <li><b>Der Ansatz ist die Obergrenze.</b> Die beste Energie eines Ansatzes ist höchstens so gut wie der beste Zustand, den er vorbereiten kann. Die Chemie verwendet Ansätze, die aus der Physik gebaut sind, etwa UCCSD, die genau und tief sind.
+  Hardware-effiziente Ansätze sind flach und können den Zustand verfehlen.</li>
+  <li><b>Lokale Minima und flache Landschaften.</b> Der Optimierer findet ein Minimum in der Nähe seines Starts: Drücke oben ein paarmal auf „Zufälliger Start“. Mit vielen Qubits und zufälligen tiefen Schaltkreisen wird der Gradient exponentiell klein (Barren Plateaus), und kein Optimierer hilft.</li>
+  <li><b>Durchläufe.</b> Chemische Genauigkeit sind 1,6 mHa. Sie durch Zählen zu erreichen, braucht in der Größenordnung von Millionen Durchläufen für jede Energie, mal die Gruppen von Termen, mal die Schritte des Optimierers. Das ist der Hauptaufwand.</li>
+  <li><b>Rauschen bricht die Schranke.</b> Auf einem Gerät ist die gemessene Energie nicht die des Zustands, den man vorbereiten wollte. Das Ergebnis kann darüber liegen oder, nach Fehlerminderung, sogar unter dem wahren Wert. Vergleiche mit einer exakten Simulation, solange das Problem noch klein genug ist.</li>
+  <li><b>Wo es steht.</b> VQE wurde für kleine Moleküle auf Hardware ausgeführt. Niemand hat damit einen Vorteil gegenüber klassischen Chemieverfahren gezeigt. Es ist ein Weg, den ganzen Stapel kennenzulernen, und eine Vergleichsbasis für die Verfahren, die folgen.</li>
+</ul>
+<h3>Ein echtes Molekül: H₂</h3>
+<p>Wasserstoff bei einer Bindungslänge von 0,735 Å in der Basis STO-3G braucht 4 Qubits und einen Hamiltonoperator aus 14 Pauli-Termen. Ein UCCSD-Ansatz hat 3 Parameter.
+Die Hartree-Fock-Energie ist −1,116999 Ha, und die exakte Energie in dieser Basis, die VQE erreichen sollte, ist −1,137306 Ha. Die Differenz, 20 mHa, ist die Korrelationsenergie.
+Das Programm ist ein offenes Beispiel: <a href="https://github.com/quantag/qnative/blob/main/examples/qarm/h2_vqe.c">h2_vqe.c</a>.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Das Modell dieser Seite in Excel. Es füllt drei Zellen: die Energie −1,414214 und die beiden Parameter.</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1")</code></pre>
+<p>Gemessen, mit Schrotrauschen, 100 Schritte des Optimierers SPSA. Das Ergebnis liegt dann nahe beim Minimum, nicht genau darauf:</p>
+<pre><code>=QVQE("ZZ 1; XI 0.5; IX 0.5", "ry 0 p0; ry 1 p1; cx 0 1", , "simulator", 100)</code></pre>
+<p>Auf einem Gerät ist jeder Schritt ein Auftrag, deshalb gibst du an, wie viele: siehe <a href="https://docs.qnative.site/functions/qvqe.html">QVQE</a>. Für Moleküle siehe <a href="https://docs.qnative.site/chemistry.html">Chemistry</a> (auf Englisch).</p></div>

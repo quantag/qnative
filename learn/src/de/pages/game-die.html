@@ -1,0 +1,27 @@
+title: Quantenwürfel
+lead: Ein Würfel, dessen Zahl erst existiert, wenn sie gemessen wird.
+
+<div class="game-die"></div>
+
+<h2>Wie es funktioniert</h2>
+<p>Ein Hadamard-Gatter bringt ein Qubit in den Zustand (|0⟩ + |1⟩)/√2: Gemessen liefert es 0 oder 1, jeweils mit Wahrscheinlichkeit ½. Drei solche Qubits ergeben eine Zahl von 0 bis 7, jede mit Wahrscheinlichkeit ⅛. Ein Würfel hat sechs Seiten, deshalb werden die Ergebnisse 6 und 7 verworfen, und die Qubits werden erneut vorbereitet und gemessen. Was übrig bleibt, ist ein fairer Würfel.</p>
+<p>Der Zufall hier ist von anderer Art als die Zufallszahlen eines Computers. Der Generator eines Computers ist eine Formel: Aus demselben Startwert liefert er dieselbe Folge. Bevor ein Qubit in Superposition gemessen wird, gibt es nach der Quantenmechanik keinen verborgenen Wert, der das Ergebnis bestimmt. Das haben die Experimente zur <a href="h-epr-bell.html">Bellschen Ungleichung</a> gezeigt. Auf dieser Seite würfelt der Simulator mit den Zufallszahlen deines Browsers; auf einem Quantencomputer kommen sie von den Qubits.</p>
+
+<h2>Die Version für zwei Spieler</h2>
+<p>Auf zwei Flipper-Zero-Geräten wird der Würfel von einem Spieler geworfen und vom anderen gemessen. Die drei Qubits des Würfels werden auf drei Qubits auf der anderen Seite <a href="teleportation.html">teleportiert</a>: neun Qubits in einer Reihe auf einem IBM-Chip, der Schaltkreis unter dem Würfel. Ein IBM-Auftrag mit 100 Durchläufen ergibt 100 Würfe. Der erste Flipper, mit einer WLAN-Platine, führt den Auftrag aus; die Messbits gehen per Funk an den zweiten Flipper.</p>
+
+<div class="run">
+<h3>Auf zwei Flipper Zero spielen</h3>
+<p>Die App QuantGames spielt diesen Würfel zwischen zwei Flipper Zero: Alices Flipper teleportiert den Würfel, und ihre sechs Bits gehen per Funk an Bobs Flipper. Mit einer WLAN-Platine läuft der Schaltkreis auf IBM Quantum. Die Bildschirme, die Installationsschritte und die Spielweise stehen in der Dokumentation (auf Englisch): <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Spiele auf dem Flipper Zero →</b></a></p>
+<p>Kein Flipper: <a href="https://docs.qnative.site/quantgames/">QuantGames im Browser</a> zeigt beide Flipper-Bildschirme nebeneinander.</p>
+</div>
+
+<div class="quiz" data-id="gd-1" data-type="number" data-answer="0.75" data-tol="0.001">
+<p>Drei Qubits werden gemessen, und die Ergebnisse 6 und 7 werden verworfen. Welcher Anteil der Vorbereitungen ergibt einen brauchbaren Wurf? Schreibe ihn als Dezimalzahl.</p>
+<p class="quiz__why">6 der 8 Ergebnisse werden behalten: 6/8 = 0,75. Im Mittel braucht ein Wurf 8/6 ≈ 1,33 Vorbereitungen.</p>
+</div>
+<div class="quiz" data-id="gd-2" data-answer="0">
+<p>Welches Gatter bringt ein Qubit in |0⟩ in eine gleiche Superposition aus 0 und 1?</p>
+<ol><li>H</li><li>X</li><li>Z</li><li>CX</li></ol>
+<p class="quiz__why">H führt |0⟩ in (|0⟩ + |1⟩)/√2 über. X vertauscht 0 und 1, Z ändert ein Vorzeichen, und CX braucht zwei Qubits.</p>
+</div>

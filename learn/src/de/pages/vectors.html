@@ -1,0 +1,44 @@
+title: Vektoren und Dirac-Notation
+lead: Ein Quantenzustand ist eine Spalte komplexer Zahlen. Diracs Bra-Ket-Notation ist eine kompakte Art, solche Spalten und die Produkte zwischen ihnen zu schreiben.
+
+<h2>Kets: Spaltenvektoren</h2>
+<p>Ein Vektor mit zwei komplexen Einträgen wird als <b>Ket</b> geschrieben:</p>
+<div class="eq">|ψ⟩ = (( α; β ))</div>
+<p>Vektoren werden eintragsweise addiert und eintragsweise mit Zahlen multipliziert. Zwei Vektoren bekommen eigene Namen, zusammen heißen sie die Rechenbasis:</p>
+<div class="eq">|0⟩ = (( 1; 0 ))   |1⟩ = (( 0; 1 ))</div>
+<p>Jeder Vektor mit zwei Einträgen ist eine Kombination aus ihnen. Eine solche Kombination heißt <b>Superposition</b>:</p>
+<div class="eq">(( α; β )) = α|0⟩ + β|1⟩</div>
+
+<h2>Bras und das Skalarprodukt</h2>
+<p>Das <b>Bra</b> ⟨ψ| ist derselbe Vektor als Zeile, mit jedem Eintrag konjugiert:</p>
+<div class="eq">⟨ψ| = ( α*  β* )</div>
+<p>Ein Bra mal ein Ket ist eine einzige Zahl, das <b>Skalarprodukt</b>. Für <span class="math">|φ⟩ = γ|0⟩ + δ|1⟩</span>:</p>
+<div class="eq">⟨ψ|φ⟩ = α*γ + β*δ</div>
+<p>Drei Tatsachen tragen den größten Teil des Kurses:</p>
+<ul>
+  <li><b>Länge.</b> <span class="math">⟨ψ|ψ⟩ = |α|² + |β|²</span> ist die quadrierte Länge des Vektors. Ein Quantenzustand hat immer die Länge 1: Er ist <b>normiert</b>.</li>
+  <li><b>Orthogonalität.</b> Ist <span class="math">⟨ψ|φ⟩ = 0</span>, sind die Vektoren orthogonal. Zustände, die eine Messung mit Sicherheit unterscheiden kann, sind orthogonal: <span class="math">⟨0|1⟩ = 0</span>.</li>
+  <li><b>Überlapp.</b> <span class="math">|⟨φ|ψ⟩|²</span> ist die Wahrscheinlichkeit, dass ein System im Zustand |ψ⟩ im Zustand |φ⟩ gefunden wird, wenn man darauf testet. Insbesondere ist <span class="math">α = ⟨0|ψ⟩</span>, und |α|² ist die Wahrscheinlichkeit, 0 zu lesen.</li>
+</ul>
+
+<h2>Basen</h2>
+<p>Eine <b>Basis</b> ist eine Menge orthogonaler Vektoren der Länge 1, aus denen sich jeder Vektor bauen lässt. |0⟩ und |1⟩ sind eine Basis. Eine andere, die ständig benutzt wird:</p>
+<div class="eq">|+⟩ = 1/√2 (( 1; 1 ))   |−⟩ = 1/√2 (( 1; −1 ))</div>
+<p>Probe: <span class="math">⟨+|−⟩ = (1·1 + 1·(−1))/2 = 0</span>, und beide haben die Länge 1. Derselbe Zustand hat in verschiedenen Basen verschiedene Koordinaten:
+<span class="math">|0⟩ = (|+⟩ + |−⟩)/√2</span>. Die Wahl der Basis, in der gemessen wird, ist ein großer Teil des Entwurfs eines Quantenalgorithmus.</p>
+
+{{fig:basis|Ein Zustand mit reellen Amplituden als Pfeil der Länge 1. Seine Komponenten entlang |0⟩ und |1⟩ sind α und β. Das Paar |+⟩, |−⟩ sind dieselben Achsen, um 45° gedreht. Mit komplexen Amplituden braucht das Bild mehr Dimensionen, die Algebra bleibt dieselbe.}}
+<h2>Mehr Einträge</h2>
+<p>Für längere Vektoren ändert sich nichts. Zwei Qubits sind ein Vektor mit 4 Einträgen, drei Qubits einer mit 8, n Qubits einer mit 2<sup>n</sup>. Das Skalarprodukt ist weiterhin die Summe der konjugierten Einträge mal die Einträge.</p>
+
+<h2>Testen Sie sich</h2>
+<ol class="tasks">
+  <li>Ist <span class="math">(3/5)|0⟩ + (4i/5)|1⟩</span> normiert?
+    <details class="answer"><summary>Lösung</summary>Ja: (3/5)² + |4i/5|² = 9/25 + 16/25 = 1.</details></li>
+  <li>Normieren Sie den Vektor <span class="math">|0⟩ + 2|1⟩</span>.
+    <details class="answer"><summary>Lösung</summary>Seine quadrierte Länge ist 1 + 4 = 5, also durch √5 teilen: (|0⟩ + 2|1⟩)/√5.</details></li>
+  <li>Berechnen Sie <span class="math">⟨+|0⟩</span>. Mit welcher Wahrscheinlichkeit wird ein Qubit in |0⟩ in |+⟩ gefunden?
+    <details class="answer"><summary>Lösung</summary>⟨+|0⟩ = 1/√2, also ist die Wahrscheinlichkeit 1/2.</details></li>
+  <li>Berechnen Sie ⟨ψ|φ⟩ für <span class="math">|ψ⟩ = (|0⟩ + i|1⟩)/√2</span> und <span class="math">|φ⟩ = (|0⟩ − i|1⟩)/√2</span>.
+    <details class="answer"><summary>Lösung</summary>(1·1 + (i)*·(−i))/2 = (1 + (−i)(−i))/2 = (1 − 1)/2 = 0. Sie sind orthogonal: Vergessen Sie nicht, das Bra zu konjugieren.</details></li>
+</ol>

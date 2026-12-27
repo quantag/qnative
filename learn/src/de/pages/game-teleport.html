@@ -1,0 +1,42 @@
+title: Teleport
+lead: Alice schickt dir ein Qubit per Teleportation. Du hältst eine Hälfte eines Bell-Paars, sie telefoniert dir zwei Bits durch, und der Rest liegt bei dir.
+
+<div class="game-teleport"></div>
+
+<h2>Wie das Spiel funktioniert</h2>
+<p>Jede Runde ist das Protokoll aus dem Kapitel <a href="teleportation.html">Teleportation</a>, auf dem Simulator ausgeführt: Alices Qubit 0 wird in einem zufälligen Zustand vorbereitet, die Qubits 1 und 2 bilden ein Bell-Paar, Alice wendet <code>cx 0 1; h 0</code> an und misst ihre beiden Qubits. Ihre beiden Ergebnisse sind zufällig, jedes der vier Paare mit Wahrscheinlichkeit ¼, egal welcher Zustand ihrer war.</p>
+<p>Dein Qubit ist dann in Alices Zustand bis auf einen von vier bekannten Fehlern. Die Tabelle ist das ganze Spiel:</p>
+<table class="data">
+  <tr><th>Bit von Qubit 0</th><th>Bit von Qubit 1</th><th>Dein Qubit ist</th><th>Korrektur</th></tr>
+  <tr><td>0</td><td>0</td><td>α|0⟩ + β|1⟩</td><td>nichts</td></tr>
+  <tr><td>0</td><td>1</td><td>α|1⟩ + β|0⟩</td><td>X</td></tr>
+  <tr><td>1</td><td>0</td><td>α|0⟩ − β|1⟩</td><td>Z</td></tr>
+  <tr><td>1</td><td>1</td><td>α|1⟩ − β|0⟩</td><td>X, dann Z</td></tr>
+</table>
+<p>Schau dir vor der Korrektur den orangefarbenen Pfeil an: X dreht die Bloch-Kugel um eine halbe Umdrehung um die x-Achse, Z um eine halbe Umdrehung um die z-Achse. Nach der richtigen Korrektur fallen die beiden Pfeile zusammen.</p>
+
+<h2>Ein Wort senden</h2>
+<p>Ein Buchstabe sind 8 Bits, also 8 Teleportationen und 16 Telefonbits. Für klassische Daten ist Teleportation nicht schneller und nicht billiger als das Telefon: Sie ist der Weg, <i>Quanten</i>zustände zu bewegen, die sich weder kopieren noch auslesen lassen. Kappe die Telefonleitung und schau zu: Bobs Qubits tragen ohne Alices Bits keine Information, und deshalb sendet Teleportation nie etwas schneller als das Licht.</p>
+
+<h2>Quantenschloss</h2>
+<p>Bobs Schloss ist ein Quantenzustand. Um deinen Schlüssel zu prüfen, muss er den Zustand des Qubits schätzen, das du teleportiert hast, und eine Kopie reicht nicht: Eine Messung liefert ein Bit und zerstört den Rest. Er misst viele Kopien in drei Basen und rekonstruiert den Bloch-Vektor (Quantenzustandstomografie). Je mehr Kopien, desto feiner die Prüfung. So prüfen auch Labore, ob eine Teleportation funktioniert hat.</p>
+
+<div class="run">
+<h3>Auf einem Flipper Zero spielen</h3>
+<p>Die App QNative hat Teleportation in ihrem Beispielmenü: der Schaltkreis dieser Seite auf dem Bildschirm des Flippers, ausgeführt auf dem Flipper selbst oder, mit einer WLAN-Platine, auf IBM Quantum. Zwischen zwei Flippern, mit den Bits per Funk, wird Teleportation als <a href="game-die.html">Quantenwürfel</a> gespielt. Die Bildschirme, die Installationsschritte und die Spielweise stehen in der Dokumentation (auf Englisch): <a href="https://docs.qnative.site/runtimes/flipper.html#games"><b>Spiele auf dem Flipper Zero →</b></a></p>
+</div>
+
+<div class="quiz" data-id="gt-1" data-answer="2">
+<p>Alices Bits sind 1 und 0 (Qubit 0 lieferte 1, Qubit 1 lieferte 0). Welche Korrektur wendet Bob an?</p>
+<ol><li>Nichts</li><li>X</li><li>Z</li><li>X, dann Z</li></ol>
+<p class="quiz__why">Das Bit von Qubit 1 entscheidet über X, das Bit von Qubit 0 über Z. Hier nur Z.</p>
+</div>
+<div class="quiz" data-id="gt-2" data-type="number" data-answer="16" data-tol="0">
+<p>Wie viele klassische Bits muss Alice durchtelefonieren, um den Buchstaben „Q“ zu teleportieren, ein Bit pro Qubit?</p>
+<p class="quiz__why">8 Qubits, jeweils 2 Bits: 16.</p>
+</div>
+<div class="quiz" data-id="gt-3" data-answer="1">
+<p>Warum lässt sich Bobs Schloss nicht mit einem einzigen teleportierten Qubit öffnen?</p>
+<ol><li>Die Teleportation verliert einen Teil des Zustands</li><li>Eine Messung einer Kopie liefert ein Bit und kann den Zustand nicht verraten</li><li>Der Funk ist zu langsam</li></ol>
+<p class="quiz__why">Auf dem Simulator ist die Teleportation perfekt. Die Grenze ist die Messung: Eine einzelne Kopie eines unbekannten Zustands lässt sich nicht auslesen, also braucht die Prüfung viele Kopien.</p>
+</div>

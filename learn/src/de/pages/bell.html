@@ -1,0 +1,32 @@
+title: Ein Bell-Paar
+lead: Du hast <code>h 0; cx 0 1</code> ausgeführt und nur 00 und 11 erhalten. Das ist der kleinste verschränkende Schaltkreis und das Erste, was man auf jedem Quantencomputer ausführt.
+
+<h2><span class="level level--1">1 Minute</span>Was passiert ist</h2>
+<p>Das Gatter H hat Qubit 0 zu einer gleichen Mischung aus 0 und 1 gemacht. Das Gatter CX hat diesen unentschiedenen Wert dann auf Qubit 1 übertragen: Qubit 1 umklappen, wenn Qubit 0 gleich 1 ist.
+Die beiden Qubits sind jetzt ein einziges Objekt. Jedes allein ist zufällig, und zusammen stimmen sie immer überein.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>Auf einem Simulator erhältst du nur 00 und 11, jeweils etwa zur Hälfte. Auf einem echten Gerät tauchen zusätzlich ein paar Prozent 01 und 10 auf. Das sind Fehler des Geräts, und ihr Anteil ist ein einfaches Maß für seine Qualität.</p>
+
+<h2><span class="level level--2">Die Mathematik</span>Der Zustand, Gatter für Gatter</h2>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<p>Ergebnisse werden mit Qubit 0 an letzter Stelle geschrieben. Als Matrizen, mit den Amplituden in der Reihenfolge 00, 01, 10, 11:</p>
+<div class="eq">[[1 0 0 0; 0 0 0 1; 0 0 1 0; 0 1 0 0]] · 1/√2 (( 1; 1; 0; 0 )) = 1/√2 (( 1; 0; 0; 1 ))</div>
+<p>Die Wahrscheinlichkeiten sind die Quadrate: 1/2 für 00, 1/2 für 11 und null für den Rest. Bei N Durchläufen ist die Anzahl von 00 gleich N/2 plus oder minus √N/2: bei 1000 Durchläufen 500 ± 16.</p>
+<p>Es gibt vier Bell-Zustände. Füge <code>x 1</code> hinzu, um stattdessen 01 und 10 zu erhalten, füge <code>z 0</code> hinzu, um das Vorzeichen zwischen den beiden Teilen zu ändern. Ein Vorzeichen zeigt sich in diesen Zählungen nicht. Es zeigt sich, wenn man entlang x misst (<a href="entanglement.html">Verschränkung</a>).</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; x 1" data-title="Hier ausführen: ein anderer Bell-Zustand"></div>
+
+<h2><span class="level level--3">Profi</span>Was die Zählungen über ein Gerät verraten</h2>
+<ul>
+  <li><b>Woher die falschen Ergebnisse kommen.</b> Vor allem von Auslesefehlern und dem Fehler des einen Zwei-Qubit-Gatters. Ein grobes Budget für ein aktuelles supraleitendes Gerät: rund 1 % für die Auslesung jedes Qubits und einige Zehntel Prozent für das Gatter.</li>
+  <li><b>Zählungen sind nicht die Fidelität.</b> Ein Zustand kann perfekte 00 und 11 liefern und trotzdem seine Phase verloren haben. Um die Fidelität abzuschätzen, braucht man auch die Messung entlang x, den zweiten Schaltkreis der Lektion über Verschränkung.</li>
+  <li><b>Welche Qubits.</b> Auf einem Gerät müssen die beiden Qubits Nachbarn sein, sonst fügt der Compiler Swaps hinzu. Ein gutes Paar anhand der Kalibrierungsdaten zu wählen, verändert das Ergebnis mehr als alles im Schaltkreis.</li>
+  <li><b>Wofür man es nutzt.</b> Bell-Paare sind die Einheit der Quantenkommunikation und der Teleportation und der Baustein fehlerkorrigierender Codes.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p><b>Excel.</b> Tippe in eine Zelle:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000)</code></pre>
+<p><b>Flipper Zero.</b> Setze in der QNative-App in der ersten Spalte H auf Qubit 0. Setze in der zweiten Spalte einen Steuerpunkt auf Qubit 0 und X auf Qubit 1, dann starte. Siehe <a href="https://docs.qnative.site/runtimes/flipper.html">QNative auf einem Flipper Zero</a> (auf Englisch).</p>
+<p><b>Ein Quantencomputer von IBM.</b> Derselbe Aufruf mit dem Backend <code>ibm</code>. Er braucht ein IBM-Quantum-Konto, und jeder Aufruf ist ein Auftrag auf dem Gerät:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1", 1000, "ibm")</code></pre>
+<p>Die Einrichtung steht unter <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a>, und im <a href="https://docs.qnative.site/playground.html">Playground</a> läuft es im Browser mit der QNative-Laufzeitumgebung selbst.</p></div>

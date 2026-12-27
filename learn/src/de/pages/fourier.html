@@ -1,0 +1,53 @@
+title: Die Fourier-Transformation und die Phasenschätzung
+lead: Die Quanten-Fourier-Transformation macht eine verborgene Periode für eine Messung sichtbar. Die Phasenschätzung nutzt sie, um einen Eigenwert einer unitären Abbildung abzulesen. Diese beiden sind der Motor des Shor-Algorithmus und der Quantenchemie auf künftigen Maschinen.
+
+<h2>Die Transformation</h2>
+<p>Nimm n Qubits und lies ihre Basiszustände als die Zahlen x = 0 … N−1, mit N = 2<sup>n</sup>. Die Quanten-Fourier-Transformation (QFT) ist die unitäre Abbildung</p>
+<div class="eq">|x⟩  →  (1/√N) Σ<sub>y</sub> e<sup>2πi·xy/N</sup> |y⟩</div>
+<p>Jede Ausgabe hat eine Amplitude derselben Größe. Die Information über x steckt ganz in den Phasen: Die Amplituden laufen x-mal um den <a href="complex-numbers.html">Einheitskreis</a>, während y von 0 bis N−1 läuft.</p>
+<p>Für ein Qubit ist die QFT das Gatter H. Für n Qubits braucht sie etwa n²/2 Gatter: ein H auf jedem Qubit und dazwischen gesteuerte Drehungen um die Winkel π/2, π/4, π/8 … Eine klassische schnelle Fourier-Transformation derselben 2<sup>n</sup> Zahlen braucht etwa n·2<sup>n</sup> Schritte. Der Haken: Das Ergebnis steckt in den Amplituden, und eine Messung liefert nur ein y.</p>
+
+<h2>Was sie mit einer Periode macht</h2>
+<p>Die QFT ist also kein schnellerer Weg, ein Spektrum zu berechnen. Nützlich ist sie, wenn der Zustand eine <b>Periode</b> hat, denn dann konzentriert sich die Transformation auf wenige Werte, und eine Stichprobe verrät viel.</p>
+<p>Der Zustand <span class="math">(|0⟩ + |4⟩)/√2</span> auf drei Qubits wiederholt sich mit der Periode 4. Nach der QFT bleiben nur Vielfache von N/4 = 2 übrig:</p>
+<div class="qsim" data-circuit="h 2; qft 0-2" data-title="Hier ausführen: ein Zustand mit Periode 4 ergibt nur gerade Zahlen"></div>
+<p>Allgemein liefert ein Zustand mit der Periode r Ergebnisse nahe bei Vielfachen von N/r. Miss, und du erfährst etwas über r. Das ist der Quantenschritt des <a href="shor.html">Shor-Algorithmus</a>.</p>
+
+<h2>Phasenschätzung</h2>
+<p>Eine unitäre Abbildung U hat Eigenwerte vom Betrag 1 (<a href="eigenvalues.html">Lektion 1.4</a>):</p>
+<div class="eq">U|u⟩ = e<sup>2πiφ</sup> |u⟩,   0 ≤ φ &lt; 1</div>
+<p>Die Quanten-Phasenschätzung (QPE) findet φ, wenn der Eigenzustand |u⟩ gegeben ist und man gesteuerte Versionen von U anwenden kann.</p>
+<ol>
+  <li>Nimm t Zählqubits, jedes in |+⟩, und den Eigenzustand |u⟩ auf weiteren Qubits.</li>
+  <li>Wende von Zählqubit k aus ein gesteuertes U an, 2<sup>k</sup>-mal wiederholt. Durch den <a href="bernstein-vazirani.html">Phasenrückstoß</a> erhält Qubit k auf seinem |1⟩-Teil die Phase e<sup>2πiφ·2<sup>k</sup></sup>.</li>
+  <li>Die Zählqubits sind jetzt genau in der Fourier-Transformierten der Zahl 2<sup>t</sup>φ. Wende die inverse QFT an und miss: Das Ergebnis ist φ als Binärbruch mit t Bits.</li>
+</ol>
+
+<h3>Ausführen</h3>
+<p>Nimm U = T. Sein Eigenzustand |1⟩ hat den Eigenwert e<sup>iπ/4</sup>, also φ = 1/8. Qubit 3 hält |1⟩, und die Qubits 0 bis 2 zählen. Weil das Ziel ein Eigenzustand ist, setzt jede gesteuerte Potenz von T nur eine Phase auf ihre Steuerung: T für Qubit 0, T² = S für Qubit 1, T⁴ = Z für Qubit 2.</p>
+<div class="qsim" data-circuit="x 3; h 0-2; t 0; s 1; z 2; iqft 0-2" data-title="Hier ausführen: die letzten drei Bits sind 001, die Zahl 1 von 8"></div>
+<p>Die Zählqubits zeigen 001, also φ = 1/8. Mit drei Zählbits ist die Antwort hier exakt. Für ein φ, das kein Vielfaches von 1/8 ist, häufen sich die Ergebnisse um die nächstgelegenen Werte, und mehr Zählqubits liefern mehr Stellen.</p>
+
+<h2>Warum das zählt</h2>
+<ul>
+  <li><b>Faktorisierung.</b> Im Shor-Algorithmus ist U „multipliziere mit a modulo N“, und seine Phasen verraten die Periode.</li>
+  <li><b>Chemie.</b> Mit <span class="math">U = e<sup>−iHt</sup></span> ist die Phase eine Energie des Hamiltonoperators H. Das ist die genaue, fehlertolerante Alternative zu <a href="vqe.html">VQE</a>: Die Genauigkeit wächst proportional zur Laufzeit statt zu ihrer Wurzel.</li>
+  <li><b>Lineare Gleichungssysteme, Zählen, Amplitudenschätzung</b> enthalten alle die Phasenschätzung.</li>
+</ul>
+<p>Der Preis ist die Tiefe: Für t Stellen wendet der Schaltkreis U etwa 2<sup>t</sup>-mal an, alles kohärent. Das übersteigt die heutigen verrauschten Geräte bis auf Spielzeugfälle und ist ein Hauptgrund, warum Fehlerkorrektur nötig ist.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Anweisungen <code>qft</code> und <code>iqft</code> nehmen einen Bereich von Qubits, mit dem ersten Qubit des Bereichs als niedrigstem Bit:</p>
+<pre><code>=QCOUNTS("h 2; qft 0-2", 1000)
+=QCOUNTS("x 3; h 0-2; t 0; s 1; z 2; iqft 0-2", 1000)</code></pre>
+<p>Siehe <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a> (auf Englisch).</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Was macht die QFT mit |0⟩ auf n Qubits?
+    <details class="answer"><summary>Antwort</summary>x = 0 macht alle Phasen gleich 1: die gleiche Superposition aller y, dasselbe wie H auf jedem Qubit.</details></li>
+  <li>Ersetze im Kasten zur Phasenschätzung <code>t 0; s 1; z 2</code> durch die Phasen für U = S (φ = 1/4). Was sollten die Zählqubits zeigen?
+    <details class="answer"><summary>Antwort</summary>S für Qubit 0, S² = Z für Qubit 1, S⁴ = I für Qubit 2: <code>s 0; z 1</code>. Sie zeigen 010, die Zahl 2 von 8, also 1/4.</details></li>
+  <li>Ein Zustand auf 8 Qubits (N = 256) hat die Periode 16. Welche Ergebnisse kann die QFT liefern?
+    <details class="answer"><summary>Antwort</summary>Vielfache von 256/16 = 16: 0, 16, 32, … 240.</details></li>
+</ol>

@@ -1,0 +1,52 @@
+title: Der Shor-Algorithmus
+lead: Eine große Zahl in Primfaktoren zu zerlegen, dauert auf klassischen Computern länger als das Alter des Universums, und ein großer Teil der heutigen Kryptografie beruht darauf. 1994 zeigte Peter Shor, dass ein Quantencomputer das effizient kann.
+
+<h2>Warum Faktorisierung zählt</h2>
+<p>Zwei Primzahlen mit tausend Stellen zu multiplizieren, kostet einen Computer keine Zeit. Sie aus dem Produkt wiederzufinden, ist nach allem, was man weiß, aussichtslos: Das beste klassische Verfahren braucht eine Zeit, die fast exponentiell mit der Anzahl der Stellen wächst. Das RSA-Kryptosystem ist auf dieser Lücke gebaut. Der Shor-Algorithmus braucht eine Zeit, die nur wie eine kleine Potenz der Stellenzahl wächst.</p>
+
+<h2>Von der Faktorisierung zur Periode</h2>
+<p>Der Quantencomputer erledigt eine bestimmte Aufgabe innerhalb eines klassischen Verfahrens. Um N zu faktorisieren:</p>
+<ol>
+  <li>Wähle eine Zahl a zwischen 1 und N, die keinen gemeinsamen Teiler mit N hat.</li>
+  <li>Betrachte die Folge a⁰, a¹, a², … modulo N. Sie wiederholt sich. Finde ihre <b>Periode</b> r, das kleinste r mit a<sup>r</sup> = 1 modulo N. <i>Das ist der Quantenschritt.</i></li>
+  <li>Ist r gerade, dann ist <span class="math">a<sup>r</sup> − 1 = (a<sup>r/2</sup> − 1)(a<sup>r/2</sup> + 1)</span> ein Vielfaches von N. Die größten gemeinsamen Teiler von N mit den beiden Klammern sind meistens die Faktoren. Wenn nicht, wähle ein anderes a.</li>
+</ol>
+<p><b>Beispiel.</b> N = 15, a = 7. Die Potenzen von 7 modulo 15 sind 1, 7, 4, 13, 1, 7, 4, 13 …, also r = 4. Dann ist 7² = 49, und</p>
+<div class="eq">ggT(49 − 1, 15) = 3,    ggT(49 + 1, 15) = 5</div>
+<p>Die Schritte 1 und 3 sind klassisch leicht: Der euklidische Algorithmus für den ggT ist über zweitausend Jahre alt. Nur die Periode ist schwer.</p>
+
+<h2>Die Periode finden</h2>
+<p>Verwende zwei Register: ein Zählregister und ein Arbeitsregister.</p>
+<ol>
+  <li>Bringe das Zählregister in eine Superposition aller x.</li>
+  <li>Berechne a<sup>x</sup> mod N in das Arbeitsregister. Jetzt ist jedes x mit seinem Wert gepaart.</li>
+  <li>Alle x, die denselben Wert haben, unterscheiden sich um Vielfache von r, also ist das Zählregister periodisch mit der Periode r.</li>
+  <li>Wende die inverse <a href="fourier.html">Fourier-Transformation</a> auf das Zählregister an und miss. Das Ergebnis liegt nahe bei einem Vielfachen von 2<sup>t</sup>/r.</li>
+  <li>Aus einigen solchen Ergebnissen liefert klassische Arithmetik (Kettenbrüche) r.</li>
+</ol>
+<p>Das ist die <a href="fourier.html">Phasenschätzung</a> für die unitäre Abbildung „multipliziere mit a modulo N“.</p>
+
+<h3>Ein kleines Beispiel ausführen</h3>
+<p>Die modulare Exponentiation für N = 15 braucht mehr Gatter, als eine Seite fassen sollte, deshalb verwendet dieser Kasten einen Ersatz mit derselben Periode: f(x) = x mod 4, das einfach die zwei niedrigsten Bits von x in die Qubits 4 und 5 kopiert. Die Periode ist 4, wie bei 7<sup>x</sup> mod 15.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 4; cx 1 5; iqft 0-3" data-title="Hier ausführen: schau auf die letzten vier Bits jedes Ergebnisses"></div>
+<p>Das Zählregister sind die letzten vier Bits. Es zeigt nur 0000, 0100, 1000 oder 1100: die Zahlen 0, 4, 8 und 12, die Vielfachen von 16/r. Aus 4 oder 12 erhält man 16/4 = 4, also r = 4.</p>
+
+<h2>Was es in echt braucht</h2>
+<p>Der teure Teil ist Schritt 2, die Arithmetik. Für ein N mit 2048 Bit, die in der Praxis verwendete Größe, hat der Schaltkreis tausende logische Qubits und Milliarden Gatter, die alle funktionieren müssen. Das braucht <a href="noise.html">Fehlerkorrektur</a>.</p>
+<p>Veröffentlichte Schätzungen der nötigen Hardware sind stetig gesunken und liegen jetzt bei etwa einer Million physikalischer Qubits oder weniger, die tagelang laufen. Eine solche Maschine gibt es nicht. Auf heutigen Geräten hat der Shor-Algorithmus nur Zahlen wie 15 und 21 faktorisiert, mit Schaltkreisen, die durch Kenntnis der Antwort vereinfacht waren.</p>
+<p>Die Reaktion wartet nicht: Heute verschlüsselte Daten lassen sich speichern und später entschlüsseln. Neue Public-Key-Verfahren, die der Shor-Algorithmus nicht bricht, die <b>Post-Quanten-Kryptografie</b>, wurden standardisiert und werden eingeführt. Symmetrische Verfahren wie AES werden durch die <a href="grover.html">Grover-Suche</a> nur geschwächt, und längere Schlüssel gleichen das aus.</p>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Periodensuche ist ein Befehl, QPERIOD. Du schreibst die Funktion als Formel in x; QNative führt die Quanten-Fourier-Transformation und die Kettenbrüche aus und prüft die Periode an der Funktion. Für 15 mit a = 7, in Excel:</p>
+<pre><code>=QPERIOD("7^x mod 15", 8)</code></pre>
+<p>Die Antwort ist 4, also haben 7<sup>2</sup> &plusmn; 1 = 48 und 50 die Faktoren 3 und 5 mit 15 gemeinsam. In SQL lautet es <code>SELECT qperiod('7^x mod 15', 8);</code>, in Python <code>qnative.period("7^x mod 15", 8)</code>, in BASIQ <code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code>. Siehe <a href="https://docs.qnative.site/functions/qperiod.html">QPERIOD</a> (auf Englisch).</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Finde die Periode von a = 2 modulo 15 und faktorisiere damit 15.
+    <details class="answer"><summary>Antwort</summary>2, 4, 8, 16 = 1: r = 4. 2² = 4, ggT(3, 15) = 3 und ggT(5, 15) = 5.</details></li>
+  <li>Für N = 15 und a = 14 ist die Periode 2. Was geht schief?
+    <details class="answer"><summary>Antwort</summary>14¹ + 1 = 15 ist ein Vielfaches von N, die ggTs liefern also 1 und 15: kein Faktor. Wähle ein anderes a.</details></li>
+  <li>Warum bricht der Shor-Algorithmus AES nicht?
+    <details class="answer"><summary>Antwort</summary>Es gibt keine verborgene Periode zu finden. Nur die allgemeine quadratische Beschleunigung der Grover-Suche greift.</details></li>
+</ol>
