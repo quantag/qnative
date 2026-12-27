@@ -1,0 +1,47 @@
+title: QAOA
+lead: Der Quantenalgorithmus zur näherungsweisen Optimierung sucht gute Lösungen für Ja-Nein-Probleme, etwa die Aufteilung eines Netzes in zwei Gruppen. Wie VQE ist er eine Schleife zwischen einem kurzen Quantenschaltkreis und einem klassischen Optimierer.
+
+<h2>Die Art von Problem</h2>
+<p>Viele Planungsprobleme laufen darauf hinaus, n Bits so zu wählen, dass Kosten möglichst klein werden. Das Standardbeispiel ist <b>MaxCut</b>: Färbe jeden Knoten eines Graphen schwarz oder weiß, sodass möglichst viele Kanten zwei verschiedene Farben verbinden.</p>
+<p>Nimm ein Quadrat: vier Knoten 0, 1, 2, 3 und die Kanten 0-1, 1-2, 2-3, 3-0. Färbt man die Knoten abwechselnd, 0101, sind alle vier Kanten geschnitten. Bei vier Knoten sieht man das. Für hunderte Knoten in einem verworrenen Graphen ist kein effizientes exaktes Verfahren bekannt.</p>
+
+<h2>Die Kosten als Hamiltonoperator</h2>
+<p>Gib jedem Knoten ein Qubit. Eine Kante zwischen i und j ist geschnitten, wenn sich die beiden Bits unterscheiden, und das erkennt der Operator Z<sub>i</sub>Z<sub>j</sub>: Er ist −1 für verschiedene Bits und +1 für gleiche. Die Kosten</p>
+<div class="eq">C = Σ<sub>Kanten</sub> Z<sub>i</sub>Z<sub>j</sub></div>
+<p>sind also für den besten Schnitt am niedrigsten, und das Problem ist zu „finde den Zustand niedrigster Energie von C“ geworden, wie bei <a href="vqe.html">VQE</a>. Die Antwort ist eine einfache Bitfolge, eine Messung liefert sie also direkt.</p>
+
+<h2>Der Schaltkreis</h2>
+<ol>
+  <li>Beginne in der gleichen Superposition aller Bitfolgen: H auf jedem Qubit.</li>
+  <li><b>Kostenschicht.</b> Wende <span class="math">e<sup>−iγC</sup></span> an: Jede Bitfolge erhält eine Phase proportional zu ihren Kosten. Für eine Kante ist das <code>cx i j; rz j 2γ; cx i j</code>.</li>
+  <li><b>Mischerschicht.</b> Wende auf jedes Qubit <code>rx</code> um den Winkel 2β an. Dadurch kann Amplitude zwischen Bitfolgen fließen, und die Phasen aus der Kostenschicht entscheiden, wohin sie fließt.</li>
+  <li>Wiederhole die beiden Schichten p-mal, jede mit eigenem γ und β, und miss dann.</li>
+</ol>
+<p>Ein klassischer Optimierer stellt die 2p Winkel so ein, dass die gemessenen Kosten möglichst niedrig sind. Mit guten Winkeln erhöht die Interferenz die Wahrscheinlichkeit von Bitfolgen mit niedrigen Kosten.</p>
+
+<h3>Ausführen</h3>
+<p>Das Quadrat mit einer Schicht, bei seinen besten Winkeln γ = 7π/8 und β = π/8. Eine zufällige Wahl schneidet im Mittel 2 Kanten. Dieser Schaltkreis schneidet im Mittel 3, und die beiden perfekten Färbungen 0101 und 1010 sind die wahrscheinlichsten Ergebnisse.</p>
+<div class="qsim" data-circuit="h 0-3; cx 0 1; rz 1 7*pi/4; cx 0 1; cx 1 2; rz 2 7*pi/4; cx 1 2; cx 2 3; rz 3 7*pi/4; cx 2 3; cx 3 0; rz 0 7*pi/4; cx 3 0; rx 0-3 pi/4" data-title="Hier ausführen: MaxCut auf einem Quadrat, eine Schicht"></div>
+
+<h2>Wie gut ist er?</h2>
+<ul>
+  <li><b>Mehr Schichten, bessere Antworten.</b> Wächst p, kann sich der Schaltkreis dem exakten Optimum nähern: QAOA ist eine diskretisierte Form langsamer, adiabatischer Entwicklung. Aber jede Schicht erhöht die Tiefe, und das Rauschen nimmt zurück, was die Tiefe gibt.</li>
+  <li><b>Er ist eine Heuristik.</b> Es gibt keinen Beweis für einen Vorteil gegenüber den besten klassischen Algorithmen bei einem praktisch relevanten Problem, und klassische Heuristiken für MaxCut sind sehr gut. Ob QAOA bei irgendeiner Größe in irgendeiner Problemklasse gewinnt, ist eine offene Forschungsfrage.</li>
+  <li><b>Der Hardware-Graph zählt.</b> Jede Kante des Problems braucht eine Zwei-Qubit-Wechselwirkung. Passt der Problemgraph nicht zu den Verbindungen des Geräts, vervielfacht das <a href="compiling.html">Routing</a> die Tiefe.</li>
+  <li><b>Nebenbedingungen.</b> Echte Probleme haben Regeln wie „wähle genau k Einträge“. Sie gehen als Strafterme in die Kosten ein, was die Landschaft schwieriger macht.</li>
+</ul>
+
+<div class="run"><h3>Mit QNative ausführen</h3>
+<p>Die Funktion <a href="https://docs.qnative.site/functions/qaoa.html">QAOA</a> nimmt die Kosten als Zeilen <code>i j w</code> für einen Term w·x<sub>i</sub>·x<sub>j</sub> und <code>i w</code> für w·x<sub>i</sub>, trainiert die Winkel und liefert die besten Bits, ihre Kosten, ihren Anteil an den Durchläufen und die mittleren Kosten. Das Quadrat dieser Lektion: Eine Kante ist geschnitten, wenn x<sub>i</sub> + x<sub>j</sub> − 2x<sub>i</sub>x<sub>j</sub> = 1 ist, also ergibt die Minimierung des negativen Schnitts</p>
+<pre><code>=QAOA("0 1 2; 1 2 2; 2 3 2; 3 0 2; 0 -2; 1 -2; 2 -2; 3 -2")</code></pre>
+<p>Die niedrigsten Kosten sind −4, bei den Bits 0101 und 1010: alle vier Kanten geschnitten.</p></div>
+
+<h2>Prüfe dich selbst</h2>
+<ol class="tasks">
+  <li>Was ist der größte Schnitt eines Dreiecks?
+    <details class="answer"><summary>Antwort</summary>2. Mit zwei Farben teilen immer zwei der drei Knoten eine, also wird eine Kante nie geschnitten.</details></li>
+  <li>Wie viele Winkel hat QAOA mit 3 Schichten, und wie viele Zwei-Qubit-Gatter auf einem Graphen mit 10 Kanten?
+    <details class="answer"><summary>Antwort</summary>6 Winkel. Jede Kante kostet 2 CX pro Schicht: 60 CX vor dem Routing.</details></li>
+  <li>Warum lässt sich das Ergebnis aus einer einzigen Messung ablesen, anders als die Energie bei VQE für ein Molekül?
+    <details class="answer"><summary>Antwort</summary>Die Kosten enthalten nur Z-Operatoren, also ist jede gemessene Bitfolge selbst eine Kandidatenlösung, deren Kosten klassisch berechnet werden. Viele Durchläufe braucht man trotzdem, um die beste Folge zu finden.</details></li>
+</ol>
