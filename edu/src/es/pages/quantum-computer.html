@@ -1,0 +1,51 @@
+title: Qué hace falta para un ordenador cuántico
+lead: Un ordenador cuántico es un conjunto de cúbits que se pueden preparar, modificar con puertas y medir, y mantener en calma el tiempo suficiente para terminar un cálculo. Esta lección dice qué exige eso y para qué sirve una máquina así.
+
+<h2>El modelo</h2>
+<p>Casi todos los ordenadores cuánticos siguen el <b>modelo de circuitos</b>, y también el resto de este curso:</p>
+<ol>
+  <li>se empieza con n cúbits, todos en |0⟩;</li>
+  <li>se aplica una secuencia de puertas, cada una una matriz unitaria que actúa sobre uno o dos cúbits;</li>
+  <li>se miden los cúbits y se obtienen n bits clásicos;</li>
+  <li>se repite muchas veces, porque una ejecución da una sola muestra aleatoria.</li>
+</ol>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Ejecutar aquí: un programa cuántico completo en tres puertas"></div>
+<p>Entre el primer y el tercer paso, el estado es un vector con 2<sup>n</sup> amplitudes (<a href="tensor-product.html">el producto tensorial</a>). El ordenador nunca muestra ese vector. Un algoritmo tiene que disponer las amplitudes de modo que los pocos bits que se obtienen sean los que se buscan.</p>
+
+<h2>Cinco requisitos</h2>
+<p>En 2000, el físico David DiVincenzo enumeró lo que necesita un sistema físico para servir de ordenador cuántico. La lista sigue enmarcando el campo:</p>
+<table class="data">
+  <tr><th></th><th>requisito</th><th>qué significa en la práctica</th></tr>
+  <tr><td>1</td><td>Cúbits escalables</td><td>sistemas de dos estados bien definidos, y una forma de fabricar muchos</td></tr>
+  <tr><td>2</td><td>Inicialización</td><td>todos los cúbits se pueden poner en |0⟩ antes de una ejecución</td></tr>
+  <tr><td>3</td><td>Coherencia larga</td><td>el estado sobrevive mucho más de lo que dura una puerta</td></tr>
+  <tr><td>4</td><td>Un conjunto universal de puertas</td><td>rotaciones de un cúbit y al menos una puerta de dos cúbits que entrelace</td></tr>
+  <tr><td>5</td><td>Medición</td><td>cada cúbit se puede leer individualmente</td></tr>
+</table>
+<p>Los requisitos 3 y 4 tiran en sentidos opuestos. Un cúbit fácil de controlar está acoplado al mundo exterior, y el mundo exterior es también lo que destruye su estado. Cada tipo de hardware de la <a href="hardware.html">lección siguiente</a> es un compromiso distinto entre ambos.</p>
+
+<h2>Para qué sirve</h2>
+<p>Un ordenador cuántico no es un ordenador más rápido. Para la mayoría de las tareas cotidianas no aporta ninguna ganancia. Es otro tipo de máquina, más rápida para algunos problemas con la estructura adecuada:</p>
+<ul>
+  <li><b>Simular sistemas cuánticos</b>: moléculas, materiales, imanes. Es el propósito original y el primer uso más probable (módulos 6 y <a href="molecular-hamiltonian.html">7</a>).</li>
+  <li><b>Factorización y logaritmos discretos</b>: el algoritmo de Shor, exponencialmente más rápido que los mejores métodos clásicos conocidos, y la razón de que se esté cambiando la criptografía.</li>
+  <li><b>Búsqueda y optimización</b>: el algoritmo de Grover da una ganancia cuadrática. Si los métodos heurísticos dan más es una pregunta abierta.</li>
+</ul>
+<p>La imagen extendida de que «prueba todas las respuestas a la vez» es falsa. Una superposición de todas las respuestas da una respuesta aleatoria al medirla. La ganancia viene de la interferencia, y solo la permiten los problemas con una estructura aprovechable.</p>
+
+<h2>El ordenador clásico que lo rodea</h2>
+<p>Ningún ordenador cuántico funciona solo. Un ordenador clásico compila el circuito a las puertas del dispositivo, envía los pulsos de control, recoge los resultados y a menudo decide qué ejecutar a continuación. Programas como <a href="vqe.html">VQE</a> son bucles entre ambos. Por eso un procesador cuántico se entiende mejor como un acelerador junto a un procesador corriente, como una tarjeta gráfica.</p>
+
+<h2>Dos épocas</h2>
+<p><b>Dispositivos ruidosos.</b> Las máquinas actuales tienen desde decenas hasta unos pocos miles de cúbits físicos, y cada puerta falla con una probabilidad de entre una de cada cien y una de cada diez mil, aproximadamente. Un circuito de unos pocos miles de puertas está en el límite de lo que da una señal.</p>
+<p><b>Dispositivos tolerantes a fallos.</b> Con <a href="noise.html">corrección de errores</a>, muchos cúbits físicos forman un cúbit lógico cuyos errores se pueden hacer tan raros como haga falta. Los algoritmos conocidos con una ventaja demostrada, entre ellos el de Shor, lo necesitan. Los primeros cúbits lógicos que superan a sus partes físicas ya se han mostrado en laboratorios, y las grandes máquinas de este tipo son el objetivo de las hojas de ruta del hardware.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Un dispositivo tiene cúbits excelentes, pero dos cualesquiera solo se pueden medir juntos, nunca por separado. ¿Qué requisito falla?
+    <details class="answer"><summary>Respuesta</summary>El quinto: la medición de cúbits individuales.</details></li>
+  <li>Una puerta dura 50 nanosegundos y el estado sobrevive 100 microsegundos. ¿Cuántas puertas caben, aproximadamente?
+    <details class="answer"><summary>Respuesta</summary>100 µs / 50 ns = 2000 seguidas. En la práctica menos, porque los errores se acumulan mucho antes del final.</details></li>
+  <li>¿Por qué una superposición de las 2<sup>n</sup> entradas no resuelve todos los problemas de búsqueda a la vez?
+    <details class="answer"><summary>Respuesta</summary>Una medición devuelve una entrada aleatoria. Sin una interferencia que aumente la amplitud de la respuesta correcta, no se gana nada.</details></li>
+</ol>

@@ -1,0 +1,69 @@
+title: H₂, LiH y H₂O paso a paso
+lead: Tres moléculas desde sus átomos hasta su energía, con todos los resultados intermedios. Son las tres primeras clásicas de la química cuántica en ordenadores cuánticos, y cada una enseña algo distinto.
+
+<p>Las tres siguen el mismo camino: átomos, <a href="hartree-fock.html">Hartree-Fock</a>, un <a href="active-space.html">espacio activo</a>, un <a href="fermion-mappings.html">hamiltoniano en cúbits</a>, el <a href="uccsd.html">ansatz UCCSD</a> y <a href="vqe.html">VQE</a>. La base es STO-3G en todo momento, así que los números son ejercicios y no predicciones. Las fórmulas son para Excel con el complemento QNative. Los resultados citados proceden de simulación exacta.</p>
+
+<h2>Hidrógeno, H₂</h2>
+<p>Dos electrones, dos orbitales, una longitud de enlace de 0,735 Å.</p>
+<table class="data">
+  <tr><td>cúbits (Jordan-Wigner)</td><td>4</td></tr>
+  <tr><td>términos de Pauli</td><td>14 y una constante</td></tr>
+  <tr><td>parámetros UCCSD</td><td>3</td></tr>
+  <tr><td>energía de Hartree-Fock</td><td class="math">−1,116999 Ha</td></tr>
+  <tr><td>VQE con UCCSD = exacta</td><td class="math">−1,137306 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735"), QUCCSD(2, 2))</code></pre>
+<p><b>Lo que enseña.</b> Con dos electrones, las simples y las dobles son todas las excitaciones que existen, así que UCCSD es exacto. Toda la correlación, 20 mHa, viene de mezclar otra configuración: los dos electrones en el orbital superior. Con la <a href="fermion-mappings.html">reducción por simetría</a> el problema es un solo cúbit, lo bastante pequeño para ejecutarse en hardware real.</p>
+<pre><code>=QVQE(QMOLECULE("H 0 0 0; H 0 0 0.735", "taper"), QMOLECULE("H 0 0 0; H 0 0 0.735", "taper uccsd"))</code></pre>
+
+<h2>Hidruro de litio, LiH</h2>
+<p>Cuatro electrones, seis orbitales, una longitud de enlace de 1,5949 Å.</p>
+<table class="data">
+  <tr><td>cúbits (Jordan-Wigner)</td><td>12</td></tr>
+  <tr><td>parámetros UCCSD</td><td>92</td></tr>
+  <tr><td>con reducción por simetría</td><td>8 cúbits, 34 parámetros</td></tr>
+  <tr><td>núcleo congelado: 2 electrones en 5 orbitales</td><td>10 cúbits</td></tr>
+  <tr><td>VQE con UCCSD, núcleo congelado</td><td class="math">−7,882176 Ha</td></tr>
+</table>
+<pre><code>=QVQE(QMOLECULE("Li 0 0 0; H 0 0 1.5949", "frozen-core"), QUCCSD(2, 5))</code></pre>
+<p><b>Lo que enseña.</b> Cómo hacer un problema más pequeño. Los dos electrones del orbital 1s del litio no participan en el enlace, y congelarlos elimina dos cúbits y la mayoría de los parámetros casi sin coste en precisión. LiH es también la molécula habitual para dibujar una curva de energía: repita el cálculo en diez distancias y represente Hartree-Fock frente a VQE. Cerca del mínimo las dos van en paralelo. Al estirarse el enlace, Hartree-Fock se aleja hacia arriba.</p>
+
+<h2>Agua, H₂O</h2>
+<p>Diez electrones, siete orbitales. Los átomos, en ángstroms, van en las celdas A1:D4:</p>
+<table class="data">
+  <tr><th>Átomo</th><th>X</th><th>Y</th><th>Z</th></tr>
+  <tr><td>O</td><td>0</td><td>0</td><td>0,1173</td></tr>
+  <tr><td>H</td><td>0</td><td>0,7572</td><td>−0,4692</td></tr>
+  <tr><td>H</td><td>0</td><td>−0,7572</td><td>−0,4692</td></tr>
+</table>
+<table class="data">
+  <tr><td>cúbits, molécula completa</td><td>14, o 10 con reducción por simetría</td></tr>
+  <tr><td>espacio activo de 4 electrones en 4 orbitales</td><td>8 cúbits, 105 términos de Pauli, 26 parámetros</td></tr>
+  <tr><td>VQE con UCCSD en ese espacio activo</td><td class="math">−74,970454 Ha</td></tr>
+</table>
+<pre><code>=QMOLECULE(A1:D4, "info", , , 4, 4)
+=QVQE(QMOLECULE(A1:D4, , , , 4, 4), QUCCSD(4, 4))</code></pre>
+<p><b>Lo que enseña.</b> La primera molécula con forma. Tiene pares solitarios, dos enlaces y un ángulo, y hay que elegir un espacio activo, no solo congelar. También tiene una propiedad que vale la pena calcular además de la energía: el momento dipolar, que es el promedio de otro observable en el mismo estado.</p>
+<pre><code>=QENERGY(QMOLECULE(A1:D4, "dipole-z", , , 4, 4), QUCCSD(4, 4), G2:AF2)</code></pre>
+<p>Aquí G2:AF2 contiene los 26 parámetros que QVQE devolvió después de la energía.</p>
+
+<h2>A partir de aquí</h2>
+<ul>
+  <li><b>En hardware.</b> Estos circuitos, ejecutados de forma exacta en un simulador, alcanzan sus energías. En un dispositivo, el circuito UCCSD de LiH o del agua es hoy demasiado profundo. Lo que funciona es H₂ en uno o dos cúbits, y cada paso del optimizador es un trabajo.</li>
+  <li><b>Base más grande.</b> 6-31G aproximadamente duplica los cúbits. Otros conjuntos de base entran como integrales desde un programa de química.</li>
+  <li><b>Otras propiedades.</b> El número de electrones, el espín, el momento dipolar: cada uno es un observable medido en el estado que encontró VQE.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>El libro <a href="https://docs.qnative.site/examples/excel/QNative-chemistry.xlsx">QNative-chemistry.xlsx</a> (en inglés) tiene estos cálculos listos: escriba los átomos en la hoja Molecule, y la hoja Curve estira el hidruro de litio. La página <a href="https://docs.qnative.site/chemistry.html">Chemistry</a> (en inglés) describe todo el camino y sus límites.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Por qué UCCSD es exacto para H₂ y no para el agua?
+    <details class="answer"><summary>Respuesta</summary>Con dos electrones no hay excitaciones triples ni superiores. El agua las tiene, y UCCSD las deja fuera.</details></li>
+  <li>La energía de Hartree-Fock de H₂ es −1,116999 Ha y VQE da −1,137306 Ha. ¿Cuál es la energía de correlación en kcal/mol?
+    <details class="answer"><summary>Respuesta</summary>0,020307 × 627,5 ≈ 12,7 kcal/mol.</details></li>
+  <li>Para LiH, ¿qué se gana con <code>frozen-core</code>, y qué se pierde?
+    <details class="answer"><summary>Respuesta</summary>Dos cúbits menos y muchos menos parámetros. Se pierde la correlación de los electrones 1s del litio, que apenas cambia con la longitud de enlace.</details></li>
+</ol>

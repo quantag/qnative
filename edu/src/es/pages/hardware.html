@@ -1,0 +1,76 @@
+title: Tipos de ordenadores cuánticos
+lead: Un cúbit puede ser un circuito superconductor, un solo átomo, una partícula de luz o un electrón en silicio. Cada tipo hace un compromiso distinto entre velocidad, precisión, tamaño y conectividad. Nadie sabe todavía cuál ganará.
+
+<p>Las cifras de esta lección son órdenes de magnitud, para comparar los tipos entre sí. Los valores récord cambian cada pocos meses: para ellos, consulte lo que publica cada fabricante.</p>
+
+<h2>Circuitos superconductores</h2>
+<p>Un pequeño circuito de metal superconductor sobre un chip se comporta como un átomo artificial. Sus dos niveles de energía más bajos son el cúbit, y el diseño más común se llama transmon. Las puertas son pulsos de microondas.</p>
+<ul>
+  <li><b>Condiciones:</b> unos 0,01 kelvin, en un refrigerador de dilución.</li>
+  <li><b>Puntos fuertes:</b> puertas rápidas, de decenas a cientos de nanosegundos. Fabricados con los métodos de la industria de chips. Los mayores procesadores de propósito general hasta ahora.</li>
+  <li><b>Puntos débiles:</b> coherencia de solo una décima de milisegundo a un milisegundo, aproximadamente. Cada cúbit solo habla con sus vecinos en el chip. No hay dos cúbits exactamente iguales. El cableado y la refrigeración crecen con el tamaño.</li>
+  <li><b>Quién los construye:</b> IBM, Google, Rigetti, IQM, Alice &amp; Bob y otros.</li>
+</ul>
+
+<h2>Iones atrapados</h2>
+<p>Átomos cargados individuales, por ejemplo de iterbio, bario o calcio, se mantienen en el vacío mediante campos eléctricos. Dos estados internos de cada átomo forman el cúbit. Las puertas son pulsos láser o de microondas, y los iones interactúan a través de su movimiento compartido.</p>
+<ul>
+  <li><b>Puntos fuertes:</b> todos los iones de una especie son idénticos. Coherencia de segundos a minutos. Las puertas y la lectura más precisas de todas las plataformas. Cualquier ion puede interactuar con cualquier otro.</li>
+  <li><b>Puntos débiles:</b> lentos. Una puerta de dos cúbits dura de decenas de microsegundos a un milisegundo, mil veces más que en un chip superconductor. Escalar más allá de unas pocas decenas de iones exige transportar iones o enlazar módulos.</li>
+  <li><b>Quién los construye:</b> Quantinuum, IonQ, Alpine Quantum Technologies y otros.</li>
+</ul>
+
+<h2>Átomos neutros</h2>
+<p>Átomos sin carga, a menudo de rubidio, estroncio o iterbio, se sujetan con haces láser enfocados llamados pinzas ópticas y se disponen en cualquier patrón. Para interactuar, dos átomos se excitan a estados de Rydberg muy grandes.</p>
+<ul>
+  <li><b>Puntos fuertes:</b> de cientos a miles de cúbits idénticos en una sola matriz. La disposición se puede cambiar durante el cálculo moviendo átomos. Coherencia larga.</li>
+  <li><b>Puntos débiles:</b> lectura lenta y ciclos lentos. A veces se pierden átomos y hay que reponerlos. Las puertas de dos cúbits van por detrás de los iones en precisión.</li>
+  <li><b>Quién los construye:</b> QuEra, Pasqal, Atom Computing, Infleqtion, planqc y otros.</li>
+</ul>
+
+<h2>Fotones</h2>
+<p>El cúbit lo llevan partículas de luz: su camino, su polarización o su instante de llegada. Las puertas son elementos ópticos sobre un chip.</p>
+<ul>
+  <li><b>Puntos fuertes:</b> la luz apenas interactúa con nada, así que los cúbits no sufren decoherencia, y viajan por fibra óptica corriente. Casi toda la máquina funciona a temperatura ambiente.</li>
+  <li><b>Puntos débiles:</b> por la misma razón, dos fotones apenas interactúan entre sí, de modo que las puertas de dos cúbits solo funcionan parte de las veces. Los fotones perdidos son el error principal. Estas máquinas calculan por medición (<a href="mbqc.html">lección 8.2</a>) y necesitan cantidades enormes de componentes.</li>
+  <li><b>Quién los construye:</b> PsiQuantum, Xanadu, Quandela y otros.</li>
+</ul>
+
+<h2>Espines en semiconductores</h2>
+<p>El espín de un solo electrón, atrapado en una estructura diminuta de silicio llamada punto cuántico, es el cúbit. Es el descendiente directo del experimento de Stern-Gerlach. Un tipo emparentado usa defectos en el diamante.</p>
+<ul>
+  <li><b>Puntos fuertes:</b> los cúbits miden unas decenas de nanómetros, cabrían millones en un chip, y se pueden fabricar en las fábricas de chips existentes. Algunos diseños funcionan por encima de 1 kelvin.</li>
+  <li><b>Puntos débiles:</b> la más joven de las plataformas principales: los procesadores tienen de un puñado a unas pocas decenas de cúbits, y hacerlos todos iguales es difícil.</li>
+  <li><b>Quién los construye:</b> Intel, Quantum Motion, Diraq y otros. Diamante: Quantum Brilliance y otros.</li>
+</ul>
+
+<h2>Dos de otra naturaleza</h2>
+<p><b>Recocedores cuánticos.</b> Máquinas como las de D-Wave tienen miles de cúbits superconductores pero ninguna puerta. Dejan que los cúbits se asienten hacia un estado de baja energía de un problema codificado en sus acoplamientos. Están hechas para problemas de optimización y no pueden ejecutar los circuitos de este curso.</p>
+<p><b>Cúbits topológicos.</b> Un enfoque, seguido sobre todo por Microsoft, que guardaría un cúbit en un estado colectivo de la materia que el ruido local no puede perturbar. Promete cúbits que necesitan mucha menos corrección de errores. Todavía no se ha demostrado de forma convincente un cúbit de este tipo que funcione (<a href="topological-qubits.html">lección 8.4</a>).</p>
+
+<h2>Lado a lado</h2>
+<table class="data">
+  <tr><th>tipo</th><th>una puerta de dos cúbits dura</th><th>el estado sobrevive</th><th>conexiones</th></tr>
+  <tr><td>superconductor</td><td>de 10 a 500 ns</td><td>de 0,1 a 1 ms</td><td>vecinos en el chip</td></tr>
+  <tr><td>iones atrapados</td><td>de 10 µs a 1 ms</td><td>de segundos a minutos</td><td>todos con todos</td></tr>
+  <tr><td>átomos neutros</td><td>alrededor de 1 µs</td><td>segundos</td><td>vecinos, y los átomos se pueden mover</td></tr>
+  <tr><td>fotones</td><td>la fija la óptica</td><td>hasta que se pierde el fotón</td><td>según el cableado de la luz</td></tr>
+  <tr><td>espines en silicio</td><td>de 10 ns a 1 µs</td><td>de milisegundos a segundos</td><td>vecinos</td></tr>
+</table>
+<p>Lo que cuenta no es una columna sino la proporción: cuántas puertas caben en el tiempo que sobrevive el estado, y con qué precisión. Rápido y efímero puede igualar a lento y duradero.</p>
+
+<h2>Qué significa para su programa</h2>
+<p>Un circuito se escribe sin pensar en una máquina. Un compilador lo reescribe luego para un dispositivo: en las puertas propias de ese dispositivo, y con intercambios adicionales donde dos cúbits no están conectados (<a href="compiling.html">lección 4.4</a>). El mismo circuito puede ser poco profundo en una trampa de iones, donde todo está conectado, y profundo en un chip, y aun así terminar antes en el chip.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>El backend <code>ibm</code> ejecuta un circuito en los procesadores superconductores de IBM, y <code>qdmi</code> en dispositivos que ofrecen la interfaz QDMI. El texto del circuito no cambia: vea <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en inglés).</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Plataforma A: puertas de 100 ns, coherencia de 0,2 ms. Plataforma B: puertas de 100 µs, coherencia de 10 s. ¿Cuál mete más puertas en su tiempo de coherencia?
+    <details class="answer"><summary>Respuesta</summary>A: 0,2 ms / 100 ns = 2000. B: 10 s / 100 µs = 100 000. B mete más, y A termina sus 2000 puertas quinientas veces antes.</details></li>
+  <li>¿Por qué un recocedor de D-Wave no puede ejecutar el algoritmo de Grover?
+    <details class="answer"><summary>Respuesta</summary>No tiene puertas. Solo se relaja hacia un estado de baja energía de un problema programado.</details></li>
+  <li>Su circuito tiene un <code>cx</code> entre cúbits muy alejados en un chip superconductor. ¿Qué hará el compilador?
+    <details class="answer"><summary>Respuesta</summary>Insertar puertas swap para acercar los dos estados, lo que hace el circuito más profundo y más ruidoso.</details></li>
+</ol>

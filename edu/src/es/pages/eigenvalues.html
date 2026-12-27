@@ -1,0 +1,48 @@
+title: Valores propios, matrices hermíticas y unitarias
+lead: Dos familias de matrices gobiernan la mecánica cuántica. Las matrices unitarias son lo que se puede hacer a un estado. Las matrices hermíticas son lo que se puede medir, y sus valores propios son los resultados.
+
+<h2>Vectores propios y valores propios</h2>
+<p>La mayoría de los vectores cambian de dirección cuando una matriz actúa sobre ellos. Un <b>vector propio</b> no: la matriz solo lo multiplica por un número, su <b>valor propio</b> λ.</p>
+<div class="eq">A|v⟩ = λ|v⟩</div>
+<p>Para Z los vectores propios se leen directamente:</p>
+<div class="eq">Z|0⟩ = +1·|0⟩     Z|1⟩ = −1·|1⟩</div>
+<p>Para X son los vectores |+⟩ y |−⟩ de las lecciones anteriores: <span class="math">X|+⟩ = |+⟩</span> y <span class="math">X|−⟩ = −|−⟩</span>.</p>
+{{fig:eigen|La matriz Z deja |0⟩ donde está y da la vuelta a |1⟩: ambos se quedan en su propia recta, así que son vectores propios, con los valores propios +1 y −1. Cualquier otro vector v cambia de dirección.}}
+<p>Para hallar valores propios en general, se resuelve <span class="math">det(A − λI) = 0</span>. Para una matriz de 2 por 2 (a b; c d) el determinante es ad − bc, así que para X:</p>
+<div class="eq">det [[−λ 1; 1 −λ]] = λ² − 1 = 0,   λ = ±1</div>
+
+<h2>Matrices hermíticas: lo que se puede medir</h2>
+<p>Una matriz es <b>hermítica</b> si es igual a su propia daga: <span class="math">A† = A</span>. Las matrices hermíticas tienen dos propiedades que las hacen los objetos adecuados para las mediciones:</p>
+<ul>
+  <li>sus valores propios son números reales, como debe serlo la lectura de un instrumento;</li>
+  <li>los vectores propios con valores propios distintos son ortogonales, así que forman una base.</li>
+</ul>
+<p>Una magnitud que se puede medir, un <b>observable</b>, es una matriz hermítica. Una medición devuelve uno de sus valores propios y deja el sistema en el vector propio correspondiente.
+Las matrices X, Y y Z son hermíticas, cada una con los valores propios +1 y −1. La energía de un sistema es el observable llamado <b>hamiltoniano</b>, y hallar su valor propio más pequeño es la tarea de <a href="vqe.html">VQE</a>.</p>
+<p>El resultado medio de muchas mediciones de A en el estado |ψ⟩ es el <b>valor esperado</b>:</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩</div>
+<p>Para Z en el estado α|0⟩ + β|1⟩ esto da <span class="math">|α|² − |β|²</span>: más uno por la probabilidad de 0, menos uno por la probabilidad de 1.</p>
+
+<h2>Matrices unitarias: lo que se puede hacer</h2>
+<p>Una matriz es <b>unitaria</b> si su daga es su inversa:</p>
+<div class="eq">U†U = I</div>
+<p>Una matriz unitaria conserva los productos escalares, y por tanto las longitudes: si |ψ⟩ tiene longitud 1, también la tiene U|ψ⟩. Después de la puerta, las probabilidades siguen sumando uno. Por eso toda puerta cuántica es una matriz unitaria, y por eso toda puerta se puede deshacer aplicando U†.</p>
+<p>Los valores propios de una matriz unitaria son números de módulo 1, de la forma <span class="math">e<sup>iφ</sup></span>. El algoritmo que lee el ángulo φ, la estimación de fase, es el núcleo del algoritmo de Shor.</p>
+<p>X, Y, Z y H son a la vez hermíticas y unitarias, lo cual es raro. S y T solo son unitarias:</p>
+<div class="eq">S†S = [[1 0; 0 −i]] [[1 0; 0 i]] = [[1 0; 0 1]]</div>
+<div class="qsim" data-circuit="h 0; s 0; sdg 0; h 0" data-title="Ejecutar aquí: sdg es la daga de s, así que el circuito vuelve a 0"></div>
+
+<h2>De una a otra</h2>
+<p>Las dos familias están conectadas. Si H es hermítica, entonces <span class="math">U = e<sup>−iHt</sup></span> es unitaria. Así cambia en el tiempo t un sistema con el hamiltoniano H, y de ahí vienen las puertas de rotación: <code>rz</code> de ángulo θ es <span class="math">e<sup>−iθZ/2</sup></span>.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Halle los valores propios de <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Respuesta</summary>det(Y − λI) = λ² − (−i)(i) = λ² − 1 = 0, así que λ = ±1.</details></li>
+  <li>¿Es hermítica <span class="math">S = (1 0; 0 i)</span>?
+    <details class="answer"><summary>Respuesta</summary>No: S† tiene −i donde S tiene i. Sus valores propios 1 e i no son ambos reales.</details></li>
+  <li>¿Cuánto vale ⟨X⟩ en el estado |0⟩, y en el estado |+⟩?
+    <details class="answer"><summary>Respuesta</summary>⟨0|X|0⟩ = ⟨0|1⟩ = 0: los resultados +1 y −1 salen con la misma frecuencia. ⟨+|X|+⟩ = 1: el resultado es siempre +1.</details></li>
+  <li>¿Por qué la matriz (1 1; 0 1) no puede ser una puerta cuántica?
+    <details class="answer"><summary>Respuesta</summary>No es unitaria: envía |1⟩ a (1, 1), que tiene longitud √2, así que las probabilidades dejarían de sumar uno.</details></li>
+</ol>

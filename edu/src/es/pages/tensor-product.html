@@ -1,0 +1,40 @@
+title: El producto tensorial
+lead: Un cúbit es un vector de 2 componentes. El producto tensorial es la regla que construye el vector de varios cúbits a partir de los de cada uno, y es la razón de que la descripción crezca como 2 elevado a n.
+
+<h2>Combinar dos vectores</h2>
+<p>El producto tensorial de dos vectores multiplica cada componente del primero por el segundo vector entero:</p>
+<div class="eq">(( a; b )) ⊗ (( c; d )) = (( ac; ad; bc; bd ))</div>
+{{fig:tensor|Cada componente del primer vector multiplica al segundo vector entero. Los cuatro resultados corresponden a los resultados 00, 01, 10 y 11.}}
+<p>Dos vectores de 2 componentes dan uno de 4. Las cuatro componentes corresponden a los cuatro resultados conjuntos 00, 01, 10 y 11. En los kets el signo ⊗ suele omitirse:</p>
+<div class="eq">|0⟩ ⊗ |1⟩ = |0⟩|1⟩ = |01⟩ = (( 0; 1; 0; 0 ))</div>
+<p>Con n cúbits el vector tiene 2<sup>n</sup> componentes: 8 para tres cúbits, unas mil para diez, unas 10<sup>15</sup> para cincuenta. Un simulador clásico tiene que almacenarlas todas. Un ordenador cuántico no las almacena: es el estado.</p>
+
+<h2>Combinar dos matrices</h2>
+<p>La misma regla vale para las matrices: cada componente de la primera se multiplica por la segunda matriz entera. Una puerta A en un cúbit y una puerta B en el otro actúan juntas como A ⊗ B:</p>
+<div class="eq">X ⊗ I = [[0 0 1 0; 0 0 0 1; 1 0 0 0; 0 1 0 0]]</div>
+<p>La regla que lo hace útil: las puertas en cúbits distintos actúan de forma independiente.</p>
+<div class="eq">(A ⊗ B)(|ψ⟩ ⊗ |φ⟩) = A|ψ⟩ ⊗ B|φ⟩</div>
+<p>Una puerta en un cúbit entre muchos es esa puerta tensorizada con identidades en todos los demás.</p>
+
+<h2>Qué cúbit es cuál</h2>
+<p>En este curso y en QNative, un resultado se escribe con el cúbit 0 al final, como lo escribe Qiskit. Así, |01⟩ significa que el cúbit 1 vale 0 y el cúbit 0 vale 1, y una cadena de Pauli como <code>XI</code> es X en el cúbit 1 y la identidad en el cúbit 0. Muchos libros numeran desde la izquierda. Compruebe la convención antes de comparar fórmulas.</p>
+<div class="qsim" data-circuit="x 0" data-title="Ejecutar aquí: añada una segunda línea 'h 1' y vea qué bit cambia"></div>
+
+<h2>Vectores que no son productos</h2>
+<p>Todo producto de dos vectores es un vector de 4 componentes, pero no todo vector de 4 componentes es un producto. Por la regla anterior, un producto (ac, ad, bc, bd) siempre cumple</p>
+<div class="eq">(primera componente)(última componente) = (segunda componente)(tercera componente)</div>
+<p>porque ambos lados valen abcd. El vector <span class="math">(1, 0, 0, 1)/√2</span>, que es <span class="math">(|00⟩ + |11⟩)/√2</span>, no pasa la prueba: ½ a la izquierda, 0 a la derecha.
+No se puede separar en un estado del primer cúbit y un estado del segundo. Estos estados se llaman <b>entrelazados</b>, y de ellos trata la lección <a href="entanglement.html">4.2</a>.</p>
+<p>Lo mismo vale para las matrices: CX no es un producto A ⊗ B de dos puertas de un cúbit. Las puertas que no son productos son las que crean entrelazamiento.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Escriba <span class="math">|+⟩ ⊗ |0⟩</span> como una columna de cuatro componentes.
+    <details class="answer"><summary>Respuesta</summary>(1, 0, 1, 0)/√2, que es (|00⟩ + |10⟩)/√2.</details></li>
+  <li>¿Cuántas amplitudes describen 20 cúbits?
+    <details class="answer"><summary>Respuesta</summary>2²⁰ = 1 048 576.</details></li>
+  <li>¿Es <span class="math">(|00⟩ + |01⟩ + |10⟩ + |11⟩)/2</span> un estado producto?
+    <details class="answer"><summary>Respuesta</summary>Sí. La prueba da ¼ = ¼, y en efecto es |+⟩ ⊗ |+⟩.</details></li>
+  <li>¿Es <span class="math">(|01⟩ − |10⟩)/√2</span> un estado producto?
+    <details class="answer"><summary>Respuesta</summary>No: primera por última da 0, segunda por tercera da −½. Está entrelazado.</details></li>
+</ol>

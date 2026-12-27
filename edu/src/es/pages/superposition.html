@@ -1,0 +1,32 @@
+title: Estados y superposición
+lead: La primera regla de la mecánica cuántica: el estado de un sistema es un vector de longitud 1, y cualquier combinación de estados permitidos es de nuevo un estado permitido.
+
+<h2>La regla</h2>
+<p>Tome un sistema con dos estados que una medición puede distinguir: espín arriba y abajo, un fotón polarizado en horizontal o en vertical, un átomo en su nivel de energía más bajo o en el siguiente. Llámelos |0⟩ y |1⟩. Entonces todo vector</p>
+<div class="eq">|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1</div>
+<p>es también un estado posible del sistema. Es el <b>principio de superposición</b>. Los números complejos α y β son las amplitudes, en la notación de la <a href="vectors.html">lección 1.2</a>.</p>
+
+<h2>Lo que no es una superposición</h2>
+<p><b>No es ignorancia.</b> «El cúbit es en realidad 0 o 1 y no sabemos cuál» describe una moneda bajo un vaso. Una moneda bajo un vaso no puede mostrar interferencia. El estado |+⟩ = (|0⟩ + |1⟩)/√2 sí puede: aplique H y obtendrá 0 todas las veces. Una moneda que fuera en secreto 0 o 1 daría 50/50 después de H.</p>
+<div class="qsim" data-circuit="h 0; h 0" data-title="Ejecutar aquí: una superposición vuelve a un 0 seguro"></div>
+<p><b>No es «0 y 1 a la vez»</b> en ningún sentido aprovechable. Una medición da un bit. Lo que tiene la superposición es un valor definido de otra cosa. |+⟩ da una respuesta aleatoria a la pregunta «¿0 o 1?», y una respuesta segura a la pregunta «¿+ o −?».</p>
+
+<h2>La fase relativa</h2>
+<p>Los estados <span class="math">(|0⟩ + |1⟩)/√2</span> y <span class="math">(|0⟩ − |1⟩)/√2</span> tienen las mismas probabilidades para 0 y 1. Se diferencian en la <b>fase relativa</b> entre los dos términos, y son ortogonales: una medición en la base adecuada los distingue con certeza.</p>
+<p>Una fase delante del vector entero es otra cosa. <span class="math">|ψ⟩</span> y <span class="math">e<sup>iγ</sup>|ψ⟩</span> dan las mismas probabilidades para cualquier medición posible, así que son el mismo estado físico. Esta <b>fase global</b> siempre se puede omitir.</p>
+
+<h2>Muchos sistemas</h2>
+<p>Para dos sistemas, los estados que se pueden distinguir son 00, 01, 10 y 11, y la regla es la misma: cualquier combinación normalizada de los cuatro es un estado. Las combinaciones que no son <a href="tensor-product.html">productos</a> son los estados entrelazados. No hubo que suponer nada nuevo para ellos. El entrelazamiento es el principio de superposición aplicado a más de un sistema.</p>
+
+<h2>Por qué no lo vemos a diario</h2>
+<p>Una superposición solo sobrevive mientras el sistema no deja en su entorno una huella de «cuál de los dos». Un fotón perdido o un choque con una molécula del aire bastan como huella. Para un objeto grande y caliente, esto ocurre en un tiempo demasiado corto para notarlo. Este proceso se llama <b>decoherencia</b>. Construir un ordenador cuántico es, sobre todo, la ingeniería de mantenerla a raya.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Son <span class="math">|+⟩</span> y <span class="math">−|+⟩</span> estados distintos?
+    <details class="answer"><summary>Respuesta</summary>No. Se diferencian en la fase global −1.</details></li>
+  <li>¿Son <span class="math">(|0⟩ + i|1⟩)/√2</span> y <span class="math">(|0⟩ − i|1⟩)/√2</span> estados distintos?
+    <details class="answer"><summary>Respuesta</summary>Sí. La fase relativa es distinta, y su producto escalar es 0.</details></li>
+  <li>Una fuente da |0⟩ o |1⟩ al azar, la mitad de las veces cada uno. Otra da |+⟩ siempre. ¿Cómo distinguir las fuentes?
+    <details class="answer"><summary>Respuesta</summary>Aplique H y mida. La segunda fuente siempre da 0. La primera sigue dando 0 y 1 la mitad de las veces cada uno.</details></li>
+</ol>

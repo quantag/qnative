@@ -1,0 +1,41 @@
+title: Anyones y cúbits topológicos
+lead: La idea más ambiciosa para construir un ordenador cuántico: guardar la información en una propiedad de la materia que ninguna perturbación local puede cambiar, y calcular moviendo partículas unas alrededor de otras. Es también la menos demostrada.
+
+<h2>Topología</h2>
+<p>La topología es la parte de la geometría que no cambia al estirar y doblar. Un nudo sigue siendo un nudo por mucho que se tire de la cuerda. El número de veces que un lazo da la vuelta alrededor de otro es un número entero, y un pequeño empujón no puede cambiarlo.</p>
+<p>La idea de la computación cuántica topológica es guardar la información cuántica en propiedades así. El ruido actúa localmente y en pequeñas cantidades. La información que ninguna acción local puede leer ni cambiar está protegida por la física, antes de cualquier corrección de errores.</p>
+
+<h2>Anyones</h2>
+<p>En tres dimensiones toda partícula es un bosón o un fermión: intercambiar dos partículas idénticas multiplica el estado por +1 o por −1. En un sistema plano, bidimensional, es posible un tercer tipo. Las trayectorias de dos partículas que se rodean no pueden desenredarse en un plano, y el estado puede recordar cómo fueron.</p>
+<ul>
+  <li>Para los <b>anyones abelianos</b> un intercambio multiplica el estado por una fase e<sup>iφ</sup> que no es ni +1 ni −1.</li>
+  <li>Para los <b>anyones no abelianos</b> un conjunto de partículas en posiciones fijas tiene varios estados de la misma energía, y un intercambio aplica una <b>matriz unitaria</b> a ese espacio. Órdenes distintos de intercambios dan matrices distintas.</li>
+</ul>
+{{fig:braiding|Las trayectorias de cuatro anyones en el tiempo. Intercambiar dos de ellos retuerce sus trayectorias en una trenza. La puerta depende solo del patrón de la trenza, no de las trayectorias exactas.}}
+<p>Los anyones no son partículas elementales. Son excitaciones colectivas de muchos electrones, en sistemas como el efecto Hall cuántico fraccionario.</p>
+
+<h2>Calcular trenzando</h2>
+<ol>
+  <li><b>Los cúbits</b> se guardan en el estado compartido de varios anyones no abelianos. La información no está en ningún lugar concreto, así que ninguna medición local la revela.</li>
+  <li><b>Las puertas</b> son intercambios. Mover los anyones unos alrededor de otros dibuja una trenza en el espacio y el tiempo, y la trenza es la puerta. Las oscilaciones de las trayectorias no importan.</li>
+  <li><b>La medición</b> se hace juntando dos anyones y viendo en qué se combinan.</li>
+</ol>
+<p>Qué puertas son posibles depende del tipo de anyón. El tipo no abeliano más sencillo, relacionado con los <b>modos cero de Majorana</b>, da solo puertas de Clifford mediante trenzado, y hay que completarlo con <a href="surface-code.html">estados mágicos</a>. Un tipo más rico, los anyones de Fibonacci, sería universal solo con trenzado.</p>
+
+<h2>La relación con el código de superficie</h2>
+<p>El código de superficie es la misma idea hecha con cúbits ordinarios. Sus palabras código forman un estado con orden topológico, descrito por primera vez por Alexei Kitaev como el código tórico. Los extremos de las cadenas de errores en él se comportan como anyones abelianos, y un error lógico es uno de esos anyones que cruza todo el parche. En el código de superficie la protección se mantiene activamente, midiendo comprobaciones. Un material topológico la daría de forma pasiva, mediante una brecha de energía.</p>
+<p>Esto también permite simular anyones. Procesadores con cúbits superconductores y con iones atrapados han preparado estados con orden topológico no abeliano y han trenzado sus excitaciones. Estos experimentos demuestran las matemáticas. No dan la protección pasiva, ya que los cúbits de debajo son ordinarios y ruidosos.</p>
+
+<h2>Dónde está</h2>
+<p>El principal esfuerzo de hardware se centra en los modos cero de Majorana en los extremos de nanohilos superconductores, impulsado sobre todo por Microsoft. Tiene una historia difícil: un influyente artículo de 2018 que informaba de su firma fue retractado, y anuncios posteriores de un cúbit topológico, incluido un procesador presentado en 2025, han sido cuestionados por otros físicos. Un cúbit con protección topológica demostrada, en el sentido de esta lección, todavía no existe.</p>
+<p>Si llega a construirse, la recompensa es grande: cúbits con tasas de error muy bajas desde el principio, y por tanto mucho menos sobrecoste para la corrección de errores. Hasta entonces, este enfoque es una apuesta a largo plazo, y las máquinas de los próximos años se construirán con las plataformas de la <a href="hardware.html">lección 3.4</a> y códigos como el de superficie.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Por qué los anyones son posibles en dos dimensiones y no en tres?
+    <details class="answer"><summary>Respuesta</summary>En tres dimensiones un lazo de una partícula alrededor de otra puede levantarse por encima de ella y encogerse hasta nada, así que dos intercambios deben equivaler a no hacer nada, lo que deja solo +1 y −1. En un plano el lazo no puede eliminarse.</details></li>
+  <li>¿Qué hace robusta una puerta hecha mediante trenzado?
+    <details class="answer"><summary>Respuesta</summary>Depende solo de la topología de la trenza, que los pequeños errores en las trayectorias no cambian.</details></li>
+  <li>¿Basta con trenzar modos cero de Majorana para la computación cuántica universal?
+    <details class="answer"><summary>Respuesta</summary>No. Da puertas de Clifford. Hay que añadir una puerta que no sea de Clifford, por ejemplo con estados mágicos.</details></li>
+</ol>

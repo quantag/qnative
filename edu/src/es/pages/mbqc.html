@@ -1,0 +1,45 @@
+title: Estados clúster y computación basada en mediciones
+lead: Un cálculo cuántico puede hacerse sin ninguna puerta después del inicio. Se prepara un gran estado entrelazado y luego se miden sus cúbits uno a uno. La elección de las mediciones es el programa. Es la computación cuántica basada en mediciones, MBQC, también llamada ordenador cuántico de un solo sentido.
+
+<h2>Estados clúster</h2>
+<p>Tome cúbits en los puntos de una cuadrícula. Ponga cada uno en |+⟩ y aplique una CZ entre cada par de vecinos. El resultado es un <b>estado clúster</b>. Para cualquier grafo en lugar de la cuadrícula se llama estado grafo.</p>
+{{fig:cluster-state|Un estado clúster. Cada línea es una puerta CZ. El cálculo avanza midiendo los cúbits columna a columna.}}
+<p>Todas las puertas CZ conmutan, así que pueden aplicarse a la vez: el estado se crea con un circuito de profundidad constante, por grande que sea. Es un <a href="stabilizers.html">estado estabilizador</a> con un estabilizador por cada cúbit, una X en ese cúbit y una Z en cada uno de sus vecinos.</p>
+<p>El estado clúster en sí no sabe nada del algoritmo. Es un recurso universal, el mismo para cualquier cálculo de un tamaño dado.</p>
+
+<h2>Una puerta mediante una medición</h2>
+<p>El bloque básico tiene dos cúbits. El cúbit 0 contiene un estado |ψ⟩, el cúbit 1 está en |+⟩, y una CZ los une. Ahora mida el cúbit 0 a lo largo de una dirección del ecuador de la <a href="bloch-sphere.html">esfera de Bloch</a> con el ángulo θ. El cúbit 0 se destruye, y el cúbit 1 queda en</p>
+<div class="eq">X<sup>m</sup> · H · rz(−θ) |ψ⟩</div>
+<p>donde m es el bit medido. El estado ha avanzado un paso por la cadena, y por el camino se le ha aplicado una rotación de un ángulo elegido por usted. El factor X<sup>m</sup> es un subproducto conocido del resultado aleatorio, como en la <a href="teleportation.html">teletransportación</a>.</p>
+<p>El recuadro lo ejecuta con θ = 0, así que la puerta es H. El subproducto se deshace con una CX, como en la lección de teletransportación. El cúbit 1 termina con un 7,9 % de probabilidad de 1, exactamente lo que da aplicar H al estado inicial:</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1" data-title="Ejecutar aquí: el primer bit es el cúbit 1, el estado tras la puerta"></div>
+<p>Compárelo con la misma puerta aplicada directamente: <code>ry 0 1.0; h 0</code>.</p>
+
+<h2>Un cálculo completo</h2>
+<ul>
+  <li>Una <b>fila</b> del clúster es un cúbit lógico que viaja de izquierda a derecha. Tres mediciones en una fila con ángulos elegidos hacen cualquier rotación de un cúbit.</li>
+  <li>Los <b>enlaces entre filas</b> dan puertas de dos cúbits. Una cuadrícula en dos dimensiones basta para la computación universal.</li>
+  <li><b>Retroalimentación.</b> Los subproductos no se corrigen uno a uno. Se siguen de forma clásica, y cambian el signo del ángulo de las mediciones posteriores. Así que las mediciones tienen un orden, y un ordenador clásico las dirige.</li>
+  <li><b>Las puertas de Clifford no cuestan tiempo.</b> Para las mediciones que implementan H, S y CX los ángulos no necesitan adaptación, así que todas pueden hacerse al principio, a la vez.</li>
+</ul>
+<p>El modelo lo propusieron Robert Raussendorf y Hans Briegel en 2001. Calcula exactamente lo mismo que el modelo de circuitos: cada uno puede simular al otro con un pequeño sobrecoste. Lo que cambia es en qué tiene que ser bueno el hardware.</p>
+
+<h2>Quién lo necesita</h2>
+<p><b>Los fotones.</b> Dos fotones no interactúan, así que una puerta entre ellos solo funciona a veces (<a href="hardware.html">lección 3.4</a>). Pero los estados entrelazados de fotones pueden producirse de antemano, descartando los intentos fallidos, y medir un fotón es fácil. Por eso los ordenadores cuánticos fotónicos se diseñan como máquinas basadas en mediciones, normalmente en una variante en la que pequeños estados entrelazados se fusionan a medida que avanza el cálculo.</p>
+<p><b>La corrección de errores.</b> Los estados clúster en tres dimensiones llevan una versión del <a href="surface-code.html">código de superficie</a>, en la que una dimensión hace el papel del tiempo. La cirugía de retículo, la forma habitual de calcular con códigos de superficie, también es cálculo mediante mediciones. En las máquinas tolerantes a fallos de cualquier tipo, la mayor parte de lo que ocurre son mediciones.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Un estado clúster de cinco cúbits en línea, y la puerta mediante medición de esta lección:</p>
+<pre><code>=QCOUNTS("h 0-4; cz 0 1; cz 1 2; cz 2 3; cz 3 4", 1000)
+=QCOUNTS("ry 0 1.0; h 1; cz 0 1; h 0; cx 0 1", 1000)</code></pre>
+<p>Para mediciones a mitad de circuito con puertas que dependen de los resultados, consulte <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (en inglés).</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántas puertas CZ necesita un estado clúster en una cuadrícula de 3 filas y 5 columnas?
+    <details class="answer"><summary>Respuesta</summary>4 en cada una de las 3 filas y 2 en cada una de las 5 columnas: 12 + 10 = 22.</details></li>
+  <li>Escriba el estabilizador del cúbit central de una línea de tres.
+    <details class="answer"><summary>Respuesta</summary>ZXZ: una X en él y una Z en cada vecino.</details></li>
+  <li>¿Por qué se llama a MBQC «de un solo sentido»?
+    <details class="answer"><summary>Respuesta</summary>Las mediciones destruyen el estado clúster a medida que avanza el cálculo. No puede ejecutarse hacia atrás ni reutilizarse.</details></li>
+</ol>

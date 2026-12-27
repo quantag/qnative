@@ -1,0 +1,32 @@
+title: Dos cúbits y el entrelazamiento
+lead: Dos cúbits son más que dos flechas. Juntos pueden estar en un estado en el que ninguno tiene un estado propio, y aun así sus resultados coinciden siempre.
+
+<h2><span class="level level--1">1 minuto</span>Monedas que coinciden</h2>
+<p>Tome dos cúbits. Convierta el primero en una mezcla 50/50 con H. Luego aplique CX, que invierte el segundo si el primero vale 1. Ahora mida los dos.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1"></div>
+<p>Obtiene 00 o 11, nunca 01 ni 10. Cada cúbit por separado es una moneda justa, y sin embargo siempre coinciden. Coincidirían igual a mil kilómetros de distancia.
+Nada viaja entre ellos: la coincidencia se estableció cuando actuó la CX. No puede enviar un mensaje, porque cada lado por separado solo ve bits aleatorios.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>Un estado que no se factoriza</h2>
+<p>Dos cúbits tienen cuatro amplitudes, para 00, 01, 10 y 11. Si los cúbits son independientes, las cuatro son productos de los dos pares:</p>
+<div class="eq">(a|0⟩ + b|1⟩)(c|0⟩ + d|1⟩) = ac|00⟩ + ad|01⟩ + bc|10⟩ + bd|11⟩</div>
+<p>El circuito de arriba produce el estado de Bell</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>Intente escribirlo como un producto: necesita ad = 0 y bc = 0, y a la vez ac ≠ 0 y bd ≠ 0. Es imposible. Un estado que no es un producto se llama entrelazado.</p>
+<p>Paso a paso, con los resultados escritos con el cúbit 0 al final:</p>
+<div class="eq">|00⟩  →  h 0  →  (|00⟩ + |01⟩)/√2  →  cx 0 1  →  (|00⟩ + |11⟩)/√2</div>
+<h3>Por qué no son solo dos monedas que coinciden</h3>
+<p>Dos monedas preparadas en secreto como «ambas 0» o «ambas 1» también coincidirían. La diferencia aparece cuando se mide en otra dirección.
+Aplique H a los dos cúbits antes de medir: el par de Bell sigue coincidiendo todas las veces, y las monedas secretas solo coincidirían la mitad de las veces.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 0; h 1" data-title="Ejecutar aquí: el par de Bell medido según x sigue coincidiendo"></div>
+
+<h2><span class="level level--3">Pro</span>El entrelazamiento como recurso y como coste</h2>
+<ul>
+  <li><b>Desigualdad de Bell.</b> Ninguna asignación de valores ocultos a los dos cúbits reproduce las correlaciones en ángulos intermedios. La prueba CHSH le pone un número: los valores ocultos dan como mucho 2, un par de Bell da 2√2.</li>
+  <li><b>Por qué los simuladores se quedan cortos.</b> Un estado de n cúbits sin entrelazamiento necesita 2n números. Con entrelazamiento necesita hasta 2<sup>n</sup>: 30 cúbits ocupan 16 GB como vector de estado completo, y cada cúbit adicional lo duplica.</li>
+  <li><b>GHZ como prueba de referencia.</b> El mismo circuito continuado con más puertas CX da <span class="math">(|00…0⟩ + |11…1⟩)/√2</span>. Es frágil: un cúbit perdido lo destruye.
+  Eso hace de la fracción de los dos resultados correctos una medida rápida y honesta de un dispositivo, y cae a medida que crece la cadena.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Toda la lección continúa en <a href="bell.html">Un par de Bell</a>, con los pasos para Excel, un Flipper Zero y un dispositivo de IBM.</p></div>

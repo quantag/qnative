@@ -1,0 +1,49 @@
+title: La teletransportación
+lead: Trasladar el estado de un cúbit a otro cúbit lejano, usando un par de Bell compartido y dos bits clásicos. Nada viaja más rápido que la luz y nada se copia.
+
+<h2>La tarea</h2>
+<p>Alice tiene un cúbit en un estado <span class="math">|ψ⟩ = α|0⟩ + β|1⟩</span> que no conoce. Quiere que Bob lo tenga. No puede medirlo y llamar por teléfono con el resultado: una medición da un bit y destruye el estado. Tampoco puede <a href="no-cloning.html">copiarlo</a>.</p>
+<p>Lo que sí pueden hacer: compartir de antemano un <a href="bell.html">par de Bell</a>, un cúbit cada uno, y hablar por un canal corriente.</p>
+
+<h2>El protocolo</h2>
+<ol>
+  <li><b>Compartir.</b> Los cúbits 1 (Alice) y 2 (Bob) se preparan como un par de Bell: <code>h 1; cx 1 2</code>.</li>
+  <li><b>La medición de Alice.</b> Aplica <code>cx 0 1; h 0</code> a sus dos cúbits, el que va a enviar y su mitad del par, y mide ambos. Obtiene dos bits aleatorios.</li>
+  <li><b>La llamada.</b> Envía los dos bits a Bob.</li>
+  <li><b>La corrección de Bob.</b> Si el bit del cúbit 1 vale 1, aplica X. Si el bit del cúbit 0 vale 1, aplica Z. Su cúbit está ahora en el estado |ψ⟩.</li>
+</ol>
+
+<h2>Por qué funciona</h2>
+<p>Escriba los tres cúbits antes de la medición de Alice y reagrupe los términos según sus dos cúbits. Aquí, por legibilidad, con el cúbit 0 escrito primero:</p>
+<div class="eq">|ψ⟩ ⊗ (|00⟩ + |11⟩)/√2  =  ½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>una vez aplicadas sus puertas <code>cx 0 1; h 0</code>. Cada uno de sus cuatro resultados sale con probabilidad ¼ y deja a Bob con |ψ⟩ salvo un error conocido: nada, una X, una Z o ambas. Sus dos bits dicen cuál, y él lo deshace.</p>
+<p>Tres cosas que notar:</p>
+<ul>
+  <li>Los resultados de Alice son completamente aleatorios. No llevan ninguna información sobre α y β.</li>
+  <li>Hasta que llegan los dos bits, el cúbit de Bob le parece puro ruido. Así que nada útil se mueve más rápido que la llamada.</li>
+  <li>El cúbit de Alice queda en |0⟩ o |1⟩. El original ha desaparecido, como exige la no clonación.</li>
+</ul>
+
+<h2>Ejecútelo</h2>
+<p>El circuito de abajo prepara en el cúbit 0 un estado con un 23 % de probabilidad de 1 y lo teletransporta al cúbit 2. Las correcciones de Bob se escriben como las puertas controladas <code>cx 1 2</code> y <code>cz 0 2</code>: una puerta controlada por un cúbit que luego se mide hace lo mismo que medir primero y aplicar la puerta si el resultado fue 1 (el principio de la medición diferida).</p>
+<div class="qsim" data-circuit="ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2" data-title="Ejecutar aquí: el primer bit de cada resultado es el cúbit de Bob"></div>
+<p>Los resultados se escriben q2 q1 q0. Sume los cuatro que empiezan por 1: alrededor del 23 %, sean cuales sean los dos bits de Alice. Cambie el ángulo de la primera línea y la fracción de Bob lo sigue.</p>
+
+<h2>En hardware real</h2>
+<p>Una teletransportación real mide los cúbits de Alice a mitad del circuito y aplica las puertas de Bob según los resultados. Los circuitos con estos pasos se llaman <b>circuitos dinámicos</b>. El mismo mecanismo, una medición seguida de una corrección condicional, es el latido de la <a href="noise.html">corrección de errores</a>.</p>
+<p>La teletransportación no es una curiosidad. Es como las redes cuánticas pasan estados entre nodos lejanos, como algunas arquitecturas mueven cúbits dentro de una máquina y como los ordenadores tolerantes a fallos aplican sus puertas caras.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>El circuito de esta página, tal cual, en Excel:</p>
+<pre><code>=QCOUNTS("ry 0 1.0; h 1; cx 1 2; cx 0 1; h 0; cx 1 2; cz 0 2", 1000)</code></pre>
+<p>Para la versión con una medición real a mitad del circuito y puertas condicionales, vea <a href="https://docs.qnative.site/qarm/dynamic-circuits.html">Dynamic circuits</a> (en inglés), que tiene la teletransportación como ejemplo.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántos bits clásicos y cuántos pares de Bell compartidos hacen falta para teletransportar un cúbit?
+    <details class="answer"><summary>Respuesta</summary>Dos bits y un par. El par se consume.</details></li>
+  <li>Bob olvida las correcciones. ¿Qué encuentra si mide su cúbit muchas veces, en muchas ejecuciones?
+    <details class="answer"><summary>Respuesta</summary>0 y 1 la mitad de las veces cada uno, sea cual sea |ψ⟩. Sin los bits de Alice su cúbit no lleva información.</details></li>
+  <li>¿Por qué la teletransportación no copia el estado?
+    <details class="answer"><summary>Respuesta</summary>La medición de Alice deja su cúbit en un estado de la base que no tiene nada que ver con α y β. En ningún momento existen dos copias.</details></li>
+</ol>

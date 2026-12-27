@@ -1,0 +1,53 @@
+title: La transformada de Fourier y la estimación de fase
+lead: La transformada cuántica de Fourier convierte un período oculto en algo que una medición puede ver. La estimación de fase la usa para leer un valor propio de una unitaria. Estas dos son el motor del algoritmo de Shor y de la química cuántica en las máquinas futuras.
+
+<h2>La transformada</h2>
+<p>Tome n cúbits y lea sus estados de la base como los números x = 0 … N−1, con N = 2<sup>n</sup>. La transformada cuántica de Fourier (QFT) es la unitaria</p>
+<div class="eq">|x⟩  →  (1/√N) Σ<sub>y</sub> e<sup>2πi·xy/N</sup> |y⟩</div>
+<p>Todas las salidas tienen amplitudes del mismo módulo. La información sobre x está enteramente en las fases: las amplitudes dan x vueltas a la <a href="complex-numbers.html">circunferencia unidad</a> mientras y recorre de 0 a N−1.</p>
+<p>Para un cúbit, la QFT es la puerta H. Para n cúbits necesita unas n²/2 puertas: una H en cada cúbit y rotaciones controladas de ángulos π/2, π/4, π/8 … entre ellos. Una transformada rápida de Fourier clásica sobre los mismos 2<sup>n</sup> números necesita unos n·2<sup>n</sup> pasos. La trampa: el resultado está en las amplitudes, y una medición da un solo y.</p>
+
+<h2>Lo que hace con un período</h2>
+<p>Así que la QFT no es una forma más rápida de calcular un espectro. Es útil cuando el estado tiene un <b>período</b>, porque entonces la transformada se concentra en unos pocos valores, y una sola muestra dice mucho.</p>
+<p>El estado <span class="math">(|0⟩ + |4⟩)/√2</span> de tres cúbits se repite con período 4. Tras la QFT solo quedan múltiplos de N/4 = 2:</p>
+<div class="qsim" data-circuit="h 2; qft 0-2" data-title="Ejecutar aquí: un estado de período 4 solo da números pares"></div>
+<p>En general, un estado de período r da resultados cercanos a múltiplos de N/r. Mida, y aprenderá algo sobre r. Es el paso cuántico del <a href="shor.html">algoritmo de Shor</a>.</p>
+
+<h2>La estimación de fase</h2>
+<p>Una unitaria U tiene valores propios de módulo 1 (<a href="eigenvalues.html">lección 1.4</a>):</p>
+<div class="eq">U|u⟩ = e<sup>2πiφ</sup> |u⟩,   0 ≤ φ &lt; 1</div>
+<p>La estimación cuántica de fase (QPE) encuentra φ, dado el estado propio |u⟩ y la posibilidad de aplicar versiones controladas de U.</p>
+<ol>
+  <li>Tome t cúbits de conteo, cada uno en |+⟩, y el estado propio |u⟩ en otros cúbits.</li>
+  <li>Desde el cúbit de conteo k, aplique una U controlada, repetida 2<sup>k</sup> veces. Por <a href="bernstein-vazirani.html">retroceso de fase</a>, el cúbit k adquiere la fase e<sup>2πiφ·2<sup>k</sup></sup> en su parte |1⟩.</li>
+  <li>Los cúbits de conteo están ahora exactamente en la transformada de Fourier del número 2<sup>t</sup>φ. Aplique la QFT inversa y mida: el resultado es φ como fracción binaria de t bits.</li>
+</ol>
+
+<h3>Ejecútelo</h3>
+<p>Tome U = T. Su estado propio |1⟩ tiene el valor propio e<sup>iπ/4</sup>, así que φ = 1/8. El cúbit 3 contiene |1⟩ y los cúbits 0 a 2 cuentan. Como el objetivo es un estado propio, cada potencia controlada de T solo pone una fase en su control: T para el cúbit 0, T² = S para el cúbit 1, T⁴ = Z para el cúbit 2.</p>
+<div class="qsim" data-circuit="x 3; h 0-2; t 0; s 1; z 2; iqft 0-2" data-title="Ejecutar aquí: los tres últimos bits son 001, el número 1 de 8"></div>
+<p>Los cúbits de conteo leen 001, así que φ = 1/8. Con tres bits de conteo, la respuesta es aquí exacta. Para un φ que no sea múltiplo de 1/8, los resultados se agrupan en torno a los valores más cercanos, y más cúbits de conteo dan más cifras.</p>
+
+<h2>Por qué importa</h2>
+<ul>
+  <li><b>Factorización.</b> En el algoritmo de Shor, U es «multiplicar por a módulo N», y sus fases revelan el período.</li>
+  <li><b>Química.</b> Con <span class="math">U = e<sup>−iHt</sup></span>, la fase es una energía del hamiltoniano H. Es la alternativa precisa y tolerante a fallos a <a href="vqe.html">VQE</a>: la precisión mejora en proporción al tiempo de ejecución en lugar de a su raíz cuadrada.</li>
+  <li><b>Sistemas lineales, conteo, estimación de amplitud</b>: todos contienen la estimación de fase.</li>
+</ul>
+<p>El precio es la profundidad: para t cifras, el circuito aplica U unas 2<sup>t</sup> veces, todas de forma coherente. Eso está fuera del alcance de los dispositivos ruidosos actuales salvo en casos de juguete, y es una de las principales razones por las que hace falta la corrección de errores.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>Las instrucciones <code>qft</code> e <code>iqft</code> toman un rango de cúbits, con el primer cúbit del rango como bit de menor peso:</p>
+<pre><code>=QCOUNTS("h 2; qft 0-2", 1000)
+=QCOUNTS("x 3; h 0-2; t 0; s 1; z 2; iqft 0-2", 1000)</code></pre>
+<p>Vea <a href="https://docs.qnative.site/functions/language.html">Circuits and Hamiltonians</a> (en inglés).</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Qué hace la QFT con |0⟩ en n cúbits?
+    <details class="answer"><summary>Respuesta</summary>x = 0 da todas las fases iguales a 1: la superposición a partes iguales de todos los y, lo mismo que H en cada cúbit.</details></li>
+  <li>En la caja de estimación de fase, sustituya <code>t 0; s 1; z 2</code> por las fases para U = S (φ = 1/4). ¿Qué deberían leer los cúbits de conteo?
+    <details class="answer"><summary>Respuesta</summary>S para el cúbit 0, S² = Z para el cúbit 1, S⁴ = I para el cúbit 2: <code>s 0; z 1</code>. Leen 010, el número 2 de 8, que es 1/4.</details></li>
+  <li>Un estado de 8 cúbits (N = 256) tiene período 16. ¿Qué resultados puede dar la QFT?
+    <details class="answer"><summary>Respuesta</summary>Múltiplos de 256/16 = 16: 0, 16, 32, … 240.</details></li>
+</ol>

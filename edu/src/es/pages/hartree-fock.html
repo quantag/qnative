@@ -1,0 +1,54 @@
+title: Orbitales y Hartree-Fock
+lead: Antes de que intervenga ningún ordenador cuántico, un cálculo clásico elige los orbitales y halla el mejor estado sencillo de los electrones. Es el punto de partida de todos los métodos de este módulo.
+
+<h2>Conjuntos de base</h2>
+<p>El orbital de un electrón es una función en el espacio. Un ordenador no puede almacenar una función, así que los orbitales se construyen como combinaciones de un conjunto fijo de funciones sencillas centradas en los átomos: el <b>conjunto de base</b>.</p>
+<table class="data">
+  <tr><th>base</th><th>qué contiene</th><th>funciones para el agua</th></tr>
+  <tr><td>STO-3G</td><td>una función por cada orbital del átomo libre: el mínimo</td><td>7</td></tr>
+  <tr><td>6-31G</td><td>dos funciones por cada orbital de valencia</td><td>13</td></tr>
+  <tr><td>cc-pVDZ, cc-pVTZ, …</td><td>más funciones, con formas angulares más altas</td><td>24, 58, …</td></tr>
+</table>
+<p>Una base más grande se acerca más a la respuesta verdadera y cuesta más: cada función de base se convierte en dos cúbits. Los resultados en una base pequeña como STO-3G son ejercicios, no predicciones. La distancia al límite de una base infinita suele ser mucho mayor que la precisión química.</p>
+
+<h2>Espín-orbitales y el principio de Pauli</h2>
+<p>Un electrón tiene además un espín, arriba o abajo. Un <b>espín-orbital</b> es un orbital espacial junto con un espín, así que M orbitales espaciales dan 2M espín-orbitales.</p>
+<p>Los electrones son <b>fermiones</b>: el estado cambia de signo cuando se intercambian dos de ellos. Una consecuencia es el principio de exclusión de Pauli: un espín-orbital contiene un electrón o ninguno. Ese sí o no es lo que se convertirá en un cúbit.</p>
+
+<h2>La idea de Hartree-Fock</h2>
+<p>Hartree-Fock supone el estado más sencillo que respeta la regla del signo: cada electrón ocupa su propio espín-orbital, y se llenan los N más bajos. Un estado así se llama <b>determinante de Slater</b>. Cada electrón siente los núcleos y la nube <i>promedio</i> de los demás, no sus posiciones en cada instante.</p>
+<p>Los orbitales dependen de la nube promedio, y la nube depende de los orbitales. Así que las ecuaciones se resuelven en bucle hasta que nada cambia: el método del <b>campo autoconsistente</b>.</p>
+<ol>
+  <li>Calcular las integrales del hamiltoniano sobre las funciones de base.</li>
+  <li>Suponer unos orbitales. Construir el campo promedio de los electrones.</li>
+  <li>Resolver para los orbitales en ese campo. Repetir desde el paso 2 hasta que la energía sea estable.</li>
+</ol>
+<p>El resultado es un conjunto de <b>orbitales moleculares</b> ordenados por energía, unos ocupados y otros vacíos, y la energía de Hartree-Fock. Por el principio variacional de la <a href="vqe.html">lección 6.6</a>, está por encima de la energía verdadera.</p>
+
+<h2>Lo que falta: la correlación</h2>
+<p>Los electrones se evitan en cada instante, algo que el campo promedio no puede describir. La diferencia</p>
+<div class="eq">E<sub>correlación</sub> = E<sub>exacta</sub> − E<sub>Hartree-Fock</sub></div>
+<p>se llama <b>energía de correlación</b>. Es alrededor del uno por ciento de la energía total, y es la parte que decide la química. Para H₂ en su longitud de enlace en STO-3G:</p>
+<table class="data">
+  <tr><td>Hartree-Fock</td><td class="math">−1,116999 Ha</td></tr>
+  <tr><td>exacta en esta base</td><td class="math">−1,137306 Ha</td></tr>
+  <tr><td>energía de correlación</td><td class="math">−0,020307 Ha = 12,7 kcal/mol</td></tr>
+</table>
+<p>Doce veces la precisión química, en la molécula más sencilla que existe. Cuando se estira un enlace empeora: Hartree-Fock mantiene los dos electrones en un orbital compartido aunque los átomos estén lejos, y el error crece hasta cientos de mHa.</p>
+<p>El estado exacto es una superposición de muchos determinantes de Slater. En el lenguaje de este curso: Hartree-Fock es un solo estado de la base de los cúbits, un <a href="tensor-product.html">estado producto</a>, y la correlación es entrelazamiento entre los orbitales.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La función <a href="https://docs.qnative.site/functions/qmolecule.html">QMOLECULE</a> (en inglés) hace toda esta lección a partir de los átomos: las integrales, Hartree-Fock y los orbitales. Con la opción <code>info</code> devuelve los datos, entre ellos la energía de Hartree-Fock:</p>
+<pre><code>=QMOLECULE("H 0 0 0; H 0 0 0.735", "info")
+=QMOLECULE("H 0 0 0; H 0 0 0.735", "6-31g info")</code></pre>
+<p>Los conjuntos de base son STO-3G y 6-31G, para los elementos de H a Ar. Una molécula calculada en otro lugar en otra base entra como archivo FCIDUMP.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>El agua tiene 10 electrones y 7 orbitales espaciales en STO-3G. ¿Cuántos están ocupados en Hartree-Fock, y cuántos espín-orbitales hay?
+    <details class="answer"><summary>Respuesta</summary>5 orbitales espaciales están doblemente ocupados. Hay 14 espín-orbitales.</details></li>
+  <li>¿Por qué la energía de Hartree-Fock nunca está por debajo de la energía exacta en la misma base?
+    <details class="answer"><summary>Respuesta</summary>Es la energía de un estado concreto, y ningún estado tiene una energía por debajo del valor propio más bajo.</details></li>
+  <li>Al pasar de STO-3G a 6-31G para el agua, ¿cómo cambia el número de cúbits?
+    <details class="answer"><summary>Respuesta</summary>De 14 a 26: dos por cada una de las 7, y luego 13, funciones de base.</details></li>
+</ol>

@@ -170,7 +170,7 @@ def workbook_list():
     return f'<ul class="downloads">\n{items}</ul>'
 
 
-LIVE_LANGS = ("en", "uk", "de", "fr")
+LIVE_LANGS = ("en", "uk", "de", "fr", "es")
 
 
 def langswitch(path):
