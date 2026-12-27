@@ -43,11 +43,12 @@ Cloudflare Pages). The contact form needs no server: it opens the visitor's emai
 `website/uk/` holds the Ukrainian pages (`https://qnative.site/uk/`). They are generated from the English pages:
 
 ```bash
-python3 i18n/build_uk.py          # rebuild website/uk/ after changing an English page
-python3 i18n/build_uk.py --check  # fails if website/uk/ is out of date
+python3 i18n/build.py             # rebuild website/uk/ and website/de/ after changing an English page
+python3 i18n/build.py --check     # fails if a translated page is out of date
 ```
 
-The Ukrainian text is in `i18n/uk.py` as (English, Ukrainian) pairs. When an English sentence changes, the build stops
-and prints the sentence, so you update its pair in `i18n/uk.py`. Every page has an `EN | УКР` switch in the header and
+The Ukrainian and German texts are in `i18n/uk.py` and `i18n/de.py` as (English, translated) pairs. When an English
+sentence changes, the build stops and prints the sentence, so you update its pair in both files. Every page has a
+US / UA / DE flag switch in the header (`assets/images/flags/`) and
 `hreflang` links; `assets/js/main.js` and `assets/js/consent.js` pick their texts from `<html lang>`.
 Cyrillic subsets of Inter and JetBrains Mono are in `assets/fonts/`.
