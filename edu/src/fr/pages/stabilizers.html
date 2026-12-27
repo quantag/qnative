@@ -1,0 +1,44 @@
+title: Les stabilisateurs
+lead: Une façon compacte de décrire des états intriqués et des codes correcteurs d’erreurs : au lieu de lister les amplitudes, lister les opérateurs de Pauli qui laissent l’état inchangé. Tout ce module est écrit dans ce langage.
+
+<h2>Décrire un état par ce qui ne le change pas</h2>
+<p>Un opérateur S <b>stabilise</b> un état si cet état est son vecteur propre de valeur propre +1 : <span class="math">S|ψ⟩ = |ψ⟩</span>.</p>
+<ul>
+  <li>|0⟩ est stabilisé par Z, et |+⟩ par X.</li>
+  <li>L’<a href="bell.html">état de Bell</a> <span class="math">(|00⟩ + |11⟩)/√2</span> est stabilisé par ZZ, car ses deux parties ont des bits égaux, et par XX, car inverser les deux qubits échange les deux parties.</li>
+</ul>
+<p>Les deux opérateurs ZZ et XX déterminent entièrement l’état de Bell : c’est le seul état que les deux laissent inchangé. En général, n chaînes de Pauli indépendantes qui commutent entre elles fixent un état de n qubits. Ainsi, n chaînes de n lettres décrivent un état qui demanderait 2<sup>n</sup> amplitudes : pour l’<a href="ghz.html">état GHZ</a> de trois qubits, ce sont XXX, ZZI et IZZ.</p>
+<p>Les états de ce type sont des <b>états stabilisateurs</b>. Ce sont exactement les états que les circuits de Clifford (H, S, CX) peuvent fabriquer à partir de |00…0⟩, et cette description courte explique pourquoi ces circuits se <a href="multi-qubit-gates.html">simulent efficacement</a>.</p>
+
+<h2>Mesurer un stabilisateur</h2>
+<p>Une chaîne de Pauli a les valeurs propres +1 et −1, elle peut donc être mesurée, et le résultat est un bit. Le circuit utilise un qubit auxiliaire : des portes CX des qubits de données vers l’auxiliaire mesurent un produit d’opérateurs Z, la <b>parité</b> de ces qubits.</p>
+<div class="qsim" data-circuit="x 0; cx 0 2; cx 1 2" data-title="Exécuter ici : le qubit 2 lit la parité des qubits 0 et 1"></div>
+<p>Le premier bit du résultat est l’auxiliaire. Il vaut 1 car les deux qubits de données diffèrent. La mesure révèle seulement s’ils concordent, pas ce qu’ils valent. Pour un produit d’opérateurs X, l’auxiliaire est mis dans |+⟩ et contrôle les portes CX :</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; h 2; cx 2 0; cx 2 1; h 2" data-title="Exécuter ici : mesurer XX sur une paire de Bell donne toujours 0, la valeur propre +1"></div>
+
+<h2>Les codes stabilisateurs</h2>
+<p>Utilisez maintenant moins de stabilisateurs que de qubits. Avec n qubits et n − k stabilisateurs, un espace de dimension 2<sup>k</sup> reste inchangé par tous : la place pour k <b>qubits logiques</b>. Cet espace est le code.</p>
+<p>Le code de répétition de la <a href="noise.html">leçon 3.5</a> est l’exemple le plus simple : trois qubits, les deux stabilisateurs Z₁Z₀ et Z₂Z₁, et un qubit logique engendré par |000⟩ et |111⟩.</p>
+<p><b>Détecter les erreurs.</b> Une erreur qui anticommute avec un stabilisateur fait passer sa valeur mesurée de +1 à −1. La liste des valeurs mesurées est le <b>syndrome</b> :</p>
+<table class="data">
+  <tr><th>erreur</th><th>Z₁Z₀</th><th>Z₂Z₁</th></tr>
+  <tr><td>aucune</td><td>+1</td><td>+1</td></tr>
+  <tr><td>X sur le qubit 0</td><td>−1</td><td>+1</td></tr>
+  <tr><td>X sur le qubit 1</td><td>−1</td><td>−1</td></tr>
+  <tr><td>X sur le qubit 2</td><td>+1</td><td>−1</td></tr>
+</table>
+<p>Chaque erreur simple a son propre syndrome, elle peut donc être défaite. Mesurer les stabilisateurs ne dit rien de l’état logique, car |000⟩ comme |111⟩ donnent +1 à chaque vérification.</p>
+<p>Les <b>opérateurs logiques</b> sont les chaînes de Pauli qui commutent avec chaque stabilisateur sans être elles-mêmes des stabilisateurs. Elles agissent sur le qubit encodé : ici XXX échange |000⟩ et |111⟩. La <b>distance</b> d d’un code est le plus petit nombre de qubits que touche un opérateur logique. Un code de distance d corrige toutes les combinaisons de (d − 1)/2 erreurs.</p>
+
+<h2>Pourquoi ce langage</h2>
+<p>Les stabilisateurs transforment la correction d’erreurs en une comptabilité de signes. Une erreur est une chaîne de Pauli, une vérification est une chaîne de Pauli, et le déclenchement de la vérification dépend seulement de la commutation des deux. Aucune amplitude n’est nécessaire. Les codes qui comptent en pratique, dont le <a href="surface-code.html">code de surface</a>, se définissent en listant leurs stabilisateurs, et les <a href="mbqc.html">états cluster</a> sont des états stabilisateurs.</p>
+
+<h2>Vérifiez vos acquis</h2>
+<ol class="tasks">
+  <li>Quel état de deux qubits est stabilisé par XX et −ZZ ?
+    <details class="answer"><summary>Réponse</summary>−ZZ = +1 signifie que les bits diffèrent : (|01⟩ + |10⟩)/√2, avec le signe plus car XX donne +1.</details></li>
+  <li>Une erreur Z sur le qubit 1 change-t-elle le syndrome du code de répétition ?
+    <details class="answer"><summary>Réponse</summary>Non. Z commute avec les deux vérifications. Le code ne voit pas les erreurs de phase, et un Z sur n’importe quel qubit agit comme un Z logique.</details></li>
+  <li>Un code a 17 qubits au total, dont 9 qubits de données, et 8 stabilisateurs. Combien de qubits logiques ?
+    <details class="answer"><summary>Réponse</summary>9 − 8 = 1. Les 8 autres qubits sont des auxiliaires pour mesurer les vérifications.</details></li>
+</ol>
