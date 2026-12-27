@@ -6,8 +6,8 @@
 
   var GA_ID = 'G-GP26JBBNZQ';
   var KEY = 'qnative-consent';            // 'granted' | 'denied'
-  var UK = document.documentElement.lang === 'uk';   // Ukrainian pages under /uk/
-  function t(en, uk) { return UK ? uk : en; }
+  var LANG = document.documentElement.lang;   // Ukrainian pages under /uk/, German under /de/
+  function t(en, uk, de) { return LANG === 'uk' ? uk : LANG === 'de' && de ? de : en; }
 
   function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -45,16 +45,18 @@
     banner = document.createElement('div');
     banner.className = 'consent';
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', t('Cookie consent', 'Згода на cookies'));
+    banner.setAttribute('aria-label', t('Cookie consent', 'Згода на cookies', 'Cookie-Einwilligung'));
     banner.innerHTML =
       '<p class="consent__text">' + t('We would like to use Google Analytics to understand how visitors use this site. ' +
       'It sets cookies and is loaded only if you agree. ',
       'Ми хотіли б використовувати Google Analytics, щоб розуміти, як відвідувачі користуються сайтом. ' +
-      'Він встановлює cookies і завантажується лише з вашої згоди. ') +
-      '<a href="privacy.html">' + t('Privacy Policy', 'Політика конфіденційності') + '</a></p>' +
+      'Він встановлює cookies і завантажується лише з вашої згоди. ',
+      'Wir würden gern Google Analytics nutzen, um zu verstehen, wie Besucher diese Website nutzen. ' +
+      'Es setzt Cookies und wird nur mit Ihrer Zustimmung geladen. ') +
+      '<a href="privacy.html">' + t('Privacy Policy', 'Політика конфіденційності', 'Datenschutzerklärung') + '</a></p>' +
       '<div class="consent__buttons">' +
-      '<button type="button" class="btn btn--stroked" data-consent="denied">' + t('Decline', 'Відхилити') + '</button>' +
-      '<button type="button" class="btn btn--stroked" data-consent="granted">' + t('Accept', 'Прийняти') + '</button>' +
+      '<button type="button" class="btn btn--stroked" data-consent="denied">' + t('Decline', 'Відхилити', 'Ablehnen') + '</button>' +
+      '<button type="button" class="btn btn--stroked" data-consent="granted">' + t('Accept', 'Прийняти', 'Akzeptieren') + '</button>' +
       '</div>';
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');

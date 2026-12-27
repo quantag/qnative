@@ -645,7 +645,13 @@ code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monos
   .slider__item { transition: opacity .2s ease; }
 }
 
-/* language switch (EN | УКР) */
-.lang-switch { display: inline-block; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 1px 8px; font-weight: 600; font-size: 13px; letter-spacing: .5px; }
-.lang-switch:hover { border-color: rgba(255, 255, 255, 0.8); }
-[data-theme="light"] .lang-switch { border-color: rgba(0, 0, 0, 0.3); }
+/* language switch: flags US / UA / DE */
+.langs { display: inline-flex; align-items: center; gap: 8px; margin-left: 26px; vertical-align: middle; }
+nav .langs .lang-flag { margin-left: 0; }
+.lang-flag { display: inline-flex; line-height: 0; padding: 2px; border-radius: 4px; opacity: .55; transition: opacity .15s ease; }
+.lang-flag img, header .lang-flag img { width: 22px; height: 15px; filter: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
+[data-theme="light"] .lang-flag img { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
+.lang-flag:hover, .lang-flag.on { opacity: 1; }
+.lang-flag.on { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6); }
+[data-theme="light"] .lang-flag.on { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+@media (max-width: 960px) { nav .langs { margin-left: 0; } }

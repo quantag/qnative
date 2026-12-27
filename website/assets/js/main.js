@@ -10,9 +10,10 @@
   var CONTACT_EMAIL = 'info@quantag-it.com';   // the contact form opens a ready email to this address
   var HERO_INTERVAL = 7000;
 
-  /* Ukrainian pages live under /uk/ with <html lang="uk">; t(en, uk) picks the visitor's language. */
-  var UK = document.documentElement.lang === 'uk';
-  function t(en, uk) { return UK ? uk : en; }
+  /* Ukrainian pages live under /uk/ with <html lang="uk">, German under /de/ with <html lang="de">;
+     t(en, uk, de) picks the visitor's language. */
+  var UK = document.documentElement.lang === 'uk', DE = document.documentElement.lang === 'de';
+  function t(en, uk, de) { return UK ? uk : DE && de ? de : en; }
 
   document.querySelectorAll('[data-docs]').forEach(function (a) {
     a.href = DOCS_URL + a.getAttribute('data-docs');
@@ -31,7 +32,7 @@
   function paintToggle() {
     var light = root.dataset.theme === 'light';
     toggle.innerHTML = light ? '&#9790;' : '&#9788;';
-    toggle.title = light ? t('Switch to dark mode', 'Темна тема') : t('Switch to light mode', 'Світла тема');
+    toggle.title = light ? t('Switch to dark mode', 'Темна тема', 'Dunkles Design') : t('Switch to light mode', 'Світла тема', 'Helles Design');
   }
   if (toggle) {
     paintToggle();
@@ -68,7 +69,7 @@
       d.type = 'button';
       d.className = 'slider__indicator' + (i === 0 ? ' active' : '');
       d.setAttribute('role', 'tab');
-      d.setAttribute('aria-label', t('Slide ', 'Слайд ') + (i + 1));
+      d.setAttribute('aria-label', t('Slide ', 'Слайд ', 'Folie ') + (i + 1));
       if (opts.scaled && i !== 0) d.style.transform = 'scale(' + Math.max(0.5, 1 - i * 0.1) + ')';
       d.addEventListener('click', function () { go(i, true); });
       bar.appendChild(d);
@@ -153,10 +154,10 @@
     var status = form.querySelector('.contact-us__form__status');
     var button = form.querySelector('button[type=submit]');
     var rules = {
-      firstName: function (v) { return !v ? t('First name is required', 'Вкажіть ім’я') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи') : ''; },
-      lastName: function (v) { return !v ? t('Last name is required', 'Вкажіть прізвище') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи') : ''; },
-      email: function (v) { return !v ? t('Email is required', 'Вкажіть email') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? t('Please enter a valid email address', 'Вкажіть правильну адресу email') : ''; },
-      message: function (v) { return !v ? t('Message is required', 'Напишіть повідомлення') : v.length < 10 ? t('Message must be at least 10 characters', 'Повідомлення має містити щонайменше 10 символів') : ''; }
+      firstName: function (v) { return !v ? t('First name is required', 'Вкажіть ім’я', 'Bitte Vornamen angeben') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen') : ''; },
+      lastName: function (v) { return !v ? t('Last name is required', 'Вкажіть прізвище', 'Bitte Nachnamen angeben') : v.length < 2 ? t('Must be at least 2 characters', 'Щонайменше 2 символи', 'Mindestens 2 Zeichen') : ''; },
+      email: function (v) { return !v ? t('Email is required', 'Вкажіть email', 'Bitte E-Mail angeben') : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? t('Please enter a valid email address', 'Вкажіть правильну адресу email', 'Bitte eine gültige E-Mail-Adresse angeben') : ''; },
+      message: function (v) { return !v ? t('Message is required', 'Напишіть повідомлення', 'Bitte eine Nachricht schreiben') : v.length < 10 ? t('Message must be at least 10 characters', 'Повідомлення має містити щонайменше 10 символів', 'Die Nachricht muss mindestens 10 Zeichen haben') : ''; }
     };
     var submitted = false;
     function check(name) {
@@ -177,13 +178,13 @@
       if (!ok) return;
       var name = form.elements.firstName.value.trim() + ' ' + form.elements.lastName.value.trim();
       var body = form.elements.message.value.trim() + '\n\n--\n' + name + '\n' + form.elements.email.value.trim()
-               + (UK ? '\n(sent from the Ukrainian contact form on qnative.site)' : '\n(sent from the contact form on qnative.site)');
+               + (UK ? '\n(sent from the Ukrainian contact form on qnative.site)' : DE ? '\n(sent from the German contact form on qnative.site)' : '\n(sent from the contact form on qnative.site)');
       var href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('QNative: message from ' + name)
                + '&body=' + encodeURIComponent(body);
       window.location.href = href;
       status.className = 'contact-us__form__status ok';
       status.innerHTML = '';
-      status.appendChild(document.createTextNode(t('Your email app should open with the message ready to send. If it does not, write to ', 'Зараз відкриється ваша поштова програма з готовим листом. Якщо вона не відкрилася, напишіть на ')));
+      status.appendChild(document.createTextNode(t('Your email app should open with the message ready to send. If it does not, write to ', 'Зараз відкриється ваша поштова програма з готовим листом. Якщо вона не відкрилася, напишіть на ', 'Ihr E-Mail-Programm sollte sich mit der fertigen Nachricht öffnen. Falls nicht, schreiben Sie an ')));
       var a = document.createElement('a');
       a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL;
       status.appendChild(a);
