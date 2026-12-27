@@ -1,0 +1,38 @@
+title: Dirac : relativité, spin et antimatière
+lead: L’équation de Schrödinger ignore la relativité. En 1928, Paul Dirac trouva une équation qui en tient compte, et elle prédisait une particule que personne n’avait vue.
+
+<h2>Le problème</h2>
+<p>L’équation de Schrödinger traite le temps et l’espace différemment : dérivée première en temps, seconde en espace. La relativité d’Einstein exige qu’ils soient traités de la même façon. L’équation d’onde relativiste évidente, aujourd’hui appelée équation de Klein–Gordon (1926), donnait des probabilités qui pouvaient être négatives et ne décrivait pas le spin de l’électron.</p>
+
+<h2>L’équation de Dirac</h2>
+<p>Paul Dirac, physicien de Cambridge réputé pour son silence et sa précision, chercha une équation ne contenant que des dérivées premières en temps comme en espace. Il trouva que c’est possible seulement si la fonction d’onde a quatre composantes et si les coefficients sont des matrices 4 × 4. L’équation, publiée en janvier 1928, est</p>
+<div class="eq">(iħ γ<sup>μ</sup> ∂<sub>μ</sub> − mc) ψ = 0</div>
+<p>Deux choses en sortirent sans y avoir été mises. L’électron a un spin ½, avec exactement le moment magnétique mesuré par les expériences : le spin est une conséquence de l’union de la mécanique quantique et de la relativité. Et la structure fine de l’hydrogène en sortit exactement, expliquant ce que Sommerfeld avait ajusté à la main.</p>
+<p>Les quatre composantes cachent un qubit. Deux d’entre elles décrivent le spin haut et le spin bas, les deux états qui font du spin de l’électron un qubit naturel. Les matrices de Pauli X, Y et Z que vous rencontrez comme portes dans ce livre ont été introduites par Pauli en 1927 précisément pour ce spin, et elles sont les briques des matrices γ de Dirac.</p>
+
+<h2>L’antimatière</h2>
+<p>L’équation avait une particularité troublante : pour chaque solution d’énergie positive, il en existe une d’énergie négative, et rien n’empêche un électron d’y tomber. Dirac proposa en 1930 que tous les états d’énergie négative soient déjà occupés (la « mer de Dirac »), et un électron manquant dans la mer, un trou, ressemblerait à une particule de charge positive. En 1931, il prédit un « anti-électron » de même masse que l’électron et de charge opposée.</p>
+<p>En août 1932, Carl Anderson, à Pasadena, photographia des traces de rayons cosmiques dans une chambre à brouillard placée dans un champ magnétique et trouva une particule qui se courbait dans le mauvais sens : le <b>positron</b>. Dirac partagea le prix Nobel de 1933 avec Schrödinger ; Anderson le reçut en 1936. Toute particule a une antiparticule ; les positrons servent chaque jour dans les hôpitaux, dans les scanners TEP.</p>
+
+<h2>La naissance de la théorie quantique des champs</h2>
+<p>Dès 1927, Dirac avait quantifié le champ électromagnétique lui-même : ses ondes deviennent un ensemble d’oscillateurs, chacun avec des niveaux d’énergie espacés de hν, et un photon est une marche de cette échelle. Cela expliquait les quanta de lumière d’Einstein et la façon dont les atomes les émettent et les absorbent. Jordan, Wigner, Heisenberg et Pauli étendirent l’idée aux électrons en 1928–1929 : les particules sont des excitations de champs, et elles peuvent être créées et détruites. C’est la <b>théorie quantique des champs</b> (module 10).</p>
+<p>La première version de la théorie donnait des réponses infinies pour beaucoup de grandeurs. L’issue, la <b>renormalisation</b>, fut trouvée en 1946–1949 par Sin-Itiro Tomonaga, Julian Schwinger, Richard Feynman et Freeman Dyson, à la suite de la mesure par Willis Lamb d’un infime décalage des niveaux de l’hydrogène (1947). L’électrodynamique quantique qui en résulte prédit le moment magnétique de l’électron à environ un millième de milliardième près, l’accord le plus précis entre théorie et expérience de toute la science.</p>
+
+<h2>La notation de Dirac</h2>
+<p>Dirac donna aussi à la mécanique quantique son langage. En 1939, il introduisit la notation <b>bra-ket</b> : un état est un ket |ψ⟩, son dual un bra ⟨ψ|, et le produit scalaire ⟨φ|ψ⟩ un crochet (bracket). John von Neumann avait donné aux mathématiques une forme rigoureuse en 1932, sous forme de vecteurs dans l’espace de Hilbert. Chaque état de qubit de ce livre, |0⟩, |1⟩, |+⟩, (|00⟩ + |11⟩)/√2, s’écrit dans la notation de Dirac (module 1, <a href="vectors.html">Vecteurs et kets</a>).</p>
+
+<div class="quiz" data-id="dirac-1" data-answer="0">
+<p>Qu’est-ce qui est sorti de l’équation de Dirac sans y avoir été mis à la main ?</p>
+<ol><li>Le spin ½ de l’électron et son moment magnétique</li><li>La masse de l’électron</li><li>La charge de l’électron</li><li>La constante de Planck</li></ol>
+<p class="quiz__why">Le spin et le bon moment magnétique découlent de la structure de l’équation relativiste. La masse et la charge sont des données d’entrée.</p>
+</div>
+<div class="quiz" data-id="dirac-2" data-answer="2">
+<p>Qui a découvert le positron, et comment ?</p>
+<ol><li>Dirac, par le calcul</li><li>Rutherford, avec des particules alpha</li><li>Anderson, dans une chambre à brouillard avec des rayons cosmiques</li><li>Chadwick, avec du béryllium</li></ol>
+<p class="quiz__why">Anderson a vu en 1932 une particule de charge positive et de masse égale à celle de l’électron. Chadwick a découvert le neutron la même année.</p>
+</div>
+<div class="quiz" data-id="dirac-3" data-answer="1">
+<p>En théorie quantique des champs, qu’est-ce qu’un photon ?</p>
+<ol><li>Une petite sphère chargée</li><li>Un quantum d’excitation du champ électromagnétique</li><li>Un paquet d’ondes d’électrons</li></ol>
+<p class="quiz__why">Chaque mode du champ est un oscillateur ; un photon est une marche de son échelle d’énergie.</p>
+</div>

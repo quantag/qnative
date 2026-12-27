@@ -1,0 +1,35 @@
+title: L’incertitude, la règle de Born et Solvay 1927
+lead: La nouvelle théorie fonctionnait. Ce qu’elle signifiait était une autre affaire. En 1927, Heisenberg trouva une limite à ce qu’on peut savoir, Bohr construisit une interprétation autour d’elle, et Einstein refusa de l’accepter.
+
+<h2>Le principe d’incertitude</h2>
+<p>En mars 1927, Heisenberg publia la conséquence de x p − p x = iħ qui le rendit célèbre : la position et la quantité de mouvement ne peuvent pas être nettes toutes les deux. Sous la forme démontrée par Earle Kennard la même année,</p>
+<div class="eq">Δx · Δp ≥ ħ / 2</div>
+<p>où Δ est l’écart type de nombreuses mesures sur des systèmes préparés à l’identique. Ce n’est pas un défaut des instruments. Un état de position nette est une superposition de toutes les quantités de mouvement, et inversement. Il en va de même pour deux observables quelconques dont les opérateurs ne commutent pas.</p>
+<p>Un qubit le montre sous sa forme la plus simple. Un qubit dans |0⟩ donne 0 à chaque mesure dans la base de calcul (la base Z). Mesuré dans la base X (appliquer H, puis mesurer), il donne 0 ou 1 au hasard. Aucun état d’un qubit n’est net dans les deux bases à la fois.</p>
+<div class="qsim" data-circuit="h 0" data-title="Mesurer |0⟩ dans la base X"></div>
+
+<h2>La complémentarité et l’interprétation de Copenhague</h2>
+<p>En septembre 1927, à une conférence à Côme, Niels Bohr présenta la <b>complémentarité</b> : onde et particule, position et quantité de mouvement, sont des descriptions complémentaires. Chacune est nécessaire, mais une expérience qui révèle l’une exclut l’autre. Avec les probabilités de Born et l’incertitude de Heisenberg, cela devint l’<b>interprétation de Copenhague</b>, du nom de l’institut de Bohr. Ses règles de travail sont celles qu’utilise ce livre : l’état donne les probabilités des résultats des mesures, une mesure donne un résultat défini, et ensuite le système est dans l’état qui correspond à ce résultat.</p>
+
+<h2>Solvay, octobre 1927</h2>
+<p>Le cinquième congrès Solvay à Bruxelles, sur « Électrons et photons », réunit presque tous ceux qui avaient fait la théorie quantique : Planck, Einstein, Bohr, Born, Heisenberg, Pauli, Dirac, Schrödinger, de Broglie, Marie Curie et d’autres. Dix-sept des 29 participants reçurent un prix Nobel. La célèbre photographie date de cette réunion.</p>
+<p>Einstein n’acceptait pas que la physique ne donne que des probabilités. Il avait écrit à Born en décembre 1926 : « La mécanique quantique est certes imposante. Mais une voix intérieure me dit que ce n’est pas encore la vraie chose. La théorie dit beaucoup, mais ne nous rapproche guère du secret du Vieux. Je suis en tout cas convaincu que Lui ne joue pas aux dés. » Au petit-déjeuner à Bruxelles, il proposait une expérience de pensée qui semblait battre le principe d’incertitude ; au dîner, Bohr avait trouvé la faille. Au congrès Solvay suivant, en 1930, Einstein proposa une boîte de lumière avec une horloge qui libère un photon ; Bohr répondit, après une nuit blanche, avec la relativité générale d’Einstein lui-même.</p>
+<p>Bohr gagna ces débats. Einstein changea d’attaque : il cessa d’affirmer que la mécanique quantique était incohérente et soutint plutôt qu’elle était incomplète. Cet argument, en 1935, mena à l’intrication et, trente ans plus tard, au théorème de Bell (<a href="h-epr-bell.html">EPR, Bell et les expériences</a>).</p>
+
+<h2>Le chat de Schrödinger</h2>
+<p>En 1935, Schrödinger condensa le problème de la mesure en une image : un chat dans une boîte avec un atome radioactif, un détecteur et du poison. Si l’atome est dans une superposition de désintégré et non désintégré, la théorie, appliquée à toute la boîte, met le chat dans une superposition de mort et vivant jusqu’à ce que quelqu’un regarde. Il l’entendait comme une réduction à l’absurde. Aujourd’hui, les physiciens fabriquent exprès des « états chat » : un état GHZ de nombreux qubits, (|00…0⟩ + |11…1⟩)/√2, en est un, et vous pouvez en fabriquer un au module 5 (<a href="ghz.html">Les états GHZ</a>). Pourquoi nous ne voyons jamais de chat dans un tel état s’explique par la décohérence : plus le système est grand, plus vite son environnement le mesure.</p>
+
+<div class="quiz" data-id="cph-1" data-answer="1">
+<p>Que limite Δx · Δp ≥ ħ/2 ?</p>
+<ol><li>La précision de nos instruments</li><li>La netteté que peuvent avoir la position et la quantité de mouvement dans un état quelconque</li><li>La vitesse de l’électron</li><li>Le nombre de mesures</li></ol>
+<p class="quiz__why">La relation découle du commutateur et vaut pour tout état, quels que soient les instruments.</p>
+</div>
+<div class="quiz" data-id="cph-2" data-type="number" data-answer="0.5" data-tol="0.001">
+<p>Un qubit dans |0⟩ est mesuré dans la base X (H, puis mesure). Quelle est la probabilité du résultat 0 ?</p>
+<p class="quiz__why">H|0⟩ = (|0⟩ + |1⟩)/√2, donc chaque résultat a la probabilité ½.</p>
+</div>
+<div class="quiz" data-id="cph-3" data-answer="3">
+<p>Que voulait dire Einstein par « Il ne joue pas aux dés » ?</p>
+<ol><li>Que la mécanique quantique est mathématiquement incohérente</li><li>Que le principe d’incertitude est faux pour les photons</li><li>Que les électrons n’ont pas de propriétés ondulatoires</li><li>Qu’une théorie fondamentale ne devrait pas être seulement probabiliste</li></ol>
+<p class="quiz__why">Einstein acceptait les prédictions de la mécanique quantique mais croyait qu’une théorie plus profonde et déterministe se cachait derrière.</p>
+</div>
