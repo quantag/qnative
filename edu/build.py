@@ -144,7 +144,7 @@ def workbook_list():
 
 
 FLAGS = (("en", "us", "English"), ("uk", "ua", "Українська"), ("de", "de", "Deutsch"))
-LIVE_LANGS = ("en", "uk")                      # add "de" once every German page exists
+LIVE_LANGS = ("en", "uk", "de")
 
 
 def langswitch(path):
