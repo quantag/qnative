@@ -21,6 +21,8 @@ import re
 import shutil
 from pathlib import Path
 
+from langmenu import langmenu  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 SRC, OUT = HERE / "src", HERE / "site"
 SITE_URL = "https://edu.qnative.site"   # where the portal is published
@@ -143,24 +145,15 @@ def workbook_list():
     return f'<ul class="downloads">\n{items}</ul>'
 
 
-FLAGS = (("en", "us", "English"), ("uk", "ua", "Українська"), ("de", "de", "Deutsch"))
 LIVE_LANGS = ("en", "uk", "de")
 
 
 def langswitch(path):
-    """the flags in the header: one per language the site has, the current one marked"""
+    """the language menu in the header: the current flag, opening a list of the languages the site has"""
     rel = "" if LANG == "en" else "../"
-    links = []
-    for code, flag, title in FLAGS:
-        if code not in LIVE_LANGS:
-            continue
-        page = path or "index.html"
-        href = page if code == LANG else rel + ("" if code == "en" else f"{code}/") + page
-        on = ' aria-current="true"' if code == LANG else ""
-        links.append(f'<a class="top__flag{" on" if on else ""}" href="{href}" hreflang="{code}" lang="{code}" title="{title}"{on}>'
-                     f'<img src="{rel}assets/flags/{flag}.svg" alt="{title}" width="22" height="15"></a>')
-    return '<span class="top__langs">' + "".join(links) + '</span>'
-
+    page = path or "index.html"
+    hrefs = {code: page if code == LANG else rel + ("" if code == "en" else f"{code}/") + page for code in LIVE_LANGS}
+    return langmenu(LANG, hrefs, LIVE_LANGS)
 
 
 def alternates(name):

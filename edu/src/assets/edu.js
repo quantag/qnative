@@ -6,6 +6,10 @@
    Everything runs in the page: nothing is sent anywhere. */
 (function () {
   'use strict';
+  /* the language menu closes on a click elsewhere */
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.langmenu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
 
   /* translated pages (under /uk/, /de/) have <html lang="uk"> etc.; tr(en, uk, de) picks the text */
   var LANG = document.documentElement.lang;
