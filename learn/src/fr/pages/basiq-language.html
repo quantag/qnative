@@ -1,0 +1,53 @@
+title: Programmer en BASIQ
+lead: BASIQ est un BASIC quantique : le PRINT, le IF et le GOTO des premiers ordinateurs familiaux, plus des qubits. Un programme de quelques lignes tourne ici dans votre navigateur, ou sur un vrai ordinateur quantique IBM.
+
+<h3 id="three-ways-in">Trois portes d’entrée</h3>
+<p><a href="bq-first.html"><strong>Le tutoriel →</strong></a> Onze chapitres, de votre premier PRINT à la téléportation sur un vrai ordinateur quantique. Aucune connaissance en programmation ni en physique n’est nécessaire.</p>
+<p><a href="bq-reference.html"><strong>La référence →</strong></a> Chaque instruction avec sa syntaxe et des exemples.</p>
+<p><a href="basiq/"><strong>L’éditeur →</strong></a> Exemples, Run, compilation en QISA, ouverture et enregistrement de fichiers <code>.baq</code>, exécution sur IBM Quantum. L’éditeur est en anglais.</p>
+<p>BASIQ est open source (Apache-2.0) : <a href="https://github.com/quantag/basiq">github.com/quantag/basiq</a>.</p>
+<h2 id="a-quantum-coin">Une pièce quantique</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> donne au programme un qubit, dans l’état |0⟩. La <a href="gates.html">porte de Hadamard</a> <code>H 0</code> le met dans une superposition égale. <code>MEASURE 0 INTO C</code> le mesure et range le résultat, 0 ou 1, dans la variable ordinaire <code>C</code>. À partir de là, c’est du BASIC classique. <code>RUN 100 TIMES</code> exécute tout le programme 100 fois et affiche combien de fois chaque ligne est sortie, par exemple 52 fois Tails et 48 fois Heads.</p>
+<h2 id="the-statements">Les instructions</h2>
+<p>Quantiques : <code>QUBITS n</code>, les portes <code>H X Y Z S T</code>, les rotations <code>RX RY RZ</code> (angles en degrés), <code>CNOT</code> (ou <code>CX</code>), <code>CZ</code>, <code>SWAP</code>, <code>MEASURE q INTO v</code>, <code>RESET</code>, <code>SHOW</code> (les qubits sous forme de vecteurs de Bloch) et <code>RUN</code>. Classiques : <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. Les numéros de ligne peuvent être omis, sauf sur les lignes vers lesquelles saute un <code>GOTO</code>. La liste complète est dans la <a href="https://docs.qnative.site/runtimes/basiq.html">documentation</a> (en anglais).</p>
+<h2 id="teleportation-in-twelve-lines">La téléportation en douze lignes</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>C’est le circuit du chapitre sur la <a href="teleportation.html">téléportation</a>. Les lignes 70 et 80 appliquent une porte selon une mesure faite plus tôt dans la même exécution. Sur IBM Quantum, cela devient un circuit dynamique : la puce mesure, et la correction est appliquée pendant que les qubits sont encore vivants. Sur un simulateur, les 1000 exécutions affichent « arrived ». Sur du vrai matériel, quelques exécutions affichent « lost », à cause du bruit.</p>
+<h2 id="on-ibm-quantum">Sur IBM Quantum</h2>
+<p>La première ligne du programme dit où il s’exécute :</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>La clé et l’instance (CRN) viennent de votre compte IBM Quantum gratuit, voir <a href="ibm.html">Exécuter sur IBM Quantum</a>. L’éditeur ne les envoie qu’à IBM. Le résultat est étiqueté avec la machine et le numéro de tâche, on peut donc toujours le distinguer d’une simulation. Un ordinateur quantique ne peut pas s’arrêter au milieu d’une exécution pour attendre votre programme, donc sur une machine une porte ne peut dépendre d’une mesure que sous la forme <code>IF A = 1 THEN</code>. Un angle ou une boucle ne peut pas en dépendre. L’éditeur indique la ligne quand un programme enfreint cette règle.</p>
+<h2 id="on-your-computer">Sur votre ordinateur</h2>
+<p>La version de QNative contient le même langage sous la forme du programme <code>basiq</code> : <code>basiq coin.baq</code> exécute un programme, <code>basiq -c coin.baq</code> le compile en C avec sa partie quantique sous forme de table d’instructions QISA. Voir la <a href="https://docs.qnative.site/runtimes/basiq.html">documentation de BASIQ</a> (en anglais).</p>
+<h2 id="questions">Questions</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>Le programme de la pièce s’exécute avec <code>RUN 1000 TIMES</code> sur le simulateur. Qu’affiche-t-il ?</p>
+<ol><li>1000 x Heads</li><li>Environ 500 x Heads et 500 x Tails</li><li>Heads et Tails en alternance</li></ol>
+<p class="quiz__why">H donne |0⟩ et |1⟩ avec la probabilité ½ chacun, et chaque exécution mesure à nouveau. Les comptages sont proches de 500 chacun mais rarement exactement 500.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>Quelle ligne peut s’exécuter sur IBM Quantum après <code>MEASURE 0 INTO A</code> ?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">Sur une machine, une mesure ne peut qu’activer ou désactiver une porte. Un angle ou un nombre de répétitions calculé à partir d’elle exigerait que le programme s’arrête en cours d’exécution.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-answer="1000" data-type="number" data-tol="0">
+<p>Le programme de téléportation s’exécute sur le simulateur avec <code>RUN 1000 TIMES</code>. Dans combien d’exécutions affiche-t-il « arrived » ?</p>
+<p class="quiz__why">Avec les deux corrections, le qubit de Bob est exactement l’état d’Alice à chaque exécution, donc le défaire avec RY −60° donne toujours 0. Seul le bruit sur du vrai matériel fait échouer des exécutions.</p>
+</div>
