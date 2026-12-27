@@ -147,6 +147,8 @@ svg.circ { display: block; color: var(--fg); }
   .side__title { margin-top: 10px; }
   .content { padding: 24px 20px 40px; }
   .top__links a:not(:nth-child(2)) { display: none; }
+  .top { gap: 14px; padding: 0 16px; }
+  .foot { flex-wrap: wrap; gap: 8px 20px; }
   .bloch, .vqe { grid-template-columns: 1fr; }
   h1 { font-size: 28px; }
   .bar { grid-template-columns: 56px minmax(0, 1fr) 110px; }
