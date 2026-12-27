@@ -37,3 +37,17 @@ cd website && python3 -m http.server 8000     # http://localhost:8000
 Copy the contents of `website/` to the web root of `qnative.site` (any static host: nginx, Apache, GitHub Pages,
 Cloudflare Pages). The contact form needs no server: it opens the visitor's email app with a prepared email to
 `info@quantag-it.com` (`CONTACT_EMAIL` in `assets/js/main.js`).
+
+## Ukrainian version
+
+`website/uk/` holds the Ukrainian pages (`https://qnative.site/uk/`). They are generated from the English pages:
+
+```bash
+python3 i18n/build_uk.py          # rebuild website/uk/ after changing an English page
+python3 i18n/build_uk.py --check  # fails if website/uk/ is out of date
+```
+
+The Ukrainian text is in `i18n/uk.py` as (English, Ukrainian) pairs. When an English sentence changes, the build stops
+and prints the sentence, so you update its pair in `i18n/uk.py`. Every page has an `EN | УКР` switch in the header and
+`hreflang` links; `assets/js/main.js` and `assets/js/consent.js` pick their texts from `<html lang>`.
+Cyrillic subsets of Inter and JetBrains Mono are in `assets/fonts/`.
