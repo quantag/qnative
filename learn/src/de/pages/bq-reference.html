@@ -1,0 +1,614 @@
+title: BASIQ-Referenz
+lead: Jede Anweisung, jeder Operator und jede Funktion von BASIQ, mit Syntax, Wirkung und einem Beispiel zum Ausführen. Für einen ersten Einstieg beginne mit dem Lehrbuch unter <a href="bq-first.html">Dein erstes Programm</a>.
+
+<p>Inhalt: <a href="#a-program">Ein Programm</a> · <a href="#numbers-texts-and-variables">Zahlen, Texte und Variablen</a> · <a href="#expressions">Ausdrücke</a> · <a href="#functions">Funktionen</a> · <a href="#classic-statements">Klassische Anweisungen</a> · <a href="#quantum-statements">Quantenanweisungen</a> · <a href="#run">RUN</a> · <a href="#config">CONFIG</a> · <a href="#rules-of-a-device">Regeln eines Geräts</a> · <a href="#compiling-to-qisa">Kompilieren nach QISA</a> · <a href="#errors">Fehler</a> · <a href="#limits">Grenzen</a></p>
+<p>In den Syntaxzeilen werden großgeschriebene Wörter so geschrieben, wie sie dastehen, <em>kursive</em> Wörter stehen für etwas, das du wählst, und Teile in [eckigen Klammern] dürfen wegfallen.</p>
+<p class="note">Die Programme und Fehlermeldungen bleiben auf Englisch: Die Wörter der Sprache BASIQ sind englisch, und BASIQ meldet Fehler auf Englisch.</p>
+<h2 id="a-program">Ein Programm</h2>
+<p>Ein BASIQ-Programm ist ein Text, gespeichert als eine Datei mit der Endung <code>.baq</code>. Jede Zeile enthält eine oder mehrere Anweisungen.</p>
+<ul>
+<li><strong>Zeilennummern</strong> sind freiwillig. Eine Zeile darf mit einer ganzen Zahl beginnen, die sie für <code>GOTO</code> und in Fehlermeldungen benennt. Nummerierte Zeilen müssen von oben nach unten wachsen, und jede Nummer darf nur einmal vorkommen. Die Zeilen laufen in der Reihenfolge, in der sie geschrieben sind.</li>
+<li><strong>Mehrere Anweisungen in einer Zeile</strong> werden durch einen Doppelpunkt <code>:</code> getrennt.</li>
+<li><strong>Bemerkungen:</strong> <code>REM</code> als Anweisung oder ein Apostroph <code>'</code> beginnt eine Bemerkung, die bis zum Zeilenende reicht.</li>
+<li><strong>Groß- und Kleinschreibung:</strong> Schlüsselwörter und Variablennamen dürfen beliebig geschrieben werden. <code>print</code>, <code>Print</code> und <code>PRINT</code> sind dasselbe.</li>
+<li>Ein Programm endet nach seiner letzten Zeile, bei <code>END</code> oder nach <code>RUN</code> und den Zeilen, die darauf folgen.</li>
+</ul>
+<pre class="baq">10 REM Lines, colons and remarks
+PRINT "no number needed"
+20 PRINT "one" : PRINT "two"      ' two statements on one line
+30 print "any case"</pre>
+<h2 id="numbers-texts-and-variables">Zahlen, Texte und Variablen</h2>
+<p><strong>Zahlen</strong> werden als <code>42</code>, <code>-3.5</code>, <code>.25</code> oder <code>1.5E3</code> (1500) geschrieben, mit Punkt als Dezimaltrennzeichen. BASIQ rechnet mit Gleitkommazahlen doppelter Genauigkeit und gibt bis zu 6 signifikante Stellen aus: <code>2/3</code> erscheint als 0.666667, und sehr große oder kleine Zahlen in der E-Form, etwa 1.234E-06.</p>
+<p><strong>Texte</strong> stehen in doppelten Anführungszeichen, <code>"Hello"</code>, und kommen nur in <code>PRINT</code> und in der Frage von <code>INPUT</code> vor. Ein Text darf kein doppeltes Anführungszeichen enthalten und muss in derselben Zeile enden.</p>
+<p><strong>Variablen</strong> enthalten Zahlen. Ein Name beginnt mit einem Buchstaben, besteht aus Buchstaben und Ziffern und hat höchstens 15 Zeichen: <code>A</code>, <code>M1</code>, <code>SCORE</code>. Eine Variable, die nie gesetzt wurde, ist 0. Auch Namen von Gattern sind als Variablen erlaubt: <code>X = 1</code> setzt eine Variable, <code>X 0</code> ist das Gatter. Schlüsselwörter wie <code>PRINT</code> oder <code>RND</code> können keine Namen sein.</p>
+<h2 id="expressions">Ausdrücke</h2>
+<p>Ein Ausdruck berechnet eine Zahl. Von der stärksten zur schwächsten Bindung:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Operatoren</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>( )</code></td>
+<td>Klammern</td>
+<td><code>(1 + 2) * 3</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Potenz, von rechts nach links</td>
+<td><code>2 ^ 3 ^ 2</code></td>
+<td>512</td>
+</tr>
+<tr>
+<td><code>-</code> (davor)</td>
+<td>negativ</td>
+<td><code>-2 ^ 2</code></td>
+<td>-4</td>
+</tr>
+<tr>
+<td><code>* / MOD</code></td>
+<td>multiplizieren, dividieren, Rest (von links nach rechts)</td>
+<td><code>17 MOD 5</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>+ -</code></td>
+<td>addieren, subtrahieren</td>
+<td><code>5 - -2</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code></td>
+<td>vergleichen: 1 wenn wahr, 0 wenn falsch</td>
+<td><code>3 &gt; 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>NOT</code></td>
+<td>1 für 0, 0 für alles andere</td>
+<td><code>NOT 1 = 2</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td>1, wenn beide nicht 0 sind</td>
+<td><code>1 &lt; 2 AND 3 &lt; 4</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>1, wenn einer von beiden nicht 0 ist</td>
+<td><code>0 OR 7</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><code>a MOD b</code> hat das Vorzeichen von b: <code>-3 MOD 2</code> ist 1, <code>3 MOD -2</code> ist -1. Eine Division durch 0 hält das Programm mit einem Fehler an.</p>
+<pre class="baq">10 PRINT 1 + 2 * 3; " "; (1 + 2) * 3; " "; 2 ^ 10; " "; 17 MOD 5
+20 PRINT 3 &gt; 2; " "; 3 = 2; " "; NOT 0; " "; 1 = 1 AND 2 = 3</pre>
+<h2 id="functions">Funktionen</h2>
+<table class="tbl">
+<thead>
+<tr>
+<th>Funktion</th>
+<th>Wert</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RND</code></td>
+<td>eine Zufallszahl von 0 bis 1 (kleiner als 1)</td>
+<td><code>RND</code> → 0.342275</td>
+</tr>
+<tr>
+<td><code>RND(n)</code></td>
+<td>für n ab 2 eine ganze Zahl von 1 bis n</td>
+<td><code>RND(6)</code> → 4</td>
+</tr>
+<tr>
+<td><code>INT(x)</code></td>
+<td>die größte ganze Zahl, die nicht über x liegt</td>
+<td><code>INT(3.7)</code> → 3, <code>INT(-3.7)</code> → -4</td>
+</tr>
+<tr>
+<td><code>ABS(x)</code></td>
+<td>x ohne Vorzeichen</td>
+<td><code>ABS(-2)</code> → 2</td>
+</tr>
+<tr>
+<td><code>SQR(x)</code></td>
+<td>die Quadratwurzel; x darf nicht negativ sein</td>
+<td><code>SQR(16)</code> → 4</td>
+</tr>
+<tr>
+<td><code>SIN(a)</code>, <code>COS(a)</code></td>
+<td>Sinus und Kosinus eines Winkels in Grad</td>
+<td><code>SIN(30)</code> → 0.5</td>
+</tr>
+<tr>
+<td><code>GCD(a, b)</code></td>
+<td>der größte gemeinsame Teiler zweier ganzer Zahlen</td>
+<td><code>GCD(48, 18)</code> → 6</td>
+</tr>
+<tr>
+<td><code>PI</code></td>
+<td>3.14159...</td>
+<td><code>PI</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>a ^ b MOD m</code> mit ganzen Zahlen wird exakt berechnet, egal wie groß a ^ b wäre: <code>7 ^ 100 MOD 15</code> → 1. Das ist die modulare Potenz, die der Shor-Algorithmus braucht.</p>
+<p>RND verwendet die Zufallszahlen des Simulators, die ein mit <code>basiq --seed n</code> ausgeführtes Programm exakt wiederholt.</p>
+<h2 id="classic-statements">Klassische Anweisungen</h2>
+<h3 id="let">LET</h3>
+<p><code>[LET] <em>Variable</em> = <em>Ausdruck</em></code></p>
+<p>Berechnet den Ausdruck und speichert das Ergebnis in der Variablen. Das Wort LET darf wegfallen.</p>
+<pre class="baq">10 LET A = 5
+20 B = A * 2
+30 B = B + 1
+40 PRINT A; " "; B</pre>
+<h3 id="print">PRINT</h3>
+<p><code>PRINT [<em>Element</em> [; | , <em>Element</em>] ... [; | ,]]</code></p>
+<p>Gibt Texte und Werte von Ausdrücken aus. Zwischen Elementen verbindet <code>;</code> sie direkt, und <code>,</code> springt zur nächsten Spalte (Spalten sind 10 Zeichen breit). Ein <code>;</code> oder <code>,</code> am Ende hält das nächste PRINT in derselben Zeile. PRINT allein beendet die Zeile.</p>
+<pre class="baq">10 PRINT "Sum: "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT "same ";
+40 PRINT "line"
+50 PRINT
+60 PRINT "after an empty line"</pre>
+<h3 id="input">INPUT</h3>
+<p><code>INPUT ["<em>Frage</em>";] <em>Variable</em></code></p>
+<p>Zeigt die Frage mit einem Fragezeichen, wartet auf eine Zahl und speichert sie in der Variablen. Im Browser erscheint unter der Ausgabe ein Feld. In einem Programm mit <code>RUN</code> fragt INPUT nur im ersten Shot, und jeder weitere Shot verwendet dieselbe Antwort. Ein Programm mit INPUT lässt sich nicht kompilieren (<code>basiq -c</code>), weil der kompilierte Schaltkreis jeden Wert im Voraus braucht.</p>
+<pre class="baq">10 INPUT "How many qubits"; N
+20 PRINT "A register of "; N; " qubits has "; 2 ^ N; " basis states"</pre>
+<h3 id="if--then--else">IF ... THEN ... ELSE</h3>
+<p><code>IF <em>Bedingung</em> THEN <em>Anweisungen</em> [ELSE <em>Anweisungen</em>]</code><br><code>IF <em>Bedingung</em> THEN <em>Zeile</em></code></p>
+<p>Ist die Bedingung nicht 0, laufen die Anweisungen nach THEN, sonst die nach ELSE, falls vorhanden. Die Anweisungen werden durch <code>:</code> getrennt und gehören alle zum IF. Alles steht in einer Zeile. <code>THEN 100</code> ist kurz für <code>THEN GOTO 100</code>.</p>
+<pre class="baq">10 N = 7
+20 IF N MOD 2 = 0 THEN PRINT "even" ELSE PRINT "odd" : PRINT "(really odd)"
+30 IF N &gt; 5 AND N &lt; 10 THEN PRINT "between 5 and 10"
+40 IF N = 7 THEN 60
+50 PRINT "skipped"
+60 PRINT "done"</pre>
+<h3 id="for--next">FOR ... NEXT</h3>
+<p><code>FOR <em>Variable</em> = <em>Start</em> TO <em>Ende</em> [STEP <em>Schritt</em>]</code> ... <code>NEXT [<em>Variable</em>]</code></p>
+<p>Führt die Zeilen zwischen FOR und NEXT für jeden Wert der Variablen von Start bis Ende aus, wachsend um Schritt (1, wenn weggelassen; darf negativ sein). Liegt Start schon hinter Ende, laufen die Zeilen überhaupt nicht. Schleifen dürfen 16 tief verschachtelt sein.</p>
+<pre class="baq">10 FOR I = 1 TO 3
+20 FOR J = 10 TO 30 STEP 10
+30 PRINT I * J;
+40 PRINT " ";
+50 NEXT J
+60 PRINT
+70 NEXT I</pre>
+<h3 id="goto">GOTO</h3>
+<p><code>GOTO <em>Zeile</em></code></p>
+<p>Setzt das Programm bei der Zeile mit dieser Nummer fort. Ein GOTO zu einer fehlenden Zeile hält das Programm mit einem Fehler an, sobald es erreicht wird.</p>
+<pre class="baq">10 N = 1
+20 PRINT N;
+30 N = N * 3
+40 IF N &lt; 1000 THEN GOTO 20</pre>
+<h3 id="end">END</h3>
+<p><code>END</code></p>
+<p>Beendet das Programm. Zeilen danach laufen nur, wenn ein GOTO dorthin springt.</p>
+<h3 id="rem-and-">REM und '</h3>
+<p><code>REM <em>beliebiger Text</em></code> · <code><em>Anweisung</em> ' <em>beliebiger Text</em></code></p>
+<p>Eine Bemerkung für Menschen; das Programm ignoriert sie.</p>
+<h2 id="quantum-statements">Quantenanweisungen</h2>
+<p>Qubits werden ab 0 nummeriert. Wo eine Qubit-Nummer oder ein Winkel erwartet wird, darf ein beliebiger Ausdruck stehen, etwa <code>Q + 1</code> oder <code>T / 2</code>. Winkel sind in Grad.</p>
+<p>Die Ein-Qubit-Anweisungen (<code>H</code>, <code>X</code>, <code>Y</code>, <code>Z</code>, <code>S</code>, <code>T</code>, <code>RX</code>, <code>RY</code>, <code>RZ</code>, <code>MEASURE</code>, <code>RESET</code>, <code>PHASE</code>, <code>SEARCH</code>, <code>PERIOD</code>, <code>BV</code>, <code>MIN</code>, <code>COUNT</code>, <code>AMPEST</code>, <code>COLLISION</code>, <code>SIMON</code>) nehmen auch einen Bereich von Qubits, <code><em>erstes</em> TO <em>letztes</em></code>: <code>H 0 TO 2</code> ist <code>H 0 : H 1 : H 2</code>.</p>
+<h3 id="qubits">QUBITS</h3>
+<p><code>QUBITS <em>n</em></code></p>
+<p>Erzeugt ein neues Register aus n Qubits, nummeriert von 0 bis n-1, alle im Zustand 0. Es muss vor dem ersten Gatter stehen. Der Simulator nimmt 1 bis 12 Qubits, ein Gerät bis zu 64. Ein weiteres QUBITS beginnt ein neues Register.</p>
+<h3 id="h">H</h3>
+<p><code>H <em>q</em></code></p>
+<p>Das Hadamard-Gatter: Aus 0 wird eine gleichmäßige Überlagerung von 0 und 1, ebenso aus 1 (mit entgegengesetzter Phase). Zweimal H ist gar nichts.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0</pre>
+<h3 id="x-y-z">X, Y, Z</h3>
+<p><code>X <em>q</em></code> · <code>Y <em>q</em></code> · <code>Z <em>q</em></code></p>
+<p>Halbe Drehungen der Bloch-Kugel um die x-, y- und z-Achse. X vertauscht 0 und 1 (das NOT-Gatter). Z kehrt die Phase von 1 um und lässt die Wahrscheinlichkeiten in Ruhe. Y vertauscht 0 und 1 und ändert zusätzlich die Phase.</p>
+<pre class="baq">10 QUBITS 3
+20 X 0 : Y 1 : H 2 : Z 2
+30 SHOW 0 : SHOW 1 : SHOW 2</pre>
+<h3 id="s-t">S, T</h3>
+<p><code>S <em>q</em></code> · <code>T <em>q</em></code></p>
+<p>Phasengatter: eine Vierteldrehung (90 Grad) und eine Achteldrehung (45 Grad) um die z-Achse. Zweimal S ist Z; zweimal T ist S.</p>
+<h3 id="rx-ry-rz">RX, RY, RZ</h3>
+<p><code>RX <em>q</em>, <em>Winkel</em></code> · <code>RY <em>q</em>, <em>Winkel</em></code> · <code>RZ <em>q</em>, <em>Winkel</em></code></p>
+<p>Drehen Qubit q um die x-, y- oder z-Achse um den Winkel in Grad. Von 0 aus liefern RX und RY um einen Winkel θ die 1 mit Wahrscheinlichkeit sin²(θ/2). RZ ändert nur die Phase.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+<h3 id="cnot-cx">CNOT, CX</h3>
+<p><code>CNOT <em>Kontrolle</em>, <em>Ziel</em></code> · <code>CX <em>Kontrolle</em>, <em>Ziel</em></code></p>
+<p>Kontrolliertes NOT: Klappt das Ziel um, wo die Kontrolle 1 ist. Mit der Kontrolle in Überlagerung verschränkt es die beiden Qubits. Die beiden Qubits müssen verschieden sein.</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 CNOT 0, 1
+40 SHOW</pre>
+<h3 id="cz">CZ</h3>
+<p><code>CZ <em>a</em>, <em>b</em></code></p>
+<p>Kontrolliertes Z: Kehrt die Phase um, wo beide Qubits 1 sind. Es ist symmetrisch in a und b. <code>H b : CZ a, b : H b</code> ist dasselbe wie <code>CNOT a, b</code>.</p>
+<h3 id="swap">SWAP</h3>
+<p><code>SWAP <em>a</em>, <em>b</em></code></p>
+<p>Vertauscht die Zustände zweier verschiedener Qubits.</p>
+<h3 id="measure">MEASURE</h3>
+<p><code>MEASURE <em>q</em> INTO <em>Variable</em></code> · <code>MEASURE <em>erstes</em> TO <em>letztes</em> INTO <em>Variable</em></code></p>
+<p>Misst Qubit q: Die Variable wird 0 oder 1, mit den Wahrscheinlichkeiten des Qubit-Zustands, und das Qubit bleibt im gemessenen Zustand. Eine erneute Messung ohne Gatter dazwischen liefert denselben Wert.</p>
+<p>Mit einem Bereich wird jedes Qubit gemessen, und die Variable bekommt die Zahl, die sie bilden: Qubit <code>erstes</code> ist das niedrigste Bit. Nach <code>X 0 : X 2</code> liefert <code>MEASURE 0 TO 2 INTO N</code> den Wert N = 5 (binär 101).</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO A
+40 MEASURE 0 INTO B
+50 IF A = B THEN PRINT "same" ELSE PRINT "different"
+60 RUN 1000 TIMES</pre>
+<h3 id="reset">RESET</h3>
+<p><code>RESET <em>q</em></code> · <code>RESET <em>erstes</em> TO <em>letztes</em></code></p>
+<p>Setzt Qubit q zurück auf 0, egal in welchem Zustand es war. War q verschränkt, bleiben die anderen Qubits so, als wäre q gemessen worden.</p>
+<h3 id="show">SHOW</h3>
+<p><code>SHOW <em>q</em></code> · <code>SHOW</code></p>
+<p><code>SHOW q</code> zeigt Qubit q auf der Bloch-Kugel: im Browser als Zeichnung, überall als Textzeile mit P(1), der Wahrscheinlichkeit, 1 zu messen, und den Koordinaten x, y, z des Pfeils. Ein Pfeil kürzer als 1 bedeutet, dass das Qubit mit anderen verschränkt ist. <code>SHOW</code> allein zeigt die Wahrscheinlichkeit jedes Basiszustands des Registers als Balken; in einer Beschriftung wie <code>01</code> ist die Ziffer ganz rechts Qubit 0. SHOW stört die Qubits nicht. Echte Quantencomputer können das nicht; auf einem Gerät wird SHOW weggelassen. In einem Programm mit RUN zeichnet SHOW nur im ersten Shot.</p>
+<pre class="baq">10 QUBITS 2
+20 X 0
+30 SHOW
+40 SHOW 0</pre>
+<h3 id="what-a-variable-gets-measurements-answers-and-estimates">Was eine Variable bekommt: Messungen, Antworten und Schätzungen</h3>
+<p>QISA unterscheidet fünf Arten von Ergebnissen (<a href="https://github.com/quantag/qnative/blob/main/docs/qarm_isa.md">die Spezifikation</a>, Abschnitt 3.1, auf Englisch), und BASIQ hält sie auseinander:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Anweisung</th>
+<th>was die Variable bekommt</th>
+<th>Art</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MEASURE ... INTO A</code></td>
+<td>was die Qubits in diesem Shot zeigten</td>
+<td>eine <strong>Messung</strong>: nichts wird geprüft</td>
+</tr>
+<tr>
+<td><code>SEARCH</code>, <code>PERIOD</code>, <code>BV</code>, <code>COLLISION</code>, <code>SIMON</code> <code>... INTO A</code></td>
+<td>eine Zahl, die die Prüfung des Befehls an der Bedingung oder Funktion bestanden hat</td>
+<td>eine <strong>geprüfte</strong> Antwort</td>
+</tr>
+<tr>
+<td>dasselbe, wenn dieser Shot oder diese Versuche keine gefunden haben</td>
+<td>-1</td>
+<td><strong>nicht gefunden</strong>: kein Beweis, dass es keine gibt</td>
+</tr>
+<tr>
+<td><code>MIN ... INTO V</code></td>
+<td>ein von Dürr-Høyer gefundenes X</td>
+<td>als X geprüft; mit hoher Wahrscheinlichkeit das kleinste</td>
+</tr>
+<tr>
+<td><code>COUNT</code>, <code>AMPEST ... INTO C, E</code></td>
+<td>die Schätzung und in E ihre Fehlerschranke</td>
+<td>eine <strong>Schätzung</strong>: mit Wahrscheinlichkeit mindestens 8/π² innerhalb von E</td>
+</tr>
+<tr>
+<td>ein Fehler vor dem Lauf: „no X makes the condition true“</td>
+<td>nichts läuft</td>
+<td><strong>klassisch</strong>: BASIQ hat jedes X auf der CPU geprüft</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Shot ist ein Lauf des Schaltkreises, also gilt die Erfolgswahrscheinlichkeit pro Shot: Die Tabelle von RUN zeigt, wie viele Shots die Antwort fanden und wie viele -1 ausgaben. Auf einem Gerät laufen die Prüfungen nach dem Lauf auf den gemessenen Bits jedes Shots (die Nachrechnung), und eine geprüfte Variable kann im selben Shot kein Gatter steuern. <code>basiq -c</code> kompiliert den Schaltkreis nach QISA und gibt die gemessenen Bits aus: Messungen, keine geprüften Antworten.</p>
+<h3 id="phase">PHASE</h3>
+<p><code>PHASE <em>q</em> WHERE <em>Bedingung</em></code> · <code>PHASE <em>erstes</em> TO <em>letztes</em> WHERE <em>Bedingung</em></code></p>
+<p>Die Qubits von erstes bis letztes halten eine Zahl X (Qubit <code>erstes</code> ist das niedrigste Bit). PHASE kehrt die Phase jedes Zustands um, dessen X die Bedingung wahr macht, und lässt die anderen in Ruhe: das Orakel eines Quantenalgorithmus. In der Bedingung steht X für diese Zahl; dort darf ein beliebiger Ausdruck stehen, etwa <code>X = 5</code>, <code>X MOD 3 = 1</code> oder <code>X * X MOD 15 = 4</code>. Wie Z ändert PHASE für sich allein keine Wahrscheinlichkeit; H-Gatter darum herum machen den Unterschied sichtbar.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 PHASE 0 TO 2 WHERE X = 6
+40 SHOW</pre>
+<p><code>PHASE 0 TO 2 WHERE X = 0</code> zwischen H-Gattern ist Grovers Diffusion. <code>PHASE q WHERE X = 1</code> auf einem Qubit ist Z. Das ist das PHASE-Gatter von QISA; BASIQ wertet die Bedingung für jedes X aus, bevor die Gatter laufen. Auf einem Gerät wird PHASE zu gewöhnlichen Gattern (siehe <a href="#compiling-to-qisa">Kompilieren nach QISA</a>). Es nimmt bis zu 12 Qubits, und die Bedingung darf auf einem Gerät keine gemessene Variable verwenden.</p>
+<h3 id="search">SEARCH</h3>
+<p><code>SEARCH <em>erstes</em> TO <em>letztes</em> WHERE <em>Bedingung</em></code> · <code>SEARCH <em>erstes</em> TO <em>letztes</em> WHERE <em>Bedingung</em> INTO <em>Variable</em></code></p>
+<p>Die Grover-Suche, QSEARCH von QISA: Sie findet eine Zahl X, die die Bedingung wahr macht. Die Qubits von erstes bis letztes halten X (Qubit <code>erstes</code> ist das niedrigste Bit). SEARCH bringt sie in gleichmäßige Überlagerung und führt die Runden der Grover-Suche aus, das Orakel <code>PHASE ... WHERE Bedingung</code> und die Diffusion, so viele, wie die beste Chance ergeben: Es zählt die Zahlen, die die Bedingung wahr machen, und wählt danach die Runden. <code>INTO Variable</code> misst dann die Qubits und prüft die gemessene Zahl an der Bedingung, so wie QSEARCH von QISA seine Antwort prüft: Die Variable bekommt die Zahl, wenn sie die Bedingung wahr macht, und <strong>-1, wenn nicht</strong> (dieser Shot ging daneben). Sie bekommt nie eine ungeprüfte Zahl. Ohne INTO bleiben die Qubits für die folgenden Anweisungen erhalten, und ein späteres <code>MEASURE</code> liefert, was sie zeigen, ungeprüft.</p>
+<pre class="baq">10 QUBITS 3
+20 SEARCH 0 TO 2 WHERE X = 5 INTO N
+30 IF N &lt; 0 THEN PRINT "missed" ELSE PRINT "Found: "; N
+40 RUN 1000 TIMES</pre>
+<p>Etwa 945 von 1000 Shots finden 5, und die übrigen etwa 55 geben „missed“ aus: Mit zwei Runden der Grover-Suche über acht Zahlen findet ein Shot die markierte mit Wahrscheinlichkeit sin²(5θ) = 0,945, sin²θ = 1/8. Machen mehrere Zahlen die Bedingung wahr, kommt jede etwa gleich oft. Macht keine sie wahr, hält SEARCH das Programm mit einem Fehler an, bevor etwas läuft (BASIQ prüft zuerst jedes X, klassisch). Auf einem Gerät wird SEARCH zu gewöhnlichen Gattern, wie PHASE. Es nimmt bis zu 12 Qubits, und die Bedingung darf auf einem Gerät keine gemessene Variable verwenden. <a href="#block-and-call">BLOCK und CALL</a> zeigen dieselbe Suche Schritt für Schritt ausgeschrieben.</p>
+<h3 id="period">PERIOD</h3>
+<p><code>PERIOD <em>erstes</em> TO <em>letztes</em> OF <em>Ausdruck</em> INTO <em>Variable</em></code></p>
+<p>Shors Periodenfindung, QPERIOD von QISA: Sie findet die Periode r einer Funktion von X, das kleinste r mit f(X + r) = f(X). Die Qubits von erstes bis letztes halten X (mindestens 2 davon, N = 2^n Zahlen). PERIOD bringt sie in gleichmäßige Überlagerung, schreibt f(X) in die Phase jedes Zustands (das Orakel) und führt die Quanten-Fouriertransformation aus, die die Periode in Spitzen bei Vielfachen von N / r verwandelt. <code>INTO Variable</code> misst die Qubits und bestimmt r aus der gemessenen Zahl mit Kettenbrüchen, geprüft an der Funktion; geht ein Shot daneben (er maß 0 oder eine Zahl, die keine Periode ergibt, die die Prüfung besteht), bekommt die Variable -1.</p>
+<pre class="baq">10 QUBITS 8
+20 PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R
+30 IF R &gt; 0 THEN H = 7 ^ (R / 2) MOD 15
+40 IF R &lt; 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
+50 RUN 1000 TIMES</pre>
+<p>Etwa 890 von 1000 Shots finden die Periode 4 und mit ihr die Faktoren von 15: 7² MOD 15 = 4, GCD(3, 15) = 3 und GCD(5, 15) = 5. Das ist der Shor-Algorithmus. Hat die Funktion keine Periode unter N, sagt PERIOD das. Auf einem Gerät wird PERIOD zu gewöhnlichen Gattern: H, das Orakel, wie PHASE es schreibt (CX und RZ), und die Fouriertransformation (RZ und CX); die Variable wird nach dem Lauf aus den gemessenen Bits bestimmt. Es nimmt bis zu 12 Qubits, und die Funktion darf auf einem Gerät keine gemessene Variable verwenden.</p>
+<h3 id="bv">BV</h3>
+<p><code>BV <em>erstes</em> TO <em>letztes</em> WHERE <em>Bedingung</em> INTO <em>Variable</em></code></p>
+<p>Bernstein-Vazirani, QBV von QISA: Die Bedingung ist die Parität einiger Bits von X (plus vielleicht eine Konstante), und BV findet mit einer Abfrage, welche Bits es sind, die verborgene Bitfolge s. Es ist H auf den Qubits, das Orakel <code>PHASE ... WHERE Bedingung</code>, wieder H und die Messung in die Variable, geprüft: Jeder Shot des Simulators liefert s. Auf einem Gerät liefert ein Shot, dessen gemessene Bitfolge nicht s ist (Rauschen), -1.</p>
+<pre class="baq">10 QUBITS 4
+20 BV 0 TO 3 WHERE ((X MOD 2) + INT(X / 4) MOD 2) MOD 2 = 1 INTO S
+30 PRINT "s = "; S
+40 RUN 100 TIMES</pre>
+<p>Die Bedingung ist Bit 0 von X plus Bit 2 von X, modulo 2, also geben alle 100 Shots s = 5 aus (binär 0101). Ein klassisches Programm braucht vier Fragen, eine für jedes Bit. Eine Bedingung, die keine solche Parität ist, wird abgelehnt. Auf einem Gerät wird BV zu gewöhnlichen Gattern, wie PHASE; bis zu 12 Qubits.</p>
+<h3 id="min-count-ampest-collision-simon">MIN, COUNT, AMPEST, COLLISION, SIMON</h3>
+<p><code>MIN <em>erstes</em> TO <em>letztes</em> OF <em>f</em> INTO <em>V</em></code> · <code>COUNT <em>erstes</em> TO <em>letztes</em> WHERE <em>Bedingung</em> INTO <em>C</em> [, <em>E</em>]</code> · <code>AMPEST <em>erstes</em> TO <em>letztes</em> OF <em>g</em> INTO <em>M</em> [, <em>E</em>]</code> · <code>COLLISION <em>erstes</em> TO <em>letztes</em> OF <em>f</em> INTO <em>X</em>, <em>Y</em></code> · <code>SIMON <em>erstes</em> TO <em>letztes</em> OF <em>f</em> INTO <em>S</em></code></p>
+<p>Die übrigen Algorithmusbefehle von QISA, je eine Anweisung. Sie laufen <strong>nur auf dem Simulator</strong>: Jeder braucht mehrere Läufe mit klassischen Schritten dazwischen oder ein Register aus Genauigkeitsqubits, was ein Schaltkreis pro RUN auf einem Gerät nicht fassen kann.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Anweisung</th>
+<th>QISA</th>
+<th>was die Variable bekommt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MIN 0 TO 4 OF (X - 11) ^ 2 INTO V</code></td>
+<td>QMIN</td>
+<td>ein X, dessen f(X) keine weitere Suche unterbieten konnte, hier 11: Dürr-Høyer, immer wieder Grover-Suche nach einem kleineren Wert; mit hoher Wahrscheinlichkeit das kleinste, nicht geprüft</td>
+</tr>
+<tr>
+<td><code>COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C [, E]</code></td>
+<td>QCOUNT</td>
+<td>eine Schätzung, wie viele X die Bedingung wahr machen, hier etwa 22: Quantenzählen; E bekommt die Fehlerschranke, die mit Wahrscheinlichkeit mindestens 8/π² gilt</td>
+</tr>
+<tr>
+<td><code>AMPEST 0 TO 5 OF X MOD 10 INTO M [, E]</code></td>
+<td>QAMPEST</td>
+<td>eine Schätzung des Mittelwerts von g(X), hier etwa 4.3125: Amplitudenschätzung; g ganzzahlig und nicht negativ; E wie bei COUNT</td>
+</tr>
+<tr>
+<td><code>COLLISION 0 TO 4 OF X * X MOD 17 INTO P, Q</code></td>
+<td>QCOLLISION</td>
+<td>P &lt; Q mit f(P) = f(Q), geprüft: Brassard-Høyer-Tapp; -1 und -1, wenn 20 Versuche keine fanden</td>
+</tr>
+<tr>
+<td><code>SIMON 0 TO 3 OF X MOD 8 INTO S</code></td>
+<td>QSIMON</td>
+<td>das S mit f(X) = f(X XOR S) für jedes X, hier 8, geprüft: Simons Algorithmus; -1, wenn die Abfragen mehr als einen Kandidaten übrig ließen</td>
+</tr>
+</tbody>
+</table>
+<pre class="baq">10 QUBITS 6
+20 MIN 0 TO 4 OF (X - 11) ^ 2 + 4 INTO V
+30 COUNT 0 TO 5 WHERE X MOD 3 = 0 INTO C
+40 SIMON 0 TO 3 OF X MOD 8 INTO S
+50 PRINT V; " "; C; " "; S</pre>
+<p>MIN, COLLISION und SIMON führen Grover-Suche oder Simons Abfragen auf den Qubits des Programms aus, messen sie und setzen sie zurück auf 0. COUNT und AMPEST simulieren die Phasenschätzung ihres Genauigkeitsregisters (n + 3 Qubits) getrennt und lassen die Qubits, wie sie waren. Hat COLLISION oder SIMON nichts zu finden, sagt es das.</p>
+<h3 id="block-and-call">BLOCK und CALL</h3>
+<p><code>BLOCK <em>NAME</em></code> ... <code>END BLOCK</code> · <code>CALL <em>NAME</em></code> · <code>CALL <em>NAME</em> <em>n</em> TIMES</code></p>
+<p>Ein Block gibt einer Gruppe von Zeilen einen Namen. Die Zeilen zwischen BLOCK und END BLOCK laufen nicht dort, wo sie stehen; <code>CALL NAME</code> führt sie aus und macht nach dem CALL weiter, und <code>CALL NAME n TIMES</code> führt sie n-mal aus (0 bis 10000). BLOCK NAME und END BLOCK stehen allein in ihren Zeilen, und ein Block kann nicht in einem anderen stehen. Ein Block darf andere Blöcke mit CALL aufrufen. Blöcke dürfen beliebige Anweisungen enthalten, sind aber für Gatter gedacht: einen Schritt eines Algorithmus, der sich wiederholt.</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5                         ' the oracle marks 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' the diffusion
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N
+90 PRINT "Found: "; N
+100 RUN 1000 TIMES</pre>
+<p>Auf einem Gerät schreibt ein CALL die Gatter des Blocks so oft in den Schaltkreis, wie er läuft. CALL kann nicht innerhalb eines IF auf einer Messung stehen.</p>
+<h2 id="run">RUN</h2>
+<p><code>RUN [<em>n</em> [TIMES]] [ON IBM | ON SIM | ON "<em>Gerät</em>"]</code></p>
+<p>Führt alle Zeilen vor RUN n-mal aus, jedes Mal (jeder <strong>Shot</strong>) von vorn mit einem neuen Register und jeder Variablen auf 0. Danach gibt es eine Tabelle aus: wie oft jede verschiedene Ausgabe eines Shots kam, die häufigste zuerst. Ein Shot, der mehrere Zeilen ausgab, erscheint als ein Eintrag mit den Zeilen, verbunden durch " / "; ein Shot, der nichts ausgab, erscheint als „(nothing printed)“. Nach der Tabelle laufen die Zeilen nach RUN einmal, mit den Variablen so, wie der letzte Shot sie hinterließ.</p>
+<ul>
+<li>RUN steht allein in seiner Zeile und darf einmal in einem Programm vorkommen.</li>
+<li>Ohne n macht RUN 1000 Shots oder so viele, wie <code>CONFIG SHOTS=n</code> sagt.</li>
+<li><code>ON IBM</code> schickt dieses RUN an IBM Quantum, <code>ON "ibm_marrakesh"</code> an dieses Gerät; <code>ON SIM</code> lässt es auf dem Simulator.</li>
+<li>INPUT fragt nur im ersten Shot; SHOW zeichnet nur im ersten Shot.</li>
+</ul>
+<p>Ohne RUN läuft ein Programm einmal, wie jedes BASIC-Programm.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 MEASURE 0 INTO C
+40 PRINT "C = "; C
+50 IF C = 1 THEN PRINT "one"
+60 RUN 100 TIMES
+70 PRINT "finished"</pre>
+<h2 id="config">CONFIG</h2>
+<p><code>CONFIG [(]<em>Name</em>=<em>Wert</em>, ...[)]</code></p>
+<p>Einstellungen für RUN, meist in der ersten Zeile. Werte sind Namen, Zahlen oder Texte in Anführungszeichen.</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QPU</code></td>
+<td><code>IBM</code> für IBM Quantum, <code>SIM</code> oder <code>SIMULATOR</code> für den Simulator (die Voreinstellung)</td>
+</tr>
+<tr>
+<td><code>KEY</code></td>
+<td>dein API-Schlüssel für IBM Cloud</td>
+</tr>
+<tr>
+<td><code>CRN</code></td>
+<td>die CRN deiner IBM-Quantum-Instanz; sie nennt auch die Region</td>
+</tr>
+<tr>
+<td><code>DEVICE</code></td>
+<td>das Gerät, etwa <code>"ibm_marrakesh"</code>; <code>"ibm_fez"</code>, wenn weggelassen</td>
+</tr>
+<tr>
+<td><code>SHOTS</code></td>
+<td>Shots für ein RUN ohne Zahl</td>
+</tr>
+</tbody>
+</table>
+<pre><code>10 CONFIG (QPU=IBM, KEY="...", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::", SHOTS=4000)</code></pre>
+<p>Der Schlüssel geht nur an IBM. Siehe <a href="bq-ibm.html">Auf einem echten Quantencomputer</a>.</p>
+<h2 id="rules-of-a-device">Regeln eines Geräts</h2>
+<p>Auf IBM Quantum werden die Zeilen vor RUN zu einem dynamischen Schaltkreis: Die Gatter, die Messungen mittendrin und die durch IF auf einer Messung gewählten Gatter laufen auf dem Chip, und was das Programm ausgibt, wird danach für jeden Shot aus den gemessenen Bits berechnet. Damit das möglich ist, prüft BASIQ drei Regeln, bevor etwas gesendet wird, und nennt die Zeile, die eine verletzt:</p>
+<ol>
+<li><strong>Ein Gatter hängt von Messungen nur über IF ab:</strong> <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code> oder <code>IF A = 1 AND B = 0 THEN ...</code> auf nacheinander gemessenen Variablen. Der THEN-Teil enthält dann nur Gatter; ELSE mit Gattern ist bei einer Bedingung auf einer Variablen erlaubt.</li>
+<li><strong>Ein IF auf Messungen wählt Gatter oder gibt aus, nicht beides, und springt nicht.</strong> PRINT und Rechnungen mit gemessenen Werten sind frei.</li>
+<li><strong>Qubit-Nummern, Winkel, FOR, GOTO, CALL sowie die Bedingung von PHASE und SEARCH und die Funktion von PERIOD hängen nicht von Messungen ab,</strong> und MEASURE steht nicht innerhalb eines IF auf einer Messung.</li>
+</ol>
+<p>Vor RUN muss etwas gemessen werden. Alles andere von BASIC funktioniert auf einem Gerät wie auf dem Simulator, auch INPUT und FOR-Schleifen aus Gattern. Programme, die eine Regel verletzen, laufen weiterhin auf dem Simulator.</p>
+<h2 id="compiling-to-qisa">Kompilieren nach QISA</h2>
+<p>Der Knopf <strong>Compile to QISA</strong> des <a href="basiq/">Editors</a> und <code>basiq -c prog.baq -o prog.c</code> auf einem Computer übersetzen die Zeilen vor RUN in einen dynamischen QISA-Schaltkreis (QDCIRC), den Befehlssatz von QNative. Jede Anweisung wird zu Befehlen:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>BASIQ</th>
+<th>QISA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X Y Z H S T</code></td>
+<td>QARM_G_X, QARM_G_Y, QARM_G_Z, QARM_G_H, QARM_G_S, QARM_G_T (Arten 1 bis 7)</td>
+</tr>
+<tr>
+<td><code>RX RY RZ</code></td>
+<td>QARM_G_RX, QARM_G_RY, QARM_G_RZ, der Winkel im Bogenmaß</td>
+</tr>
+<tr>
+<td><code>CNOT</code>/<code>CX</code>, <code>CZ</code>, <code>SWAP</code></td>
+<td>QARM_G_CX, QARM_G_CZ, QARM_G_SWAP</td>
+</tr>
+<tr>
+<td><code>MEASURE q INTO A</code></td>
+<td>QARM_G_MEASURE in das nächste klassische Bit, benannt A</td>
+</tr>
+<tr>
+<td><code>MEASURE 0 TO 2 INTO N</code></td>
+<td>drei QARM_G_MEASURE in Bits namens N.0, N.1, N.2</td>
+</tr>
+<tr>
+<td><code>H 0 TO 2</code></td>
+<td>ein Gatter pro Qubit</td>
+</tr>
+<tr>
+<td><code>SEARCH 0 TO 2 WHERE X = 5</code></td>
+<td>H auf den Qubits, dann für jede Runde das Orakel und die Diffusion, wie PHASE sie schreibt</td>
+</tr>
+<tr>
+<td><code>PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R</code></td>
+<td>H auf den Qubits, die Phase e^(2πi f(X) g) als CX und RZ (g der Goldene Schnitt), die Fouriertransformation mit jeder kontrollierten Phase als RZ, CX, RZ, CX, RZ, und QARM_G_MEASURE in die Bits R.0 bis R.7</td>
+</tr>
+<tr>
+<td><code>BV 0 TO 3 WHERE ... INTO S</code></td>
+<td>H auf den Qubits, das Orakel, wie PHASE es schreibt, H und QARM_G_MEASURE in die Bits S.0 bis S.3</td>
+</tr>
+<tr>
+<td><code>PHASE 0 TO 2 WHERE X = 5</code></td>
+<td>die Phase als QARM_G_CX und QARM_G_RZ: ein RZ auf der Parität jeder Gruppe der Qubits, mit CX davor und danach (die exakte Walsh-Zerlegung der Phase, bis auf eine globale Phase)</td>
+</tr>
+<tr>
+<td><code>CALL NAME n TIMES</code></td>
+<td>die Gatter des Blocks, n-mal</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>QARM_G_RESET</td>
+</tr>
+<tr>
+<td><code>IF A = 1 THEN X 2</code></td>
+<td>QARM_G_X mit der Bedingung QARM_IF(Bit von A, 1, 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Schleifen und Blöcke werden ausgerollt und Ausdrücke berechnet, sodass der Schaltkreis nur Zahlen enthält. Das kompilierte C-Programm führt den Schaltkreis aus und zählt, was die gemessenen Variablen lesen. Programme mit INPUT lassen sich nicht kompilieren.</p>
+<h2 id="errors">Fehler</h2>
+<p>Ein Fehler hält das Programm an und nennt seine Zeile: die Zeilennummer, wenn die Zeile eine hat, sonst ihre Position in der Datei. BASIQ meldet Fehler auf Englisch. Die häufigsten:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Meldung</th>
+<th>Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unknown statement: PRNT</td>
+<td>eine falsch geschriebene Anweisung</td>
+</tr>
+<tr>
+<td>a text in quotes has no closing "</td>
+<td>ein fehlendes Anführungszeichen</td>
+</tr>
+<tr>
+<td>PRINT: put ; or , between the parts</td>
+<td>zwei Elemente in PRINT ohne Trennzeichen</td>
+</tr>
+<tr>
+<td>there is no line 99</td>
+<td>GOTO zu einer fehlenden Zeile</td>
+</tr>
+<tr>
+<td>this line number is used twice</td>
+<td>zwei Zeilen mit derselben Nummer</td>
+</tr>
+<tr>
+<td>line numbers must grow from top to bottom</td>
+<td>eine kleinere Nummer unter einer größeren</td>
+</tr>
+<tr>
+<td>NEXT without FOR</td>
+<td>ein NEXT ohne offenes FOR</td>
+</tr>
+<tr>
+<td>division by zero</td>
+<td>Division durch 0</td>
+</tr>
+<tr>
+<td>SQR of a negative number</td>
+<td>SQR(x) mit x unter 0</td>
+</tr>
+<tr>
+<td>a name is longer than 15 letters</td>
+<td>ein langer Variablenname</td>
+</tr>
+<tr>
+<td>QUBITS n is needed before the first gate</td>
+<td>ein Gatter vor QUBITS</td>
+</tr>
+<tr>
+<td>qubits are numbered 0 to 1</td>
+<td>eine Qubit-Nummer außerhalb des Registers</td>
+</tr>
+<tr>
+<td>the simulator takes 1 to 12 qubits</td>
+<td>QUBITS mit zu vielen Qubits</td>
+</tr>
+<tr>
+<td>CNOT needs two different qubits</td>
+<td>zweimal dasselbe Qubit in einem Zwei-Qubit-Gatter</td>
+</tr>
+<tr>
+<td>only one RUN in a program</td>
+<td>ein zweites RUN</td>
+</tr>
+<tr>
+<td>CONFIG: QPU is IBM or SIM</td>
+<td>eine unbekannte QPU</td>
+</tr>
+<tr>
+<td>on a device, ...</td>
+<td>eine Regel eines Geräts ist verletzt, siehe <a href="#rules-of-a-device">oben</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="limits">Grenzen</h2>
+<ul>
+<li>Bis zu 1000 Zeilen und 32 KB Text.</li>
+<li>Bis zu 128 Variablen, 16 verschachtelte FOR-Schleifen und 32 INPUTs in einem Programm mit RUN.</li>
+<li>Bis zu 16 Blöcke, 16 ineinander geschachtelte CALLs; PHASE, SEARCH, PERIOD, BV, MIN, COUNT, AMPEST, COLLISION und SIMON auf bis zu 12 Qubits.</li>
+<li>Der Simulator nimmt bis zu 12 Qubits; ein Gerät bis zu 64 Qubits, 64 Messungen und 2048 Gatter.</li>
+<li>RUN zählt bis zu 64 verschiedene Ausgaben.</li>
+<li>Variablen sind Zahlen; es gibt keine Textvariablen, keine Arrays (DIM) und kein GOSUB; BLOCK und CALL ersetzen Unterprogramme.</li>
+</ul>
