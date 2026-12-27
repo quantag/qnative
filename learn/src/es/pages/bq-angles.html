@@ -1,0 +1,100 @@
+title: Ángulos y fases
+lead: H coloca un cúbit a medio camino entre 0 y 1. Las rotaciones lo colocan en cualquier lugar de la esfera de Bloch: más cerca de 0, más cerca de 1, o alrededor del ecuador, donde la diferencia solo se ve a través de la interferencia.
+
+<h2 id="ry-turning-the-arrow">RY: girar la flecha</h2>
+<p><code>RY 0, 60</code> gira la flecha del cúbit 0 60 grados, del polo norte hacia el polo sur. Cuanto más gira, más probable es que una medición dé 1:</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 60
+30 SHOW 0
+40 MEASURE 0 INTO C
+50 PRINT C
+60 RUN 1000 TIMES</pre>
+<p>Alrededor de una cuarta parte de los disparos dan 1. La regla: tras una rotación de un ángulo θ, la probabilidad de 1 es sen²(θ/2). Para 60 grados, eso da sen²(30°) = 0,25. Algunos valores que conviene recordar:</p>
+<table class="tbl">
+<thead>
+<tr>
+<th>Ángulo</th>
+<th>0</th>
+<th>60</th>
+<th>90</th>
+<th>120</th>
+<th>180</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(1)</td>
+<td>0</td>
+<td>0,25</td>
+<td>0,5</td>
+<td>0,75</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>RY 0, 180 equivale a X: la flecha queda boca abajo. En BASIQ, los ángulos siempre van en grados y pueden ser negativos: <code>RY 0, -60</code> gira hacia atrás.</p>
+<h2 id="a-loop-over-angles">Un bucle sobre los ángulos</h2>
+<p>Un bucle puede probar muchos ángulos. <code>SIN</code> calcula el valor esperado, y así el programa compara la mecánica cuántica con la fórmula:</p>
+<pre class="baq">10 QUBITS 1
+20 FOR T = 0 TO 180 STEP 30
+40 ONES = 0
+50 FOR I = 1 TO 200
+60 RESET 0 : RY 0, T
+70 MEASURE 0 INTO C
+80 ONES = ONES + C
+90 NEXT I
+100 PRINT T; " degrees: "; ONES / 200; ", expected "; SIN(T / 2) ^ 2
+110 NEXT T</pre>
+<p><code>RESET 0</code> devuelve el cúbit 0 al estado 0, de modo que cada vuelta del bucle interior prepara un cúbit nuevo. La fracción medida se acerca a la fórmula, nunca exactamente, porque 200 disparos son solo una muestra.</p>
+<h2 id="rx-another-axis">RX: otro eje</h2>
+<p><code>RX</code> gira la flecha alrededor de otro eje, el eje x. Las probabilidades son las mismas que con RY, pero la flecha acaba en otro lado de la esfera:</p>
+<pre class="baq">10 QUBITS 2
+20 RY 0, 90
+30 RX 1, 90
+40 SHOW 0
+50 SHOW 1</pre>
+<p>Los dos cúbits tienen P(1) = 0,5, y sin embargo sus flechas apuntan en direcciones distintas. Esta diferencia se llama <strong>fase</strong>.</p>
+<h2 id="phase-gates-z-s-t-and-rz">Las puertas de fase: Z, S, T y RZ</h2>
+<p><code>RZ q, ángulo</code> gira la flecha alrededor del eje vertical, como una peonza. No mueve la flecha hacia arriba ni hacia abajo, así que nunca cambia las probabilidades de 0 y 1. <code>Z</code> es RZ de 180 grados, <code>S</code> de 90 y <code>T</code> de 45.</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 SHOW 0
+40 S 0
+50 SHOW 0
+60 S 0
+70 SHOW 0</pre>
+<p>La flecha da la vuelta al ecuador en pasos de 90 grados. Una medición daría cada vez 0 o 1 con probabilidad un medio.</p>
+<h2 id="making-the-phase-visible">Hacer visible la fase</h2>
+<p>Si una fase nunca cambia lo que muestra una medición, ¿por qué preocuparse por ella? Porque H convierte la fase en probabilidad. H, luego una puerta de fase, luego H otra vez:</p>
+<pre class="baq">10 QUBITS 1
+20 H 0
+30 Z 0
+40 H 0
+50 MEASURE 0 INTO C
+60 PRINT C
+70 RUN 1000 TIMES</pre>
+<p>Sin la línea 30, cada disparo da 0, como vio en el capítulo anterior. Con <code>Z</code>, cada disparo da 1. Sustituya Z por S: ahora es mitad y mitad. La fase cambia la forma en que interfieren los dos caminos. Los algoritmos cuánticos funcionan orientando las fases para que las respuestas incorrectas se anulen y las correctas se sumen.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Encuentre un ángulo para RY tal que un cúbit dé 1 en alrededor del 90 % de los disparos. Después compruebe su estimación con RUN 1000 TIMES.</p>
+<details class="answer"><summary>Una solución</summary>
+<p>sen²(θ/2) = 0,9 da θ/2 ≈ 71,6 grados, así que θ ≈ 143 grados.</p>
+<pre class="baq">10 QUBITS 1
+20 RY 0, 143
+30 MEASURE 0 INTO C
+40 PRINT C
+50 RUN 1000 TIMES</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq7-1" data-answer="0.75" data-type="number" data-tol="0.001">
+<p>¿Cuál es la probabilidad de medir 1 después de <code>RY 0, 120</code> sobre un cúbit nuevo?</p>
+<p class="quiz__why">sen²(60°) = (√3/2)² = 0,75.</p>
+</div>
+<div class="quiz" data-id="bq7-2" data-answer="2">
+<p>¿Qué puerta nunca cambia las probabilidades de 0 y 1 cuando el cúbit se mide justo después?</p>
+<ol><li>X</li><li>H</li><li>T</li></ol>
+<p class="quiz__why">T es una puerta de fase: gira la flecha alrededor del eje vertical y deja su altura, y por tanto las probabilidades, sin cambios.</p>
+</div>
+<div class="quiz" data-id="bq7-3" data-answer="1000" data-type="number" data-tol="0">
+<p>El programa «Hacer visible la fase», con Z en la línea 30, se ejecuta 1000 veces. ¿Cuántos disparos dan 1?</p>
+<p class="quiz__why">H Z H equivale a X: cada disparo da 1.</p>
+</div>

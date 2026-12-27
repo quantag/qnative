@@ -1,0 +1,40 @@
+title: Números aleatorios
+lead: El circuito cuántico útil más sencillo tiene una puerta. Un cúbit en superposición a partes iguales, una vez medido, es una moneda que nadie podría haber predicho, por las leyes de la física y no por falta de conocimiento.
+
+<h2>El circuito</h2>
+<p>Aplique H a n cúbits y mida. Cada uno de los 2<sup>n</sup> resultados tiene la misma probabilidad, y cada bit medido es independiente de los demás.</p>
+<div class="qsim" data-circuit="h 0-2" data-title="Ejecutar aquí: tres bits aleatorios, ocho resultados equiprobables"></div>
+<p><code>h 0-2</code> es la forma corta de H en los cúbits 0, 1 y 2.</p>
+
+<h2>Por qué es distinto de los números aleatorios de un ordenador</h2>
+<p>Los números aleatorios de un programa corriente son <b>pseudoaleatorios</b>: producidos por una fórmula a partir de un valor inicial, la semilla. Quien conoce la semilla conoce todos los números. Eso está bien para simulaciones y es peligroso para claves criptográficas.</p>
+<p>Una fuente física clásica, como el ruido electrónico, es impredecible en la práctica. El resultado de medir |+⟩ es impredecible en principio: según la mecánica cuántica no hay nada, en ninguna parte, que lo determine de antemano (<a href="superposition.html">lección 2.2</a>). Los generadores comerciales de números aleatorios cuánticos lo aprovechan, normalmente con fotones.</p>
+<p>La caja de arriba es un ejemplo honesto de la diferencia. Se ejecuta en su navegador, así que sus «mediciones» son números pseudoaleatorios. Solo la ejecución en un dispositivo es lo auténtico.</p>
+
+<h2>Lo que añade un dispositivo real</h2>
+<ul>
+  <li><b>Sesgo.</b> Los errores de lectura y la relajación hacen el 0 algo más probable que el 1. Los bits en bruto no son perfectamente justos.</li>
+  <li><b>Extracción.</b> Los bits sesgados se convierten en menos bits, pero justos. El método más antiguo es el de von Neumann: tomar los bits por pares, dar 0 para el par 01, 1 para 10, y descartar 00 y 11.</li>
+  <li><b>Confianza.</b> ¿Cómo saber que los bits vienen de un proceso cuántico y no de una grabación? La aleatoriedad certificada responde con pruebas que solo pueden superar cúbits entrelazados, a partir de los experimentos de Bell y <a href="ghz.html">GHZ</a>.</li>
+</ul>
+
+<h2>Otras distribuciones</h2>
+<p>Una rotación en lugar de H da una moneda sesgada con el sesgo que se quiera: después de <code>ry</code> de ángulo θ, la probabilidad de 1 es sen²(θ/2).</p>
+<div class="qsim" data-circuit="ry 0 pi/3" data-title="Ejecutar aquí: una moneda que da 1 una cuarta parte de las veces"></div>
+<p>Los circuitos que entrelazan los cúbits producen distribuciones sobre muchos bits de las que es difícil muestrear clásicamente. Esa observación está detrás de los experimentos de «supremacía cuántica», y es la idea del muestreo como tarea de cálculo.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>La función <a href="https://docs.qnative.site/functions/qrand.html">QRAND</a> (en inglés) devuelve números aleatorios entre 0 y 1. En el backend predeterminado son pseudoaleatorios. Con el backend <code>ibm</code> los bits son mediciones de cúbits:</p>
+<pre><code>=QRAND()               one number
+=QRAND(5, 3)           5 rows and 3 columns of numbers
+=QRAND(1, 1, "ibm")    one number from measured qubits</code></pre></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántos cúbits dan un número uniformemente aleatorio de 0 a 255?
+    <details class="answer"><summary>Respuesta</summary>Ocho: 2⁸ = 256 resultados.</details></li>
+  <li>Un dispositivo da 1 con probabilidad 0,48. ¿Qué probabilidad hay de que el método de von Neumann saque un bit de un par, y es justo ese bit?
+    <details class="answer"><summary>Respuesta</summary>Los pares 01 y 10 tienen cada uno probabilidad 0,52 · 0,48 ≈ 0,25, así que sale un bit de cerca de la mitad de los pares. Es exactamente justo, porque los dos pares son igual de probables.</details></li>
+  <li>¿Por qué el resultado de <code>h 0</code> en un simulador no es verdaderamente aleatorio?
+    <details class="answer"><summary>Respuesta</summary>El simulador calcula las probabilidades exactamente y luego sortea el resultado con el generador pseudoaleatorio del ordenador.</details></li>
+</ol>

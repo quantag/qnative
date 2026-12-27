@@ -1,0 +1,38 @@
+title: La evolución y el hamiltoniano
+lead: Entre mediciones, un estado cuántico cambia de forma continua, y el cambio lo fija la energía del sistema. Es la ecuación de Schrödinger, y cada puerta es un trocito de ella.
+
+<h2>La regla</h2>
+<p>La energía de un sistema es un observable, una <a href="eigenvalues.html">matriz hermítica</a> llamada hamiltoniano H. Decide cómo se mueve el estado en el tiempo:</p>
+<div class="eq">iħ d/dt |ψ(t)⟩ = H |ψ(t)⟩</div>
+<p>Aquí ħ es la constante de Planck dividida entre 2π. Si H no cambia con el tiempo, la solución es una sola matriz aplicada al estado inicial:</p>
+<div class="eq">|ψ(t)⟩ = U(t) |ψ(0)⟩,   U(t) = e<sup>−iHt/ħ</sup></div>
+<p>Como H es hermítica, U es <b>unitaria</b>. Así que la evolución conserva la longitud del estado, se puede ejecutar hacia atrás y nunca destruye información. El único paso de la mecánica cuántica que es aleatorio y no se puede deshacer es la medición.</p>
+
+<h2>Qué hace un estado propio de la energía</h2>
+<p>Si |E⟩ es un vector propio de H con la energía E, la exponencial solo lo multiplica por un número:</p>
+<div class="eq">U(t)|E⟩ = e<sup>−iEt/ħ</sup> |E⟩</div>
+<p>Una fase delante del estado entero no cambia nada, así que un estado de energía definida no se mueve. Es un <b>estado estacionario</b>. Todo lo que ocurre en el mundo cuántico ocurre en superposiciones de energías distintas, donde las fases giran a velocidades distintas.</p>
+
+<h2>Ejemplo: un espín en un campo magnético</h2>
+<p>Un espín en un campo según z tiene el hamiltoniano <span class="math">H = (ħω/2) Z</span>: las energías de |0⟩ y |1⟩ difieren en ħω. Entonces</p>
+<div class="eq">U(t) = e<sup>−iωtZ/2</sup> = [[e^−iωt/2 0; 0 e^iωt/2]]</div>
+<p>Es exactamente la puerta <code>rz</code> con el ángulo θ = ωt. En la <a href="bloch-sphere.html">esfera de Bloch</a>, la flecha gira alrededor del eje z con la frecuencia ω. Los físicos lo llaman precesión.</p>
+<p>Empiece en |+⟩, déjelo girar un ángulo θ y pregunte «¿+ o −?» aplicando H antes de la medición. La probabilidad de «−», leído como 1, es sen²(θ/2). Cambie el ángulo y ejecútelo:</p>
+<div class="qsim" data-circuit="h 0; rz 0 1.0; h 0" data-title="Ejecutar aquí: un espín en precesión durante el ángulo 1.0"></div>
+<p>Con θ = 1,0 el valor exacto es sen²(0,5) = 23,0 %. Con θ = π el estado ha girado hasta |−⟩ y la respuesta es siempre 1.</p>
+
+<h2>Las puertas son evolución controlada</h2>
+<p>Un ordenador cuántico no tiene puertas como un chip tiene transistores. Tiene cúbits con un hamiltoniano que la electrónica de control puede conmutar: un pulso de microondas, un pulso láser, un cambio de un flujo magnético. Activar un término durante el tiempo justo produce la unitaria deseada. Un pulso que gira la flecha π alrededor de x es la puerta X. Una puerta de dos cúbits es un acoplamiento entre dos cúbits activo durante un tiempo fijo.</p>
+
+<h2>Simular la naturaleza</h2>
+<p>La idea original de un ordenador cuántico, de Richard Feynman en 1981, recorre esto al revés. Para predecir una molécula o un imán hace falta <span class="math">e<sup>−iHt</sup></span> para su hamiltoniano, y en un ordenador clásico esa matriz tiene 2<sup>n</sup> filas. Un ordenador cuántico puede aplicarla directamente, como una secuencia de puertas. En QNative es la función <a href="https://docs.qnative.site/functions/qevolve.html">QEVOLVE</a> (en inglés).</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Un cúbit con <span class="math">H = (ħω/2) Z</span> empieza en |0⟩. ¿Cuál es la probabilidad de leer 1 tras el tiempo t?
+    <details class="answer"><summary>Respuesta</summary>Cero en todo momento. |0⟩ es un estado propio de H y solo adquiere una fase.</details></li>
+  <li>El mismo cúbit empieza en |+⟩. ¿Tras cuánto tiempo está por primera vez en |−⟩?
+    <details class="answer"><summary>Respuesta</summary>Cuando la fase relativa vale π: ωt = π, así que t = π/ω.</details></li>
+  <li>¿Por qué U(t) tiene que ser unitaria?
+    <details class="answer"><summary>Respuesta</summary>Las probabilidades de todos los resultados deben seguir sumando uno en cada instante, así que la longitud del estado tiene que seguir valiendo 1. Las matrices que conservan las longitudes son las unitarias.</details></li>
+</ol>

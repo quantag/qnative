@@ -1,0 +1,20 @@
+title: Ejecutar en IBM Quantum
+lead: Conecte su propia cuenta de IBM Quantum para ejecutar los circuitos del libro en un ordenador cuántico real.
+
+<h2>Lo que necesita</h2>
+<ol>
+  <li>Una cuenta gratuita de IBM Cloud y una instancia de IBM Quantum Platform con el plan «Open». El plan Open da cada mes una cantidad limitada de tiempo de cálculo cuántico en las máquinas de IBM, suficiente para los pequeños circuitos de este libro.</li>
+  <li>Una clave API de su cuenta de IBM Cloud y el CRN de su instancia. Ambos están en el panel de <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. La documentación de QNative muestra dónde: <a href="https://docs.qnative.site/runtimes/excel.html#quick-start-ibm-quantum-from-excel">conectar una cuenta de IBM Quantum</a> (en inglés).</li>
+</ol>
+
+<div class="ibm-connect"></div>
+
+<h2>Ejecutar un circuito</h2>
+<p>Una vez conectada su cuenta, cada circuito del libro tiene un botón <b>Ejecutar en IBM</b> junto a <b>Ejecutar</b>. La página pide a IBM la disposición y la calibración del día de su máquina, compila el circuito para ella en su navegador (elige cúbits conectados y bien calibrados y reescribe las puertas en las puertas propias de la máquina, CZ, RZ y SX), envía el trabajo y muestra el resultado bajo la simulación cuando está listo. Los trabajos pueden esperar varios minutos en la cola de IBM; mantenga la página abierta. Hasta 4000 disparos por ejecución. Cada ejecución consume parte del tiempo de cálculo cuántico de su cuenta.</p>
+<p>Los circuitos con los atajos <code>qft</code> e <code>iqft</code> por ahora solo se ejecutan en el simulador.</p>
+
+<h2>Adónde va su clave</h2>
+<p>Su clave API se queda en este navegador. Solo se envía a IBM: a <code>iam.cloud.ibm.com</code> para obtener un token de acceso y, con ese token, a <code>quantum.cloud.ibm.com</code> para sus trabajos. No se envía a Quantag. Salvo que marque «Recordar en este dispositivo», se olvida al cerrar la pestaña. Use una clave que pueda revocar, y revóquela en su cuenta de IBM si pierde el dispositivo.</p>
+
+<h2>Simulación o hardware</h2>
+<p>Cada resultado de este libro dice de dónde viene. <span class="badge badge--sim">Simulador</span> es un cálculo exacto en su navegador. <span class="badge badge--hw">máquina · número de trabajo</span> es una ejecución real, con el nombre de la máquina que la hizo y el número de trabajo de IBM, que puede encontrar en su cuenta de IBM. Las máquinas reales tienen ruido: un par de Bell que el simulador da al 50 % 00 y 50 % 11 vuelve del hardware con un pequeño porcentaje de 01 y 10. Ver ese ruido, y entenderlo, es parte del curso (módulo 3, <a href="noise.html">El ruido y la corrección de errores</a>).</p>

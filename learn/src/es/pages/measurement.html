@@ -1,0 +1,33 @@
+title: La medición
+lead: Un ordenador cuántico no le muestra el estado. Da una cadena de ceros y unos por cada ejecución, así que se ejecuta el circuito muchas veces y se cuenta.
+
+<h2><span class="level level--1">1 minuto</span>Por qué obtuvo recuentos</h2>
+<p>Cuando ejecutó un circuito, el resultado fue una tabla como «00: 507, 11: 493». Cada ejecución del circuito, llamada disparo (shot), termina con una medición,
+y una medición da un simple 0 o 1 para cada cúbit. Las amplitudes deciden las probabilidades, y usted solo las ve a través de los recuentos.</p>
+<p>Ejecute esto varias veces con 20 disparos y luego con 10 000. La probabilidad exacta no cambia, pero su estimación se vuelve más estable.</p>
+<div class="qsim" data-circuit="ry 0 1.2" data-shots="20"></div>
+
+<h2><span class="level level--2">Las matemáticas</span>La regla de Born y el error de contar</h2>
+<p>Para un estado con amplitudes <span class="math">a<sub>k</sub></span>, el resultado k aparece con probabilidad <span class="math">|a<sub>k</sub>|²</span>. Es la regla de Born.
+Después de la medición, los cúbits quedan en el estado que se leyó, así que las amplitudes que tenía han desaparecido: no se puede medir dos veces la misma copia para saber más.</p>
+<p>Con N disparos, un resultado de probabilidad p se cuenta unas pN veces, con un margen de</p>
+<div class="eq">σ = √( p (1 − p) N )   recuentos,   o   √( p (1 − p) / N )   como fracción</div>
+<p>Con p = 0,5 y 1000 disparos, eso es ±16 recuentos, o ±1,6 %. Para reducir el error a la mitad hacen falta cuatro veces más disparos.
+Este <span class="math">1/√N</span> es la lista de precios de todo resultado cuántico que sea un promedio.</p>
+<h3>Medir algo distinto de 0 y 1</h3>
+<p>Un dispositivo solo mide según z. Para medir según x, se gira primero el cúbit con H y luego se mide. El promedio de Z en un cúbit es
+<span class="math">⟨Z⟩ = P(0) − P(1)</span>, un número entre −1 y 1. Las energías son sumas de estos promedios (<a href="vqe.html">VQE</a>).</p>
+
+<h2><span class="level level--3">Pro</span>En hardware</h2>
+<ul>
+  <li><b>Errores de lectura.</b> Un dispositivo a veces lee un 1 como 0 y al revés, típicamente en torno a un uno por ciento por cúbit, más para el 1.
+  Se puede medir y corregir en parte (mitigación de lectura).</li>
+  <li><b>Los disparos son el presupuesto.</b> Un promedio conocido a 0,001 necesita alrededor de un millón de disparos. Una energía con muchos términos necesita eso para cada grupo de términos que se puedan medir juntos.</li>
+  <li><b>Medición a mitad del circuito.</b> Los dispositivos pueden medir un cúbit a mitad del circuito y elegir puertas posteriores según el resultado (circuitos dinámicos). La corrección de errores se basa en ello.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>El segundo argumento de <code>QCOUNTS</code> es el número de disparos. El backend <code>exact</code> da las probabilidades sin ruido de disparo, y <code>simulator</code> realiza disparos:</p>
+<pre><code>=QCOUNTS("ry 0 1.2", 20, "simulator")
+=QCOUNTS("ry 0 1.2", 10000, "simulator")</code></pre>
+<p>Más sobre backends: <a href="https://docs.qnative.site/runtimes/backends.html">Backends</a> (en inglés).</p></div>

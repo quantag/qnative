@@ -1,0 +1,35 @@
+title: La búsqueda de Grover
+lead: Tiene N cajas y una contiene el premio. Abrirlas una a una lleva unos N/2 intentos. El algoritmo de Grover lo encuentra en unos √N pasos.
+
+<h2><span class="level level--1">1 minuto</span>Subir el volumen de la respuesta correcta</h2>
+<p>El algoritmo empieza con todas las respuestas igual de probables. Luego repite dos movimientos. El primero, el oráculo, marca la respuesta correcta invirtiendo el signo de su amplitud:
+nada que se pueda ver en los recuentos. El segundo, la difusión, convierte ese signo oculto en una amplitud mayor para la respuesta marcada y menores para el resto.</p>
+<p>Con 2 cúbits hay 4 respuestas, y basta una ronda para encontrar la marcada, aquí 11, todas las veces:</p>
+<div class="qsim" data-circuit="h 0-1; cz 0 1; h 0-1; x 0-1; cz 0 1; x 0-1; h 0-1" data-title="Ejecutar aquí: 4 cajas, el premio en 11"></div>
+<p>La primera línea hace la mezcla a partes iguales. La segunda es el oráculo para 11. Las cinco últimas son la difusión.</p>
+
+<h2><span class="level level--2">Las matemáticas</span>Una rotación hacia la respuesta</h2>
+<p>Tras <code>h</code> en los n cúbits, cada una de las N = 2<sup>n</sup> respuestas tiene la amplitud 1/√N. Llame w a la respuesta marcada.</p>
+<ul>
+  <li><b>Oráculo:</b> la amplitud de w cambia de signo. Para w = 11 es exactamente la puerta <code>cz</code>.</li>
+  <li><b>Difusión:</b> cada amplitud se refleja respecto al promedio de todas, a → 2·promedio − a.</li>
+</ul>
+<p>Para N = 4: las amplitudes empiezan como (½, ½, ½, ½). Tras el oráculo son (½, ½, ½, −½), con promedio ¼. Reflejar da (0, 0, 0, 1). La respuesta es segura.</p>
+<p>En general, el estado se mantiene en un plano y cada ronda lo gira un ángulo 2θ hacia w, donde <span class="math">sen θ = 1/√N</span>. Tras k rondas</p>
+<div class="eq">P(w) = sen²( (2k + 1) θ ),   óptimo en   k ≈ (π/4) √N</div>
+<p>Seguir después de eso gira el estado más allá de la respuesta y la probabilidad vuelve a caer. Con 3 cúbits (N = 8), dos rondas dan el 94,5 %, y una tercera lo bajaría al 33 %:</p>
+<div class="qsim" data-circuit="h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2; h 2; ccx 0 1 2; h 2; h 0-2; x 0-2; h 2; ccx 0 1 2; h 2; x 0-2; h 0-2" data-title="Ejecutar aquí: 8 cajas, el premio en 111, dos rondas"></div>
+<p>Aquí <code>h 2; ccx 0 1 2; h 2</code> invierte el signo de 111: es el oráculo, y también el centro de la difusión.</p>
+
+<h2><span class="level level--3">Pro</span>Lo que vale la aceleración</h2>
+<ul>
+  <li><b>Es cuadrática, no exponencial.</b> √N en lugar de N. Para un millón de elementos son unas 800 rondas en lugar de 500 000 consultas. No vuelve fáciles los problemas difíciles, y está demostrado que ningún algoritmo cuántico busca en una lista sin estructura más rápido.</li>
+  <li><b>El oráculo es el verdadero programa.</b> Es un circuito que comprueba una respuesta, no uno que la conoce. Su coste se paga en cada ronda, en puertas y en profundidad.</li>
+  <li><b>La profundidad choca con el ruido.</b> Cada ronda necesita puertas controladas por muchos cúbits, que se descomponen en muchas puertas de dos cúbits. En los dispositivos actuales el resultado es bueno para un puñado de cúbits y se desvanece después. Solo se espera una ganancia práctica de Grover con corrección de errores.</li>
+  <li><b>Número desconocido de respuestas.</b> Con M elementos marcados, el número óptimo de rondas es de unas (π/4)√(N/M). Si M es desconocido, se estima primero (conteo cuántico) o se prueban números de rondas crecientes.</li>
+</ul>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>En QNative, una búsqueda es un solo comando, QSEARCH. Usted escribe solo lo que busca, como una fórmula en x; QNative construye el oráculo, elige las rondas y comprueba la respuesta. La búsqueda de 3 entre cuatro elementos, en Excel:</p>
+<pre><code>=QSEARCH("x = 3", 2)</code></pre>
+<p>En SQL es <code>SELECT qsearch('x = 3', 2);</code>, en Python <code>qnative.search("x = 3", 2)</code>, en BASIQ <code>SEARCH 0 TO 1 WHERE X = 3 INTO N</code>. La condición puede ser cualquier fórmula: <code>=QSEARCH("x mod 7 = 3 and x &gt; 20", 8)</code> busca entre 256 números. En C el oráculo es una función corriente: vea <a href="https://docs.qnative.site/functions/qsearch.html">QSEARCH</a> y <a href="https://docs.qnative.site/qarm/oracles.html">Oracles</a> (en inglés).</p></div>

@@ -1,0 +1,44 @@
+title: El algoritmo de Deutsch-Jozsa
+lead: El primer algoritmo en el que un ordenador cuántico necesita demostrablemente menos preguntas que uno clásico. El problema es artificial. Los dos trucos que contiene, preguntar por todas las entradas a la vez y el retroceso de fase, están en todos los algoritmos que siguen.
+
+<h2>El problema</h2>
+<p>Alguien le da una función f que toma n bits y devuelve un bit, como una caja negra, también llamada <b>oráculo</b>: puede pedir f(x) y nada más. Se le promete que f es de uno de dos tipos:</p>
+<ul>
+  <li><b>constante</b>: la misma respuesta para toda entrada, o</li>
+  <li><b>equilibrada</b>: 0 para exactamente la mitad de las entradas y 1 para la otra mitad.</li>
+</ul>
+<p>¿De qué tipo es? Clásicamente, para estar seguro, puede tener que preguntar más de la mitad de todas las entradas: 2<sup>n−1</sup> + 1 preguntas en el peor caso. El algoritmo cuántico pregunta <b>una vez</b>.</p>
+
+<h2>El oráculo de fase</h2>
+<p>Un oráculo cuántico tiene que ser una unitaria, así que no puede limitarse a dar f(x). Una forma cómoda pone la respuesta en el signo de la amplitud:</p>
+<div class="eq">|x⟩  →  (−1)<sup>f(x)</sup> |x⟩</div>
+<p>Sobre un solo estado de la base, esto es una fase global y no hace nada visible. Sobre una superposición de todas las entradas, marca cada x con su propio signo, en una sola aplicación.</p>
+
+<h2>El algoritmo</h2>
+<ol>
+  <li>Aplicar H a los n cúbits: una superposición a partes iguales de las 2<sup>n</sup> entradas.</li>
+  <li>Aplicar el oráculo una vez.</li>
+  <li>Aplicar de nuevo H a todos los cúbits y medir.</li>
+</ol>
+<p>Si el resultado es todo ceros, f es constante. Cualquier otra cosa significa equilibrada.</p>
+<p><b>Por qué.</b> Las puertas H finales llevan la amplitud del resultado 00…0 al promedio de todos los signos:</p>
+<div class="eq">amplitud de |00…0⟩ = (1/2<sup>n</sup>) Σ<sub>x</sub> (−1)<sup>f(x)</sup></div>
+<p>Para una f constante, todos los signos son iguales y la suma vale ±1: el resultado es seguro. Para una f equilibrada, los signos más y menos se anulan exactamente: el resultado 00…0 no aparece nunca. Es la interferencia haciendo un cálculo.</p>
+
+<h2>Ejecútelo</h2>
+<p>Una función equilibrada de tres bits: f(x) = x₀ XOR x₂. Su oráculo de fase es una Z en el cúbit 0 y una Z en el cúbit 2.</p>
+<div class="qsim" data-circuit="h 0-2; z 0; z 2; h 0-2" data-title="Ejecutar aquí: equilibrada, así que el resultado no es 000"></div>
+<p>Una función constante tiene un oráculo que no hace nada (f = 0), o que invierte todos los signos (f = 1), lo cual es una fase global. Borre las dos puertas Z y vuelva a ejecutar: el resultado pasa a ser 000.</p>
+
+<h2>Lo que vale</h2>
+<p>La aceleración va de exponencialmente muchas preguntas a una, pero solo si se exige certeza. Un ordenador clásico que pregunta unas pocas entradas al azar obtiene la respuesta correcta con alta probabilidad. Así que este algoritmo no tiene uso práctico. Su valor es histórico y didáctico: fue la primera prueba, en 1992, de que el modelo cuántico puede superar al clásico, y condujo directamente al algoritmo de Simon y luego al de Shor.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Para n = 10, ¿cuántas preguntas clásicas garantizan la respuesta?
+    <details class="answer"><summary>Respuesta</summary>2⁹ + 1 = 513.</details></li>
+  <li>¿Cuál es el oráculo de fase de f(x) = x₁?
+    <details class="answer"><summary>Respuesta</summary>Una puerta Z en el cúbit 1: invierte el signo exactamente donde ese bit vale 1.</details></li>
+  <li>La función no es ni constante ni equilibrada. ¿Qué puede devolver el algoritmo?
+    <details class="answer"><summary>Respuesta</summary>Cualquier cosa: la amplitud de 00…0 está entre 0 y 1. La promesa forma parte del problema.</details></li>
+</ol>

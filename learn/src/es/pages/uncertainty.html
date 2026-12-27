@@ -1,0 +1,49 @@
+title: La incertidumbre
+lead: Dos observables que no conmutan no pueden ser nítidos a la vez. El principio de incertidumbre se deduce en tres líneas de las reglas que ya conoce, y un cúbit lo muestra en su forma más sencilla.
+
+<h2>La dispersión de una medición</h2>
+<p>Mida un observable A muchas veces sobre el mismo estado |ψ⟩. La media es ⟨A⟩ = ⟨ψ|A|ψ⟩. La dispersión es la desviación típica</p>
+<div class="eq">ΔA = √( ⟨A²⟩ − ⟨A⟩² )</div>
+<p>ΔA = 0 exactamente cuando |ψ⟩ es un vector propio de A: entonces cada medición da el mismo resultado.</p>
+
+<h2>La relación de Robertson</h2>
+<p>Para dos observables cualesquiera A y B y cualquier estado,</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨[A, B]⟩|</div>
+<p>donde [A, B] = AB − BA es el conmutador. Howard Robertson la demostró en 1929. La prueba es la desigualdad de Cauchy–Schwarz de <a href="inner-product.html">Productos escalares, proyectores y cambio de base</a> aplicada a los vectores (A − ⟨A⟩)|ψ⟩ y (B − ⟨B⟩)|ψ⟩, cuyas longitudes son ΔA y ΔB.</p>
+<p>Para la posición y la cantidad de movimiento, [x, p] = iħ, y la relación se convierte en la de Heisenberg, Δx · Δp ≥ ħ/2. Si A y B conmutan, el lado derecho es cero: existen estados en los que ambos son nítidos, sus vectores propios comunes.</p>
+
+<h2>La incertidumbre de un cúbit</h2>
+<p>Las matrices de Pauli no conmutan: [X, Z] = −2iY. Para un cúbit, Robertson da ΔX · ΔZ ≥ |⟨Y⟩|. Para los cúbits vale un enunciado más fuerte y más sencillo:</p>
+<div class="eq">⟨X⟩² + ⟨Y⟩² + ⟨Z⟩² ≤ 1</div>
+<p>Las tres medias son las coordenadas del vector de Bloch (<a href="bloch-sphere.html">La esfera de Bloch</a>), y su longitud vale como mucho 1. Si ⟨Z⟩ = ±1 (nítido en la base Z), entonces ⟨X⟩ = ⟨Y⟩ = 0: completamente aleatorio en las bases X e Y. Incline el estado y cambiará nitidez en Z por nitidez en X.</p>
+<div class="qsim" data-circuit="ry 0 pi/4" data-title="Inclinado 45°: en parte nítido en Z"></div>
+<div class="qsim" data-circuit="ry 0 pi/4; h 0" data-title="El mismo estado medido en la base X"></div>
+<p>En la base Z, este estado da 0 con probabilidad cos²(22,5°) ≈ 85 %; en la base X, también 85 % para 0. Ninguna de las dos es nítida. Ponga el ángulo a 0 y Z se vuelve nítido mientras X se convierte en una moneda; póngalo a pi/2 y es al revés.</p>
+
+<h2>Energía y tiempo</h2>
+<p>A menudo se cita una relación ΔE · Δt ≳ ħ/2, pero el tiempo no es un observable en mecánica cuántica, y la relación tiene otro sentido: un estado que cambia apreciablemente en un tiempo Δt debe tener una dispersión de energía de al menos unos ħ/(2Δt) (Mandelstam y Tamm, 1945). Para un ordenador cuántico, esto fija un límite de velocidad: una puerta que invierte un cúbit en un tiempo t requiere un control con una energía del orden de ħ/t. También explica por qué los estados excitados de vida corta tienen líneas espectrales anchas.</p>
+
+<h2>Lo que la incertidumbre no es</h2>
+<ul>
+  <li>No es una perturbación causada por una medición torpe. La primera explicación de Heisenberg usaba un microscopio que empuja al electrón, pero la relación vale para el propio estado, antes de cualquier medición.</li>
+  <li>No es ignorancia de un valor nítido oculto. Los experimentos sobre la desigualdad de Bell excluyen esos valores (<a href="h-epr-bell.html">EPR, Bell y los experimentos</a>).</li>
+</ul>
+
+<div class="quiz" data-id="unc-1" data-answer="1">
+<p>¿Cuándo pueden ser nítidos a la vez dos observables en algún estado?</p>
+<ol><li>Nunca</li><li>Cuando conmutan; entonces tienen vectores propios comunes</li><li>Solo para la posición y la cantidad de movimiento</li><li>Cuando sus valores propios son iguales</li></ol>
+<p class="quiz__why">Los operadores hermíticos que conmutan tienen una base común de vectores propios, y en cada uno de ellos ambos son nítidos.</p>
+</div>
+<div class="quiz" data-id="unc-2" data-type="number" data-answer="0" data-tol="0">
+<p>Un cúbit está en |0⟩. ¿Cuánto vale ⟨X⟩?</p>
+<p class="quiz__why">|0⟩ = (|+⟩ + |−⟩)/√2: resultados +1 y −1 con la misma probabilidad, así que ⟨X⟩ = 0.</p>
+</div>
+<div class="quiz" data-id="unc-3" data-type="number" data-answer="0.8" data-tol="0.001">
+<p>Un cúbit tiene ⟨Z⟩ = 0,6 y ⟨Y⟩ = 0, y es un estado puro (vector de Bloch de longitud 1). ¿Cuánto vale |⟨X⟩|?</p>
+<p class="quiz__why">⟨X⟩² = 1 − 0,36 − 0 = 0,64, así que |⟨X⟩| = 0,8.</p>
+</div>
+<div class="quiz" data-id="unc-4" data-answer="2">
+<p>¿De qué se deduce Δx · Δp ≥ ħ/2?</p>
+<ol><li>Del tamaño finito de los microscopios</li><li>De la relatividad especial</li><li>Del conmutador [x, p] = iħ y la desigualdad de Cauchy–Schwarz</li><li>Solo de la regla de Born</li></ol>
+<p class="quiz__why">Es la relación de Robertson para x y p.</p>
+</div>

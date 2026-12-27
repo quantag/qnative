@@ -1,0 +1,50 @@
+title: De Feynman a los ordenadores cuánticos
+lead: En 1981, Richard Feynman se preguntó cómo simular la naturaleza, que es cuántica, con ordenadores, que no lo son. Su respuesta fue construir ordenadores con sistemas cuánticos. Cuarenta años después, puede manejar uno desde una página web.
+
+<h2>La idea</h2>
+<p>El estado de n cúbits se describe con 2<sup>n</sup> números complejos. Un ordenador clásico que lo siga necesita una memoria que se duplica con cada cúbit: 30 cúbits ocupan 16 GB, 50 cúbits unos 16 petabytes. En una conferencia sobre la física de la computación en el MIT en mayo de 1981, Richard Feynman señaló que esto hace muy difícil simular la naturaleza, y propuso la salida: «La naturaleza no es clásica, maldita sea, y si quiere simular la naturaleza, más le vale hacerlo de forma cuántica». Su charla se publicó en 1982 con el título «Simulating physics with computers». Paul Benioff ya había demostrado en 1980 que un ordenador podía en principio funcionar según la mecánica cuántica, y Yuri Manin había hecho una sugerencia parecida en 1980.</p>
+<p>El simulador de este libro en el navegador guarda los 2<sup>n</sup> números y se detiene en 10 cúbits. El simulador de QNative en un portátil llega hasta unos 30. Más allá, solo un ordenador cuántico puede contener el estado.</p>
+
+<h2>Los algoritmos</h2>
+<table class="data">
+  <tr><th>Año</th><th>Quién</th><th>Qué</th></tr>
+  <tr><td>1985</td><td>David Deutsch</td><td>El ordenador cuántico universal; el primer problema que un ordenador cuántico resuelve con menos consultas que cualquier ordenador clásico</td></tr>
+  <tr><td>1992</td><td>Deutsch y Jozsa</td><td>Una separación exponencial para un problema artificial (<a href="deutsch-jozsa.html">Deutsch–Jozsa</a>)</td></tr>
+  <tr><td>1993–94</td><td>Bernstein y Vazirani; Simon</td><td>La teoría de la complejidad cuántica; el problema de Simon, que inspiró a Shor</td></tr>
+  <tr><td>1994</td><td>Peter Shor</td><td>Factorización y logaritmos discretos en tiempo polinómico: un ordenador cuántico rompería RSA (<a href="shor.html">el algoritmo de Shor</a>)</td></tr>
+  <tr><td>1995–96</td><td>Shor; Steane</td><td>Los códigos cuánticos de corrección de errores: la información cuántica puede protegerse</td></tr>
+  <tr><td>1996</td><td>Lov Grover</td><td>Buscar entre N elementos en unos √N pasos (<a href="grover.html">la búsqueda de Grover</a>)</td></tr>
+  <tr><td>1997–99</td><td>Kitaev; Aharonov y Ben-Or; Knill, Laflamme y Zurek</td><td>El teorema del umbral: por debajo de cierta tasa de error, son posibles cálculos arbitrariamente largos</td></tr>
+  <tr><td>2014</td><td>Peruzzo, McClean y otros; Farhi, Goldstone y Gutmann</td><td>Los algoritmos variacionales para máquinas ruidosas: <a href="vqe.html">VQE</a> para la química y <a href="qaoa.html">QAOA</a> para la optimización</td></tr>
+</table>
+<p>El algoritmo de Shor convirtió una curiosidad en un campo de investigación: los gobiernos y las empresas empezaron a financiar la construcción de ordenadores cuánticos, y los criptógrafos a diseñar la criptografía poscuántica, que el NIST estandarizó en 2024.</p>
+
+<h2>El hardware</h2>
+<p>En 1995, Ignacio Cirac y Peter Zoller propusieron un ordenador cuántico hecho de iones sujetos en una trampa electromagnética y controlados con láseres; ese mismo año, David Wineland y Christopher Monroe, en el NIST, realizaron la primera puerta lógica cuántica con un ion. En 2001, un grupo de IBM ejecutó el algoritmo de Shor en una máquina de RMN de 7 cúbits y factorizó 15. En 1999, Yasunobu Nakamura y sus colegas de NEC mostraron un cúbit superconductor; el diseño transmon de 2007, del grupo de Robert Schoelkopf en Yale, se convirtió en el caballo de batalla de IBM y Google.</p>
+<p>En mayo de 2016, IBM puso en línea un procesador de 5 cúbits, gratuito para todos: el primer ordenador cuántico en la nube. En 2019, Google anunció que su procesador Sycamore de 53 cúbits muestreaba circuitos aleatorios más rápido que los mejores superordenadores de entonces, una reivindicación de «supremacía cuántica» que algoritmos clásicos cuestionaron después. En 2024, Google mostró que un cúbit lógico en código de superficie mejora al crecer (<a href="surface-code.html">El código de superficie</a>), un paso clave hacia la corrección de errores. Hoy compiten varias tecnologías: circuitos superconductores (IBM, Google, Rigetti, IQM), iones atrapados (Quantinuum, IonQ), átomos neutros (QuEra, Pasqal, Atom Computing), fotones (PsiQuantum, Xanadu) y espines en silicio (módulo 3, <a href="quantum-computer.html">Qué hace falta para un ordenador cuántico</a>).</p>
+
+<h2>Dónde estamos</h2>
+<p>Las máquinas actuales tienen desde unas decenas hasta más de mil cúbits físicos, con tasas de error por puerta de dos cúbits en torno a 10<sup>−3</sup>. Es suficiente para experimentos, para la enseñanza y para probar algoritmos; todavía no es suficiente para superar a los ordenadores clásicos en un problema útil, y nadie lo ha hecho de forma convincente. Un ordenador cuántico tolerante a fallos necesita muchos cúbits físicos por cúbit lógico y tasas de error por debajo del umbral; las grandes empresas prevén estas máquinas para finales de esta década. Desconfíe de quien hoy prometa una ventaja cuántica.</p>
+<p>Lo que puede hacer hoy es aquello para lo que sirve este libro: aprender cómo funcionan los ordenadores cuánticos ejecutando circuitos, primero en un simulador y luego en una máquina real de IBM, y ver por sí mismo hasta dónde ha llegado el hardware y dónde está su ruido.</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2" data-title="Tres cúbits entrelazados: un estado GHZ"></div>
+<p>Para ejecutar este circuito en hardware de IBM, vea <a href="ibm.html">Ejecutar en IBM Quantum</a>.</p>
+
+<div class="quiz" data-id="hcomp-1" data-type="number" data-answer="1024" data-tol="0">
+<p>¿Cuántos números complejos describen el estado de 10 cúbits?</p>
+<p class="quiz__why">2<sup>10</sup> = 1024. Cada cúbit añadido duplica esa cifra.</p>
+</div>
+<div class="quiz" data-id="hcomp-2" data-answer="2">
+<p>¿Qué algoritmo hizo que los gobiernos se tomaran en serio la computación cuántica, y por qué?</p>
+<ol><li>El de Grover, porque acelera todas las bases de datos</li><li>Deutsch–Jozsa, porque es exponencialmente más rápido</li><li>El de Shor, porque rompería una criptografía de clave pública muy extendida</li><li>VQE, porque resuelve la química</li></ol>
+<p class="quiz__why">Factorizar números grandes de forma eficiente rompe RSA, que protege gran parte de Internet.</p>
+</div>
+<div class="quiz" data-id="hcomp-3" data-answer="0">
+<p>¿Cuándo se hizo accesible a todos por Internet un ordenador cuántico por primera vez?</p>
+<ol><li>2016, IBM</li><li>2019, Google</li><li>2001, IBM</li><li>1995, NIST</li></ol>
+<p class="quiz__why">La máquina de 5 cúbits de IBM se puso en línea en mayo de 2016.</p>
+</div>
+<div class="quiz" data-id="hcomp-4" data-answer="1">
+<p>¿Qué dice el teorema del umbral?</p>
+<ol><li>Los ordenadores cuánticos necesitan al menos 50 cúbits para ser útiles</li><li>Si la tasa de error por operación está por debajo de un umbral, la corrección de errores permite cálculos arbitrariamente largos</li><li>Los errores crecen exponencialmente con el número de cúbits</li></ol>
+<p class="quiz__why">Por debajo del umbral, añadir cúbits físicos por cúbit lógico reduce la tasa de error lógico.</p>
+</div>

@@ -1,0 +1,41 @@
+title: Puertas de varios cúbits y conjuntos universales
+lead: Un puñado de puertas basta para construir cualquier cálculo cuántico. Esta lección añade las puertas con más de un control, muestra cómo se construyen unas puertas a partir de otras y dice qué conjuntos son completos.
+
+<h2>Puertas controladas</h2>
+<p>Una puerta <b>controlada</b> aplica una puerta de un cúbit U al objetivo solo en la parte del estado en la que el control vale 1. CX es la X controlada, CZ la Z controlada. Como matriz, con el control como primer cúbit:</p>
+<div class="eq">U controlada = [[I 0; 0 U]]</div>
+<p>El control no se mide. Si está en superposición, ambas cosas ocurren en superposición, y los dos cúbits quedan <a href="entanglement.html">entrelazados</a>.</p>
+<p>CZ tiene una propiedad agradable: solo cambia el signo de |11⟩, así que da igual qué cúbit se llame control.</p>
+
+<h2>Construir puertas con puertas</h2>
+<p>Como <span class="math">HZH = X</span>, una CZ entre dos puertas H en el objetivo es una CX. Los dispositivos cuya puerta nativa de dos cúbits es CZ obtienen así cada CX:</p>
+<div class="qsim" data-circuit="x 0; h 1; cz 0 1; h 1" data-title="Ejecutar aquí: H, CZ, H actúa como cx 0 1"></div>
+<p>Tres puertas CX en direcciones alternas intercambian los estados de dos cúbits. Es la puerta SWAP, y es lo que inserta un compilador cuando dos cúbits no son vecinos:</p>
+<div class="qsim" data-circuit="x 0; cx 0 1; cx 1 0; cx 0 1" data-title="Ejecutar aquí: el 1 pasa del cúbit 0 al cúbit 1"></div>
+
+<h2>La puerta de Toffoli</h2>
+<p><code>ccx</code>, la puerta de Toffoli, invierte el objetivo solo si ambos controles valen 1. Sobre los estados de la base calcula el AND de dos bits en un tercero. Con ella, y con X como NOT, cualquier circuito lógico clásico se puede ejecutar en un ordenador cuántico, de forma reversible. Así se construyen la aritmética del algoritmo de Shor y los oráculos del algoritmo de Grover.</p>
+<div class="qsim" data-circuit="x 0; x 1; ccx 0 1 2" data-title="Ejecutar aquí: quite una de las puertas X y el objetivo se queda en 0"></div>
+<p>Ningún dispositivo tiene una Toffoli nativa. Se compila en puertas de uno y dos cúbits: la forma estándar usa 6 puertas CX y 7 puertas T. Las puertas con más controles cuestan aún más, por eso el número de controles importa en toda estimación.</p>
+
+<h2>Conjuntos universales</h2>
+<p>Un conjunto de puertas es <b>universal</b> si toda unitaria sobre cualquier número de cúbits se puede construir con él, con la precisión que se pida.</p>
+<ul>
+  <li><b>Todas las rotaciones de un cúbit más CX</b> es universal, de forma exacta. Es el conjunto en el que suelen escribirse los circuitos.</li>
+  <li><b>H, T y CX</b> también es universal, aunque es finito. Las rotaciones de ángulos arbitrarios se aproximan con palabras largas de H y T, y la longitud crece solo despacio con la precisión (el teorema de Solovay-Kitaev).</li>
+</ul>
+<p>Las puertas que entrelazan son imprescindibles: sin ellas, n cúbits son n flechas separadas, algo fácil de simular.</p>
+
+<h2>Puertas de Clifford, y por qué T es especial</h2>
+<p>Las puertas H, S y CX generan el <b>grupo de Clifford</b>. Los circuitos hechos solo con ellas pueden producir grandes estados entrelazados, y sin embargo se pueden simular de forma eficiente en un ordenador clásico (el teorema de Gottesman-Knill). Toda la potencia cuántica viene de añadir una puerta fuera del grupo, como T.</p>
+<p>Esto importa en la práctica. En las máquinas con corrección de errores, las puertas de Clifford son baratas y las puertas T son caras, así que el coste de un algoritmo grande se expresa como su <b>número de T</b>.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Qué hace <code>cz 0 1</code> con el estado |+⟩|+⟩? ¿Está entrelazado el resultado?
+    <details class="answer"><summary>Respuesta</summary>Da (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2. La prueba del producto de la lección 1.5 falla: ¼ · (−¼) ≠ ¼ · ¼. Está entrelazado.</details></li>
+  <li>¿Cuántas puertas CX cuesta un SWAP, y un SWAP en un dispositivo cuya puerta nativa es CZ?
+    <details class="answer"><summary>Respuesta</summary>Tres CX. Con CZ: tres CZ con puertas H alrededor.</details></li>
+  <li>¿Es universal el conjunto {H, S, CX}?
+    <details class="answer"><summary>Respuesta</summary>No. Solo genera circuitos de Clifford. Añadir T lo hace universal.</details></li>
+</ol>

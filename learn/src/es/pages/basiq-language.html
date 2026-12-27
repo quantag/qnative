@@ -1,0 +1,53 @@
+title: Programar en BASIQ
+lead: BASIQ es un BASIC cuántico: el PRINT, el IF y el GOTO de los primeros ordenadores domésticos, más cúbits. Un programa de unas pocas líneas se ejecuta aquí en su navegador, o en un ordenador cuántico real de IBM.
+
+<h3 id="three-ways-in">Tres puertas de entrada</h3>
+<p><a href="bq-first.html"><strong>El tutorial →</strong></a> Once capítulos, desde su primer PRINT hasta la teletransportación en un ordenador cuántico real. No hace falta saber programación ni física.</p>
+<p><a href="bq-reference.html"><strong>La referencia →</strong></a> Cada instrucción con su sintaxis y ejemplos.</p>
+<p><a href="basiq/"><strong>El editor →</strong></a> Ejemplos, Run, compilación a QISA, abrir y guardar archivos <code>.baq</code>, ejecución en IBM Quantum. El editor está en inglés.</p>
+<p>BASIQ es de código abierto (Apache-2.0): <a href="https://github.com/quantag/basiq">github.com/quantag/basiq</a>.</p>
+<h2 id="a-quantum-coin">Una moneda cuántica</h2>
+<pre><code>10 REM A quantum coin: superposition, then a measurement
+20 QUBITS 1
+30 H 0
+40 MEASURE 0 INTO C
+50 IF C = 0 THEN PRINT "Heads" ELSE PRINT "Tails"
+60 RUN 100 TIMES</code></pre>
+<p><code>QUBITS 1</code> da al programa un cúbit, en el estado |0⟩. La <a href="gates.html">puerta de Hadamard</a> <code>H 0</code> lo pone en una superposición igual. <code>MEASURE 0 INTO C</code> lo mide y guarda el resultado, 0 o 1, en la variable ordinaria <code>C</code>. A partir de ahí, es BASIC clásico. <code>RUN 100 TIMES</code> ejecuta todo el programa 100 veces y muestra cuántas veces salió cada línea, por ejemplo 52 veces Tails y 48 veces Heads.</p>
+<h2 id="the-statements">Las instrucciones</h2>
+<p>Cuánticas: <code>QUBITS n</code>, las puertas <code>H X Y Z S T</code>, las rotaciones <code>RX RY RZ</code> (ángulos en grados), <code>CNOT</code> (o <code>CX</code>), <code>CZ</code>, <code>SWAP</code>, <code>MEASURE q INTO v</code>, <code>RESET</code>, <code>SHOW</code> (los cúbits como vectores de Bloch) y <code>RUN</code>. Clásicas: <code>LET PRINT INPUT IF/THEN/ELSE FOR/NEXT GOTO REM END</code>. Los números de línea pueden omitirse, salvo en las líneas a las que salta un <code>GOTO</code>. La lista completa está en la <a href="https://docs.qnative.site/runtimes/basiq.html">documentación</a> (en inglés).</p>
+<h2 id="teleportation-in-twelve-lines">La teletransportación en doce líneas</h2>
+<pre><code>10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</code></pre>
+<p>Es el circuito del capítulo sobre la <a href="teleportation.html">teletransportación</a>. Las líneas 70 y 80 aplican una puerta según una medición hecha antes en la misma ejecución. En IBM Quantum, esto se convierte en un circuito dinámico: el chip mide, y la corrección se aplica mientras los cúbits siguen vivos. En un simulador, las 1000 ejecuciones muestran «arrived». En hardware real, unas pocas ejecuciones muestran «lost», por el ruido.</p>
+<h2 id="on-ibm-quantum">En IBM Quantum</h2>
+<p>La primera línea del programa dice dónde se ejecuta:</p>
+<pre><code>10 CONFIG (QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:...")</code></pre>
+<p>La clave y la instancia (CRN) vienen de su cuenta gratuita de IBM Quantum, vea <a href="ibm.html">Ejecutar en IBM Quantum</a>. El editor solo las envía a IBM. El resultado se etiqueta con la máquina y el número de trabajo, así que siempre se distingue de una simulación. Un ordenador cuántico no puede detenerse a mitad de una ejecución para esperar a su programa, así que en una máquina una puerta solo puede depender de una medición en la forma <code>IF A = 1 THEN</code>. Un ángulo o un bucle no pueden depender de ella. El editor indica la línea cuando un programa incumple esta regla.</p>
+<h2 id="on-your-computer">En su ordenador</h2>
+<p>La versión de QNative contiene el mismo lenguaje como el programa <code>basiq</code>: <code>basiq coin.baq</code> ejecuta un programa, <code>basiq -c coin.baq</code> lo compila a C con su parte cuántica como una tabla de instrucciones QISA. Vea la <a href="https://docs.qnative.site/runtimes/basiq.html">documentación de BASIQ</a> (en inglés).</p>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq-1" data-answer="1">
+<p>El programa de la moneda se ejecuta con <code>RUN 1000 TIMES</code> en el simulador. ¿Qué muestra?</p>
+<ol><li>1000 x Heads</li><li>Unas 500 x Heads y 500 x Tails</li><li>Heads y Tails alternando</li></ol>
+<p class="quiz__why">H da |0⟩ y |1⟩ con probabilidad ½ cada uno, y cada ejecución vuelve a medir. Los recuentos se acercan a 500 cada uno pero rara vez son exactamente 500.</p>
+</div>
+<div class="quiz" data-id="bq-2" data-answer="2">
+<p>¿Qué línea puede ejecutarse en IBM Quantum después de <code>MEASURE 0 INTO A</code>?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">En una máquina, una medición solo puede activar o desactivar una puerta. Un ángulo o un número de repeticiones calculado a partir de ella exigiría que el programa se detuviera en mitad de la ejecución.</p>
+</div>
+<div class="quiz" data-id="bq-3" data-answer="1000" data-type="number" data-tol="0">
+<p>El programa de teletransportación se ejecuta en el simulador con <code>RUN 1000 TIMES</code>. ¿En cuántas ejecuciones muestra «arrived»?</p>
+<p class="quiz__why">Con las dos correcciones, el cúbit de Bob es exactamente el estado de Alice en cada ejecución, así que deshacerlo con RY −60° da siempre 0. Solo el ruido en hardware real hace fallar ejecuciones.</p>
+</div>

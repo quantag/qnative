@@ -1,0 +1,62 @@
+title: En un ordenador cuántico real
+lead: Hasta aquí, cada programa de este libro se ha ejecutado en un simulador, un cálculo exacto en su navegador. Una línea al principio envía el mismo programa a un ordenador cuántico de IBM Quantum.
+
+<h2 id="what-you-need">Lo que necesita</h2>
+<ol>
+<li>Una cuenta gratuita de IBM Cloud con una instancia de IBM Quantum Platform, plan «Open». Da un tiempo limitado de ordenador cuántico al mes, suficiente para los pequeños programas de este libro.</li>
+<li>Su <strong>clave API</strong> y el <strong>CRN</strong> de su instancia, ambos en el panel de <a href="https://quantum.cloud.ibm.com/">quantum.cloud.ibm.com</a>. La página <a href="ibm.html">Ejecutar en IBM Quantum</a> explica dónde encontrarlos.</li>
+</ol>
+<h2 id="the-config-line">La línea CONFIG</h2>
+<pre><code>10 CONFIG QPU=IBM, KEY="your API key", CRN="crn:v1:bluemix:public:quantum-computing:us-east:a/...::"</code></pre>
+<p><code>CONFIG</code> indica dónde se ejecuta <code>RUN</code>. <code>QPU=IBM</code> significa IBM Quantum, <code>QPU=SIM</code> (el valor por defecto) el simulador. KEY y CRN son su cuenta, y <code>DEVICE="ibm_marrakesh"</code> elige un dispositivo distinto del predeterminado. Todo el programa, ajustes incluidos, sigue siendo un solo archivo <code>.baq</code>.</p>
+<p>Ponga sus propios valores en el programa de abajo y pulse Run. Un trabajo puede esperar unos minutos en la cola de IBM; el editor muestra su progreso.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="your API key", CRN="your CRN"
+20 QUBITS 2
+30 H 0
+40 CNOT 0, 1
+50 MEASURE 0 INTO A
+60 MEASURE 1 INTO B
+70 PRINT A; B
+80 RUN 1000 TIMES</pre>
+<p>La clave solo va a IBM: de su navegador a iam.cloud.ibm.com para obtener un token y a quantum.cloud.ibm.com para el trabajo. No comparta un archivo de programa que todavía contenga su clave. Si su navegador no puede conectar con IBM, el programa <code>basiq</code> de la versión de QNative ejecuta el mismo archivo en su ordenador.</p>
+<h2 id="reading-the-result">Leer el resultado</h2>
+<p>Un resultado de IBM nombra el dispositivo y el trabajo, así que siempre se distingue de una simulación y se puede encontrar en su cuenta de IBM:</p>
+<pre class="out">1000 runs on IBM Quantum (ibm_fez, job d1a2b3c4e5f6):
+   489 x  00
+   478 x  11
+    19 x  01
+    14 x  10</pre>
+<p>(Los números son aquí una ilustración.) Los resultados que según el simulador nunca ocurren, como 01 y 10 para los gemelos, son el <strong>ruido</strong> del dispositivo: los cúbits reales se ven perturbados por su entorno, y las puertas y las mediciones cometen pequeños errores. Un pequeño porcentaje es normal en programas pequeños; los programas más largos acumulan más ruido. Es el principal problema en el que trabaja hoy la computación cuántica.</p>
+<h2 id="what-a-device-can-do">Lo que sabe hacer un dispositivo</h2>
+<p>El programa se ejecuta en el chip como un solo circuito dinámico: las puertas, las mediciones a mitad de camino y las puertas elegidas con <code>IF</code> sobre una medición. Todo lo que el programa muestra se calcula después, para cada disparo, a partir de los bits que midió el dispositivo. Como el chip no puede detenerse a mitad de un disparo para esperar al resto del BASIC, se aplican tres reglas a las líneas anteriores a RUN, y el editor indica la línea cuando se incumple alguna:</p>
+<ol>
+<li><strong>Una puerta solo depende de mediciones a través de IF</strong>: <code>IF A = 1 THEN X 2</code>, <code>IF A &lt;&gt; 0 THEN Z 1</code>, o <code>IF A = 1 AND B = 0 THEN ...</code> sobre variables medidas una tras otra.</li>
+<li><strong>Un IF sobre una medición elige puertas o muestra algo, no ambas cosas, y no salta con GOTO.</strong> PRINT y los cálculos con valores medidos son libres.</li>
+<li><strong>Los números de cúbit, los ángulos, FOR y GOTO no dependen de mediciones</strong>, y MEASURE no está dentro de un IF sobre una medición.</li>
+</ol>
+<p>Todo lo que contienen los capítulos de este libro respeta estas reglas, teletransportación incluida. Un programa que incumple alguna se ejecuta igualmente en el simulador.</p>
+<pre class="baq">10 CONFIG QPU=IBM, KEY="k", CRN="c"
+20 QUBITS 2
+30 MEASURE 0 INTO A
+40 RY 1, A * 90
+50 MEASURE 1 INTO B
+60 RUN 10 TIMES</pre>
+<p>Este se rechaza antes de enviar nada: «line 40: on a device, an angle cannot come from a measurement» (en un dispositivo, un ángulo no puede venir de una medición).</p>
+<h2 id="what-happens-on-the-way">Lo que ocurre por el camino</h2>
+<p>Los chips de IBM solo ejecutan sus pocas puertas propias, sobre cúbits conectados entre sí. Antes de enviar un trabajo, QNative compila el programa para el dispositivo: elige cúbits bien calibrados y conectados, y reescribe H, CNOT y las rotaciones en puertas nativas del dispositivo. El <a href="compiling.html">capítulo sobre la compilación</a> lo muestra con un ejemplo. El botón «Compile to QISA» del <a href="basiq/">editor</a> muestra el programa como instrucciones de QNative antes de ese paso.</p>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq11-1" data-answer="1">
+<p>Un programa de los gemelos en IBM Quantum da 19 veces 01. ¿Cuál es la razón más probable?</p>
+<ol><li>Los cúbits no estaban entrelazados</li><li>El ruido del dispositivo</li><li>Un error en BASIQ</li></ol>
+<p class="quiz__why">El simulador nunca da 01 para los gemelos. Un pequeño porcentaje de esos resultados en hardware real viene del ruido.</p>
+</div>
+<div class="quiz" data-id="bq11-2" data-answer="2">
+<p>¿Qué línea puede ejecutarse en IBM Quantum después de <code>MEASURE 0 INTO A</code>?</p>
+<ol><li><code>RY 1, A * 90</code></li><li><code>FOR I = 1 TO A : X 1 : NEXT</code></li><li><code>IF A = 1 THEN X 1</code></li></ol>
+<p class="quiz__why">En un dispositivo, una medición solo puede activar o desactivar una puerta.</p>
+</div>
+<div class="quiz" data-id="bq11-3" data-answer="0">
+<p>¿Cómo se distingue un resultado de IBM Quantum de una simulación?</p>
+<ol><li>Nombra el dispositivo y el trabajo</li><li>Siempre tiene más disparos</li><li>Siempre es 50:50</li></ol>
+<p class="quiz__why">Cada tabla indica dónde se ejecutó: «on the simulator», o IBM Quantum con el dispositivo y el número de trabajo.</p>
+</div>

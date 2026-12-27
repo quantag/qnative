@@ -1,0 +1,72 @@
+title: Su primer programa
+lead: Un programa es una lista de instrucciones que un ordenador ejecuta una tras otra. Aquí escribirá su primer programa, lo cambiará y lo ejecutará, todo en esta página.
+
+<h2 id="what-you-need">Lo que necesita</h2>
+<p>Nada más que esta página. Cada recuadro oscuro con un botón <strong>Run</strong> de abajo es un pequeño editor: el programa está arriba, y Run lo ejecuta. Lo que muestra el programa aparece debajo. Puede cambiar el programa como quiera. <strong>Reset</strong> recupera la versión del libro, y <strong>Open in the editor</strong> lo abre en el editor BASIQ completo, donde puede guardarlo en un archivo.</p>
+<p>No necesita saber nada de programación ni de física cuántica. Los cuatro primeros capítulos enseñan el BASIC clásico, el lenguaje en el que millones de personas escribieron su primer programa en los ordenadores domésticos de los años ochenta. A partir del capítulo 5, el mismo lenguaje recibe cúbits.</p>
+<p class="note">Los programas siguen en inglés: las palabras del lenguaje BASIQ (PRINT, IF, GOTO…) son inglesas, igual que los botones del editor. Puede sustituir los textos entre comillas por textos en español.</p>
+<h2 id="hello-world">Hello, world</h2>
+<p>Por tradición, el primer programa en un lenguaje nuevo muestra un saludo. Pulse <strong>Run</strong>:</p>
+<pre class="baq">10 PRINT "Hello, world!"</pre>
+<p>La línea tiene tres partes:</p>
+<ul>
+<li><code>10</code> es el <strong>número de línea</strong>. Da nombre a la línea, para que otras líneas puedan referirse a ella más tarde. En BASIQ los números de línea son opcionales, pero hacen que los programas sean fáciles de comentar: «mire la línea 10».</li>
+<li><code>PRINT</code> es una <strong>instrucción</strong>. PRINT escribe algo en la pantalla.</li>
+<li><code>"Hello, world!"</code> es un <strong>texto</strong>. Las comillas marcan dónde empieza y dónde termina. Todo lo que hay entre ellas se muestra exactamente como está escrito.</li>
+</ul>
+<p>Sustituya el texto entre las comillas por su nombre y vuelva a pulsar Run. Después pruebe una segunda línea: añada <code>20 PRINT "This is my first program."</code> en una línea nueva.</p>
+<h2 id="lines-run-in-order">Las líneas se ejecutan en orden</h2>
+<p>Un programa de varias líneas se ejecuta de arriba abajo. Los números de línea también deben crecer de arriba abajo; suelen ir de 10 en 10, para dejar sitio a una línea añadida más tarde entre dos, como la 15 entre la 10 y la 20.</p>
+<pre class="baq">10 PRINT "One"
+20 PRINT "Two"
+30 PRINT "Three"</pre>
+<p>Intercambie las líneas 20 y 30 en el editor y ejecute: BASIQ se detiene con «line numbers must grow from top to bottom» (los números de línea deben crecer de arriba abajo). Las líneas sin número pueden estar en cualquier sitio, y muchos programas de este libro omiten los números salvo donde un <code>GOTO</code> los necesita.</p>
+<h2 id="the-computer-as-a-calculator">El ordenador como calculadora</h2>
+<p>Sin comillas, PRINT calcula. <code>+</code> y <code>-</code> son como siempre, <code>*</code> significa multiplicar, <code>/</code> dividir y <code>^</code> «elevado a».</p>
+<pre class="baq">10 PRINT 2 + 3
+20 PRINT 7 * 6
+30 PRINT 10 / 4
+40 PRINT 2 ^ 10
+50 PRINT (1 + 2) * 3</pre>
+<p>El programa muestra 5, 42, 2.5, 1024 y 9. La multiplicación va antes que la suma, como en el colegio, y los paréntesis cambian el orden. Observe que BASIQ escribe los decimales con punto: 2.5.</p>
+<h2 id="text-and-numbers-on-one-line">Texto y números en una línea</h2>
+<p>Un punto y coma <code>;</code> pone elementos uno tras otro en una línea. Una coma <code>,</code> pasa a la columna siguiente, lo que resulta práctico para las tablas. Un punto y coma al final mantiene el siguiente PRINT en la misma línea.</p>
+<pre class="baq">10 PRINT "2 + 3 = "; 2 + 3
+20 PRINT "A", "B", "C"
+30 PRINT 1, 22, 333
+40 PRINT "same ";
+50 PRINT "line"</pre>
+<pre class="out">2 + 3 = 5
+A         B         C
+1         22        333
+same line</pre>
+<h2 id="remarks">Los comentarios</h2>
+<p>Una línea que empieza por <code>REM</code> (de «remark», comentario) es una nota para las personas. El ordenador se la salta. Un apóstrofo <code>'</code> empieza un comentario al final de una línea.</p>
+<pre class="baq">10 REM My calculator
+20 PRINT 365 * 24    ' hours in a year</pre>
+<h2 id="when-something-is-wrong">Cuando algo va mal</h2>
+<p>Los ordenadores son estrictos. Una instrucción mal escrita o una comilla que falta detiene el programa con un error que indica la línea:</p>
+<pre class="baq">10 PRINT "Fine"
+20 PRNT "Oops"</pre>
+<pre class="out">error: line 20: unknown statement: PRNT</pre>
+<p>Los errores son normales, incluso para programadores con experiencia. Lea el mensaje, corrija la línea y vuelva a ejecutar. Corrija la línea 20 de arriba.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Escriba un programa que muestre cuántos segundos tiene un día, con una frase alrededor del número, como <code>A day has 86400 seconds.</code></p>
+<details class="answer"><summary>Una solución</summary>
+<pre class="baq">10 PRINT "A day has "; 24 * 60 * 60; " seconds."</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq1-1" data-answer="14" data-type="number" data-tol="0">
+<p>¿Qué muestra <code>PRINT 2 + 3 * 4</code>?</p>
+<p class="quiz__why">La multiplicación va primero: 3 * 4 = 12, y luego 2 + 12 = 14. Con paréntesis, <code>(2 + 3) * 4</code> da 20.</p>
+</div>
+<div class="quiz" data-id="bq1-2" data-answer="1">
+<p>Un programa tiene las líneas 10, 30 y 20, escritas en ese orden. ¿Qué ocurre al ejecutarlo?</p>
+<ol><li>Las líneas se ejecutan en el orden 10, 20, 30</li><li>BASIQ se detiene: los números de línea deben crecer de arriba abajo</li><li>Solo se ejecuta la línea 10</li></ol>
+<p class="quiz__why">En BASIQ, las líneas se ejecutan tal como están escritas, de arriba abajo, y los números de línea deben crecer en ese sentido, así que el error se señala antes de que se ejecute nada.</p>
+</div>
+<div class="quiz" data-id="bq1-3" data-answer="2">
+<p>¿Qué muestra <code>PRINT "2 + 2"</code>?</p>
+<ol><li>4</li><li>2 + 2 = 4</li><li>2 + 2</li></ol>
+<p class="quiz__why">Entre comillas es un texto, que se muestra exactamente como está escrito. Sin comillas, <code>PRINT 2 + 2</code> calcula y muestra 4.</p>
+</div>

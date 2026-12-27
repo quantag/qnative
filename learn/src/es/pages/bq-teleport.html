@@ -1,0 +1,59 @@
+title: Medir y luego decidir: la teletransportación
+lead: Un programa puede medir un cúbit a mitad de camino y elegir sus siguientes puertas según el resultado. Gracias a ello, Alice puede enviar a Bob el estado de un cúbit con dos bits corrientes y un par entrelazado.
+
+<h2 id="if-on-a-measurement">IF sobre una medición</h2>
+<p>Un valor medido es una variable ordinaria, así que un IF puede decidir qué puerta viene después:</p>
+<pre class="baq">10 QUBITS 2
+20 H 0
+30 MEASURE 0 INTO A
+40 IF A = 1 THEN X 1
+50 MEASURE 1 INTO B
+60 PRINT A; B
+70 RUN 1000 TIMES</pre>
+<p>El cúbit 1 copia la moneda del cúbit 0: el resultado es 00 u 11. La diferencia con los gemelos del capítulo sobre el <a href="bq-entanglement.html">entrelazamiento</a> es que aquí el cúbit 0 se mide primero y la puerta sobre el cúbit 1 se elige después. En un ordenador cuántico, esto se llama <strong>feed-forward</strong> o circuito dinámico: el chip mide, un controlador electrónico lee el bit y decide en unos microsegundos si aplica la puerta, mientras los demás cúbits esperan.</p>
+<h2 id="teleportation">La teletransportación</h2>
+<p>Alice tiene un cúbit en cierto estado, aquí creado con <code>RY 0, 60</code>. Quiere que Bob tenga ese estado. No puede medirlo y enviar el resultado: una medición solo da 0 o 1 y destruye el resto. La teletransportación cuántica, descubierta en 1993, lo consigue con un par entrelazado:</p>
+<pre class="baq">10 REM Teleportation: Alice's state arrives at Bob's qubit
+20 QUBITS 3
+30 RY 0, 60                  ' the state Alice sends
+40 H 1 : CNOT 1, 2           ' a pair for Alice and Bob
+50 CNOT 0, 1 : H 0           ' Alice's Bell measurement
+60 MEASURE 0 INTO M1 : MEASURE 1 INTO M2
+70 IF M2 = 1 THEN X 2        ' Bob's corrections, fed forward
+80 IF M1 = 1 THEN Z 2
+90 RY 2, -60                 ' undo the state: Bob's qubit reads 0 if it arrived
+100 MEASURE 2 INTO BOB
+110 IF BOB = 0 THEN PRINT "arrived" ELSE PRINT "lost"
+120 RUN 1000 TIMES</pre>
+<p>Paso a paso:</p>
+<ol>
+<li><strong>Línea 30.</strong> El cúbit 0 es el estado de Alice. Nadie necesita conocerlo; los 60 grados solo sirven para comprobar el resultado.</li>
+<li><strong>Línea 40.</strong> Los cúbits 1 y 2 se convierten en un par entrelazado. El cúbit 1 es la mitad de Alice, el cúbit 2 la de Bob, que puede estar lejos.</li>
+<li><strong>Líneas 50 y 60.</strong> Alice entrelaza su estado con su mitad del par y mide sus dos cúbits. Obtiene dos bits, M1 y M2, cada uno 0 o 1 al azar. El estado de su cúbit ha desaparecido ahora de su lado.</li>
+<li><strong>Líneas 70 y 80.</strong> Alice envía los dos bits a Bob por un canal ordinario, una llamada telefónica o una radio. Según su valor, Bob aplica X, Z, las dos o nada. Después de eso, su cúbit está exactamente en el estado de Alice.</li>
+<li><strong>Líneas 90 a 110.</strong> Una comprobación: girar el cúbit de Bob −60 grados debe dar 0 si el estado ha llegado.</li>
+</ol>
+<p>En el simulador, cada uno de los 1000 disparos muestra «arrived» (llegado). Borre la línea 70 u 80 y vea cuántos se pierden («lost»).</p>
+<h2 id="what-teleportation-is-not">Lo que la teletransportación no es</h2>
+<p>Nada viaja más rápido que la luz. El cúbit de Bob no sirve de nada hasta que llegan los dos bits, y estos no viajan más rápido que cualquier mensaje. El original de Alice se destruye con su medición, así que el estado se traslada, no se copia: el <a href="no-cloning.html">teorema de no clonación</a> prohíbe las copias. Y solo se envía un estado, nunca materia. La teletransportación se usa en las redes cuánticas y dentro de los ordenadores cuánticos para mover estados entre cúbits que no son vecinos.</p>
+<p>El juego <a href="game-teleport.html">Teletransportación</a> le hace jugar como Bob, eligiendo usted mismo las correcciones.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Teletransporte otro estado: sustituya los dos 60 de las líneas 30 y 90 por 140 (y −140). ¿Sigue llegando en todos los disparos? Ahora cambie solo la línea 30 a 140 y deje la línea 90 en −60. ¿Qué fracción llega aproximadamente?</p>
+<details class="answer"><summary>Respuesta</summary>
+<p>Con ángulos a juego, cada disparo llega, sea cual sea el ángulo. Con 140 y −60, el cúbit de Bob queda girado 80 grados desde 0, así que lee 0 con probabilidad cos²(40°) ≈ 0,59: unos 590 disparos muestran «arrived».</p>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq10-1" data-answer="2" data-type="number" data-tol="0">
+<p>¿Cuántos bits corrientes envía Alice a Bob en la teletransportación?</p>
+<p class="quiz__why">M1 y M2: dos bits, sea cual sea el estado.</p>
+</div>
+<div class="quiz" data-id="bq10-2" data-answer="2">
+<p>¿Por qué la teletransportación no puede enviar un mensaje más rápido que la luz?</p>
+<ol><li>Porque los cúbits son demasiado lentos</li><li>Porque el entrelazamiento se rompe a grandes distancias</li><li>Porque Bob necesita los dos bits de Alice, que viajan como un mensaje corriente</li></ol>
+<p class="quiz__why">Sin las correcciones, el cúbit de Bob es aleatorio. Los bits que le indican las correcciones no viajan más rápido que la luz.</p>
+</div>
+<div class="quiz" data-id="bq10-3" data-answer="0">
+<p>Tras la teletransportación, ¿qué queda del estado original de Alice en su lado?</p>
+<ol><li>Nada: su medición lo destruyó</li><li>Una copia</li><li>La mitad</li></ol>
+<p class="quiz__why">El estado se traslada, no se copia. La mecánica cuántica prohíbe copiar un estado desconocido.</p>
+</div>

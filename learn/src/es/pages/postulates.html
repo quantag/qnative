@@ -1,0 +1,49 @@
+title: Los postulados
+lead: Toda la mecánica cuántica se deduce de unas pocas reglas. Aquí están, cada una en su forma general y en la forma de un ordenador cuántico.
+
+<p>Los libros de física enuncian las reglas de la mecánica cuántica como postulados: no se deducen de nada más profundo, se ponen a prueba en cada experimento. Los libros las cuentan de forma distinta; aquí van cinco.</p>
+
+<h2>1. Los estados</h2>
+<p>El estado de un sistema aislado es un vector unitario |ψ⟩ de un espacio de Hilbert complejo. Los vectores que solo difieren en una fase global, |ψ⟩ y e<sup>iθ</sup>|ψ⟩, describen el mismo estado físico.</p>
+<p><b>En un ordenador cuántico:</b> el estado de n cúbits es un vector de 2<sup>n</sup> amplitudes complejas cuyos módulos al cuadrado suman 1.</p>
+
+<h2>2. Los sistemas compuestos</h2>
+<p>El espacio de estados de un sistema formado por dos partes es el producto tensorial de sus espacios: 𝓗<sub>AB</sub> = 𝓗<sub>A</sub> ⊗ 𝓗<sub>B</sub>. Su dimensión es el producto de las dimensiones, así que crece exponencialmente con el número de partes. La mayoría de sus vectores no son productos |a⟩ ⊗ |b⟩: están <a href="entanglement.html">entrelazados</a>.</p>
+<p><b>En un ordenador cuántico:</b> dos cúbits tienen cuatro amplitudes, para 00, 01, 10 y 11; n cúbits tienen 2<sup>n</sup> (<a href="tensor-product.html">El producto tensorial</a>).</p>
+
+<h2>3. La evolución</h2>
+<p>Un sistema aislado evoluciona mediante un operador unitario: |ψ(t)⟩ = U(t)|ψ(0)⟩. En tiempo continuo, U lo genera el hamiltoniano a través de la ecuación de Schrödinger, iħ d|ψ⟩/dt = H|ψ⟩.</p>
+<p><b>En un ordenador cuántico:</b> una puerta es una matriz unitaria aplicada al estado. Un circuito es un producto de esas matrices (<a href="evolution.html">La evolución y el hamiltoniano</a>).</p>
+
+<h2>4. La medición</h2>
+<p>Un observable es un operador hermítico A = Σ a<sub>k</sub> P<sub>k</sub>, donde P<sub>k</sub> proyecta sobre los vectores propios de valor propio a<sub>k</sub>. Medir A en el estado |ψ⟩ da el resultado a<sub>k</sub> con probabilidad</p>
+<div class="eq">p(k) = ⟨ψ|P<sub>k</sub>|ψ⟩</div>
+<p>(la regla de Born), y deja el sistema en el estado P<sub>k</sub>|ψ⟩ / √p(k).</p>
+<p><b>En un ordenador cuántico:</b> medir un cúbit en la base computacional da 0 con probabilidad |α|² y lo deja en |0⟩, o 1 con probabilidad |β|² y lo deja en |1⟩. Ejecutar el circuito muchas veces (los «disparos») da el histograma que ve bajo cada circuito de este libro (<a href="measurement.html">La medición</a>).</p>
+
+<h2>5. Las partículas idénticas</h2>
+<p>El estado de varias partículas idénticas es simétrico bajo el intercambio de dos partículas (bosones: fotones, átomos de helio 4) o antisimétrico (fermiones: electrones, protones, neutrones). La antisimetría da el principio de exclusión de Pauli: dos fermiones no pueden compartir un estado.</p>
+<p><b>En un ordenador cuántico:</b> los cúbits son distinguibles, así que esta regla no se les aplica directamente. Importa cuando un ordenador cuántico simula electrones: trasladar fermiones antisimétricos a cúbits es el papel de la transformación de Jordan–Wigner (<a href="fermion-mappings.html">De los electrones a los cúbits</a>).</p>
+
+<h2>Lo que los postulados no dicen</h2>
+<p>Los postulados dicen qué ocurre en una medición, pero no qué es una medición, ni dónde termina la evolución unitaria del postulado 3 y dónde empieza el salto del postulado 4. Es el <b>problema de la medición</b>. Las interpretaciones de la mecánica cuántica (Copenhague, muchos mundos, mecánica bohmiana, modelos de colapso, QBismo y otras) lo responden de forma distinta, y hasta ahora ningún experimento distingue entre las principales, porque hacen las mismas predicciones. La teoría de la decoherencia explica por qué el salto parece repentino e irreversible en los sistemas grandes: el sistema medido se entrelaza con su entorno (<a href="noise.html">El ruido y la corrección de errores</a>).</p>
+
+<div class="quiz" data-id="post-1" data-answer="2">
+<p>Dos estados solo difieren en una fase global, |ψ⟩ y −|ψ⟩. ¿Puede una medición distinguirlos?</p>
+<ol><li>Sí, una medición en la base X</li><li>Sí, por interferencia con otro cúbit</li><li>No: es el mismo estado físico</li></ol>
+<p class="quiz__why">Todas las probabilidades ⟨ψ|P|ψ⟩ quedan igual con una fase global. Solo las fases relativas entre componentes son físicas.</p>
+</div>
+<div class="quiz" data-id="post-2" data-type="number" data-answer="32" data-tol="0">
+<p>¿Cuál es la dimensión del espacio de estados de 5 cúbits?</p>
+<p class="quiz__why">2 × 2 × 2 × 2 × 2 = 2<sup>5</sup> = 32.</p>
+</div>
+<div class="quiz" data-id="post-3" data-answer="0">
+<p>Un cúbit en (|0⟩ + |1⟩)/√2 se mide y da 1. ¿Cuál es su estado justo después de la medición?</p>
+<ol><li>|1⟩</li><li>(|0⟩ + |1⟩)/√2</li><li>|0⟩</li><li>(|0⟩ − |1⟩)/√2</li></ol>
+<p class="quiz__why">Por el postulado 4, el estado pasa a ser la proyección normalizada sobre el resultado: |1⟩. Una segunda medición vuelve a dar 1.</p>
+</div>
+<div class="quiz" data-id="post-4" data-answer="1">
+<p>¿Qué postulado da el principio de exclusión de Pauli?</p>
+<ol><li>La evolución</li><li>Las partículas idénticas: los estados de fermiones son antisimétricos</li><li>La medición</li><li>Los sistemas compuestos</li></ol>
+<p class="quiz__why">Un estado antisimétrico de dos fermiones en el mismo estado de una partícula es nulo.</p>
+</div>

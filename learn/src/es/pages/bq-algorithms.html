@@ -1,0 +1,80 @@
+title: Un juego y una búsqueda
+lead: Con la superposición, la interferencia y el entrelazamiento ya puede escribir programas que hacen lo que ninguna moneda ni ningún ordenador corriente sabe hacer: un juego que el jugador cuántico siempre gana, y una búsqueda que encuentra una carta de un solo vistazo.
+
+<h2 id="the-quantum-penny-game">El juego de la moneda cuántica</h2>
+<p>En 1999, el físico David Meyer describió un juego. Una moneda empieza de cara en una caja cerrada. El jugador cuántico puede actuar sobre ella, después usted puede darle la vuelta o dejarla (no la ve), y luego el jugador cuántico actúa de nuevo. Si la moneda acaba de cara, gana el jugador cuántico. Con una moneda corriente, usted ganaría una de cada dos veces. Juegue (HEADS significa cara, TAILS cruz):</p>
+<pre class="baq">10 PRINT "The coin starts HEADS. I move, you move, I move."
+20 PRINT "If it ends HEADS, I win."
+30 QUBITS 1
+40 H 0                                   ' my move
+50 INPUT "Flip the coin? (1 = yes, 0 = no)"; F
+60 IF F = 1 THEN X 0                     ' your move
+70 H 0                                   ' my move again
+80 MEASURE 0 INTO C
+90 IF C = 0 THEN PRINT "HEADS. I win again!" ELSE PRINT "TAILS. You win!"
+100 INPUT "Again? (1 = yes)"; G
+110 IF G = 1 THEN GOTO 30</pre>
+<p>Pierde siempre. Cara vale 0, cruz vale 1. La primera H coloca la moneda en el ecuador de la esfera de Bloch, apuntando según el eje x. Darle la vuelta con X no mueve una flecha que apunta según el eje x, porque X es media vuelta precisamente alrededor de ese eje. La segunda H la devuelve a cara, se le haya dado la vuelta o no.</p>
+<h2 id="grovers-search">La búsqueda de Grover</h2>
+<p>Hay cuatro cartas boca abajo, numeradas del 0 al 3. Una es el as. Una búsqueda corriente da la vuelta a las cartas una a una y necesita hasta tres vistazos. Lov Grover descubrió en 1996 que un ordenador cuántico necesita menos: para cuatro cartas, uno solo. En BASIQ es una sola instrucción, <code>SEARCH</code>, la orden de búsqueda de QISA:</p>
+<pre class="baq">10 REM Grover's search: find the ace, card 3, among four
+20 QUBITS 2
+30 SEARCH 0 TO 1 WHERE X = 3 INTO CARD
+40 PRINT "Card: "; CARD
+50 RUN 100 TIMES</pre>
+<p>Los 100 disparos encuentran todos la carta 3. Los dos cúbits contienen un número X de 0 a 3, y <code>WHERE X = 3</code> dice qué número busca. <code>SEARCH</code> hace el resto: pone los cúbits en superposición, ejecuta tantas vueltas de la búsqueda de Grover como hagan falta para la mejor probabilidad, e <code>INTO CARD</code> mide los cúbits y comprueba el número con la condición. Un número que la cumple es la respuesta. Cuando un disparo mide un número que no la cumple, algo que la búsqueda de Grover permite (con cuatro cartas nunca ocurre, con ocho alrededor de una vez cada 18 disparos), la variable recibe −1: «no encontrado en este disparo», nunca una carta equivocada.</p>
+<p>La condición puede ser cualquier cálculo, y los cúbits pueden ser más. Aquí la búsqueda busca entre 64 números los que dejan resto 3 al dividir por 7 y son mayores que 20:</p>
+<pre class="baq">10 QUBITS 6
+20 SEARCH 0 TO 5 WHERE X MOD 7 = 3 AND X &gt; 20 INTO N
+30 PRINT N
+40 RUN 100 TIMES</pre>
+<p>Casi cada disparo da una de las seis respuestas 24, 31, 38, 45, 52 y 59; un disparo fallido muestra −1. Para N números, la búsqueda de Grover necesita unos √N vistazos en lugar de N. Para un millón, eso son unos 800 en lugar de hasta un millón.</p>
+<h2 id="inside-search-the-oracle-and-the-diffusion">Dentro de SEARCH: el oráculo y la difusión</h2>
+<p><code>SEARCH</code> es corto, pero no es magia. Está hecho de dos pasos que se repiten, y BASIQ también puede escribirlos en detalle. <code>PHASE 0 TO 2 WHERE X = 5</code> es el <strong>oráculo</strong>: invierte la fase de los estados en los que la condición es verdadera. No dice de qué número se trata: las probabilidades siguen iguales. La <strong>difusión</strong>, puertas H alrededor de una inversión de fase del 0, convierte esa fase en probabilidad, el truco del capítulo <a href="bq-angles.html">Ángulos y fases</a>. <code>BLOCK</code> da nombre a unas líneas que se repiten, y <code>CALL</code> las ejecuta. Esto es lo que hace <code>SEARCH 0 TO 2 WHERE X = 5</code>, paso a paso:</p>
+<pre class="baq">10 QUBITS 3
+20 H 0 TO 2
+30 BLOCK GROVER
+40   PHASE 0 TO 2 WHERE X = 5                         ' the oracle marks 5
+50   H 0 TO 2 : PHASE 0 TO 2 WHERE X = 0 : H 0 TO 2   ' the diffusion
+60 END BLOCK
+70 CALL GROVER 2 TIMES
+80 MEASURE 0 TO 2 INTO N
+90 PRINT "Found: "; N
+100 RUN 1000 TIMES</pre>
+<p>Unos 945 disparos de 1000 encuentran el 5, y los demás muestran otro número: aquí <code>MEASURE</code> da lo que mostraron los cúbits, una <strong>medición</strong>, y nada la comprueba. Esa es la diferencia con <code>SEARCH ... INTO N</code>, que comprueba el número y da −1 cuando un disparo ha fallado. Una vuelta de oráculo y difusión gira un poco el estado hacia el número marcado. Con N números, lo mejor son unas π/4 · √N vueltas: una para 4, dos para 8, tres para 16. Más vueltas se pasan de la respuesta, y la probabilidad vuelve a bajar. Pruebe <code>CALL GROVER 3 TIMES</code>. <code>SEARCH</code> cuenta los números marcados y elige por sí mismo el número de vueltas.</p>
+<p>En IBM Quantum, tanto <code>SEARCH</code> como <code>PHASE</code> se convierten en puertas corrientes, CX y RZ, así que el mismo programa se ejecuta en un chip real.</p>
+<h2 id="shors-algorithm-period">El algoritmo de Shor: PERIOD</h2>
+<p>Grover encuentra un número. Peter Shor demostró en 1994 que un ordenador cuántico también puede encontrar el <strong>período</strong> de una función, y que eso descompone un número en factores. Tome 15 y las potencias de 7: 7^X MOD 15 da 1, 7, 4, 13, 1, 7, 4, 13, ... y se repite cada 4 pasos. El período 4 da los factores: 7² MOD 15 = 4, y los divisores comunes de 4 − 1 y 4 + 1 con 15 son 3 y 5. En BASIQ, la parte cuántica es una sola instrucción, <code>PERIOD</code>, la orden de período de QISA:</p>
+<pre class="baq">10 QUBITS 8
+20 PERIOD 0 TO 7 OF 7 ^ X MOD 15 INTO R
+30 IF R &gt; 0 THEN H = 7 ^ (R / 2) MOD 15
+40 IF R &lt; 0 THEN PRINT "missed" ELSE PRINT "period "; R; ": 15 = "; GCD(H - 1, 15); " x "; GCD(H + 1, 15)
+50 RUN 1000 TIMES</pre>
+<p>Unos 9 de cada 10 disparos encuentran el período 4 y 15 = 3 x 5. En los demás, el número medido no da ningún período que pase la comprobación sobre 7^X MOD 15 (un 0 medido no dice nada en absoluto), así que R vale −1 y el disparo muestra «missed» (fallado). Por dentro, <code>PERIOD</code> pone los cúbits en superposición, escribe 7^X MOD 15 en la fase de cada estado y ejecuta la transformada cuántica de Fourier, que convierte un período en picos que la medición encuentra. Para 15, un ordenador corriente es por supuesto más rápido. El algoritmo de Shor importa para números de cientos de cifras, que necesitan muchos más cúbits de los que tiene hoy cualquier chip.</p>
+<h2 id="your-turn">Su turno</h2>
+<p>Modifique la búsqueda para que encuentre todos los números de 0 a 15 cuyo cuadrado deja resto 4 al dividir por 15, y ejecútela.</p>
+<details class="answer"><summary>Una solución</summary>
+<p>Cuatro cúbits contienen los números de 0 a 15. Cuatro de ellos cumplen la condición, y la búsqueda encuentra cada uno aproximadamente con la misma frecuencia; un disparo fallido muestra −1.</p>
+<pre class="baq">10 QUBITS 4
+20 SEARCH 0 TO 3 WHERE X * X MOD 15 = 4 INTO N
+30 PRINT N
+40 RUN 100 TIMES</pre>
+</details>
+<h2 id="questions">Preguntas</h2>
+<div class="quiz" data-id="bq9-1" data-answer="0" data-type="number" data-tol="0">
+<p>En el juego de la moneda, usted responde 1 (dar la vuelta) cada vez, durante 50 partidas. ¿Cuántas gana?</p>
+<p class="quiz__why">X deja sin cambios el estado tras H, así que la segunda H da siempre cara: no gana ninguna.</p>
+</div>
+<div class="quiz" data-id="bq9-2" data-answer="1">
+<p>¿Qué hace el oráculo de la búsqueda de Grover?</p>
+<ol><li>Mide la carta marcada</li><li>Invierte la fase de la carta marcada</li><li>Pone a 1 la probabilidad de la carta marcada</li></ol>
+<p class="quiz__why">El oráculo solo cambia una fase, que una medición no puede ver. La difusión la convierte en probabilidad.</p>
+</div>
+<div class="quiz" data-id="bq9-3" data-answer="3" data-type="number" data-tol="0">
+<p>Cuatro cartas, un as, vueltas una a una sin ordenador cuántico. ¿Cuántos vistazos hacen falta en el peor caso para saber dónde está el as?</p>
+<p class="quiz__why">Tras tres cartas que no eran el as, la cuarta lo es por fuerza: tres vistazos. La búsqueda de Grover necesita uno.</p>
+</div>
+<div class="quiz" data-id="bq9-4" data-answer="2" data-type="number" data-tol="0">
+<p>Búsqueda de Grover entre 8 números de los que uno está marcado. ¿Cuántas vueltas de oráculo y difusión dan la mejor probabilidad?</p>
+<p class="quiz__why">Unas π/4 · √8 ≈ 2,2 vueltas, así que dos. Tres vueltas se pasan de la respuesta.</p>
+</div>

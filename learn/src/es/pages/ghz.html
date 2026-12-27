@@ -1,0 +1,40 @@
+title: Estados GHZ
+lead: El par de Bell extendido a muchos cúbits: todo ceros y todo unos en superposición. Lleva el nombre de Greenberger, Horne y Zeilinger, y es la primera prueba estándar de un dispositivo de varios cúbits.
+
+<h2>El circuito</h2>
+<p>Una H, y luego una cadena de puertas CX que va pasando la superposición:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; cx 2 3" data-title="Ejecutar aquí: un estado GHZ de 4 cúbits"></div>
+<p>Solo aparecen dos resultados, 0000 y 1111. El estado es</p>
+<div class="eq">|GHZ⟩ = (|00…0⟩ + |11…1⟩)/√2</div>
+<p>Paso a paso para tres cúbits, con el cúbit 0 escrito al final:</p>
+<div class="eq">|000⟩ → (|000⟩ + |001⟩)/√2 → (|000⟩ + |011⟩)/√2 → (|000⟩ + |111⟩)/√2</div>
+
+<h2>Más fuerte que los pares</h2>
+<p>Mida un cúbit cualquiera de un estado GHZ y todos los demás quedan fijados de golpe. Pierda un cúbit y al resto no le queda ningún entrelazamiento: solo una mezcla clásica de todo ceros y todo unos. El entrelazamiento pertenece al conjunto y a ningún par dentro de él.</p>
+<p>El estado GHZ da también el conflicto más nítido con la idea de que los resultados están fijados de antemano. Mida los tres cúbits según x, es decir, aplicando antes H a cada uno. La mecánica cuántica dice que el número de unos es siempre par:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 1 2; h 0; h 1; h 2" data-title="Ejecutar aquí: solo aparecen 000, 011, 101 y 110"></div>
+<p>Cualquier asignación de valores predeterminados que reproduzca las demás mediciones de este estado (dos cúbits según y y uno según x) predice aquí un número impar, todas y cada una de las veces. Para un par de Bell el conflicto solo se ve en la estadística. Aquí, en principio, basta una ejecución.</p>
+
+<h2>Circuitos menos profundos</h2>
+<p>La cadena de arriba tiene una profundidad que crece con el número de cúbits. Extendiéndose desde el centro hacia fuera, o en árbol, se alcanzan n cúbits en unas log n capas en un dispositivo donde los pares necesarios están conectados:</p>
+<div class="qsim" data-circuit="h 0; cx 0 1; cx 0 2; cx 1 3" data-title="Ejecutar aquí: el mismo estado en menos capas"></div>
+
+<h2>Como prueba de referencia</h2>
+<p>En un dispositivo real aparecen resultados erróneos junto a los dos correctos, y la fracción de todo ceros más todo unos cae a medida que crece la cadena. Un solo cúbit invertido en cualquier lugar estropea el resultado, así que esta fracción sigue aproximadamente el producto de todas las fidelidades de puerta y de lectura.</p>
+<p>Los recuentos por sí solos no prueban el estado: un dispositivo que hubiera perdido la fase entre las dos partes daría los mismos recuentos. La prueba completa mide también la paridad según x, como arriba. El mayor estado GHZ que una máquina puede preparar con una fidelidad superior a un medio es una forma habitual de decir cuántos cúbits puede entrelazar de verdad.</p>
+
+<div class="run"><h3>Ejecutar con QNative</h3>
+<p>En Excel, un estado GHZ de 5 cúbits, en el simulador y en un dispositivo de IBM:</p>
+<pre><code>=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000)
+=QCOUNTS("h 0; cx 0 1; cx 1 2; cx 2 3; cx 3 4", 1000, "ibm")</code></pre>
+<p>En un Flipper Zero, la aplicación QNative muestra este circuito en 4 cúbits: H, y luego un punto de control con X en cada columna siguiente.</p></div>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>¿Cuántas puertas CX necesita un estado GHZ de n cúbits?
+    <details class="answer"><summary>Respuesta</summary>n − 1, en cadena o en árbol.</details></li>
+  <li>Cada CX tiene una fidelidad de 0,99 y cada lectura de 0,98. Estime la fracción de resultados correctos para 10 cúbits.
+    <details class="answer"><summary>Respuesta</summary>0,99⁹ · 0,98¹⁰ ≈ 0,91 · 0,82 ≈ 0,75.</details></li>
+  <li>Mide un cúbit de un estado GHZ de 3 cúbits y obtiene 1. ¿Cuál es el estado de los otros dos?
+    <details class="answer"><summary>Respuesta</summary>|11⟩, un estado producto. El entrelazamiento ha desaparecido.</details></li>
+</ol>

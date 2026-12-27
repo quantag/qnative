@@ -1,0 +1,38 @@
+title: Las matrices como transformaciones
+lead: Una matriz convierte un vector en otro. En un ordenador cuántico cada puerta es una matriz, y ejecutar un circuito es multiplicar por matrices en orden.
+
+<h2>Una matriz actúa sobre un vector</h2>
+<p>Una matriz de 2 por 2 por una columna da una columna. Cada componente del resultado es una fila de la matriz por la columna:</p>
+<div class="eq">[[a b; c d]] (( x; y )) = (( ax+by; cx+dy ))</div>
+<p>Las columnas de una matriz dicen lo que hace con la base: la primera columna es adonde va |0⟩, la segunda adonde va |1⟩. Para la puerta X:</p>
+<div class="eq">X = [[0 1; 1 0]]    X|0⟩ = |1⟩,   X|1⟩ = |0⟩</div>
+{{fig:matrix-h|Una matriz se conoce por lo que hace con los vectores de la base. La puerta H envía |0⟩ a |+⟩ y |1⟩ a |−⟩.}}
+<p>La acción es <b>lineal</b>: <span class="math">A(α|0⟩ + β|1⟩) = αA|0⟩ + βA|1⟩</span>. Saber lo que hace una puerta con los estados de la base es saber lo que hace con cualquier estado.</p>
+
+<h2>Multiplicar matrices</h2>
+<p>Aplicar A y luego B es una sola matriz, el producto BA. La componente de la fila r y la columna c del producto es la fila r de la matriz izquierda por la columna c de la derecha.</p>
+<div class="eq">Z X = [[1 0; 0 −1]] [[0 1; 1 0]] = [[0 1; −1 0]]</div>
+<div class="eq">X Z = [[0 1; 1 0]] [[1 0; 0 −1]] = [[0 −1; 1 0]]</div>
+<p>Hay dos cosas que notar. El orden importa: <span class="math">ZX = −XZ</span>, las matrices no <b>conmutan</b>.
+Y el orden de escritura es el inverso del orden temporal: en <span class="math">BA|ψ⟩</span> actúa primero la matriz A. Un circuito se lee de izquierda a derecha, su fórmula de derecha a izquierda.</p>
+<div class="qsim" data-circuit="h 0; z 0; h 0" data-title="Ejecutar aquí: H, luego Z, luego H es la matriz HZH = X"></div>
+
+<h2>La identidad y la inversa</h2>
+<p>La matriz identidad I no cambia nada. La inversa de A la deshace: <span class="math">A⁻¹A = I</span>. Para las puertas de esta lección, <span class="math">XX = I</span> y <span class="math">ZZ = I</span>: cada una es su propia inversa.</p>
+
+<h2>La traspuesta conjugada</h2>
+<p>La <b>daga</b> de una matriz, A†, es su traspuesta con cada componente conjugada: las filas pasan a ser columnas, e i pasa a ser −i.</p>
+<div class="eq">S = [[1 0; 0 i]]    S† = [[1 0; 0 −i]]</div>
+<p>Es la operación que convierte un ket en un bra: <span class="math">(|ψ⟩)† = ⟨ψ|</span>, y <span class="math">(A|ψ⟩)† = ⟨ψ|A†</span>. La lección siguiente la usa para decir qué matrices se permiten como puertas.</p>
+
+<h2>Compruebe lo aprendido</h2>
+<ol class="tasks">
+  <li>Calcule <span class="math">H|1⟩</span> para <span class="math">H = 1/√2 (1 1; 1 −1)</span>.
+    <details class="answer"><summary>Respuesta</summary>La segunda columna de H: (1, −1)/√2 = |−⟩.</details></li>
+  <li>Calcule la matriz <span class="math">HH</span>.
+    <details class="answer"><summary>Respuesta</summary>½ (1+1, 1−1; 1−1, 1+1) = I. H se deshace a sí misma.</details></li>
+  <li>Un circuito aplica S y luego H. ¿Qué producto lo describe, HS o SH?
+    <details class="answer"><summary>Respuesta</summary>HS: la matriz más cercana al estado actúa primero.</details></li>
+  <li>Calcule la daga de <span class="math">Y = (0 −i; i 0)</span>.
+    <details class="answer"><summary>Respuesta</summary>Traspuesta: (0 i; −i 0). Conjugada: (0 −i; i 0). Así, Y† = Y.</details></li>
+</ol>
