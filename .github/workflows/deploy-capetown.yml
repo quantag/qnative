@@ -209,6 +209,20 @@ jobs:
           for i in $(seq 1 30); do [ "$(curl -fsS -m 2 http://127.0.0.1:7880/ 2>/dev/null)" = OK ] && break; sleep 1; done
           bash e2e/run-all.sh
 
+      # Says which version passed the tests above, for servers that look for a new version. This job holds no
+      # key: the deploy job signs the file. Skipped while capetown has no tools/release/statement.py.
+      - name: Release statement
+        if: hashFiles('app/tools/release/statement.py') != '' && hashFiles('out-info/index.html') != ''
+        working-directory: app
+        run: |
+          mkdir -p ../out-info/releases
+          if python3 tools/release/statement.py --gate "$GITHUB_RUN_ID" > ../out-info/releases/latest.json && [ -s ../out-info/releases/latest.json ]; then
+            cat ../out-info/releases/latest.json
+          else
+            rm -rf ../out-info/releases
+            echo "::warning::no release statement was made"
+          fi
+
       - name: Holding page
         if: steps.app.outputs.web == 'false'
         run: mkdir -p out && cp -a app/deploy/site/. out/
@@ -257,6 +271,32 @@ jobs:
         with:
           name: info-${{ github.run_id }}
           path: out-info
+
+      # gatecape.com/releases/latest.json and latest.json.sig. The key is written to a file only for the one
+      # command and is never printed. Without the key, or if signing fails, nothing is published there; the
+      # site itself is uploaded all the same.
+      - name: Sign the release statement
+        if: hashFiles('out-info/releases/latest.json') != ''
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          f=out-info/releases/latest.json
+          rm -f "$f.sig"
+          if [ -z "$RELEASE_SIGNING_KEY" ]; then
+            rm -rf out-info/releases
+            echo "::warning::no RELEASE_SIGNING_KEY: the release statement is not published"
+            exit 0
+          fi
+          d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+          ( umask 077; printf '%s\n' "$RELEASE_SIGNING_KEY" > "$d/key" )
+          if ssh-keygen -Y sign -f "$d/key" -n gatecape-release "$f" >/dev/null 2>&1 \
+            && printf 'release %s\n' "$(ssh-keygen -y -f "$d/key")" > "$d/signers" \
+            && ssh-keygen -Y verify -f "$d/signers" -I release -n gatecape-release -s "$f.sig" < "$f" >/dev/null; then
+            echo "signed: $(sha256sum "$f" | cut -c1-16)"
+          else
+            rm -rf out-info/releases
+            echo "::warning::the release statement could not be signed and is not published"
+          fi
 
       - name: Setup SSH
         env:
